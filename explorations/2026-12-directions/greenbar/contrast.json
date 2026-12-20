@@ -1,0 +1,12 @@
+{
+  "css": "greenbar.css",
+  "pairs": [
+    ["ink", "paper", "text"], ["ink", "bar", "text"],
+    ["soft", "paper", "text"], ["soft", "bar", "text"],
+    ["paper", "ink", "text"],
+    ["ribbon", "paper", "text"], ["ribbon", "bar", "text"],
+    ["edge", "paper", "ui"], ["edge", "bar", "ui"],
+    ["cursor", "ink", "ui"],
+    ["ribbon", "desk", "ui"]
+  ]
+}

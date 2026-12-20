@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pricing: CXTHub (Core mock-up)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:wght@400..900&amp;family=Public+Sans:wght@300..800&amp;family=Spline+Sans+Mono:wght@400..600&amp;display=swap">
+<link rel="stylesheet" href="core.css">
+</head>
+<body>
+<span id="light"></span><span id="dark"></span>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="brand" href="landing.html"><svg width="20" height="28" viewBox="0 0 20 28" aria-hidden="true"><rect width="20" height="28" rx="5" fill="#12262e"/><path d="M2 7a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v1H2z" fill="#edb84f"/><path d="M2 10h16v8H2z" fill="#e88f88"/><path d="M2 20h16v1a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5z" fill="#7db1d4"/></svg>CXTHub</a>
+  <nav aria-label="Landing page navigation"><a href="landing.html#product">Product</a><a href="landing.html#product">Security</a><a href="pricing.html" aria-current="page">Pricing</a></nav>
+  <div class="end">
+    <fieldset class="theme"><legend class="vh">Theme</legend>
+      <label><input type="radio" name="theme" id="t-auto" checked>Auto</label><label><input type="radio" name="theme" id="t-light">Light</label><label><input type="radio" name="theme" id="t-dark">Dark</label>
+    </fieldset>
+    <a class="quiet" href="#main">Sign in</a>
+  </div>
+</header>
+<main id="main" class="page">
+<h1>Start free. Pay only for the people who write.</h1>
+<p class="sub">No plan limits how many people you work with. Paid plans count only the people with write access; everyone who only reads is free.</p>
+<div class="terms">
+  <fieldset class="seg"><legend class="vh">Billing interval</legend><label><input type="radio" name="interval" id="monthly">Monthly</label><label><input type="radio" name="interval" id="annual" checked>Annual, two months free</label></fieldset>
+  <p>The launch offer applies to the first subscription of a repository or a space until December 31, 2026, once for each person who pays.</p>
+</div>
+<div class="plans">
+  <section class="plan free lime" aria-labelledby="p-free"><header><h2 id="p-free">Free</h2><p>To get started, alone or as a team.</p><p class="price">$0</p><p class="first">Free for as long as you like</p><a class="block" href="#main">Start for free</a></header>
+    <div class="stack"><h3>Each repository</h3><ul><li>1 GiB for each private repository</li><li>Any number of repositories, private ones included</li></ul></div></section>
+  <section class="plan basic ochre" aria-labelledby="p-basic"><header><h2 id="p-basic">Basic</h2><p>More room for one repository, priced per seat.</p>
+    <p class="price y">$60<small>/seat/yr</small></p><p class="first y">First year $42, 30% off, then $60</p><p class="price m">$6<small>/seat/mo</small></p><p class="first m">First month $0, then $6</p><a class="block" href="billing.html">Choose Basic</a></header>
+    <div class="stack"><h3>One repository</h3><ul><li>10 GiB for the repository, whatever its seats</li><li>A seat for each person with write access to it</li><li>For a private repository; a public one is already free</li></ul></div></section>
+  <section class="plan pro blue" aria-labelledby="p-pro"><header><h2 id="p-pro">Pro</h2><p>For a personal space or an organization, priced per seat.</p>
+    <p class="price y">$80<small>/seat/yr</small></p><p class="first y">First year $56, 30% off, then $80</p><p class="price m">$8<small>/seat/mo</small></p><p class="first m">First month $0, then $8</p><a class="slab small" href="billing.html">Choose Pro</a></header>
+    <div class="stack"><h3>A personal space or an organization</h3><ul><li>10 GiB for each seat, shared by the space: 3 seats give 30 GiB</li><li>Any number of repositories</li><li>A seat for each person with write access in the space</li></ul></div></section>
+  <section class="plan ent lilac" aria-labelledby="p-ent"><header><h2 id="p-ent">Enterprise</h2><p>For companies that manage access with SSO and domains.</p>
+    <p class="price y">$1,900<small>/10 people/yr</small></p><p class="first y">First year $1,140, 40% off, then $1,900</p><p class="price m">$190<small>/10 people/mo</small></p><p class="first m">First month $0, then $190</p><a class="block" href="billing.html">Choose Enterprise</a></header>
+    <div class="stack"><h3>An enterprise account</h3><ul><li>No storage limit, in several teams</li><li>Domain verification</li><li>OIDC and SAML sign-in, required SSO</li><li>SCIM provisioning</li><li>Owner recovery, SAML signing key management</li><li>CLI and MCP access approval</li><li>Retention policies</li><li>Audit log export and SIEM delivery</li><li>MFA and IP policy enforcement <em>Coming</em></li></ul></div></section>
+</div>
+<section class="bedrock" aria-labelledby="under"><h2 id="under">Under every plan, Free included</h2><ul><li>Unlimited teammates</li><li>People who only read are free</li><li>No charge per agent or session</li><li>Public repositories: free, unlimited storage (fair use)</li></ul></section>
+<div class="after">
+  <section><h2>What happens when I go over the storage limit?</h2><p>Only new uploads are refused. Nothing stored is deleted and everything stays readable.</p></section>
+  <section><h2>How do I cancel?</h2><p>Under Settings, then Billing. After that nothing more is charged, and the plan stays until the end of the period already paid for.</p></section>
+  <section><h2>Does my plan renew automatically?</h2><p>Yes. A paid plan is a PayPal subscription that renews every month or year, on the day of the first payment, until you cancel.</p></section>
+  <section><h2>Need invoices or a contract?</h2><p><a href="#main">Ask for a custom contract</a>. A contract is for more than 1,000 seats or 100 bundles, or for paying by invoice.</p></section>
+</div>
+</main>
+<footer class="foot"><p>CXTHub &mdash; coding-agent sessions, kept with the commits they produced.</p><p>Mock-up with sample data. The repositories and people are invented.</p></footer>
+</body>
+</html>

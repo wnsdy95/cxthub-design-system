@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>CXTHub: three visual directions, December 2026</title>
+<style>
+:root { color-scheme: light dark; --bg: light-dark(#f4f4f5, #1c1c1f); --ink: light-dark(#18181b, #f4f4f5); --soft: light-dark(#52525b, #b4b4bd); --line: light-dark(#85858f, #7d7d88); --w: 416px; --s: .28889; }
+:root:has(#t-dark:checked) { color-scheme: dark; } :root:has(#t-light:checked) { color-scheme: light; }
+* { box-sizing: border-box; } html { background: var(--bg); } body { margin: 0 auto; max-width: 1440px; padding: 40px 48px 72px; color: var(--ink); font: 16px/1.55 system-ui, sans-serif; }
+h1, h2, p, dl, dd, fieldset { margin: 0; padding: 0; border: 0; } h1 { font-size: 30px; line-height: 1.2; } h2 { font-size: 24px; line-height: 1.2; margin-bottom: 14px; }
+header { display: flex; flex-wrap: wrap; gap: 12px 40px; justify-content: space-between; align-items: start; margin-bottom: 40px; } header p { max-width: 46em; color: var(--soft); margin-top: 8px; }
+a { color: inherit; text-underline-offset: 3px; } :focus-visible, label:has(:focus-visible) { outline: 3px solid var(--ink); outline-offset: 3px; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.theme { display: flex; border: 1px solid var(--line); } .theme label { position: relative; padding: 4px 12px; font-size: 14px; } .theme input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; } .theme label:has(:checked) { background: var(--ink); color: var(--bg); }
+main { display: grid; grid-template-columns: repeat(auto-fit, var(--w)); gap: 56px 48px; justify-content: space-between; }
+.view { width: var(--w); height: calc(900px * var(--s)); overflow: hidden; margin-bottom: 12px; outline: 1px solid var(--line); } .view iframe { width: 1440px; height: 900px; border: 0; transform: scale(var(--s)); transform-origin: 0 0; pointer-events: none; }
+table { border-collapse: collapse; width: 100%; margin: 8px 0 20px; } th, td { text-align: left; padding: 7px 0; border-bottom: 1px solid var(--line); font-weight: 400; } thead th { color: var(--soft); font-size: 14px; } td { width: 70px; } td a { display: inline-block; padding: 2px 0; }
+.sw { display: block; width: 100%; height: 40px; margin: 20px 0; outline: 1px solid var(--line); } dl { display: grid; grid-template-columns: 76px 1fr; gap: 6px 12px; } dt { color: var(--soft); }
+@media (max-width: 720px) { :root { --w: 343px; --s: .23819; } body { padding: 24px 16px 48px; } }
+</style>
+</head>
+<body>
+<header>
+  <div><h1>CXTHub: three visual directions</h1><p>Four mock-ups each, with the same copy and the same sample repository, so that only the design differs. The concepts, strengths and risks are in <a href="README.md">README.md</a>. The owner picks one, or a mix.</p></div>
+  <fieldset class="theme"><legend class="vh">Theme of this page</legend><label><input type="radio" name="theme" id="t-auto" checked>Auto</label><label><input type="radio" name="theme" id="t-light">Light</label><label><input type="radio" name="theme" id="t-dark">Dark</label></fieldset>
+</header>
+<main>
+<section aria-labelledby="core">
+  <h2 id="core">Core</h2>
+  <div class="view"><iframe src="core/landing.html#light" title="Core: landing page, light" tabindex="-1" inert></iframe></div>
+  <div class="view"><iframe src="core/app.html#dark" title="Core: conversation at a commit, dark" tabindex="-1" inert></iframe></div>
+  <table><caption class="vh">Core: screens</caption><thead><tr><th scope="col">Screen</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead><tbody>
+    <tr><th scope="row">Landing</th><td><a href="core/landing.html#light" aria-label="Open Core, Landing, light">Open</a></td><td><a href="core/landing.html#dark" aria-label="Open Core, Landing, dark">Open</a></td></tr>
+    <tr><th scope="row">Pricing</th><td><a href="core/pricing.html#light" aria-label="Open Core, Pricing, light">Open</a></td><td><a href="core/pricing.html#dark" aria-label="Open Core, Pricing, dark">Open</a></td></tr>
+    <tr><th scope="row">Billing settings</th><td><a href="core/billing.html#light" aria-label="Open Core, Billing settings, light">Open</a></td><td><a href="core/billing.html#dark" aria-label="Open Core, Billing settings, dark">Open</a></td></tr>
+    <tr><th scope="row">Conversation at a commit</th><td><a href="core/app.html#light" aria-label="Open Core, Conversation at a commit, light">Open</a></td><td><a href="core/app.html#dark" aria-label="Open Core, Conversation at a commit, dark">Open</a></td></tr>
+  </tbody></table>
+  <p>A session is one long column, and each commit is where it is cut, like a core drilled out of rock. CXTHub already works this way: it cuts every session at the commits it made. So a commit shows as a layer, its depth is how much talk it took, and its color and pattern are the session it came from. You see where the thinking happened before you read a word.</p>
+  <svg class="sw" viewBox="0 0 280 40" role="img" aria-label="Core: main colors, light theme" preserveAspectRatio="none"><rect x="0" width="40" height="40" fill="#12262e"/><rect x="40" width="40" height="40" fill="#e6ecec"/><rect x="80" width="40" height="40" fill="#edb84f"/><rect x="120" width="40" height="40" fill="#e88f88"/><rect x="160" width="40" height="40" fill="#8cc19b"/><rect x="200" width="40" height="40" fill="#7db1d4"/><rect x="240" width="40" height="40" fill="#b3a5d6"/></svg>
+  <dl><dt>Type</dt><dd>Besley, a Clarendon, with Public Sans</dd><dt>Color</dt><dd>Petrol and stone; six mineral layers that name sessions</dd><dt>Shape</dt><dd>Flat blocks, 4 px corners, heavy 3 px cut lines, no soft shadows</dd><dt>Density</dt><dd>Medium: rows grow with the conversation</dd><dt>Action</dt><dd>A dark slab resting on three colored layers; pressing it squeezes them</dd></dl>
+</section>
+<section aria-labelledby="greenbar">
+  <h2 id="greenbar">Greenbar</h2>
+  <div class="view"><iframe src="greenbar/landing.html#light" title="Greenbar: landing page, light" tabindex="-1" inert></iframe></div>
+  <div class="view"><iframe src="greenbar/app.html#dark" title="Greenbar: conversation at a commit, dark" tabindex="-1" inert></iframe></div>
+  <table><caption class="vh">Greenbar: screens</caption><thead><tr><th scope="col">Screen</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead><tbody>
+    <tr><th scope="row">Landing</th><td><a href="greenbar/landing.html#light" aria-label="Open Greenbar, Landing, light">Open</a></td><td><a href="greenbar/landing.html#dark" aria-label="Open Greenbar, Landing, dark">Open</a></td></tr>
+    <tr><th scope="row">Pricing</th><td><a href="greenbar/pricing.html#light" aria-label="Open Greenbar, Pricing, light">Open</a></td><td><a href="greenbar/pricing.html#dark" aria-label="Open Greenbar, Pricing, dark">Open</a></td></tr>
+    <tr><th scope="row">Billing settings</th><td><a href="greenbar/billing.html#light" aria-label="Open Greenbar, Billing settings, light">Open</a></td><td><a href="greenbar/billing.html#dark" aria-label="Open Greenbar, Billing settings, dark">Open</a></td></tr>
+    <tr><th scope="row">Conversation at a commit</th><td><a href="greenbar/app.html#light" aria-label="Open Greenbar, Conversation at a commit, light">Open</a></td><td><a href="greenbar/app.html#dark" aria-label="Open Greenbar, Conversation at a commit, dark">Open</a></td></tr>
+  </tbody></table>
+  <p>Before screens, everything a person and a computer said to each other came out on one continuous sheet of green-barred paper. CXTHub is git log with the conversation printed underneath each commit, so it is set as exactly that. Bars separate the speakers, and a perforation is a commit. Nothing is boxed, and everything lines up on one grid.</p>
+  <svg class="sw" viewBox="0 0 240 40" role="img" aria-label="Greenbar: main colors, light theme" preserveAspectRatio="none"><rect x="0" width="40" height="40" fill="#10231a"/><rect x="40" width="40" height="40" fill="#fcfefb"/><rect x="80" width="40" height="40" fill="#dbeedc"/><rect x="120" width="40" height="40" fill="#b9cdbf"/><rect x="160" width="40" height="40" fill="#a8142b"/><rect x="200" width="40" height="40" fill="#8fe0a2"/></svg>
+  <dl><dt>Type</dt><dd>Martian Mono alone; width and weight do the work of a second face</dd><dt>Color</dt><dd>Green-bar paper and ink, with a red ribbon for marks</dd><dt>Shape</dt><dd>No radius, no boxes, no shadows; bars, dotted leaders and perforations</dd><dt>Density</dt><dd>High: 24 px lines, three panes, keyboard hints</dd><dt>Action</dt><dd>Reverse video with a block cursor waiting after it</dd></dl>
+</section>
+<section aria-labelledby="duet">
+  <h2 id="duet">Duet</h2>
+  <div class="view"><iframe src="duet/landing.html#light" title="Duet: landing page, light" tabindex="-1" inert></iframe></div>
+  <div class="view"><iframe src="duet/app.html#dark" title="Duet: conversation at a commit, dark" tabindex="-1" inert></iframe></div>
+  <table><caption class="vh">Duet: screens</caption><thead><tr><th scope="col">Screen</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead><tbody>
+    <tr><th scope="row">Landing</th><td><a href="duet/landing.html#light" aria-label="Open Duet, Landing, light">Open</a></td><td><a href="duet/landing.html#dark" aria-label="Open Duet, Landing, dark">Open</a></td></tr>
+    <tr><th scope="row">Pricing</th><td><a href="duet/pricing.html#light" aria-label="Open Duet, Pricing, light">Open</a></td><td><a href="duet/pricing.html#dark" aria-label="Open Duet, Pricing, dark">Open</a></td></tr>
+    <tr><th scope="row">Billing settings</th><td><a href="duet/billing.html#light" aria-label="Open Duet, Billing settings, light">Open</a></td><td><a href="duet/billing.html#dark" aria-label="Open Duet, Billing settings, dark">Open</a></td></tr>
+    <tr><th scope="row">Conversation at a commit</th><td><a href="duet/app.html#light" aria-label="Open Duet, Conversation at a commit, light">Open</a></td><td><a href="duet/app.html#dark" aria-label="Open Duet, Conversation at a commit, dark">Open</a></td></tr>
+  </tbody></table>
+  <p>A commit is what a person and an agent agreed on. Duet gives each voice its own typeface and color: yellow is you, blue is the agent. The rule covers the interface too, so every main action is yellow because it is something you do. Both voices hang on one thread, and the knots in it are the commits.</p>
+  <svg class="sw" viewBox="0 0 200 40" role="img" aria-label="Duet: main colors, light theme" preserveAspectRatio="none"><rect x="0" width="40" height="40" fill="#1b1a3a"/><rect x="40" width="40" height="40" fill="#2b35c8"/><rect x="80" width="40" height="40" fill="#e8ebff"/><rect x="120" width="40" height="40" fill="#ffb938"/><rect x="160" width="40" height="40" fill="#ffdb94"/></svg>
+  <dl><dt>Type</dt><dd>Gabarito for people and interface, Literata for the agent&rsquo;s long answers</dd><dt>Color</dt><dd>Ultramarine and marigold on white</dd><dt>Shape</dt><dd>Large round shapes with one square corner; no borders, no shadows</dd><dt>Density</dt><dd>Low: large type, one conversation at a time</dd><dt>Action</dt><dd>A yellow speech shape, the only yellow button in view</dd></dl>
+</section>
+</main>
+</body>
+</html>

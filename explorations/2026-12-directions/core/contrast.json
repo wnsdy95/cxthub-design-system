@@ -1,0 +1,13 @@
+{
+  "css": "core.css",
+  "pairs": [
+    ["ink", "ground", "text"], ["ink", "face", "text"], ["ink", "sunk", "text"],
+    ["soft", "ground", "text"], ["soft", "face", "text"], ["soft", "sunk", "text"],
+    ["face", "ink", "text"], ["on-slab", "slab", "text"],
+    ["stop", "ground", "text"], ["stop", "face", "text"], ["face", "stop", "text"],
+    ["rock", "ochre", "text"], ["rock", "rose", "text"], ["rock", "sage", "text"], ["rock", "blue", "text"], ["rock", "lilac", "text"], ["rock", "lime", "text"],
+    ["slab", "ground", "ui"], ["slab", "face", "ui"],
+    ["edge", "ground", "ui"], ["edge", "face", "ui"], ["edge", "sunk", "ui"],
+    ["focus", "ground", "ui"], ["focus", "face", "ui"], ["focus", "sunk", "ui"]
+  ]
+}

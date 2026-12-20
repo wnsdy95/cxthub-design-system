@@ -1,0 +1,15 @@
+{
+  "css": "duet.css",
+  "pairs": [
+    ["ink", "page", "text"], ["ink", "tint", "text"], ["ink", "deep", "text"],
+    ["soft", "page", "text"], ["soft", "tint", "text"],
+    ["blue", "page", "text"], ["blue", "tint", "text"],
+    ["on-you", "you", "text"], ["on-you", "said", "text"],
+    ["on-field", "field", "text"], ["on-field", "field-2", "text"],
+    ["on-knot", "knot", "text"],
+    ["stop", "page", "text"], ["stop", "tint", "text"],
+    ["you", "field", "ui"], ["you", "field-2", "ui"], ["pip", "knot", "ui"],
+    ["knot", "page", "ui"], ["knot", "tint", "ui"],
+    ["edge", "page", "ui"], ["edge", "tint", "ui"]
+  ]
+}

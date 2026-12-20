@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>CXTHub: the conversation behind every commit (Duet mock-up)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..900&amp;family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&amp;family=Red+Hat+Mono:wght@400..600&amp;display=swap">
+<link rel="stylesheet" href="duet.css">
+</head>
+<body>
+<span id="light"></span><span id="dark"></span>
+<a class="skip" href="#main">Skip to content</a>
+<div class="field">
+<header class="top"><a class="brand" href="landing.html"><svg width="38" height="30" viewBox="0 0 38 30" aria-hidden="true"><path d="M0 10A10 10 0 0 1 10 0h4a10 10 0 0 1 0 20H2a2 2 0 0 1-2-2z" fill="#aab2ff"/><path d="M14 20a10 10 0 0 1 10-10h4a10 10 0 0 1 10 10v8a2 2 0 0 1-2 2H24a10 10 0 0 1-10-10z" fill="var(--you)"/><path d="M14 20a10 10 0 0 1 9.800-10A10 10 0 0 1 14.200 20z" fill="#1b1a3a"/></svg>CXTHub</a>
+  <nav aria-label="Landing page navigation"><a href="landing.html#product">Product</a><a href="landing.html#product">Security</a><a href="pricing.html">Pricing</a></nav>
+  <div class="end"><fieldset class="theme"><legend class="vh">Theme</legend><label><input type="radio" name="theme" id="t-auto" checked>Auto</label><label><input type="radio" name="theme" id="t-light">Light</label><label><input type="radio" name="theme" id="t-dark">Dark</label></fieldset><a href="#main">Sign in</a></div>
+</header>
+<section class="hero" id="main" aria-labelledby="h">
+  <h1 id="h">The conversation behind every commit</h1>
+  <p class="sub">CXTHub keeps the Claude Code and Codex conversations behind each commit, so anyone reading the code can see why it changed.</p>
+  <div class="acts"><a class="act big" href="#main">Start for free</a><a class="other" href="app.html">Read a live public repository</a></div>
+  <div class="cmd"><span>macOS or Linux</span><code>curl -fsSL https://<wbr>raw.githubusercontent.com/<wbr>wnsdy95/cxthub/<wbr>main/<wbr>distrib/install | sh</code><button type="button">Copy</button></div>
+</section>
+</div>
+<main>
+<section class="exchange" aria-label="One commit and the conversation behind it">
+  <div class="you"><span class="by">alex</span>How long do we keep handled events?</div>
+  <div class="agent"><span class="by">Claude</span>The provider retries for three days. I would keep them for seven, so a late retry never finds an empty table.</div>
+  <div class="thread" aria-hidden="true"></div>
+  <p class="knot"><span>Skip duplicate events in the retry queue <code>b7d20f6e91</code></span></p>
+</section>
+<section class="proof" id="product">
+  <h2>Read a live public repository</h2>
+  <p>These repositories are public, so every pushed session is open to read, even signed out. Start from a question someone asked.</p>
+  <ul class="repos">
+    <li><a href="app.html"><div class="you">How long do we keep handled events?</div><b>acme-labs/checkout-service</b><span>188 of 214 commits have a session</span></a></li>
+    <li><a href="app.html"><div class="you">Can the map open with no signal at all, or only after a first visit?</div><b>mina/tidepool</b><span>91 of 96 commits have a session</span></a></li>
+    <li><a href="app.html"><div class="you">Why does the relay drop the last message when it restarts?</div><b>open-harbor/relay</b><span>402 of 531 commits have a session</span></a></li>
+  </ul>
+  <div class="facts">
+    <div><h3>Nothing to save by hand</h3><p>One <code>cxt setup</code> installs Git and agent hooks. You start your agent as usual; each session is cut at the commits it made and uploaded.</p></div>
+    <div><h3>See work that isn&rsquo;t pushed yet</h3><p>Your own sessions whose commits are not pushed are listed apart. Only you read them until what they explain is pushed.</p></div>
+    <div><h3>Mask secrets before anything leaves your computer</h3><p>Known secret formats and the values you list in <code>.cxtsecrets</code> are masked before a conversation is uploaded.</p></div>
+  </div>
+</section>
+</main>
+<footer class="foot"><p>CXTHub &mdash; coding-agent sessions, kept with the commits they produced.</p><p>Mock-up with sample data. The repositories and people are invented.</p></footer>
+</body>
+</html>

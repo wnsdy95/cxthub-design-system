@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pricing: CXTHub (Greenbar mock-up)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Martian+Mono:wdth,wght@75..112.5,200..800&amp;display=swap">
+<link rel="stylesheet" href="greenbar.css">
+</head>
+<body>
+<span id="light"></span><span id="dark"></span>
+<a class="skip" href="#main">Skip to content</a>
+<div class="sheet">
+<header class="top"><a class="brand" href="landing.html"><svg width="26" height="28" viewBox="0 0 26 28" aria-hidden="true"><path d="M1 1h24v19l-3-2-3 2-3-2-3 2-3-2-3 2-3-2-3 2z" fill="currentColor"/><g fill="var(--paper)"><circle cx="4.500" cy="5" r="1.300"/><circle cx="4.500" cy="10" r="1.300"/><circle cx="4.500" cy="15" r="1.300"/><path d="M9 4h12v2H9zM9 9h12v2H9zM9 14h7v2H9z"/></g><path d="M2 25h3m3 0h3m3 0h3m3 0h3" stroke="currentColor" stroke-width="2"/></svg>CXTHub</a>
+  <nav aria-label="Landing page navigation"><a href="landing.html#product">Product</a><a href="landing.html#product">Security</a><a href="pricing.html" aria-current="page">Pricing</a></nav>
+  <div class="end"><fieldset class="theme"><legend class="vh">Theme</legend><label><input type="radio" name="theme" id="t-auto" checked>Auto</label><label><input type="radio" name="theme" id="t-light">Light</label><label><input type="radio" name="theme" id="t-dark">Dark</label></fieldset><a href="#main">Sign in</a></div>
+</header>
+<main id="main">
+<section class="price-top bars">
+  <h1>Start free. Pay only for the people who write.</h1>
+  <p>No plan limits how many people you work with. Paid plans count only the people with write access; everyone who only reads is free. Public repositories are free, with unlimited storage (fair use).</p>
+  <fieldset class="pickrow"><legend class="vh">Billing interval</legend><label><input type="radio" name="interval" id="monthly">Monthly</label><label><input type="radio" name="interval" id="annual" checked>Annual, two months free</label></fieldset>
+  <fieldset class="planpick"><legend>Show one plan</legend><label><input type="radio" name="plan" id="k-free"><span>Free</span><span>$0</span></label><label><input type="radio" name="plan" id="k-basic"><span>Basic</span><span><span class="y">$60/seat/yr</span><span class="m">$6/seat/mo</span></span></label><label><input type="radio" name="plan" id="k-pro" checked><span>Pro</span><span><span class="y">$80/seat/yr</span><span class="m">$8/seat/mo</span></span></label><label><input type="radio" name="plan" id="k-ent"><span>Enterprise</span><span><span class="y">$1,900/10 people/yr</span><span class="m">$190/10 people/mo</span></span></label></fieldset>
+</section>
+<hr class="perf">
+<section>
+<table class="print plans"><caption class="vh">What each plan includes</caption>
+<thead><tr><th scope="col"><span class="vh">Plan feature</span></th>
+<th scope="col"><b>Free</b><span class="amt">$0</span>&nbsp;<br><a class="key" href="#main">Start for free</a></th>
+<th scope="col"><b>Basic</b><span class="amt"><span class="y">$60</span><span class="m">$6</span></span><span class="y">/seat/yr</span><span class="m">/seat/mo</span><br><a class="key" href="billing.html">Choose Basic</a></th>
+<th scope="col"><b>Pro</b><span class="amt"><span class="y">$80</span><span class="m">$8</span></span><span class="y">/seat/yr</span><span class="m">/seat/mo</span><br><a class="rev line" href="billing.html">Choose Pro</a></th>
+<th scope="col"><b>Enterprise</b><span class="amt"><span class="y">$1,900</span><span class="m">$190</span></span><span class="y">/10 people/yr</span><span class="m">/10 people/mo</span><br><a class="key" href="billing.html">Choose Enterprise</a></th></tr></thead>
+<tbody>
+<tr><th scope="row">First term</th><td>Free for as long as you like</td><td><span class="y">$42 a seat, 30% off</span><span class="m">First month $0</span></td><td><span class="y">$56 a seat, 30% off</span><span class="m">First month $0</span></td><td><span class="y">$1,140 per 10 people, 40% off</span><span class="m">First month $0</span></td></tr>
+<tr><th scope="row">Bought for</th><td>Each repository</td><td>One repository</td><td>A personal space or an organization</td><td>An enterprise account</td></tr>
+<tr><th scope="row">Storage</th><td>1 GiB for each private repository</td><td>10 GiB for the repository</td><td>10 GiB per seat, shared by the space</td><td>No limit</td></tr>
+<tr><th scope="row">Repositories</th><td>Any number, private ones included</td><td>One</td><td>Any number</td><td>Any number, in several teams</td></tr>
+<tr><th scope="row">You pay for</th><td>Nothing</td><td>A seat for each person with write access</td><td>A seat for each person with write access</td><td>Each person with write access, in bundles of ten</td></tr>
+<tr><th scope="row">Teammates</th><td>Unlimited</td><td>Unlimited</td><td>Unlimited</td><td>Unlimited</td></tr>
+<tr><th scope="row">Read only</th><td>Free</td><td>Free</td><td>Free</td><td>Free</td></tr>
+<tr><th scope="row">Agents, sessions</th><td>No charge</td><td>No charge</td><td>No charge</td><td>No charge</td></tr>
+<tr><th scope="row">Sign-in and policy</th><td>Not included</td><td>Not included</td><td>Not included</td><td>Domain verification, OIDC and SAML, required SSO, SCIM, retention policies, audit log export and SIEM delivery. <span class="coming">Coming: MFA and IP policy enforcement</span></td></tr>
+</tbody></table>
+</section>
+<div class="sec two">
+  <section><h2 class="h2">What three writers pay</h2>
+    <p style="margin-top:24px">A team of nine: three people write, six only read. They choose Pro, billed annually, before December 31, 2026.</p>
+    <ul class="stmt"><li>3 seats &times; $80<i></i>$240.00</li><li class="red">Launch offer, 30% off<i></i>&minus;$72.00</li><li>6 readers<i></i>$0.00</li><li class="tot">Today<i></i>$168.00</li><li class="soft">From the second year<i></i>$240.00</li></ul>
+    <p class="soft" style="margin-top:24px">The launch offer applies to the first subscription of a repository or a space until December 31, 2026, once for each person who pays.</p></section>
+  <section><h2 class="h2">Questions and answers</h2>
+    <dl class="qa" style="margin-top:24px"><dt>What happens when I go over the storage limit?</dt><dd>Only new uploads are refused. Nothing stored is deleted and everything stays readable.</dd>
+    <dt>How do I cancel?</dt><dd>Under Settings, then Billing. After that nothing more is charged, and the plan stays until the end of the period already paid for.</dd>
+    <dt>Does my plan renew automatically?</dt><dd>Yes, every month or year through PayPal, until you cancel.</dd>
+    <dt>Need invoices or a contract?</dt><dd><a href="#main">Ask for a custom contract</a></dd></dl></section>
+</div>
+<hr class="perf">
+</main>
+<footer class="foot"><p>CXTHub &mdash; coding-agent sessions, kept with the commits they produced.</p><p>Mock-up with sample data. The repositories and people are invented.</p></footer>
+</div>
+</body>
+</html>
