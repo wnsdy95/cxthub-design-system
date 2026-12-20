@@ -43,7 +43,7 @@ Do not push when it fails. Fix the cause; never weaken the check to pass.
 
 ## License
 
-There is no license yet, and none may be added. The owner decides.
+The repository is MIT-licensed. Do not add files under another license.
 
 ## Mock-ups
 

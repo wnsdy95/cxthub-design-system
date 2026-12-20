@@ -44,4 +44,6 @@ then bump the pinned commit in cxthub and let the sync check pass.
 Read [`CLAUDE.md`](CLAUDE.md): it holds the rules for anyone, person or agent,
 working here. Every push must pass `scripts/check-push.sh`.
 
-No license has been chosen yet.
+## License
+
+This repository is MIT-licensed. See [`LICENSE`](LICENSE).
