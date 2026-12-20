@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "cxt": {
+      "type": "http",
+      "url": "https://mcp.cxthub.io/mcp"
+    }
+  }
+}

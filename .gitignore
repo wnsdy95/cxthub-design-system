@@ -1,0 +1,3 @@
+# cxt — local only (commit forbidden)
+.cxt/
+.cxtsecrets
