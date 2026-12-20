@@ -7,46 +7,62 @@
 <title>CXTHub: the conversation behind every commit (Duet mock-up)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..900&amp;family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&amp;family=Red+Hat+Mono:wght@400..600&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..900&amp;family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&amp;family=Red+Hat+Mono:wght@400..600&amp;family=Gothic+A1:wght@400;600;700;800&amp;family=Noto+Serif+KR:wght@400..700&amp;display=swap">
 <link rel="stylesheet" href="duet.css">
 </head>
 <body>
 <span id="light"></span><span id="dark"></span>
 <a class="skip" href="#main">Skip to content</a>
 <div class="field">
-<header class="top"><a class="brand" href="landing.html"><svg width="38" height="30" viewBox="0 0 38 30" aria-hidden="true"><path d="M0 10A10 10 0 0 1 10 0h4a10 10 0 0 1 0 20H2a2 2 0 0 1-2-2z" fill="#aab2ff"/><path d="M14 20a10 10 0 0 1 10-10h4a10 10 0 0 1 10 10v8a2 2 0 0 1-2 2H24a10 10 0 0 1-10-10z" fill="var(--you)"/><path d="M14 20a10 10 0 0 1 9.800-10A10 10 0 0 1 14.200 20z" fill="#1b1a3a"/></svg>CXTHub</a>
-  <nav aria-label="Landing page navigation"><a href="landing.html#product">Product</a><a href="landing.html#product">Security</a><a href="pricing.html">Pricing</a></nav>
-  <div class="end"><fieldset class="theme"><legend class="vh">Theme</legend><label><input type="radio" name="theme" id="t-auto" checked>Auto</label><label><input type="radio" name="theme" id="t-light">Light</label><label><input type="radio" name="theme" id="t-dark">Dark</label></fieldset><a href="#main">Sign in</a></div>
+<header class="top"><a class="brand" href="landing.html"><svg width="38" height="30" viewBox="0 0 38 30" aria-hidden="true"><path class="b1" d="M0 10A10 10 0 0 1 10 0h4a10 10 0 0 1 0 20H2a2 2 0 0 1-2-2z"/><path class="b2" d="M14 20a10 10 0 0 1 10-10h4a10 10 0 0 1 10 10v8a2 2 0 0 1-2 2H24a10 10 0 0 1-10-10z"/><path class="b3" d="M14 20a10 10 0 0 1 9.800-10A10 10 0 0 1 14.200 20z"/></svg>CXTHub</a>
+  <nav class="wide" aria-label="Landing page navigation"><a href="#product">Product</a><a href="#security">Security</a><a href="pricing.html">Pricing</a><a href="#main">Docs</a></nav>
+  <div class="end"><select class="lang wide" aria-label="Language"><option>English</option><option>Korean</option></select><fieldset class="theme"><legend class="vh">Theme</legend><label><input type="radio" name="theme" id="t-auto" checked>Auto</label><label><input type="radio" name="theme" id="t-light">Light</label><label><input type="radio" name="theme" id="t-dark">Dark</label></fieldset><a class="wide signin" href="#main">Sign in</a><a class="wide other small" href="#main">Start for free</a>
+    <details class="menu"><summary>Menu</summary><div><nav aria-label="Menu"><a href="#product">Product</a><a href="#security">Security</a><a href="pricing.html">Pricing</a><a href="#main">Docs</a><a href="#main">Sign in</a></nav><select class="lang " aria-label="Language"><option>English</option><option>Korean</option></select></div></details></div>
 </header>
 <section class="hero" id="main" aria-labelledby="h">
   <h1 id="h">The conversation behind every commit</h1>
-  <p class="sub">CXTHub keeps the Claude Code and Codex conversations behind each commit, so anyone reading the code can see why it changed.</p>
+  <p class="sub">Keep your coding agent&rsquo;s conversations next to the commits they made, so anyone reading the code can see why it changed.</p>
   <div class="acts"><a class="act big" href="#main">Start for free</a><a class="other" href="app.html">Read a live public repository</a></div>
-  <div class="cmd"><span>macOS or Linux</span><code>curl -fsSL https://<wbr>raw.githubusercontent.com/<wbr>wnsdy95/cxthub/<wbr>main/<wbr>distrib/install | sh</code><button type="button">Copy</button></div>
 </section>
 </div>
 <main>
 <section class="exchange" aria-label="One commit and the conversation behind it">
   <div class="you"><span class="by">alex</span>How long do we keep handled events?</div>
-  <div class="agent"><span class="by">Claude</span>The provider retries for three days. I would keep them for seven, so a late retry never finds an empty table.</div>
-  <div class="thread" aria-hidden="true"></div>
-  <p class="knot"><span>Skip duplicate events in the retry queue <code>b7d20f6e91</code></span></p>
+  <div class="agent claude"><span class="by">Claude</span>The provider retries for three days. I would keep them for seven, so a late retry never finds an empty table.</div>
+  <div class="you two"><span class="by">alex</span>Seven is fine. Write the reason down in the code.</div>
+  <div class="tail"><div class="thread" aria-hidden="true"></div><p class="knot"><span>Skip duplicate events in the retry queue <code>b7d20f6e91</code></span></p><ul class="agents" aria-label="Supported coding agents"><li class="claude">Claude Code</li><li class="codex">Codex</li></ul></div>
 </section>
-<section class="proof" id="product">
-  <h2>Read a live public repository</h2>
+<section class="steps" id="product" aria-labelledby="steps-h">
+  <h2 id="steps-h">Nothing to save by hand</h2>
+  <ol>
+    <li><h3>Sign up</h3><p>Create a repository on CXTHub and connect it to its GitHub repository. It is free.</p></li>
+    <li class="two"><h3>Run <code>cxt setup</code> once</h3><p>It installs Git and agent hooks in your clone. You never copy a conversation by hand.</p>
+      <fieldset class="os"><legend class="vh">Your computer</legend><label><input type="radio" name="os" id="os-sh" checked>macOS, Linux</label><label><input type="radio" name="os" id="os-ps">Windows</label></fieldset>
+      <div class="cmds"><div class="cmd sh"><code>curl -fsSL https://<wbr>raw.githubusercontent.com/<wbr>wnsdy95/cxthub/<wbr>main/<wbr>distrib/<span class="nb">install | sh</span></code><button class="copy" type="button" aria-label="Copy the install command for macOS and Linux">Copy</button></div>
+      <div class="cmd ps"><code>irm https://<wbr>raw.githubusercontent.com/<wbr>wnsdy95/cxthub/<wbr>main/<wbr>distrib/<span class="nb">install.ps1 | iex</span></code><button class="copy" type="button" aria-label="Copy the install command for Windows">Copy</button></div>
+      <div class="cmd"><code>cxt setup cxthub.io/<wbr>acme-labs/<wbr>checkout-service</code><button class="copy" type="button" aria-label="Copy the setup command">Copy</button></div></div></li>
+    <li><h3>Push, and your team reads it</h3><p>Work with Claude Code or Codex as usual. Once a commit is pushed, teammates read the conversation behind it.</p></li>
+  </ol>
+</section>
+
+<section class="proof" aria-labelledby="repos-h">
+  <h2 id="repos-h">Read a live public repository</h2>
   <p>These repositories are public, so every pushed session is open to read, even signed out. Start from a question someone asked.</p>
   <ul class="repos">
-    <li><a href="app.html"><div class="you">How long do we keep handled events?</div><b>acme-labs/checkout-service</b><span>188 of 214 commits have a session</span></a></li>
-    <li><a href="app.html"><div class="you">Can the map open with no signal at all, or only after a first visit?</div><b>mina/tidepool</b><span>91 of 96 commits have a session</span></a></li>
-    <li><a href="app.html"><div class="you">Why does the relay drop the last message when it restarts?</div><b>open-harbor/relay</b><span>402 of 531 commits have a session</span></a></li>
+    <li><a href="app.html"><span class="you">How long do we keep handled events?</span><b>acme-labs/checkout-service</b><span>188 of 214 commits have a session</span></a></li>
+    <li><a href="app.html"><span class="you">Can the map open with no signal at all, or only after a first visit?</span><b>mina/tidepool</b><span>91 of 96 commits have a session</span></a></li>
+    <li><a href="app.html"><span class="you">Why does the relay drop the last message when it restarts?</span><b>open-harbor/relay</b><span>402 of 531 commits have a session</span></a></li>
   </ul>
-  <div class="facts">
-    <div><h3>Nothing to save by hand</h3><p>One <code>cxt setup</code> installs Git and agent hooks. You start your agent as usual; each session is cut at the commits it made and uploaded.</p></div>
-    <div><h3>See work that isn&rsquo;t pushed yet</h3><p>Your own sessions whose commits are not pushed are listed apart. Only you read them until what they explain is pushed.</p></div>
-    <div><h3>Mask secrets before anything leaves your computer</h3><p>Known secret formats and the values you list in <code>.cxtsecrets</code> are masked before a conversation is uploaded.</p></div>
-  </div>
 </section>
+<section class="strip" aria-labelledby="price-h"><h2 id="price-h">Start free. Pay only for the people who write.</h2>
+  <ul><li><b>Free</b><span class="p">$0</span></li><li><b>Basic</b><span class="p">$6</span><span>/seat/mo</span></li><li><b>Pro</b><span class="p">$8</span><span>/seat/mo</span></li><li><b>Enterprise</b><span class="p">$190</span><span>/10 people/mo</span></li></ul>
+  <div class="go"><p>People who only read are free on every plan.</p><a class="act" href="#main">Start for free</a><a class="cmp" href="pricing.html">Compare plans</a></div></section>
+<section class="secure" id="security" aria-labelledby="sec-h"><div><h2 id="sec-h">Mask secrets before anything leaves your computer</h2>
+  <p>Known secret formats and the values you list in <code>.cxtsecrets</code> are masked before a conversation is uploaded. The shared list is end-to-end encrypted: the server never sees it in plain text.</p></div>
+  <p class="line"><code>WEBHOOK_SECRET=<span class="masked">masked</span></code></p></section>
 </main>
-<footer class="foot"><p>CXTHub &mdash; coding-agent sessions, kept with the commits they produced.</p><p>Mock-up with sample data. The repositories and people are invented.</p></footer>
+<footer class="foot"><p>CXTHub &mdash; coding-agent sessions, kept with the commits they produced.</p>
+  <nav aria-label="Legal"><a href="#main">Terms</a><a href="#main">Refunds</a><a href="#main">Privacy</a><a href="#main">Analytics choice</a></nav>
+  <div class="mock"><p>Mock-up with sample data. The repositories and people are invented.</p></div></footer>
 </body>
 </html>

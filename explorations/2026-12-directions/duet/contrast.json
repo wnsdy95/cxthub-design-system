@@ -1,15 +1,25 @@
 {
   "css": "duet.css",
   "pairs": [
-    ["ink", "page", "text"], ["ink", "tint", "text"], ["ink", "deep", "text"],
+    ["ink", "page", "text"], ["ink", "tint", "text"], ["ink", "deep", "text"], ["ink", "info", "text"], ["ink", "bad", "text"], ["ink", "claude-tint", "text"], ["ink", "codex-tint", "text"],
     ["soft", "page", "text"], ["soft", "tint", "text"],
-    ["blue", "page", "text"], ["blue", "tint", "text"],
     ["on-you", "you", "text"], ["on-you", "said", "text"],
+    ["on-act", "act", "text"],
     ["on-field", "field", "text"], ["on-field", "field-2", "text"],
     ["on-knot", "knot", "text"],
-    ["stop", "page", "text"], ["stop", "tint", "text"],
-    ["you", "field", "ui"], ["you", "field-2", "ui"], ["pip", "knot", "ui"],
+    ["claude", "page", "text"], ["claude", "tint", "text"], ["claude", "claude-tint", "text"],
+    ["codex", "page", "text"], ["codex", "tint", "text"], ["codex", "codex-tint", "text"],
+    ["stop", "page", "text"], ["stop", "tint", "text"], ["stop", "bad", "text"],
+    ["on-stop", "stop", "text"],
+    ["good", "tint", "text"],
+    ["act", "page", "ui"], ["act", "tint", "ui"],
+    ["line", "page", "ui"], ["line", "tint", "ui"],
+    ["edge", "page", "ui"], ["edge", "tint", "ui"],
     ["knot", "page", "ui"], ["knot", "tint", "ui"],
-    ["edge", "page", "ui"], ["edge", "tint", "ui"]
+    ["you", "field", "ui"], ["you", "field-2", "ui"],
+    ["pip", "knot", "ui"],
+    ["claude-mark", "page", "ui"],
+    ["codex-mark", "page", "ui"],
+    ["ring", "page", "ui"]
   ]
 }

@@ -4,9 +4,17 @@
     ["ink", "paper", "text"], ["ink", "bar", "text"],
     ["soft", "paper", "text"], ["soft", "bar", "text"],
     ["paper", "ink", "text"],
-    ["ribbon", "paper", "text"], ["ribbon", "bar", "text"],
+    ["on-brand", "brand", "text"],
+    ["brand", "paper", "text"], ["brand", "bar", "text"],
+    ["claude", "paper", "text"], ["claude", "bar", "text"],
+    ["codex", "paper", "text"], ["codex", "bar", "text"],
+    ["stop", "paper", "text"], ["stop", "bar", "text"],
+    ["ink", "info", "text"], ["ink", "bad", "text"],
+    ["stop", "bad", "text"],
     ["edge", "paper", "ui"], ["edge", "bar", "ui"],
-    ["cursor", "ink", "ui"],
-    ["ribbon", "desk", "ui"]
+    ["brand", "paper", "ui"], ["brand", "bar", "ui"],
+    ["ink", "paper", "ui"], ["ink", "bar", "ui"],
+    ["cursor", "brand", "ui"],
+    ["ink", "desk", "ui"]
   ]
 }

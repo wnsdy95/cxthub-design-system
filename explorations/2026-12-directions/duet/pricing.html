@@ -7,16 +7,17 @@
 <title>Pricing: CXTHub (Duet mock-up)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..900&amp;family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&amp;family=Red+Hat+Mono:wght@400..600&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..900&amp;family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&amp;family=Red+Hat+Mono:wght@400..600&amp;family=Gothic+A1:wght@400;600;700;800&amp;family=Noto+Serif+KR:wght@400..700&amp;display=swap">
 <link rel="stylesheet" href="duet.css">
 </head>
 <body>
 <span id="light"></span><span id="dark"></span>
 <a class="skip" href="#main">Skip to content</a>
 <div class="field">
-<header class="top"><a class="brand" href="landing.html"><svg width="38" height="30" viewBox="0 0 38 30" aria-hidden="true"><path d="M0 10A10 10 0 0 1 10 0h4a10 10 0 0 1 0 20H2a2 2 0 0 1-2-2z" fill="#aab2ff"/><path d="M14 20a10 10 0 0 1 10-10h4a10 10 0 0 1 10 10v8a2 2 0 0 1-2 2H24a10 10 0 0 1-10-10z" fill="var(--you)"/><path d="M14 20a10 10 0 0 1 9.800-10A10 10 0 0 1 14.200 20z" fill="#1b1a3a"/></svg>CXTHub</a>
-  <nav aria-label="Landing page navigation"><a href="landing.html#product">Product</a><a href="landing.html#product">Security</a><a href="pricing.html" aria-current="page">Pricing</a></nav>
-  <div class="end"><fieldset class="theme"><legend class="vh">Theme</legend><label><input type="radio" name="theme" id="t-auto" checked>Auto</label><label><input type="radio" name="theme" id="t-light">Light</label><label><input type="radio" name="theme" id="t-dark">Dark</label></fieldset><a href="#main">Sign in</a></div>
+<header class="top"><a class="brand" href="landing.html"><svg width="38" height="30" viewBox="0 0 38 30" aria-hidden="true"><path class="b1" d="M0 10A10 10 0 0 1 10 0h4a10 10 0 0 1 0 20H2a2 2 0 0 1-2-2z"/><path class="b2" d="M14 20a10 10 0 0 1 10-10h4a10 10 0 0 1 10 10v8a2 2 0 0 1-2 2H24a10 10 0 0 1-10-10z"/><path class="b3" d="M14 20a10 10 0 0 1 9.800-10A10 10 0 0 1 14.200 20z"/></svg>CXTHub</a>
+  <nav class="wide" aria-label="Landing page navigation"><a href="landing.html#product">Product</a><a href="landing.html#security">Security</a><a href="pricing.html" aria-current="page">Pricing</a><a href="#main">Docs</a></nav>
+  <div class="end"><select class="lang wide" aria-label="Language"><option>English</option><option>Korean</option></select><fieldset class="theme"><legend class="vh">Theme</legend><label><input type="radio" name="theme" id="t-auto" checked>Auto</label><label><input type="radio" name="theme" id="t-light">Light</label><label><input type="radio" name="theme" id="t-dark">Dark</label></fieldset><a class="wide signin" href="#main">Sign in</a><a class="wide other small" href="#main">Start for free</a>
+    <details class="menu"><summary>Menu</summary><div><nav aria-label="Menu"><a href="landing.html#product">Product</a><a href="landing.html#security">Security</a><a href="pricing.html" aria-current="page">Pricing</a><a href="#main">Docs</a><a href="#main">Sign in</a></nav><select class="lang " aria-label="Language"><option>English</option><option>Korean</option></select></div></details></div>
 </header>
 <section class="phero" id="main" aria-labelledby="h"><h1 id="h">Start free. Pay only for the people who write.</h1>
 <p>No plan limits how many people you work with. Paid plans count only the people with write access; everyone who only reads is free.</p>
@@ -32,12 +33,14 @@
 <section class="every"><h2>Every plan includes</h2><ul><li>Unlimited teammates</li><li>People who only read are free</li><li>No charge per agent or session</li><li>Public repositories: free, unlimited storage (fair use)</li></ul>
 <p>The launch offer applies to the first subscription of a repository or a space until December 31, 2026, once for each person who pays.</p></section>
 <section class="qa"><h2>Questions and answers</h2>
-  <h3 class="you">What happens when I go over the storage limit?</h3><p class="agent">Only new uploads are refused. Nothing stored is deleted and everything stays readable.</p>
-  <h3 class="you">How do I cancel?</h3><p class="agent">Under Settings, then Billing. After that nothing more is charged, and the plan stays until the end of the period already paid for.</p>
-  <h3 class="you">Does my plan renew automatically?</h3><p class="agent">Yes. A paid plan is a PayPal subscription that renews every month or year, on the day of the first payment, until you cancel.</p>
-  <h3 class="you">Need invoices or a contract?</h3><p class="agent"><a href="#main">Ask for a custom contract</a>.</p>
+  <h3 class="you">What happens when I go over the storage limit?</h3><p class="plain">Only new uploads are refused. Nothing stored is deleted and everything stays readable.</p>
+  <h3 class="you">How do I cancel?</h3><p class="plain">Under Settings, then Billing. After that nothing more is charged, and the plan stays until the end of the period already paid for.</p>
+  <h3 class="you">Does my plan renew automatically?</h3><p class="plain">Yes. A paid plan is a PayPal subscription that renews every month or year, on the day of the first payment, until you cancel.</p>
+  <h3 class="you">Can everyone pay with PayPal?</h3><p class="plain">For now a PayPal account registered in South Korea cannot pay: PayPal does not allow payments between two accounts registered in Korea.</p>
 </section>
 </main>
-<footer class="foot"><p>CXTHub &mdash; coding-agent sessions, kept with the commits they produced.</p><p>Mock-up with sample data. The repositories and people are invented.</p></footer>
+<footer class="foot"><p>CXTHub &mdash; coding-agent sessions, kept with the commits they produced.</p>
+  <nav aria-label="Legal"><a href="#main">Terms</a><a href="#main">Refunds</a><a href="#main">Privacy</a><a href="#main">Analytics choice</a></nav>
+  <div class="mock"><p>Mock-up with sample data. The repositories and people are invented.</p></div></footer>
 </body>
 </html>

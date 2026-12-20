@@ -7,50 +7,50 @@
 <title>CXTHub: the conversation behind every commit (Greenbar mock-up)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Martian+Mono:wdth,wght@75..112.5,200..800&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Martian+Mono:wdth,wght@75..112.5,200..800&amp;family=Nanum+Gothic+Coding:wght@400;700&amp;display=swap">
 <link rel="stylesheet" href="greenbar.css">
 </head>
 <body>
 <span id="light"></span><span id="dark"></span>
 <a class="skip" href="#main">Skip to content</a>
 <div class="sheet">
-<header class="top"><a class="brand" href="landing.html"><svg width="26" height="28" viewBox="0 0 26 28" aria-hidden="true"><path d="M1 1h24v19l-3-2-3 2-3-2-3 2-3-2-3 2-3-2-3 2z" fill="currentColor"/><g fill="var(--paper)"><circle cx="4.500" cy="5" r="1.300"/><circle cx="4.500" cy="10" r="1.300"/><circle cx="4.500" cy="15" r="1.300"/><path d="M9 4h12v2H9zM9 9h12v2H9zM9 14h7v2H9z"/></g><path d="M2 25h3m3 0h3m3 0h3m3 0h3" stroke="currentColor" stroke-width="2"/></svg>CXTHub</a>
-  <nav aria-label="Landing page navigation"><a href="landing.html#product">Product</a><a href="landing.html#product">Security</a><a href="pricing.html">Pricing</a></nav>
-  <div class="end"><fieldset class="theme"><legend class="vh">Theme</legend><label><input type="radio" name="theme" id="t-auto" checked>Auto</label><label><input type="radio" name="theme" id="t-light">Light</label><label><input type="radio" name="theme" id="t-dark">Dark</label></fieldset><a href="#main">Sign in</a></div>
+<header class="top"><a class="brand" href="landing.html"><svg width="26" height="28" viewBox="0 0 26 28" aria-hidden="true"><path d="M1 1h24v19l-3-2-3 2-3-2-3 2-3-2-3 2-3-2-3 2z" fill="var(--brand)"/><g fill="var(--on-brand)"><circle cx="4.500" cy="5" r="1.300"/><circle cx="4.500" cy="10" r="1.300"/><circle cx="4.500" cy="15" r="1.300"/><path d="M9 4h12v2H9zM9 9h12v2H9zM9 14h7v2H9z"/></g><path d="M2 25h3m3 0h3m3 0h3m3 0h3" stroke="var(--brand)" stroke-width="2"/></svg>CXTHub</a>
+  <nav class="wide" aria-label="Landing page navigation"><a href="#product">Product</a><a href="#security">Security</a><a href="pricing.html">Pricing</a><a href="#main">Docs</a></nav>
+  <div class="end"><select class="lang wide" aria-label="Language"><option>English</option><option>Korean</option></select><fieldset class="theme"><legend class="vh">Theme</legend><label><input type="radio" name="theme" id="t-auto" checked>Auto</label><label><input type="radio" name="theme" id="t-light">Light</label><label><input type="radio" name="theme" id="t-dark">Dark</label></fieldset><a class="wide signin" href="#main">Sign in</a><a class="wide key low" href="#main">Start for free</a>
+    <details class="menu"><summary>Menu</summary><div><nav aria-label="Menu"><a href="#product">Product</a><a href="#security">Security</a><a href="pricing.html">Pricing</a><a href="#main">Docs</a><a href="#main">Sign in</a></nav><select class="lang " aria-label="Language"><option>English</option><option>Korean</option></select></div></details></div>
 </header>
 <main id="main">
-<section class="hero bars">
+<section class="hero bars"><div>
   <h1>The conversation behind every commit</h1>
-  <p class="sub">CXTHub keeps the Claude Code and Codex conversations behind each commit, so anyone reading the code can see why it changed.</p>
+  <p class="sub">Keep your coding agent&rsquo;s conversations next to the commits they made, so anyone reading the code can see why it changed.</p>
   <div class="acts"><a class="rev" href="#main">Start for free</a><a href="app.html">Read a live public repository</a></div>
-  <div class="cmd"><span>macOS, Linux</span><code>curl -fsSL https://<wbr>raw.githubusercontent.com/<wbr>wnsdy95/cxthub/<wbr>main/<wbr>distrib/install | sh</code><button class="key" type="button">Copy</button></div>
-</section>
-<hr class="perf">
-<section class="twice" aria-label="The same commit, in Git and on CXTHub">
-  <div><h2>What Git keeps</h2>
-<pre class="out">commit b7d20f6e91
-Author: alex
-Date:   Thu Dec 17 14:41 2026
-
-    Skip duplicate events in the
-    retry queue
-
- migrations/0042_handled_events.sql
- src/jobs/nightly.ts
- src/queue/retry.test.ts
- src/queue/retry.ts
-
- 4 files changed, 118 insertions(+),
- 4 deletions(-)</pre></div>
-  <div><h2>What CXTHub keeps with it</h2>
-    <div class="say you"><time>14:02</time><span class="w">alex</span><p>Some webhooks are charged twice. Find out why before you change anything.</p></div>
-    <div class="say"><time>14:05</time><span class="w">Claude</span><p>The queue keys each job by delivery id, and the provider sends a new one with every retry. So a retried event looks new and runs again.</p></div>
-    <div class="say you"><time>14:11</time><span class="w">alex</span><p>How long do we keep handled events?</p></div>
-    <div class="say"><time>14:12</time><span class="w">Claude</span><p>The provider retries for three days. I would keep them for seven, so a late retry never finds an empty table.</p></div>
+  <ul class="agents" aria-label="Supported coding agents"><li class="claude">Claude Code</li><li class="codex">Codex</li></ul></div>
+  <div class="demo" role="group" aria-label="A commit with the conversation behind it">
+    <p class="ln"><span class="g" aria-hidden="true">*</span><b>4e19c07ab2 Key retries by event id, not by delivery</b><span class="m">14 turns, <span class="by-claude">Claude Code</span></span></p>
+    <hr class="cutm">
+    <p class="ln on"><span class="g" aria-hidden="true">*</span><b>b7d20f6e91 Skip duplicate events in the retry queue</b><span class="m">22 turns, <span class="by-claude">Claude Code</span></span></p>
+    <p class="sp you"><span class="g" aria-hidden="true">|</span><span class="w">alex</span><span>How long do we keep handled events?</span></p>
+    <p class="sp"><span class="g" aria-hidden="true">|</span><span class="w by-claude">Claude</span><span>The provider retries for three days. I would keep them for seven, so a late retry never finds an empty table.</span></p>
+    <p class="sp you"><span class="g" aria-hidden="true">|</span><span class="w">alex</span><span>Seven is fine. Write the reason down in the code.</span></p>
+    <hr class="cutm">
+    <p class="ln"><span class="g" aria-hidden="true">*</span><b>81fa3c5d04 Fix signature header parsing</b><span class="m">17 turns, <span class="by-codex">Codex</span></span></p>
   </div>
 </section>
 <hr class="perf">
-<section class="sec" id="product">
+<section class="steps" id="product" aria-labelledby="steps-h">
+  <h2 id="steps-h">Nothing to save by hand</h2>
+  <ol>
+    <li><h3>Sign up</h3><p>Create a repository on CXTHub and connect it to its GitHub repository. It is free.</p></li>
+    <li class="two"><h3>Run <code>cxt setup</code> once</h3><p>It installs Git and agent hooks in your clone. You never copy a conversation by hand.</p>
+      <fieldset class="os"><legend class="vh">Your computer</legend><label><input type="radio" name="os" id="os-sh" checked>macOS, Linux</label><label><input type="radio" name="os" id="os-ps">Windows</label></fieldset>
+      <div class="cmds"><div class="cmd sh"><code>curl -fsSL https://<wbr>raw.githubusercontent.com/<wbr>wnsdy95/cxthub/<wbr>main/<wbr>distrib/<span class="nb">install | sh</span></code><button class="key low" type="button" aria-label="Copy the install command for macOS and Linux">Copy</button></div>
+      <div class="cmd ps"><code>irm https://<wbr>raw.githubusercontent.com/<wbr>wnsdy95/cxthub/<wbr>main/<wbr>distrib/<span class="nb">install.ps1 | iex</span></code><button class="key low" type="button" aria-label="Copy the install command for Windows">Copy</button></div>
+      <div class="cmd"><code>cxt setup cxthub.io/<wbr>acme-labs/<wbr>checkout-service</code><button class="key low" type="button" aria-label="Copy the setup command">Copy</button></div></div></li>
+    <li><h3>Push, and your team reads it</h3><p>Work with Claude Code or Codex as usual. Once a commit is pushed, teammates read the conversation behind it.</p></li>
+  </ol>
+</section>
+<hr class="perf">
+<section class="sec">
   <h2>Read a live public repository</h2>
   <p>These repositories are public, so every pushed session is open to read, even signed out.</p>
   <table class="print repos"><thead><tr><th scope="col">Repository</th><th scope="col">What it is</th><th scope="col">Commits with a session</th><th scope="col" class="num">With</th><th scope="col" class="num">All</th></tr></thead><tbody>
@@ -58,15 +58,19 @@ Date:   Thu Dec 17 14:41 2026
     <tr><td><a href="app.html"><b>mina/tidepool</b></a></td><td>Offline maps for divers, in Swift</td><td><div class="hist" aria-hidden="true"><span style="width:95%">################################################################################################################################################################</span><span class="soft">................................................................................................................................................................</span></div></td><td class="num">91</td><td class="num">96</td></tr>
     <tr><td><a href="app.html"><b>open-harbor/relay</b></a></td><td>A message relay in Go</td><td><div class="hist" aria-hidden="true"><span style="width:76%">################################################################################################################################################################</span><span class="soft">................................................................................................................................................................</span></div></td><td class="num">402</td><td class="num">531</td></tr>
   </tbody></table>
-  <dl class="facts">
-    <dt>Nothing to save by hand</dt><dd>One <b>cxt setup</b> installs Git and agent hooks. You start your agent as usual; each session is cut at the commits it made and uploaded.</dd>
-    <dt>See work that isn&rsquo;t pushed yet</dt><dd>Your own sessions whose commits are not pushed are listed apart. Only you read them until what they explain is pushed.</dd>
-    <dt>Mask secrets before anything leaves your computer</dt><dd>Known secret formats and the values you list in <b>.cxtsecrets</b> are masked before a conversation is uploaded.</dd>
-  </dl>
 </section>
 <hr class="perf">
+<section class="strip" aria-labelledby="price-h"><h2 id="price-h">Start free. Pay only for the people who write.</h2>
+  <ul><li><b>Free</b><span class="p">$0</span></li><li><b>Basic</b><span class="p">$6</span><span>/seat/mo</span></li><li><b>Pro</b><span class="p">$8</span><span>/seat/mo</span></li><li><b>Enterprise</b><span class="p">$190</span><span>/10 people/mo</span></li></ul>
+  <div class="go"><p>People who only read are free on every plan.</p><a class="rev line" href="#main">Start for free</a><a class="cmp" href="pricing.html">Compare plans</a></div></section>
+<section class="secure" id="security" aria-labelledby="sec-h"><div><h2 id="sec-h">Mask secrets before anything leaves your computer</h2>
+  <p>Known secret formats and the values you list in <code>.cxtsecrets</code> are masked before a conversation is uploaded. The shared list is end-to-end encrypted: the server never sees it in plain text.</p></div>
+  <p class="line"><code>WEBHOOK_SECRET=<span class="masked">masked</span></code></p></section>
+<hr class="perf">
 </main>
-<footer class="foot"><p>CXTHub &mdash; coding-agent sessions, kept with the commits they produced.</p><p>Mock-up with sample data. The repositories and people are invented.</p></footer>
+<footer class="foot"><p>CXTHub &mdash; coding-agent sessions, kept with the commits they produced.</p>
+  <nav aria-label="Legal"><a href="#main">Terms</a><a href="#main">Refunds</a><a href="#main">Privacy</a><a href="#main">Analytics choice</a></nav>
+  <div class="mock"><p>Mock-up with sample data. The repositories and people are invented.</p></div></footer>
 </div>
 </body>
 </html>

@@ -7,14 +7,14 @@
 <title>Billing: CXTHub (Greenbar mock-up)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Martian+Mono:wdth,wght@75..112.5,200..800&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Martian+Mono:wdth,wght@75..112.5,200..800&amp;family=Nanum+Gothic+Coding:wght@400;700&amp;display=swap">
 <link rel="stylesheet" href="greenbar.css">
 </head>
 <body>
 <span id="light"></span><span id="dark"></span>
 <a class="skip" href="#main">Skip to content</a>
 <div class="sheet">
-<header class="top"><a class="brand" href="landing.html"><svg width="26" height="28" viewBox="0 0 26 28" aria-hidden="true"><path d="M1 1h24v19l-3-2-3 2-3-2-3 2-3-2-3 2-3-2-3 2z" fill="currentColor"/><g fill="var(--paper)"><circle cx="4.500" cy="5" r="1.300"/><circle cx="4.500" cy="10" r="1.300"/><circle cx="4.500" cy="15" r="1.300"/><path d="M9 4h12v2H9zM9 9h12v2H9zM9 14h7v2H9z"/></g><path d="M2 25h3m3 0h3m3 0h3m3 0h3" stroke="currentColor" stroke-width="2"/></svg>CXTHub</a>
+<header class="top"><a class="brand" href="landing.html"><svg width="26" height="28" viewBox="0 0 26 28" aria-hidden="true"><path d="M1 1h24v19l-3-2-3 2-3-2-3 2-3-2-3 2-3-2-3 2z" fill="var(--brand)"/><g fill="var(--on-brand)"><circle cx="4.500" cy="5" r="1.300"/><circle cx="4.500" cy="10" r="1.300"/><circle cx="4.500" cy="15" r="1.300"/><path d="M9 4h12v2H9zM9 9h12v2H9zM9 14h7v2H9z"/></g><path d="M2 25h3m3 0h3m3 0h3m3 0h3" stroke="var(--brand)" stroke-width="2"/></svg>CXTHub</a>
   <nav aria-label="Personal navigation"><a href="app.html">Repositories</a><a href="billing.html" aria-current="page">Settings</a></nav>
   <div class="end"><fieldset class="theme"><legend class="vh">Theme</legend><label><input type="radio" name="theme" id="t-auto" checked>Auto</label><label><input type="radio" name="theme" id="t-light">Light</label><label><input type="radio" name="theme" id="t-dark">Dark</label></fieldset><a class="user" href="#main" aria-label="alex, profile menu">alex</a></div>
 </header>
@@ -22,28 +22,50 @@
 <div class="acct">
 <nav class="index" aria-label="Settings"><ul><li><a href="#main">My profile</a></li><li><a href="#main">My organizations</a></li><li><a href="#main">My enterprises</a></li><li><a href="billing.html" aria-current="page">Billing</a></li></ul></nav>
 <main id="main">
-<h1>Billing for acme-labs</h1>
-<p class="soft">Organization. You are one of its 2 owners.</p>
-<section class="due" aria-label="Current plan and next payment">
-  <div><h2>Pro, monthly</h2><p>Active. Next payment January 14, 2027</p>
-  <ul class="stmt"><li>6 seats &times; $8/mo<i></i>$48.00</li><li>Storage, 60 GiB<i></i>included</li><li>People who only read, 14<i></i>free</li></ul></div>
+<h1>Billing</h1>
+<section class="due" aria-label="Next payment">
+  <div><h2>Next payment, January 14, 2027</h2>
+  <ul class="stmt"><li>acme-labs, Pro monthly, 6 seats &times; $8<i></i>$48.00</li><li>alex, Free<i></i>$0.00</li><li>Paid with<i></i>PayPal, by alex</li><li>Last receipt<i></i><a href="#main">December 14, 2026: $48.00</a></li></ul></div>
   <p class="big">$48</p>
 </section>
-<section class="blk"><h2>Seats</h2><div class="in">
-  <div class="qty"><span class="vh" id="q">Seats</span><div class="box"><button type="button" aria-label="One seat fewer">&minus;</button><input type="number" value="6" min="5" aria-labelledby="q"><button type="button" aria-label="One seat more">+</button></div><button class="key" type="button">Change seats at PayPal</button></div>
-  <p class="soft" style="margin-top:12px">People with write access: 5. You need at least 5 seats, and you may buy more. A change is charged from the next payment.</p></div></section>
-<section class="blk"><h2>Storage</h2><div class="in"><p>21.4 GiB / 60 GiB</p>
+<section class="space" aria-labelledby="sp1"><header><h2 id="sp1">acme-labs</h2><p class="soft">Organization. You are one of its 2 owners.</p><span class="badge ok">Active</span></header>
+  <p class="sumline"><b>Pro, monthly</b><i></i><span>6 seats &times; $8 = <b>$48/mo</b></span></p>
+  <div class="notice bad whenfail" role="alert"><p><b>PayPal did not approve the change to 7 seats.</b> The problem is at PayPal, not at CXTHub. acme-labs keeps its 6 seats, and nothing was charged.</p><p class="do2"><button class="key low" type="button">Try again</button><a href="#main">Contact us</a></p></div>
+  <div class="blk"><h3>Seats</h3><div class="in"><div class="seatrow"><fieldset class="stepper"><legend class="vh">Seats for acme-labs</legend><input type="radio" name="seats" id="s5" aria-label="5 seats"><input type="radio" name="seats" id="s6" aria-label="6 seats"><input type="radio" name="seats" id="s7" aria-label="7 seats" checked><input type="radio" name="seats" id="s8" aria-label="8 seats"><span class="face" aria-hidden="true"><i class="a5 off">&minus;</i><label class="a6" for="s5">&minus;</label><label class="a7" for="s6">&minus;</label><label class="a8" for="s7">&minus;</label><b><span class="a5">5</span><span class="a6">6</span><span class="a7">7</span><span class="a8">8</span></b><label class="a5" for="s6">+</label><label class="a6" for="s7">+</label><label class="a7" for="s8">+</label><i class="a8 off">+</i></span></fieldset>
+    <p class="cap">5 people have write access, so you need at least 5. People who only read are free.</p></div>
+    <div class="preview" aria-live="polite"><div class="pre a6"><p>6 seats now, $48/mo. 1 seat is open.</p></div><div class="pre a5"><p><b>From the next payment: $40/mo</b>, in place of $48. Nothing is charged today.</p><p class="do2"><button class="rev line" type="button">Confirm 5 seats at PayPal</button><label class="key low" for="s6">Keep 6 seats</label></p></div><div class="pre a7"><p><b>From the next payment: $56/mo</b>, in place of $48. Nothing is charged today.</p><p class="do2"><button class="rev line" type="button">Confirm 7 seats at PayPal</button><label class="key low" for="s6">Keep 6 seats</label></p></div><div class="pre a8"><p><b>From the next payment: $64/mo</b>, in place of $48. Nothing is charged today.</p><p class="do2"><button class="rev line" type="button">Confirm 8 seats at PayPal</button><label class="key low" for="s6">Keep 6 seats</label></p></div></div></div></div>
+  <div class="blk"><h3>Storage</h3><div class="in"><p><b>21.4 GiB of 60 GiB</b>, shared by the whole space</p>
   <div class="gauge" aria-hidden="true"><span style="width:35.7%">################################################################################################################################################################</span><span class="soft">................................................................................................................................................................</span></div>
-  <ul class="stmt" style="margin-top:12px"><li>ledger-core<i></i>12.6 GiB</li><li>mobile-app<i></i>6.3 GiB</li><li>infra<i></i>2.5 GiB</li><li class="soft">checkout-service, public<i></i>not counted</li></ul></div></section>
-<section class="blk"><h2>Change plan</h2><div><ul class="opts">
-  <li><div><h3>Pro, billed annually</h3><p>$480 a year for 6 seats. Two months free compared with $576 paid monthly.</p></div><button class="key" type="button">Switch to annual</button></li>
-  <li><div><h3>Enterprise</h3><p>$190 a month for up to 10 people. Adds SSO, SCIM and domains, with no storage limit.</p></div><button class="key" type="button">Choose Enterprise</button></li></ul></div></section>
-<section class="blk"><h2>Cancel</h2><div class="in"><details class="stop"><summary class="key">Cancel subscription</summary><p>Cancel the subscription? The current plan stays until January 14, 2027, and nothing stored is deleted.</p><button class="key red" type="button">Yes, cancel subscription</button></details>
-  <p class="soft">From January 14, 2027, acme-labs would be on Free: 1 GiB for each private repository, with everything still readable.</p></div></section>
+  <details class="fold"><summary>Show storage by repository</summary><ul class="stmt"><li>ledger-core<i></i>12.6 GiB</li><li>mobile-app<i></i>6.3 GiB</li><li>infra<i></i>2.5 GiB</li><li class="soft">checkout-service, public<i></i>free</li></ul></details></div></div>
+  <div class="ends"><button class="key" type="button" popovertarget="change">Change plan</button><button class="txt red" type="button" popovertarget="cancel">Cancel subscription</button></div></section>
+<section class="space" aria-labelledby="sp2"><header><h2 id="sp2">alex</h2><p class="soft">Your personal space. 1 private repository, 0.6 GiB of 1 GiB.</p><span class="badge">Free</span></header>
+  <details class="compare"><summary class="key">Compare plans and upgrade</summary><ul>
+    <li><h4>Free</h4><p class="p">$0</p><p>1 GiB for each private repository</p><p class="cur">Your plan now</p></li>
+    <li><h4>Basic</h4><p class="p">$6<small>/seat/mo</small></p><p>10 GiB for one repository</p><button class="key" type="button">Choose Basic</button></li>
+    <li><h4>Pro</h4><p class="p">$8<small>/seat/mo</small></p><p>10 GiB for each seat, shared by the space</p><button class="rev line" type="button" popovertarget="checkout">Choose Pro</button></li></ul></details></section>
 </main>
 </div>
 <hr class="perf">
-<footer class="foot"><p>CXTHub &mdash; coding-agent sessions, kept with the commits they produced.</p><p>Mock-up with sample data. The repositories and people are invented.</p></footer>
+<dialog popover class="slip" id="cancel" aria-labelledby="cancel-h"><h2 id="cancel-h">Cancel Pro for <span class="nb">acme-labs</span>?</h2>
+  <dl class="when"><dt>Until January 14, 2027</dt><dd>Nothing changes: 6 seats and 60 GiB. Nothing more is charged.</dd>
+  <dt>After that</dt><dd>acme-labs is on Free, with 1 GiB for each private repository. ledger-core, mobile-app and infra hold more, so they take no new uploads.</dd>
+  <dt>Always</dt><dd>Nothing stored is deleted, and everything stays readable.</dd></dl>
+  <p class="btns"><button class="key red" type="button" popovertarget="cancel" popovertargetaction="hide">Cancel at period end</button><button class="key" type="button" autofocus popovertarget="cancel" popovertargetaction="hide">Keep Pro</button></p></dialog>
+<dialog popover class="slip" id="change" aria-labelledby="change-h"><h2 id="change-h">Change plan for acme-labs</h2>
+  <ul class="to"><li><h3>Pro, billed annually</h3><p>$480 a year for 6 seats. Two months free compared with $576 paid monthly.</p><button class="key" type="button">Switch to annual</button></li>
+  <li><h3>Enterprise</h3><p>$190 a month for up to 10 people. Adds SSO, SCIM and domains, with no storage limit.</p><button class="key" type="button">Choose Enterprise</button></li></ul>
+  <p class="btns"><button class="txt" type="button" autofocus popovertarget="change" popovertargetaction="hide">Keep Pro, monthly</button></p></dialog>
+<dialog popover class="slip" id="checkout" aria-labelledby="checkout-h"><h2 id="checkout-h">Pro for alex</h2>
+  <p class="notice info"><b>PayPal accounts registered in South Korea cannot pay for now.</b> PayPal does not allow payments between two accounts registered in Korea.</p>
+  <fieldset class="pickrow ci"><legend>Billing period</legend><label><input class="r" type="radio" name="ci" id="ci-m" checked>Monthly</label><label><input class="r" type="radio" name="ci" id="ci-y">Annual, two months free</label></fieldset>
+  <dl class="bill"><div><dt>Seats</dt><dd>1, for you</dd></div>
+  <div class="now2"><dt>Today</dt><dd><span class="cm">$0.00</span><span class="cy">$56.00</span></dd></div>
+  <div class="cm"><dt>From January 21, 2027</dt><dd>$8.00 a month</dd></div><div class="cy"><dt>From December 21, 2027</dt><dd>$80.00 a year</dd></div></dl>
+  <p class="fine"><span class="cm">The first month is free with the launch offer.</span><span class="cy">The first year is 30% off with the launch offer.</span> The plan renews until you cancel. Going to PayPal means you accept the <a href="#main">terms</a> and the <a href="#main">refund policy</a>.</p>
+  <p class="btns"><button class="rev line" type="button" autofocus>Continue with PayPal</button><button class="txt" type="button" popovertarget="checkout" popovertargetaction="hide">Not now</button></p></dialog>
+<footer class="foot"><p>CXTHub &mdash; coding-agent sessions, kept with the commits they produced.</p>
+  <nav aria-label="Legal"><a href="#main">Terms</a><a href="#main">Refunds</a><a href="#main">Privacy</a><a href="#main">Analytics choice</a></nav>
+  <div class="mock"><p>Mock-up with sample data. The repositories and people are invented.</p><fieldset class="states"><legend>Show this page</legend><label><input type="radio" name="st" id="st-ok" checked>As usual</label><label><input type="radio" name="st" id="st-fail">After PayPal refuses</label></fieldset></div></footer>
 </div>
 </body>
 </html>
