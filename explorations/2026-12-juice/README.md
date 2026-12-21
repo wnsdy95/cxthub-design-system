@@ -15,7 +15,8 @@ their words, sample data and states are the content of these pages too.
 What each page is:
 
 - `landing.html`: Juice's landing page 1:1, renamed from `index.html`. The fact
-  corrections listed at the end stay; nothing else changed.
+  corrections listed at the end and CXTHub's logo (see "The logo") are the only
+  changes.
 - `app.html`: a repository's conversation at a commit. One extra Juice call per
   direction made it (see "The app pages"), with the landing page as its
   reference. It is Juice's page 1:1, except for the changes listed under each
@@ -68,7 +69,8 @@ direction's brand color marks an agent.
   shadow. Buttons are flat full-width blocks, at least 35px high, that invert on
   hover and focus. Lists use 5px square bullets.
 - **Images.** No photographs. Line drawings in SVG: a terminal sketch, commit
-  graphs with rounded elbows and hollow nodes, a quarter-cut disc as the mark.
+  graphs with rounded elbows and hollow nodes, a quarter-cut disc as Juice's
+  mark (now CXTHub's logo).
 - **Copy.** Short declarative sentences with full stops, sentence case, a `$ cxt`
   command under a caption.
 - **The idea.** A black slab, then a white specification sheet cut into cells by
@@ -143,7 +145,7 @@ direction's brand color marks an agent.
   and avatars. Warm 1px hairlines; 3px rust edges on special rows. No shadow.
 - **Images.** No photographs (the one portrait was removed in the first round).
   Feather-style line icons, 14 to 16px, stroke 1.3 to 1.6; a black disc with an
-  arrow as the brand mark.
+  arrow as Juice's brand mark (now CXTHub's logo).
 - **Copy.** A magazine's framing: an issue bar, kickers, a pull quote, steps;
   plain sentences inside.
 - **The idea.** A magazine issue: articles paired with product panels and
@@ -218,7 +220,8 @@ direction's brand color marks an agent.
   28px over a cyan rule; table cells 22px by 18px.
 - **Radii, borders, shadows.** Radius 2px on buttons and chips. 1px lines. The
   only shadow is the cyan glow on the live row.
-- **Images.** No photographs. Line icons, stroke 1.75; a crosshair seal.
+- **Images.** No photographs. Line icons, stroke 1.75; a crosshair seal; a
+  terminal prompt in a square as Juice's brand mark (now CXTHub's logo).
 - **Copy.** Terse: bracketed tags (`[01]`, `[REPO]`), `$` commands, a word or two
   in cyan inside a title.
 - **The idea.** A drafting sheet with one live row.
@@ -266,6 +269,40 @@ direction's brand color marks an agent.
 - 375 px: the landing's setup panels run 18px past the edge, as in the first
   round. On the app page the header's "Public" badge is cut off. The pricing
   table scrolls sideways inside its frame, as on the landing.
+
+## The logo
+
+The mark beside the name is CXTHub's puppy logo, from the owner's two files
+(light theme and dark theme, December 2026), in place of the marks Juice drew.
+Which file a spot uses depends on the surface behind it, since each direction
+has one theme only:
+
+| Spot | Surface | Logo |
+|---|---|---|
+| Swiss footer (landing, pricing, billing), 100px, 70px on a phone | white | light theme: a `#2f2f2f` circle |
+| Swiss app and billing bar, 14px | black | dark theme: a `#f6f6f6` circle |
+| Editorial header, 24px (22px on the app page) | paper | light theme |
+| Technical header and footer, 14px | the dark sheet | dark theme |
+
+Each spot keeps the size of the mark it replaces, so nothing else moved; at 14px
+the puppy still reads on a 2x screen. The Swiss landing and pricing navigation
+had the name and no mark, and still do. The puppy is cut out of the circle, so
+it takes the color of the surface behind it.
+
+How the files were prepared, without changing either drawing:
+
+- Both files paint an off-white square behind the circle (`#fdfdfd`, `#fefefe`,
+  `#fcfcfc`). Those shapes are left out, so the logo sits on the page's ground.
+- The light-theme file is a raw trace of 709 KB. Its dark circle is about 600
+  interlocking pieces in two greys, `#2f2f2f` and `#313131`, and each seam
+  between two pieces is drawn twice, once each way. Dropping the edges drawn
+  twice leaves the outline itself, point for point: one path of 15 KB, filled
+  `#2f2f2f`. Drawn at 2048px against the original's dark pieces, it differs in
+  12 of 4.2 million pixels, all faint edge pixels where the old seams were. A
+  33-unit speck in the drawing is kept.
+- The dark-theme file's circle (5 KB) is used as it is.
+- Each is cropped to its circle, so both fill the same box.
+- A page holds the logo once, in a hidden `<symbol>`, and places it with `<use>`.
 
 ## The app pages
 
