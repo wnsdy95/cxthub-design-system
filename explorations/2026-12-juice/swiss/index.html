@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CXTHub — Git-native context for coding agents</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <script>
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('anim-ready');
+    }
+  </script>
+  <style>
+    :root {
+      --paper: #ffffff;
+      --ink: #000000;
+      --muted: #777777;
+      --term-ink: #111111;
+      --term-gfx: #333333;
+      --term-lbl: #888888;
+      --graph-ink: #222222;
+      --pale-mark: #e4e4e4;
+      --font-sans: 'Arimo', 'Helvetica Neue', Arial, sans-serif;
+      --font-mono: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --gutter: 32px;
+      --max-w: 1680px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 18px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background-color: var(--paper);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ==================== OPENING BLACK SLAB ==================== */
+    .slab {
+      width: 100%;
+      min-height: 532px;
+      background-color: var(--ink);
+      color: var(--paper);
+      padding: 12px var(--gutter);
+    }
+
+    .slab-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+
+    /* Navigation: 6-column row (1, 0.7, 1, 1, 1, 1.7) */
+    .nav-wrap {
+      position: relative;
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: 1fr 0.7fr 1fr 1fr 1fr 1.7fr;
+      align-items: center;
+      padding-bottom: 12px;
+    }
+
+    .nav-rule {
+      display: block;
+      width: 100%;
+      height: 1px;
+      background-color: var(--paper);
+      transform-origin: left center;
+    }
+
+    .anim-ready .nav-rule {
+      transform: scaleX(0);
+      animation: drawX 500ms linear 0ms forwards;
+    }
+
+    .anim-ready .nav-grid {
+      opacity: 0;
+      animation: fadeIn 300ms ease-out 400ms forwards;
+    }
+
+    .wordmark {
+      font-size: 24px;
+      line-height: 28px;
+      font-weight: 400;
+      color: var(--paper);
+      padding: 12px 16px 12px 0;
+      display: inline-block;
+    }
+
+    .nav-empty {
+      display: block;
+    }
+
+    .nav-link {
+      font-size: 14px;
+      line-height: 18px;
+      letter-spacing: -0.3px;
+      font-weight: 400;
+      color: var(--paper);
+      padding: 12px 16px;
+      display: inline-block;
+      justify-self: start;
+      position: relative;
+    }
+
+    .nav-link span {
+      position: relative;
+      display: inline-block;
+    }
+
+    .nav-link span::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 100%;
+      height: 1px;
+      background-color: var(--paper);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 180ms ease-out;
+    }
+
+    .nav-link:hover span::after,
+    .nav-link:focus-visible span::after {
+      transform: scaleX(1);
+    }
+
+    /* Buttons */
+    .btn {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      min-height: 35px;
+      padding: 8px 12px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 18px;
+      letter-spacing: -0.3px;
+      font-weight: 400;
+      text-align: left;
+      border: none;
+      border-radius: 0;
+      cursor: pointer;
+      transition: background-color 150ms ease, color 150ms ease, box-shadow 150ms ease, transform 80ms ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-white {
+      background-color: var(--paper);
+      color: var(--ink);
+    }
+
+    .btn-white:hover,
+    .btn-white:focus-visible {
+      background-color: var(--ink);
+      color: var(--paper);
+      box-shadow: inset 0 0 0 1px var(--paper);
+    }
+
+    .btn-black {
+      background-color: var(--ink);
+      color: var(--paper);
+    }
+
+    .btn-black:hover,
+    .btn-black:focus-visible {
+      background-color: var(--paper);
+      color: var(--ink);
+      box-shadow: inset 0 0 0 1px var(--ink);
+    }
+
+    /* Hero Statement */
+    .hero {
+      padding-top: 63px;
+      padding-bottom: 140px;
+      max-width: 1240px;
+    }
+
+    .hero-statement {
+      font-size: 72px;
+      line-height: 76px;
+      font-weight: 400;
+      letter-spacing: -2px;
+      color: var(--paper);
+      transform: scaleX(1.05);
+      transform-origin: left top;
+      max-width: 1180px;
+    }
+
+    .hero-line-mask {
+      display: block;
+      overflow: hidden;
+      padding-bottom: 4px;
+    }
+
+    .hero-line {
+      display: block;
+    }
+
+    .anim-ready .hero-line-1 {
+      transform: translateY(110%);
+      animation: revealUp 700ms cubic-bezier(0.16, 1, 0.3, 1) 150ms forwards;
+    }
+
+    .anim-ready .hero-line-2 {
+      transform: translateY(110%);
+      animation: revealUp 700ms cubic-bezier(0.16, 1, 0.3, 1) 270ms forwards;
+    }
+
+    /* ==================== MAIN CONTENT CONTAINER ==================== */
+    .sheet {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 var(--gutter);
+      background-color: var(--paper);
+    }
+
+    .section-heading {
+      font-size: 24px;
+      line-height: 28px;
+      font-weight: 400;
+      letter-spacing: -0.6px;
+      color: var(--ink);
+    }
+
+    .body-text {
+      font-size: 14px;
+      line-height: 18px;
+      font-weight: 400;
+      letter-spacing: -0.3px;
+      color: var(--ink);
+    }
+
+    .body-muted {
+      color: var(--muted);
+    }
+
+    .term-caption {
+      font-size: 24px;
+      line-height: 28px;
+      font-weight: 400;
+      letter-spacing: -0.7px;
+      color: var(--term-ink);
+      margin-top: 20px;
+    }
+
+    .term-cmd {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 18px;
+      font-weight: 400;
+      letter-spacing: 0;
+      color: var(--term-ink);
+      margin-top: 8px;
+    }
+
+    /* Square Marker Lists */
+    .spec-list {
+      list-style: none;
+    }
+
+    .spec-list li {
+      position: relative;
+      padding-left: 30px;
+      font-size: 14px;
+      line-height: 18px;
+      letter-spacing: -0.3px;
+      color: var(--ink);
+    }
+
+    .spec-list li + li {
+      margin-top: 12px;
+    }
+
+    .spec-list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 6px;
+      width: 5px;
+      height: 5px;
+      background-color: var(--ink);
+    }
+
+    .sub-list {
+      list-style: none;
+      margin-top: 12px;
+      padding-left: 28px;
+    }
+
+    .sub-list li {
+      position: relative;
+      padding-left: 16px;
+      font-size: 14px;
+      line-height: 18px;
+      letter-spacing: -0.3px;
+    }
+
+    .sub-list li + li {
+      margin-top: 10px;
+    }
+
+    .sub-list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 7px;
+      width: 4px;
+      height: 4px;
+      background-color: var(--ink);
+    }
+
+    .inline-code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 18px;
+      letter-spacing: 0;
+      color: var(--term-ink);
+      word-break: break-all;
+      display: inline-block;
+      margin-top: 2px;
+    }
+
+    /* ==================== PROPOSITION BAND ==================== */
+    .band-prop {
+      min-height: 760px;
+      padding-top: 32px;
+      padding-bottom: 48px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      align-items: start;
+    }
+
+    .prop-col {
+      padding-right: 32px;
+    }
+
+    .prop-col:last-child {
+      padding-right: 0;
+    }
+
+    .prop-lead-p {
+      margin-top: 12px;
+    }
+
+    .prop-btn-wrap {
+      margin-top: 30px;
+    }
+
+    .prop-list {
+      margin-top: 28px;
+    }
+
+    .graphic-box {
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .graphic-box svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* SVG Draw Animations */
+    .anim-ready .term-bar {
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 400ms linear;
+    }
+
+    .anim-ready .in-view .term-bar {
+      transform: scaleX(1);
+    }
+
+    .anim-ready .term-dots {
+      opacity: 0;
+      transition: opacity 300ms ease 380ms;
+    }
+
+    .anim-ready .in-view .term-dots {
+      opacity: 1;
+    }
+
+    .anim-ready .term-menu {
+      opacity: 0;
+      transition: opacity 300ms ease 520ms;
+    }
+
+    .anim-ready .in-view .term-menu {
+      opacity: 1;
+    }
+
+    .graph-path {
+      fill: none;
+      stroke: var(--graph-ink);
+      stroke-width: 1.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .graph-node {
+      fill: var(--paper);
+      stroke: var(--graph-ink);
+      stroke-width: 1.5;
+    }
+
+    .anim-ready .graph-path {
+      stroke-dasharray: var(--len, 600);
+      stroke-dashoffset: var(--len, 600);
+      transition: stroke-dashoffset 900ms cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms);
+    }
+
+    .anim-ready .in-view .graph-path {
+      stroke-dashoffset: 0;
+    }
+
+    .anim-ready .graph-node {
+      opacity: 0;
+      transition: opacity 220ms ease var(--node-delay, 0ms);
+    }
+
+    .anim-ready .in-view .graph-node {
+      opacity: 1;
+    }
+
+    /* ==================== PROBLEM BAND ==================== */
+    .band-problem {
+      min-height: 550px;
+      padding-top: 32px;
+      padding-bottom: 48px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+      position: relative;
+    }
+
+    .problem-col {
+      padding-right: 32px;
+    }
+
+    .problem-col:last-child {
+      padding-right: 0;
+    }
+
+    .problem-p {
+      margin-top: 12px;
+      max-width: 480px;
+    }
+
+    .band-closing-rule {
+      width: 100%;
+      height: 1px;
+      background-color: var(--ink);
+      transform-origin: left center;
+    }
+
+    .anim-ready .band-closing-rule {
+      transform: scaleX(0);
+      transition: transform 600ms linear;
+    }
+
+    .anim-ready .in-view .band-closing-rule,
+    .anim-ready .band-closing-rule.in-view {
+      transform: scaleX(1);
+    }
+
+    /* ==================== EXECUTION GRID ==================== */
+    .band-execution {
+      min-height: 850px;
+      padding-top: 32px;
+      padding-bottom: 48px;
+    }
+
+    .exec-row {
+      display: grid;
+      position: relative;
+    }
+
+    .exec-row-top {
+      grid-template-columns: 1.5fr 1fr 1.5fr;
+    }
+
+    .exec-row-bottom {
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+
+    .exec-row-divider {
+      width: 100%;
+      height: 1px;
+      background-color: var(--ink);
+      transform-origin: left center;
+    }
+
+    .exec-cell {
+      padding: 32px;
+      min-height: 360px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .exec-cell-rule-r {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 1px;
+      height: 100%;
+      background-color: var(--ink);
+      transform-origin: top center;
+    }
+
+    .anim-ready .exec-row-divider {
+      transform: scaleX(0);
+      transition: transform 400ms linear 120ms;
+    }
+
+    .anim-ready .band-execution.in-view .exec-row-divider {
+      transform: scaleX(1);
+    }
+
+    .anim-ready .exec-cell-rule-r {
+      transform: scaleY(0);
+      transition: transform 400ms linear var(--r-delay, 0ms);
+    }
+
+    .anim-ready .band-execution.in-view .exec-cell-rule-r {
+      transform: scaleY(1);
+    }
+
+    .exec-cell .spec-list,
+    .exec-cell .exec-body {
+      margin-top: 20px;
+    }
+
+    .exec-cell .exec-btn-wrap {
+      margin-top: 24px;
+    }
+
+    /* ==================== FEATURE MATRIX ==================== */
+    .band-features {
+      padding-top: 32px;
+      padding-bottom: 48px;
+    }
+
+    .feature-matrix {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid var(--ink);
+    }
+
+    .feature-cell {
+      padding: 32px;
+      min-height: 280px;
+    }
+
+    .feature-cell:nth-child(odd) {
+      border-right: 1px solid var(--ink);
+    }
+
+    .feature-cell:nth-child(1),
+    .feature-cell:nth-child(2) {
+      border-bottom: 1px solid var(--ink);
+    }
+
+    .feature-cell p {
+      margin-top: 20px;
+      max-width: 520px;
+    }
+
+    /* ==================== PRICING ==================== */
+    .band-pricing {
+      min-height: 700px;
+      padding-top: 32px;
+      padding-bottom: 48px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+    }
+
+    .pricing-left {
+      padding-right: 32px;
+    }
+
+    .pricing-intro {
+      margin-top: 12px;
+      max-width: 540px;
+    }
+
+    .pricing-btn-wrap {
+      margin-top: 30px;
+    }
+
+    .pricing-summary-list {
+      margin-top: 28px;
+    }
+
+    .pricing-right {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .plan-cell {
+      border-left: 1px solid var(--ink);
+      border-bottom: 1px solid var(--ink);
+      padding: 32px;
+      min-height: 290px;
+    }
+
+    .anim-ready .plan-cell {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 400ms ease var(--p-delay, 0ms), transform 400ms ease var(--p-delay, 0ms);
+    }
+
+    .anim-ready .band-pricing.in-view .plan-cell {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .plan-price {
+      margin-top: 12px;
+      font-size: 14px;
+      line-height: 18px;
+      letter-spacing: -0.3px;
+      color: var(--ink);
+    }
+
+    .plan-list {
+      margin-top: 12px;
+    }
+
+    /* ==================== OPEN SOURCE & MODELS ==================== */
+    .band-meta {
+      min-height: 340px;
+      padding-top: 32px;
+      padding-bottom: 48px;
+    }
+
+    .meta-row {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--ink);
+      align-items: baseline;
+    }
+
+    .meta-row:first-child {
+      border-top: 1px solid var(--ink);
+    }
+
+    .meta-label {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      line-height: 18px;
+      font-weight: 400;
+      color: var(--pale-mark);
+      padding-right: 32px;
+    }
+
+    .meta-btn-wrap {
+      margin-top: 24px;
+    }
+
+    /* ==================== FOOTER ==================== */
+    .band-footer {
+      min-height: 430px;
+      padding-top: 32px;
+      border-top: 1px solid var(--ink);
+      display: grid;
+      grid-template-columns: 3fr 1fr 1fr;
+      align-items: start;
+    }
+
+    .footer-col {
+      padding-right: 32px;
+    }
+
+    .footer-col:last-child {
+      padding-right: 0;
+    }
+
+    .footer-mark {
+      width: 100px;
+      height: 100px;
+      display: block;
+    }
+
+    .footer-copy-mono {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      line-height: 18px;
+      color: var(--ink);
+    }
+
+    .footer-rights {
+      margin-top: 12px;
+      font-size: 14px;
+      line-height: 18px;
+      letter-spacing: -0.3px;
+      color: var(--muted);
+    }
+
+    .footer-links {
+      list-style: none;
+    }
+
+    .footer-links li + li {
+      margin-top: 8px;
+    }
+
+    .footer-links a {
+      display: inline-block;
+      font-size: 14px;
+      line-height: 18px;
+      letter-spacing: -0.3px;
+      color: var(--ink);
+      transition: transform 160ms ease;
+    }
+
+    .footer-links a:hover,
+    .footer-links a:focus-visible {
+      transform: translateX(4px);
+    }
+
+    .bottom-strip {
+      height: 42px;
+      background-color: var(--paper);
+    }
+
+    /* ==================== KEYFRAMES ==================== */
+    @keyframes drawX {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes revealUp {
+      from { transform: translateY(110%); }
+      to { transform: translateY(0); }
+    }
+
+    /* ==================== RESPONSIVE (<= 800px) ==================== */
+    @media (max-width: 800px) {
+      :root {
+        --gutter: 16px;
+      }
+
+      .slab {
+        min-height: 420px;
+        padding: 12px var(--gutter) 32px;
+      }
+
+      .nav-grid {
+        grid-template-columns: repeat(3, 1fr);
+        row-gap: 8px;
+      }
+
+      .wordmark {
+        font-size: 20px;
+        line-height: 24px;
+        grid-column: 1 / -1;
+        padding: 8px 0;
+      }
+
+      .nav-empty {
+        display: none;
+      }
+
+      .nav-link {
+        font-size: 12px;
+        line-height: 16px;
+        padding: 8px 8px 8px 0;
+      }
+
+      .nav-cta-cell {
+        grid-column: 1 / -1;
+        margin-top: 4px;
+      }
+
+      .hero {
+        padding-top: 40px;
+        padding-bottom: 48px;
+      }
+
+      .hero-statement {
+        font-size: 43px;
+        line-height: 46px;
+        letter-spacing: -1.2px;
+        transform: none;
+        max-width: 100%;
+      }
+
+      .section-heading,
+      .term-caption {
+        font-size: 22px;
+        line-height: 26px;
+      }
+
+      .body-text,
+      .spec-list li,
+      .sub-list li,
+      .plan-price {
+        font-size: 15px;
+        line-height: 21px;
+      }
+
+      .band-prop,
+      .band-problem,
+      .band-pricing,
+      .band-footer {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        gap: 24px;
+      }
+
+      .prop-col,
+      .problem-col,
+      .pricing-left,
+      .footer-col {
+        padding-right: 0;
+      }
+
+      .graphic-box {
+        max-width: 350px;
+      }
+
+      .exec-row-top,
+      .exec-row-bottom {
+        grid-template-columns: 1fr;
+      }
+
+      .exec-cell {
+        padding: 24px 0;
+        min-height: auto;
+        border-bottom: 1px solid var(--ink);
+      }
+
+      .exec-cell-rule-r,
+      .exec-row-divider {
+        display: none;
+      }
+
+      .feature-matrix {
+        grid-template-columns: 1fr;
+        border: none;
+      }
+
+      .feature-cell {
+        padding: 24px 0;
+        min-height: auto;
+        border-right: none !important;
+        border-bottom: 1px solid var(--ink);
+      }
+
+      .feature-cell:first-child {
+        border-top: 1px solid var(--ink);
+      }
+
+      .plan-cell {
+        border-left: none;
+        padding: 24px 0;
+        min-height: auto;
+      }
+
+      .meta-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .footer-mark {
+        width: 70px;
+        height: 70px;
+      }
+
+      .bottom-strip {
+        height: 24px;
+      }
+    }
+
+    /* ==================== REDUCED MOTION ==================== */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+
+      .btn {
+        transition: background-color 100ms linear, color 100ms linear, box-shadow 100ms linear !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- OPENING BLACK SLAB -->
+  <header class="slab">
+    <div class="slab-inner">
+      <div class="nav-wrap">
+        <nav class="nav-grid" aria-label="Primary navigation">
+          <div><a href="#" class="wordmark">CXTHub</a></div>
+          <div class="nav-empty" aria-hidden="true"></div>
+          <div><a href="#workflow" class="nav-link"><span>Workflow</span></a></div>
+          <div><a href="#features" class="nav-link"><span>Features</span></a></div>
+          <div><a href="#security" class="nav-link"><span>Security</span></a></div>
+          <div class="nav-cta-cell">
+            <a href="#workflow" class="btn btn-white">Sign up — create a repository, free</a>
+          </div>
+        </nav>
+        <span class="nav-rule" aria-hidden="true"></span>
+      </div>
+
+      <div class="hero">
+        <h1 class="hero-statement">
+          <span class="hero-line-mask"><span class="hero-line hero-line-1">Git-native context for</span></span>
+          <span class="hero-line-mask"><span class="hero-line hero-line-2">coding agents.</span></span>
+        </h1>
+      </div>
+    </div>
+  </header>
+
+  <!-- WHITE SPECIFICATION SHEET -->
+  <main class="sheet">
+
+    <!-- PROPOSITION BAND -->
+    <section class="band-prop observe-section" aria-label="Product proposition">
+      <div class="prop-col">
+        <h2 class="section-heading">A tool that works as Git does.</h2>
+        <p class="body-text body-muted prop-lead-p">
+          CXTHub keeps each Claude Code and Codex session with the Git commits it produced. Once a commit is pushed, teammates read the conversation behind it, right beside the code.
+        </p>
+        <div class="prop-btn-wrap">
+          <a href="#workflow" class="btn btn-black">Open the workflow</a>
+        </div>
+        <ul class="spec-list prop-list">
+          <li>Nothing to save: cxt reads what the tools already record.</li>
+          <li>Local sessions stay yours until you push.</li>
+          <li>Known secrets are masked before upload; the shared list is encrypted.</li>
+          <li>Agents read kept sessions through a read-only MCP server.</li>
+        </ul>
+      </div>
+
+      <!-- Column 2: Terminal Vector (#2) -->
+      <div class="prop-col">
+        <div class="graphic-box">
+          <svg viewBox="0 0 400 340" role="img" aria-label="Minimalist CXTHub terminal interface showing repositories, settings, and logout menu items">
+            <!-- Solid 6px black title bar -->
+            <rect class="term-bar" x="0" y="16" width="400" height="6" fill="#333333" />
+            <!-- 2px dotted rule 15px below -->
+            <line class="term-dots" x1="0" y1="37" x2="400" y2="37" stroke="#333333" stroke-width="2" stroke-dasharray="2 6" />
+            <!-- Menu row -->
+            <g class="term-menu">
+              <!-- Solid 16px square beside REPOSITORIES -->
+              <rect x="0" y="64" width="16" height="16" fill="#333333" />
+              <text x="28" y="76" font-family="'Roboto Mono', monospace" font-size="10" fill="#888888">REPOSITORIES</text>
+
+              <!-- Dashed 16px circle beside SETTINGS -->
+              <circle cx="152" cy="72" r="7.5" fill="none" stroke="#333333" stroke-width="1.2" stroke-dasharray="3 2.5" />
+              <text x="172" y="76" font-family="'Roboto Mono', monospace" font-size="10" fill="#888888">SETTINGS</text>
+
+              <!-- Solid 6px square beside LOGOUT on the right -->
+              <rect x="336" y="69" width="6" height="6" fill="#333333" />
+              <text x="354" y="76" font-family="'Roboto Mono', monospace" font-size="10" fill="#888888">LOGOUT</text>
+            </g>
+          </svg>
+        </div>
+        <h3 class="term-caption">Work with Claude Code or Codex, then commit and push.</h3>
+        <p class="term-cmd">$ cxt</p>
+      </div>
+
+      <!-- Column 3: Commit Graph 1 Vector (#0) -->
+      <div class="prop-col">
+        <div class="graphic-box">
+          <svg viewBox="0 0 400 340" role="img" aria-label="Commit graph showing a horizontal main branch with an upper feature branch and a lower branch merging back into the right node">
+            <!-- Main horizontal line -->
+            <path class="graph-path" style="--len: 336; --delay: 120ms;" d="M 32 170 L 368 170" />
+            <!-- Upper branch: leaves left node on rounded elbow, runs right, ends in ring -->
+            <path class="graph-path" style="--len: 310; --delay: 280ms;" d="M 32 170 L 76 170 Q 96 170 96 150 L 96 114 Q 96 94 116 94 L 278 94" />
+            <!-- Lower branch: drops from left node, runs right, climbs back into main line at right node -->
+            <path class="graph-path" style="--len: 420; --delay: 420ms;" d="M 32 170 L 76 170 Q 96 170 96 190 L 96 226 Q 96 246 116 246 L 284 246 Q 304 246 304 226 L 304 190 Q 304 170 324 170 L 368 170" />
+            <!-- Nodes -->
+            <circle class="graph-node" style="--node-delay: 80ms;" cx="32" cy="170" r="3.5" />
+            <circle class="graph-node" style="--node-delay: 860ms;" cx="278" cy="94" r="3.5" />
+            <circle class="graph-node" style="--node-delay: 1020ms;" cx="368" cy="170" r="3.5" />
+          </svg>
+        </div>
+        <h3 class="term-caption">Work not pushed yet.</h3>
+        <p class="term-cmd">$ cxt segments</p>
+      </div>
+    </section>
+
+    <!-- PROBLEM BAND -->
+    <section class="band-problem observe-section" aria-label="The problem">
+      <div class="problem-col">
+        <h2 class="section-heading">The code survives, the “why” behind it does not.</h2>
+        <p class="body-text body-muted problem-p">
+          Context feels obvious as you write it and is gone a week later; left to people, it never gets saved.
+        </p>
+      </div>
+
+      <!-- Column 2: Commit Graph 2 Vector (#1) -->
+      <div class="problem-col">
+        <div class="graphic-box">
+          <svg viewBox="0 0 400 280" role="img" aria-label="Commit graph showing an abandoned upper branch whose conversation never merges back into the main commit line">
+            <!-- Main horizontal line -->
+            <path class="graph-path" style="--len: 336; --delay: 160ms;" d="M 32 140 L 368 140" />
+            <!-- Upper branch: dangling ring that never returns -->
+            <path class="graph-path" style="--len: 290; --delay: 320ms;" d="M 32 140 L 76 140 Q 96 140 96 120 L 96 84 Q 96 64 116 64 L 258 64" />
+            <!-- Lower branch: merges back into main line -->
+            <path class="graph-path" style="--len: 420; --delay: 460ms;" d="M 32 140 L 76 140 Q 96 140 96 160 L 96 196 Q 96 216 116 216 L 284 216 Q 304 216 304 196 L 304 160 Q 304 140 324 140 L 368 140" />
+            <!-- Nodes -->
+            <circle class="graph-node" style="--node-delay: 120ms;" cx="32" cy="140" r="3.5" />
+            <circle class="graph-node" style="--node-delay: 900ms;" cx="258" cy="64" r="3.5" />
+            <circle class="graph-node" style="--node-delay: 1060ms;" cx="368" cy="140" r="3.5" />
+          </svg>
+        </div>
+        <h3 class="term-caption">Read the session, not just its result.</h3>
+        <p class="term-cmd">$ cxt segments</p>
+      </div>
+    </section>
+    <div class="band-closing-rule observe-section" aria-hidden="true"></div>
+
+    <!-- EXECUTION GRID -->
+    <section id="workflow" class="band-execution observe-section" aria-label="How it works">
+      <div class="exec-row exec-row-top">
+        <div class="exec-cell">
+          <h2 class="section-heading">Create a repository</h2>
+          <ul class="spec-list">
+            <li>Sign up and create a repository on CXTHub. It is free.</li>
+          </ul>
+          <div class="exec-btn-wrap">
+            <a href="#pricing" class="btn btn-black">Sign up — create a repository, free</a>
+          </div>
+          <span class="exec-cell-rule-r" style="--r-delay: 0ms;" aria-hidden="true"></span>
+        </div>
+
+        <div class="exec-cell">
+          <h2 class="section-heading">Connect Git</h2>
+          <ul class="spec-list">
+            <li>Connect it to its GitHub repository with the CXTHub GitHub App.</li>
+          </ul>
+          <span class="exec-cell-rule-r" style="--r-delay: 60ms;" aria-hidden="true"></span>
+        </div>
+
+        <div class="exec-cell">
+          <h2 class="section-heading">Install cxt</h2>
+          <ul class="spec-list">
+            <li>Install the cxt command-line tool.
+              <ul class="sub-list">
+                <li>macOS and Linux:<br><span class="inline-code">curl -fsSL https://raw.githubusercontent.com/wnsdy95/cxthub/main/distrib/install | sh</span></li>
+                <li>Windows (PowerShell):<br><span class="inline-code">irm https://raw.githubusercontent.com/wnsdy95/cxthub/main/distrib/install.ps1 | iex</span></li>
+              </ul>
+            </li>
+          </ul>
+          <span class="exec-cell-rule-r" style="--r-delay: 120ms;" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <div class="exec-row-divider" aria-hidden="true"></div>
+
+      <div class="exec-row exec-row-bottom">
+        <div class="exec-cell">
+          <h2 class="section-heading">Set up the repository</h2>
+          <ul class="spec-list">
+            <li>In your clone, run setup once with the address on your repository page.</li>
+          </ul>
+          <p class="term-cmd" style="margin-top: 20px;">$ cxt setup<br>cxthub.io/creator/repository</p>
+          <span class="exec-cell-rule-r" style="--r-delay: 180ms;" aria-hidden="true"></span>
+        </div>
+
+        <div class="exec-cell">
+          <h2 class="section-heading">Work and push</h2>
+          <ul class="spec-list">
+            <li>Work with Claude Code or Codex as usual, then commit and push. Nothing to save by hand: cxt reads what the tools already recorded, cuts each session at the commits it made and uploads it.</li>
+          </ul>
+          <span class="exec-cell-rule-r" style="--r-delay: 240ms;" aria-hidden="true"></span>
+        </div>
+
+        <div class="exec-cell">
+          <h2 class="section-heading">Review</h2>
+          <ul class="spec-list">
+            <li>Open the Sessions tab. Each commit leads to the part of the session that produced it, with a summary of what was done and what was left to do.</li>
+          </ul>
+          <span class="exec-cell-rule-r" style="--r-delay: 300ms;" aria-hidden="true"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURE MATRIX -->
+    <section id="features" class="band-features" aria-label="Features and security">
+      <div class="feature-matrix">
+        <div class="feature-cell">
+          <h2 class="section-heading">Work not pushed yet</h2>
+          <p class="body-text">
+            Your own sessions whose commits are not pushed are listed apart, and only you read them until you push.
+          </p>
+        </div>
+
+        <div class="feature-cell">
+          <h2 class="section-heading">Read the session, not just its result</h2>
+          <p class="body-text">
+            The prompts and the agent’s answers come first; the tool work stays one click away, and sub-agent requests and reports keep their own rows.
+          </p>
+        </div>
+
+        <div id="security" class="feature-cell">
+          <h2 class="section-heading">Secrets</h2>
+          <p class="body-text">
+            Known secret formats and the values you list in .cxtsecrets are masked before anything leaves your computer. The shared .cxtsecrets list is end-to-end encrypted (AES-256-GCM). Share the team’s agent settings too.
+          </p>
+        </div>
+
+        <div class="feature-cell">
+          <h2 class="section-heading">Public or private</h2>
+          <p class="body-text">
+            Choose who may read and who may write, with five roles: viewer, puller, member, maintainer, owner.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing" class="band-pricing observe-section" aria-label="Pricing">
+      <div class="pricing-left">
+        <h2 class="section-heading">Pricing</h2>
+        <p class="body-text pricing-intro">
+          Start free. Pay only for the people who write. People who only read are free, there is no limit on teammates, and there is no charge per agent or session. Public repositories are free with unlimited storage (fair use).
+        </p>
+        <div class="pricing-btn-wrap">
+          <a href="#pricing-plans" class="btn btn-black">See plans and prices</a>
+        </div>
+        <ul class="spec-list pricing-summary-list">
+          <li>Free: 1 GiB for each private repository.</li>
+          <li>Basic: $6 per seat per month, one repository, 10 GiB.</li>
+          <li>Pro: $8 per seat per month, a personal space or an organization, 10 GiB per seat.</li>
+          <li>Enterprise: $190 per 10 people per month, SSO and domain verification, no storage limit.</li>
+          <li>Annual billing is two months free. A seat is a person with write access.</li>
+        </ul>
+      </div>
+
+      <div id="pricing-plans" class="pricing-right">
+        <div class="plan-cell" style="--p-delay: 0ms;">
+          <h3 class="section-heading">Free</h3>
+          <p class="plan-price">Private repositories</p>
+          <ul class="spec-list plan-list">
+            <li>1 GiB per private repository.</li>
+          </ul>
+        </div>
+
+        <div class="plan-cell" style="--p-delay: 80ms;">
+          <h3 class="section-heading">Basic</h3>
+          <p class="plan-price">$6 per seat per month</p>
+          <ul class="spec-list plan-list">
+            <li>One repository.</li>
+            <li>10 GiB.</li>
+          </ul>
+        </div>
+
+        <div class="plan-cell" style="--p-delay: 160ms;">
+          <h3 class="section-heading">Pro</h3>
+          <p class="plan-price">$8 per seat per month</p>
+          <ul class="spec-list plan-list">
+            <li>A personal space or an organization.</li>
+            <li>10 GiB per seat.</li>
+          </ul>
+        </div>
+
+        <div class="plan-cell" style="--p-delay: 240ms;">
+          <h3 class="section-heading">Enterprise</h3>
+          <p class="plan-price">$190 per 10 people per month</p>
+          <ul class="spec-list plan-list">
+            <li>SSO and domain verification.</li>
+            <li>No storage limit.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- OPEN SOURCE & MODELS -->
+    <section class="band-meta" aria-label="Open source and compatible agents">
+      <div class="meta-row">
+        <div class="meta-label">OPEN SOURCE</div>
+        <div class="body-text">The source code is open.</div>
+      </div>
+      <div class="meta-row">
+        <div class="meta-label">AGENTS</div>
+        <div class="body-text body-muted">
+          Compatible with Claude Code (terminal, IDE, Desktop Code tab) and Codex (CLI, app, IDE). The Chat tab of Claude Desktop is not covered.
+        </div>
+      </div>
+      <div class="meta-btn-wrap">
+        <a href="https://github.com/wnsdy95/cxthub" target="_blank" rel="noopener noreferrer" class="btn btn-black">See the source</a>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="band-footer">
+      <div class="footer-col">
+        <!-- Footer Product Mark Vector (#3) -->
+        <svg class="footer-mark" viewBox="0 0 100 100" role="img" aria-label="CXTHub mark">
+          <path d="M 50 0 A 50 50 0 1 0 50 100 L 50 50 L 100 50 A 50 50 0 0 0 50 0 Z" fill="#000000" />
+        </svg>
+      </div>
+
+      <div class="footer-col">
+        <p class="footer-copy-mono">©2026 CXTHUB</p>
+        <p class="footer-rights">All rights reserved.</p>
+      </div>
+
+      <div class="footer-col">
+        <ul class="footer-links">
+          <li><a href="#workflow">Workflow</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#security">Security</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="https://github.com/wnsdy95/cxthub" target="_blank" rel="noopener noreferrer">Support</a></li>
+        </ul>
+      </div>
+    </footer>
+  </main>
+
+  <div class="bottom-strip" aria-hidden="true"></div>
+
+  <script>
+    (function () {
+      try {
+        var targets = document.querySelectorAll('.observe-section');
+        if (!targets.length) return;
+
+        if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          targets.forEach(function (el) {
+            el.classList.add('in-view');
+          });
+          return;
+        }
+
+        var observer = new IntersectionObserver(
+          function (entries, obs) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('in-view');
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+        );
+
+        targets.forEach(function (el) {
+          observer.observe(el);
+        });
+      } catch (e) {
+        document.documentElement.classList.remove('anim-ready');
+      }
+    })();
+  </script>
+</body>
+</html>

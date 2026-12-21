@@ -1,0 +1,2004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CXTHub — Git-native context for coding agents</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #0e1015;
+      --bg-reader: #0d1015;
+      --bg-ledger: #0d1014;
+      --bg-setup: #0f1218;
+      --bg-ledger-hover: #11141b;
+      --bg-faq-hover: #141720;
+
+      --ink-primary: #f5f6f8;
+      --ink-secondary: #c7cbd3;
+      --ink-body: #8b919c;
+      --ink-meta: #6e7582;
+      --ink-dim: #565d69;
+
+      --cyan: #5eb4d0;
+      --cyan-rule: #3d9ab5;
+      --cyan-toggle: #468ea8;
+      --cyan-hl: #7cc0d8;
+      --cyan-hover: #a8d8e8;
+      --cyan-tick: #6ab0c8;
+      --cyan-edge: #24788e;
+      --cyan-wash: #1b4b5c;
+      --cyan-btn-hover: #122b36;
+      --cyan-link-hover: #1d3d4a;
+
+      --line-edge: #1c2029;
+      --line-rule: #20242d;
+      --line-strong: #242934;
+      --line-hover: #2d3340;
+
+      --status-green: #3fb950;
+      --status-violet: #a78bfa;
+      --status-red: #e05252;
+      --status-amber: #d29922;
+
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --col-width: 950px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background-color: var(--bg-page);
+      color: var(--ink-body);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 20px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      background: none;
+      border: none;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    .hl {
+      color: var(--cyan-hl);
+    }
+
+    .sheet {
+      width: 100%;
+      position: relative;
+    }
+
+    .col {
+      width: var(--col-width);
+      max-width: calc(100% - 48px);
+      margin-left: auto;
+      margin-right: auto;
+      position: relative;
+    }
+
+    /* Full-width section rule with centered cyan cross tick */
+    .section-divider {
+      width: 100%;
+      height: 1px;
+      background-color: var(--line-rule);
+      position: relative;
+    }
+
+    .section-divider::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 7px;
+      height: 7px;
+      transform: translate(-50%, -50%);
+      background:
+        linear-gradient(var(--cyan-tick), var(--cyan-tick)) center / 7px 1px no-repeat,
+        linear-gradient(var(--cyan-tick), var(--cyan-tick)) center / 1px 7px no-repeat;
+    }
+
+    /* Header */
+    .site-header {
+      padding: 16px 0;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--ink-primary);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+      line-height: 1;
+    }
+
+    .brand-mark {
+      width: 14px;
+      height: 14px;
+      color: var(--ink-dim);
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-link {
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 22px;
+      color: var(--ink-body);
+      transition: color 150ms ease;
+    }
+
+    .nav-link:hover {
+      color: var(--cyan-hover);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 14px;
+      padding: 5px 11px;
+      border: 1px solid var(--line-strong);
+      border-radius: 2px;
+      background: transparent;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+      white-space: nowrap;
+    }
+
+    .btn-cyan {
+      color: var(--cyan);
+    }
+
+    .btn-cyan:hover {
+      background-color: var(--cyan-btn-hover);
+      border-color: var(--line-hover);
+    }
+
+    .btn-light {
+      color: var(--ink-primary);
+    }
+
+    .btn-light:hover {
+      background-color: var(--bg-faq-hover);
+      border-color: var(--line-hover);
+    }
+
+    .nav .btn-cyan {
+      height: 26px;
+    }
+
+    /* Column edge lines (Hero & Workflow) */
+    .ruled-col {
+      position: relative;
+    }
+
+    .edge-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background-color: var(--line-edge);
+      pointer-events: none;
+      transform-origin: top center;
+    }
+
+    .edge-line-left { left: 0; }
+    .edge-line-right { right: 0; }
+
+    /* Hero */
+    .hero-wrap {
+      position: relative;
+    }
+
+    .hero {
+      height: 502px;
+      position: relative;
+      padding: 0 24px;
+    }
+
+    .hero-content {
+      position: absolute;
+      top: 296px;
+      left: 24px;
+      max-width: 540px;
+    }
+
+    .hero-title {
+      font-size: 34px;
+      line-height: 40px;
+      font-weight: 500;
+      letter-spacing: -0.7px;
+      color: var(--ink-primary);
+    }
+
+    .hero-line-mask {
+      display: block;
+      overflow: hidden;
+    }
+
+    .hero-line-inner {
+      display: block;
+    }
+
+    .hero-subtitle {
+      margin-top: 18px;
+      max-width: 510px;
+      font-size: 13px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--ink-body);
+    }
+
+    .hero-actions {
+      margin-top: 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hero-actions .btn {
+      padding: 6px 12px;
+      height: 28px;
+    }
+
+    .hero-seal {
+      position: absolute;
+      right: 10px;
+      bottom: 108px;
+      width: 112px;
+      height: 112px;
+      color: var(--ink-secondary);
+      pointer-events: none;
+    }
+
+    /* Problem statement */
+    .problem-section {
+      padding-top: 38px;
+      padding-bottom: 58px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .problem-heading {
+      font-size: 20px;
+      line-height: 27px;
+      font-weight: 500;
+      letter-spacing: -0.2px;
+      color: var(--ink-primary);
+    }
+
+    .problem-copy {
+      font-size: 13px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--ink-body);
+      padding-top: 4px;
+    }
+
+    /* Section head */
+    .section-head {
+      position: relative;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--cyan-rule);
+    }
+
+    .section-head-flex {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .section-tag {
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 400;
+      color: var(--cyan);
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      font-size: 20px;
+      line-height: 27px;
+      font-weight: 500;
+      letter-spacing: -0.2px;
+      color: var(--ink-primary);
+    }
+
+    .section-subtitle {
+      margin-top: 10px;
+      font-size: 13px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--ink-body);
+    }
+
+    /* Workflow */
+    .workflow-section {
+      padding-top: 58px;
+    }
+
+    .workflow-rows {
+      margin-top: 42px;
+      position: relative;
+    }
+
+    .workflow-row {
+      position: relative;
+      min-height: 58px;
+      display: grid;
+      grid-template-columns: 36px 162px 1fr auto;
+      gap: 12px;
+      align-items: center;
+      padding: 12px 18px;
+    }
+
+    .workflow-row-rule {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background-color: var(--line-rule);
+      transform-origin: left center;
+    }
+
+    .row-tick {
+      position: absolute;
+      bottom: -3px;
+      width: 7px;
+      height: 7px;
+      pointer-events: none;
+      background:
+        linear-gradient(var(--cyan-tick), var(--cyan-tick)) center / 7px 1px no-repeat,
+        linear-gradient(var(--cyan-tick), var(--cyan-tick)) center / 1px 7px no-repeat;
+    }
+
+    .row-tick-left { left: -3px; }
+    .row-tick-right { right: -3px; }
+
+    .wf-step {
+      font-size: 12px;
+      color: var(--ink-body);
+    }
+
+    .wf-emblem-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+    }
+
+    .wf-icon {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      color: var(--ink-secondary);
+    }
+
+    .wf-desc {
+      font-size: 12.5px;
+      line-height: 20px;
+      color: var(--ink-body);
+    }
+
+    .wf-status {
+      font-size: 12px;
+      color: var(--ink-meta);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .workflow-row.is-live {
+      background-color: var(--cyan-wash);
+      border-left: 2px solid var(--cyan-edge);
+      box-shadow: 0 0 14px rgba(94, 180, 208, 0.52);
+    }
+
+    .workflow-row.is-live .wf-emblem-wrap {
+      color: var(--cyan);
+    }
+
+    .workflow-row.is-live .wf-icon {
+      color: var(--cyan);
+      filter: drop-shadow(0 0 6px rgba(94, 180, 208, 0.7));
+    }
+
+    .workflow-row.is-live .wf-status {
+      color: var(--cyan-hl);
+    }
+
+    /* Feature rows */
+    .features-section {
+      padding-top: 64px;
+    }
+
+    .feature-list {
+      margin-top: 12px;
+    }
+
+    .feature-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      padding: 36px 0;
+      border-bottom: 1px solid var(--line-rule);
+      align-items: start;
+    }
+
+    .feature-title {
+      font-size: 20px;
+      line-height: 27px;
+      font-weight: 500;
+      letter-spacing: -0.2px;
+      color: var(--ink-primary);
+    }
+
+    .feature-copy {
+      font-size: 12.5px;
+      line-height: 20px;
+      color: var(--ink-body);
+      padding-top: 8px;
+    }
+
+    /* Session reader panel */
+    .reader-panel {
+      margin-top: 52px;
+      background-color: var(--bg-reader);
+      border: 1px solid var(--line-edge);
+      padding: 28px 32px;
+      overflow: hidden;
+    }
+
+    .reader-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      font-size: 11px;
+      color: var(--ink-meta);
+    }
+
+    .reader-meta-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .reader-commit-title {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .reader-meta-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .reader-entry {
+      padding-left: 34px;
+    }
+
+    .reader-prompt {
+      font-size: 13px;
+      line-height: 21px;
+      color: var(--cyan-hl);
+      margin-bottom: 14px;
+    }
+
+    .reader-answer {
+      font-size: 13px;
+      line-height: 21px;
+      color: var(--ink-body);
+      margin-bottom: 16px;
+    }
+
+    .reader-tools {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tool-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 11px;
+      color: var(--ink-meta);
+    }
+
+    .tool-row-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tool-icon {
+      width: 14px;
+      height: 14px;
+      color: var(--cyan);
+      flex-shrink: 0;
+    }
+
+    .tool-detail {
+      color: var(--ink-dim);
+    }
+
+    .subagent-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--ink-body);
+      padding-top: 2px;
+    }
+
+    .subagent-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      line-height: 14px;
+      color: var(--status-violet);
+      background-color: rgba(167, 139, 250, 0.1);
+      border: 1px solid rgba(167, 139, 250, 0.45);
+      border-radius: 2px;
+      padding: 2px 6px;
+    }
+
+    /* Commit ledger panel */
+    .ledger-panel {
+      margin-top: 56px;
+      background-color: var(--bg-ledger);
+      border: 1px solid var(--line-edge);
+      padding: 28px 26px;
+    }
+
+    .ledger-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      font-size: 12px;
+      color: var(--ink-meta);
+    }
+
+    .ledger-title {
+      color: var(--ink-secondary);
+      font-weight: 500;
+    }
+
+    .ledger-branch {
+      color: var(--status-green);
+      font-size: 11.5px;
+    }
+
+    .ledger-row {
+      height: 44px;
+      display: grid;
+      grid-template-columns: 26px 22px 74px 1fr auto;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid var(--line-rule);
+      border-left: 2px solid transparent;
+      padding: 0 10px 0 8px;
+      font-size: 12px;
+      transition: background-color 150ms ease, border-left-color 150ms ease;
+    }
+
+    .ledger-row:hover,
+    .ledger-row.is-active {
+      background-color: var(--bg-ledger-hover);
+      border-left-color: var(--cyan);
+    }
+
+    .ledger-row:hover .ledger-msg,
+    .ledger-row.is-active .ledger-msg {
+      color: var(--ink-body);
+    }
+
+    .ledger-num {
+      font-size: 10.5px;
+      color: var(--ink-meta);
+    }
+
+    .ledger-glyph {
+      width: 14px;
+      height: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ledger-hash {
+      color: var(--cyan-hl);
+    }
+
+    .ledger-msg {
+      color: var(--ink-dim);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: color 150ms ease;
+    }
+
+    .ledger-date {
+      color: var(--ink-meta);
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    /* Setup section */
+    .setup-section {
+      padding-top: 64px;
+    }
+
+    .setup-grid {
+      margin-top: 42px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .setup-panel {
+      background-color: var(--bg-setup);
+      border: 1px solid var(--line-edge);
+      padding: 20px 24px;
+    }
+
+    .setup-caption {
+      font-size: 10.5px;
+      line-height: 15px;
+      color: var(--ink-meta);
+      margin-bottom: 8px;
+    }
+
+    .setup-caption-spaced {
+      margin-top: 18px;
+    }
+
+    .cmd-block {
+      display: block;
+      width: 100%;
+      text-align: left;
+      font-size: 13px;
+      line-height: 20px;
+      color: var(--cyan-hl);
+      transition: color 120ms ease;
+      cursor: pointer;
+    }
+
+    .cmd-block:hover {
+      color: var(--cyan-hover);
+    }
+
+    .cmd-indent {
+      display: block;
+      padding-left: 18px;
+    }
+
+    .repo-address-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      background-color: var(--cyan-wash);
+      border-left: 2px solid var(--cyan-edge);
+      box-shadow: 0 0 14px rgba(94, 180, 208, 0.52);
+      margin-bottom: 12px;
+      transition: box-shadow 500ms ease;
+    }
+
+    .repo-address-text {
+      font-size: 15px;
+      line-height: 20px;
+      color: var(--cyan-hl);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .copy-btn {
+      width: 24px;
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--cyan);
+      border-radius: 2px;
+      flex-shrink: 0;
+      transition: background-color 120ms ease, color 120ms ease;
+    }
+
+    .copy-btn:hover {
+      background-color: var(--bg-faq-hover);
+      color: var(--cyan-hover);
+    }
+
+    .copy-btn.is-copied {
+      background-color: var(--cyan);
+      color: var(--bg-page);
+    }
+
+    /* Pricing section */
+    .pricing-section {
+      padding-top: 64px;
+    }
+
+    .billing-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .billing-btn {
+      height: 28px;
+      padding: 7px 12px;
+      font-size: 12px;
+      line-height: 12px;
+      border-radius: 2px;
+      border: 1px solid var(--line-strong);
+      color: var(--ink-body);
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    }
+
+    .billing-btn:hover:not(.is-active) {
+      background-color: var(--bg-faq-hover);
+      border-color: var(--line-hover);
+    }
+
+    .billing-btn.is-active {
+      color: var(--cyan);
+      background-color: var(--cyan-wash);
+      border-color: var(--cyan-toggle);
+    }
+
+    .pricing-scroll {
+      margin-top: 32px;
+      overflow-x: auto;
+    }
+
+    .pricing-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    .pricing-table th {
+      text-align: left;
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--ink-body);
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--line-strong);
+    }
+
+    .pricing-table td {
+      padding: 22px 18px;
+      font-size: 12.5px;
+      line-height: 19px;
+      color: var(--ink-body);
+      border-bottom: 1px solid var(--line-rule);
+      vertical-align: top;
+    }
+
+    .pricing-table td:first-child {
+      color: var(--ink-primary);
+      width: 24%;
+    }
+
+    .price-num {
+      font-size: 22px;
+      line-height: 26px;
+      font-weight: 500;
+      letter-spacing: -0.4px;
+      color: var(--cyan-hl);
+    }
+
+    .price-num.is-free {
+      font-size: 26px;
+      color: var(--ink-primary);
+    }
+
+    .price-suffix {
+      display: block;
+      margin-top: 2px;
+      font-size: 10.5px;
+      line-height: 15px;
+      color: var(--ink-meta);
+    }
+
+    .dash {
+      color: var(--ink-meta);
+    }
+
+    .pricing-notes {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: 24% 19% 19% 19% 19%;
+      font-size: 10.5px;
+      line-height: 15px;
+      color: var(--ink-meta);
+    }
+
+    .pricing-note-left {
+      grid-column: 1 / 4;
+    }
+
+    .pricing-note-ent {
+      grid-column: 5 / 6;
+      color: var(--status-amber);
+      padding-left: 18px;
+    }
+
+    .swipe-cue {
+      display: none;
+      margin-top: 10px;
+      font-size: 10px;
+      color: var(--ink-meta);
+    }
+
+    /* FAQ section */
+    .faq-section {
+      padding-top: 64px;
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--line-rule);
+    }
+
+    .faq-trigger {
+      width: 100%;
+      min-height: 39px;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-align: left;
+      font-size: 13px;
+      line-height: 20px;
+      color: var(--ink-secondary);
+      transition: background-color 150ms ease;
+    }
+
+    .faq-trigger:hover {
+      background-color: var(--bg-faq-hover);
+    }
+
+    .faq-chevron {
+      width: 14px;
+      height: 14px;
+      color: var(--ink-meta);
+      flex-shrink: 0;
+      transition: transform 200ms ease;
+    }
+
+    .faq-item.is-open .faq-chevron {
+      transform: rotate(180deg);
+    }
+
+    .faq-answer {
+      display: none;
+      padding: 0 18px 16px;
+      font-size: 12.5px;
+      line-height: 20px;
+      color: var(--ink-body);
+    }
+
+    .faq-item.is-open .faq-answer {
+      display: block;
+    }
+
+    /* Footer */
+    .site-footer {
+      margin-top: 56px;
+      border-top: 1px solid var(--line-strong);
+      padding: 28px 0 36px;
+    }
+
+    .footer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-link {
+      font-size: 12px;
+      line-height: 26px;
+      color: var(--ink-body);
+      transition: color 150ms ease;
+    }
+
+    .footer-link:hover {
+      color: var(--cyan-hover);
+    }
+
+    .footer-link.is-oss {
+      color: var(--status-violet);
+    }
+
+    .footer-link.is-oss:hover {
+      color: #c4b5fd;
+    }
+
+    .footer-copy {
+      font-size: 12px;
+      color: var(--ink-meta);
+    }
+
+    .footer-bottom-rule {
+      margin-top: 36px;
+      height: 1px;
+      background-color: var(--ink-meta);
+      opacity: 0.35;
+    }
+
+    .footer-tabs {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .footer-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 9.5px;
+      line-height: 16px;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--ink-meta);
+      transition: color 150ms ease;
+    }
+
+    .footer-tab:hover {
+      color: var(--cyan-hover);
+    }
+
+    .footer-tab svg {
+      width: 11px;
+      height: 11px;
+      flex-shrink: 0;
+    }
+
+    /* Motion states (activated only when JS adds .js-anim) */
+    .js-anim .edge-line {
+      transform: scaleY(0);
+      transition: transform 700ms linear;
+    }
+    .js-anim .edge-line.is-drawn {
+      transform: scaleY(1);
+    }
+
+    .js-anim .hero-line-inner {
+      transform: translateY(105%);
+      transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .js-anim .hero-line-inner.is-drawn {
+      transform: translateY(0);
+    }
+
+    .js-anim .hero-fade {
+      opacity: 0;
+      transition: opacity 300ms ease;
+    }
+    .js-anim .hero-fade.is-drawn {
+      opacity: 1;
+    }
+
+    .js-anim .workflow-row-rule {
+      transform: scaleX(0);
+      transition: transform 400ms linear;
+    }
+    .js-anim .workflow-row.is-plotted .workflow-row-rule {
+      transform: scaleX(1);
+    }
+
+    .js-anim .row-tick {
+      opacity: 0;
+      transition: opacity 150ms ease 320ms;
+    }
+    .js-anim .workflow-row.is-plotted .row-tick {
+      opacity: 1;
+    }
+
+    .js-anim .workflow-row.is-live {
+      background-color: transparent;
+      border-left-color: transparent;
+      box-shadow: none;
+      transition: background-color 300ms ease, border-left-color 300ms ease, box-shadow 300ms ease;
+    }
+    .js-anim .workflow-row.is-live.is-lit {
+      background-color: var(--cyan-wash);
+      border-left-color: var(--cyan-edge);
+      box-shadow: 0 0 14px rgba(94, 180, 208, 0.52);
+    }
+
+    .js-anim .reader-step {
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 350ms ease, transform 350ms ease;
+    }
+    .js-anim .reader-step.is-drawn {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .js-anim .ledger-row {
+      opacity: 0;
+      transition: opacity 220ms ease, background-color 150ms ease, border-left-color 150ms ease;
+    }
+    .js-anim .ledger-row.is-drawn {
+      opacity: 1;
+    }
+
+    .js-anim .repo-address-box {
+      box-shadow: 0 0 0 rgba(94, 180, 208, 0);
+    }
+    .js-anim .repo-address-box.is-lit {
+      box-shadow: 0 0 14px rgba(94, 180, 208, 0.52);
+    }
+
+    /* Responsive */
+    @media (max-width: 1080px) {
+      .col {
+        max-width: calc(100% - 40px);
+      }
+      .hero-seal {
+        right: 84px;
+      }
+      .two-col,
+      .feature-row {
+        gap: 28px;
+      }
+      .ledger-date {
+        display: none;
+      }
+      .ledger-row {
+        grid-template-columns: 26px 22px 74px 1fr;
+      }
+      .pricing-table th,
+      .pricing-table td {
+        padding: 18px 12px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .col {
+        max-width: calc(100% - 32px);
+      }
+      .edge-line,
+      .row-tick {
+        display: none;
+      }
+      .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .nav {
+        width: 100%;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .hero {
+        height: auto;
+        min-height: 440px;
+        padding: 32px 0 24px;
+        display: flex;
+        flex-direction: column;
+      }
+      .hero-seal {
+        position: static;
+        width: 84px;
+        height: 84px;
+        margin-bottom: 24px;
+      }
+      .hero-content {
+        position: static;
+      }
+      .hero-title {
+        font-size: 28px;
+        line-height: 34px;
+      }
+      .two-col,
+      .feature-row,
+      .setup-grid,
+      .faq-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+      .workflow-row {
+        grid-template-columns: 36px 1fr auto;
+        padding: 14px 12px;
+      }
+      .wf-desc {
+        grid-column: 1 / -1;
+      }
+      .ledger-msg {
+        display: none;
+      }
+      .ledger-row {
+        grid-template-columns: 26px 22px 1fr;
+      }
+      .section-head-flex {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .pricing-table {
+        min-width: 680px;
+      }
+      .pricing-notes {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .pricing-note-ent {
+        padding-left: 0;
+      }
+      .swipe-cue {
+        display: block;
+      }
+      .footer-tabs {
+        justify-content: flex-start;
+        gap: 12px 18px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .nav-link, .footer-link, .btn, .ledger-row, .faq-trigger {
+        transition-duration: 150ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <!-- Header -->
+    <header class="site-header">
+      <div class="col header-inner">
+        <a href="#" class="brand" aria-label="CXTHub home">
+          <svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="1"/>
+            <polyline points="7 9 11 12 7 15"/>
+            <line x1="13" y1="15" x2="17" y2="15"/>
+          </svg>
+          <span>CXTHub</span>
+        </a>
+        <nav class="nav" aria-label="Primary">
+          <a href="#setup" class="nav-link">Docs</a>
+          <a href="#pricing" class="nav-link">Pricing</a>
+          <a href="https://github.com/wnsdy95/cxthub" class="nav-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="#setup" class="btn btn-cyan">Sign up</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero-wrap">
+      <div class="col ruled-col hero">
+        <div class="edge-line edge-line-left" aria-hidden="true"></div>
+        <div class="edge-line edge-line-right" aria-hidden="true"></div>
+
+        <!-- Crosshair seal -->
+        <svg class="hero-seal" id="hero-seal" viewBox="0 0 112 112" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="square" aria-hidden="true">
+          <rect class="seal-rect" x="0.5" y="0.5" width="111" height="111"/>
+          <line class="seal-cross" x1="56" y1="0.5" x2="56" y2="111.5"/>
+          <line class="seal-cross" x1="0.5" y1="56" x2="111.5" y2="56"/>
+          <circle class="seal-circle" cx="56" cy="56" r="22"/>
+          <!-- Four short outward diagonal arrowheads -->
+          <path class="seal-arrow" d="M22 22 L12 12 M12 18 L12 12 L18 12"/>
+          <path class="seal-arrow" d="M90 22 L100 12 M94 12 L100 12 L100 18"/>
+          <path class="seal-arrow" d="M22 90 L12 100 M18 100 L12 100 L12 94"/>
+          <path class="seal-arrow" d="M90 90 L100 100 M100 94 L100 100 L94 100"/>
+        </svg>
+
+        <div class="hero-content">
+          <h1 class="hero-title">
+            <span class="hero-line-mask"><span class="hero-line-inner" data-hero-line="0">Git-native context for</span></span>
+            <span class="hero-line-mask"><span class="hero-line-inner" data-hero-line="1">coding agents.</span></span>
+          </h1>
+          <p class="hero-subtitle hero-fade">
+            CXTHub keeps each Claude Code and Codex session with the Git commits it produced. Once a commit is pushed, teammates read the conversation behind it, right beside the code.
+          </p>
+          <div class="hero-actions hero-fade">
+            <a href="#setup" class="btn btn-cyan">Sign up — create a repository, free</a>
+            <a href="#pricing" class="btn btn-light">See plans and prices</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Problem Statement -->
+    <section class="problem-section">
+      <div class="col two-col">
+        <h2 class="problem-heading">The code survives, the &ldquo;<span class="hl">why</span>&rdquo; behind it does not.</h2>
+        <p class="problem-copy">Context feels obvious as you write it and is gone a week later; left to people, it never gets saved.</p>
+      </div>
+    </section>
+
+    <div class="section-divider" aria-hidden="true"></div>
+
+    <!-- Workflow -->
+    <section class="workflow-section" id="how-it-works">
+      <div class="col ruled-col">
+        <div class="edge-line edge-line-left" aria-hidden="true"></div>
+        <div class="edge-line edge-line-right" aria-hidden="true"></div>
+
+        <div class="section-head" style="padding-left: 18px; padding-right: 18px;">
+          <div class="section-tag">How it works</div>
+          <h2 class="section-title">Connect the repository, install cxt,<br>then push as usual.</h2>
+          <p class="section-subtitle">Nothing to save by hand: cxt reads what the tools already recorded.</p>
+        </div>
+
+        <div class="workflow-rows" id="workflow-rows">
+          <div class="workflow-row">
+            <span class="wf-step">[01]</span>
+            <span class="wf-emblem-wrap">
+              <svg class="wf-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 6h10v6h6v6H4z"/>
+              </svg>
+              <span>[REPO]</span>
+            </span>
+            <span class="wf-desc">Sign up and create a repository on CXTHub.</span>
+            <span class="wf-status">Free</span>
+            <span class="workflow-row-rule" aria-hidden="true"></span>
+            <span class="row-tick row-tick-left" aria-hidden="true"></span>
+            <span class="row-tick row-tick-right" aria-hidden="true"></span>
+          </div>
+
+          <div class="workflow-row">
+            <span class="wf-step">[02]</span>
+            <span class="wf-emblem-wrap">
+              <svg class="wf-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="9" cy="12" r="4"/>
+                <circle cx="15" cy="12" r="4"/>
+              </svg>
+              <span>[LINK]</span>
+            </span>
+            <span class="wf-desc">Connect it to its GitHub repository with the CXTHub GitHub App.</span>
+            <span class="wf-status">GitHub App</span>
+            <span class="workflow-row-rule" aria-hidden="true"></span>
+            <span class="row-tick row-tick-left" aria-hidden="true"></span>
+            <span class="row-tick row-tick-right" aria-hidden="true"></span>
+          </div>
+
+          <div class="workflow-row">
+            <span class="wf-step">[03]</span>
+            <span class="wf-emblem-wrap">
+              <svg class="wf-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 4v11"/>
+                <polyline points="8 11 12 15 16 11"/>
+                <path d="M4 17v3h16v-3"/>
+              </svg>
+              <span>[BIN]</span>
+            </span>
+            <span class="wf-desc">Install the <span class="hl">cxt</span> command-line tool.</span>
+            <span class="wf-status">macOS, Linux, Windows</span>
+            <span class="workflow-row-rule" aria-hidden="true"></span>
+            <span class="row-tick row-tick-left" aria-hidden="true"></span>
+            <span class="row-tick row-tick-right" aria-hidden="true"></span>
+          </div>
+
+          <div class="workflow-row">
+            <span class="wf-step">[04]</span>
+            <span class="wf-emblem-wrap">
+              <svg class="wf-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"/>
+                <line x1="5" y1="12" x2="19" y2="12"/>
+              </svg>
+              <span>[SETUP]</span>
+            </span>
+            <span class="wf-desc">In your clone, run setup once with the address on your repository page:</span>
+            <span class="wf-status">1 command</span>
+            <span class="workflow-row-rule" aria-hidden="true"></span>
+            <span class="row-tick row-tick-left" aria-hidden="true"></span>
+            <span class="row-tick row-tick-right" aria-hidden="true"></span>
+          </div>
+
+          <div class="workflow-row is-live" id="workflow-live">
+            <span class="wf-step">[05]</span>
+            <span class="wf-emblem-wrap">
+              <svg class="wf-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 15V4"/>
+                <polyline points="8 8 12 4 16 8"/>
+                <path d="M4 17v3h16v-3"/>
+              </svg>
+              <span>[PUSH]</span>
+            </span>
+            <span class="wf-desc">Work with Claude Code or Codex as usual, then commit and push.</span>
+            <span class="wf-status">Automated</span>
+            <span class="workflow-row-rule" aria-hidden="true"></span>
+            <span class="row-tick row-tick-left" aria-hidden="true"></span>
+            <span class="row-tick row-tick-right" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- What you get -->
+    <section class="features-section" id="features">
+      <div class="col">
+        <div class="section-head">
+          <div class="section-tag">What you get</div>
+          <h2 class="section-title">Each <span class="hl">commit</span> leads to the part of the <span class="hl">session</span> that produced it.</h2>
+        </div>
+
+        <div class="feature-list">
+          <div class="feature-row">
+            <h3 class="feature-title">Sessions tab</h3>
+            <p class="feature-copy">Each commit leads to the part of the session that produced it, with a summary of what was done and what was left to do.</p>
+          </div>
+          <div class="feature-row">
+            <h3 class="feature-title">Work not pushed yet</h3>
+            <p class="feature-copy">Your own sessions whose commits are not pushed are listed apart, and only you read them until you push.</p>
+          </div>
+          <div class="feature-row">
+            <h3 class="feature-title">Read the session, not just its result</h3>
+            <p class="feature-copy">The prompts and the agent's answers come first, the tool work is one click away, and sub-agent requests and reports have rows of their own.</p>
+          </div>
+          <div class="feature-row">
+            <h3 class="feature-title">Secrets</h3>
+            <p class="feature-copy">Known secret formats and the values you list in .cxtsecrets are masked before anything leaves your computer. The shared .cxtsecrets list is end-to-end encrypted (AES-256-GCM). Share the team's agent settings too.</p>
+          </div>
+        </div>
+
+        <!-- Session reader panel -->
+        <div class="reader-panel" id="session-reader">
+          <div class="reader-meta reader-step">
+            <div class="reader-meta-left">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#3fb950" stroke-width="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="5"/>
+              </svg>
+              <span class="reader-commit-title">fix: reconcile ledger balances after partial settlement</span>
+            </div>
+            <div class="reader-meta-right">
+              <span>34m</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#565d69" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+                <line x1="12" y1="3" x2="12" y2="21"/>
+                <line x1="3" y1="12" x2="21" y2="12"/>
+                <line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/>
+                <line x1="18.4" y1="5.6" x2="5.6" y2="18.4"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="reader-entry">
+            <p class="reader-prompt reader-step">
+              The ledger still shows a pending entry after a partial settlement. Find where the state gets stale and fix it.
+            </p>
+            <p class="reader-answer reader-step">
+              The stale entry comes from the settlement handler caching the batch total. I traced it to settlement.ts and the reconciliation pass, and the fix invalidates the cached total before the second write.
+            </p>
+
+            <div class="reader-tools">
+              <div class="tool-row reader-step">
+                <span class="tool-row-left">
+                  <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                  </svg>
+                  <span>Read settlement.ts</span>
+                </span>
+                <span class="tool-detail">214 lines</span>
+              </div>
+
+              <div class="tool-row reader-step">
+                <span class="tool-row-left">
+                  <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                    <line x1="9" y1="15" x2="15" y2="15"/>
+                  </svg>
+                  <span>Edit reconciliation.ts</span>
+                </span>
+                <span class="tool-detail">+18 &minus;6</span>
+              </div>
+
+              <div class="tool-row reader-step">
+                <span class="tool-row-left">
+                  <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="4 17 10 11 4 5"/>
+                    <line x1="12" y1="19" x2="20" y2="19"/>
+                  </svg>
+                  <span>Ran pnpm test:ledger</span>
+                </span>
+                <span class="tool-detail">42 passed</span>
+              </div>
+            </div>
+
+            <div class="subagent-row reader-step">
+              <span class="subagent-chip">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                  <rect x="4" y="4" width="16" height="16" rx="2"/>
+                </svg>
+                Subagent
+              </span>
+              <span>explore: trace settlement writes</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Commit ledger panel -->
+        <div class="ledger-panel" id="commit-ledger">
+          <div class="ledger-head">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#3fb950" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="5"/>
+            </svg>
+            <span class="ledger-title">Commits</span>
+            <span class="ledger-branch">main</span>
+          </div>
+
+          <div class="ledger-rows">
+            <div class="ledger-row">
+              <span class="ledger-num">01</span>
+              <span class="ledger-glyph">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#3fb950" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg>
+              </span>
+              <span class="ledger-hash">a1f09c2</span>
+              <span class="ledger-msg">fix: reconcile ledger balances after partial settlement</span>
+              <span class="ledger-date">2 days ago</span>
+            </div>
+
+            <div class="ledger-row">
+              <span class="ledger-num">02</span>
+              <span class="ledger-glyph">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" stroke="#3fb950"/>
+                  <line x1="9" y1="9" x2="15" y2="15" stroke="#e05252"/>
+                  <line x1="15" y1="9" x2="9" y2="15" stroke="#e05252"/>
+                </svg>
+              </span>
+              <span class="ledger-hash">4b7e210</span>
+              <span class="ledger-msg">chore: drop legacy payment adapter</span>
+              <span class="ledger-date">2 days ago</span>
+            </div>
+
+            <div class="ledger-row">
+              <span class="ledger-num">03</span>
+              <span class="ledger-glyph">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="5" y="11" width="14" height="10" rx="1"/>
+                  <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+                </svg>
+              </span>
+              <span class="ledger-hash">9c3d4e8</span>
+              <span class="ledger-msg">refactor: extract settlement state machine</span>
+              <span class="ledger-date">2 days ago</span>
+            </div>
+
+            <div class="ledger-row">
+              <span class="ledger-num">04</span>
+              <span class="ledger-glyph">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#d29922" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"/>
+                  <polyline points="9 10 12 7 15 10"/>
+                  <polyline points="15 14 12 17 9 14"/>
+                </svg>
+              </span>
+              <span class="ledger-hash">e5a1b77</span>
+              <span class="ledger-msg">test: cover idempotent settlement retries</span>
+              <span class="ledger-date">2 days ago</span>
+            </div>
+
+            <div class="ledger-row is-active">
+              <span class="ledger-num">05</span>
+              <span class="ledger-glyph">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#3fb950" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg>
+              </span>
+              <span class="ledger-hash">7f2c9d1</span>
+              <span class="ledger-msg">feat: add payout schedule dry-run</span>
+              <span class="ledger-date">2 days ago</span>
+            </div>
+
+            <div class="ledger-row">
+              <span class="ledger-num">06</span>
+              <span class="ledger-glyph">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#3fb950" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg>
+              </span>
+              <span class="ledger-hash">c8b4f03</span>
+              <span class="ledger-msg">fix: avoid duplicate webhook deliveries</span>
+              <span class="ledger-date">2 days ago</span>
+            </div>
+
+            <div class="ledger-row">
+              <span class="ledger-num">07</span>
+              <span class="ledger-glyph">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#3fb950" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg>
+              </span>
+              <span class="ledger-hash">d2e6a49</span>
+              <span class="ledger-msg">docs: outline settlement invariants</span>
+              <span class="ledger-date">2 days ago</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Setup -->
+    <section class="setup-section" id="setup">
+      <div class="col">
+        <div class="section-head">
+          <div class="section-tag">Setup</div>
+          <h2 class="section-title">Five steps, then <span class="hl">push</span> as usual.</h2>
+        </div>
+
+        <div class="setup-grid">
+          <div class="setup-panel">
+            <div class="setup-caption">Install cxt &mdash; macOS and Linux</div>
+            <button type="button" class="cmd-block" data-copy="curl -fsSL https://raw.githubusercontent.com/wnsdy95/cxthub/main/distrib/install | sh" title="Click to copy install command">
+              $ curl -fsSL https://raw.githubusercontent.com/
+              <span class="cmd-indent">wnsdy95/cxthub/main/distrib/install | sh</span>
+            </button>
+
+            <div class="setup-caption setup-caption-spaced">Windows (PowerShell)</div>
+            <button type="button" class="cmd-block" data-copy="irm https://raw.githubusercontent.com/wnsdy95/cxthub/main/distrib/install.ps1 | iex" title="Click to copy PowerShell command">
+              $ irm https://raw.githubusercontent.com/
+              <span class="cmd-indent">wnsdy95/cxthub/main/distrib/install.ps1 | iex</span>
+            </button>
+          </div>
+
+          <div class="setup-panel">
+            <div class="setup-caption">Connect your clone &mdash; once</div>
+            <div class="repo-address-box" id="repo-address-box">
+              <span class="repo-address-text">cxthub.io/ledger-app/payments</span>
+              <button type="button" class="copy-btn" data-copy="cxt setup cxthub.io/ledger-app/payments" aria-label="Copy repository setup command" title="Copy command">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="1"/>
+                  <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/>
+                </svg>
+              </button>
+            </div>
+            <button type="button" class="cmd-block" data-copy="cxt setup cxthub.io/ledger-app/payments" title="Click to copy setup command">$ cxt setup</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="pricing-section" id="pricing">
+      <div class="col">
+        <div class="section-head section-head-flex">
+          <div>
+            <div class="section-tag">Pricing</div>
+            <h2 class="section-title">Start <span class="hl">free</span>, pay only for the people who <span class="hl">write.</span></h2>
+          </div>
+          <div class="billing-switch" role="group" aria-label="Billing period">
+            <button type="button" class="billing-btn" data-billing="monthly">Monthly</button>
+            <button type="button" class="billing-btn is-active" data-billing="annual">Annual</button>
+          </div>
+        </div>
+
+        <div class="pricing-scroll">
+          <table class="pricing-table">
+            <thead>
+              <tr>
+                <th>What's in every plan</th>
+                <th>Free</th>
+                <th>Basic</th>
+                <th>Pro</th>
+                <th>Enterprise</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Price</td>
+                <td><span class="price-num is-free">$0</span></td>
+                <td>
+                  <span class="price-num" data-price-monthly="$6" data-price-annual="$5">$5</span>
+                  <span class="price-suffix">/seat/mo</span>
+                </td>
+                <td>
+                  <span class="price-num" data-price-monthly="$8" data-price-annual="$6.67">$6.67</span>
+                  <span class="price-suffix">/seat/mo</span>
+                </td>
+                <td>
+                  <span class="price-num" data-price-monthly="$190" data-price-annual="$158.33">$158.33</span>
+                  <span class="price-suffix">/10 people/mo</span>
+                </td>
+              </tr>
+              <tr>
+                <td>Who pays</td>
+                <td><span class="dash">&mdash;</span></td>
+                <td>Writers only</td>
+                <td>Writers only</td>
+                <td>Writers only</td>
+              </tr>
+              <tr>
+                <td>Readers</td>
+                <td>Free, unlimited</td>
+                <td>Free, unlimited</td>
+                <td>Free, unlimited</td>
+                <td>Free, unlimited</td>
+              </tr>
+              <tr>
+                <td>Repositories</td>
+                <td>Any number, private ones included</td>
+                <td>1 repository</td>
+                <td>Personal space or organization</td>
+                <td>Organizations</td>
+              </tr>
+              <tr>
+                <td>Storage</td>
+                <td>1 GiB per private repo</td>
+                <td>10 GiB</td>
+                <td>10 GiB per seat</td>
+                <td>No limit</td>
+              </tr>
+              <tr>
+                <td>Public repositories</td>
+                <td>Free, unlimited (fair use)</td>
+                <td>Free, unlimited (fair use)</td>
+                <td>Free, unlimited (fair use)</td>
+                <td>Free, unlimited (fair use)</td>
+              </tr>
+              <tr>
+                <td>Sign-in</td>
+                <td><span class="dash">&mdash;</span></td>
+                <td><span class="dash">&mdash;</span></td>
+                <td><span class="dash">&mdash;</span></td>
+                <td>SSO and domain verification</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="swipe-cue">Swipe to compare plans &rsaquo;</div>
+
+        <div class="pricing-notes">
+          <span class="pricing-note-left">Annual billing is two months free.</span>
+          <span class="pricing-note-ent">10 GiB per seat on Pro.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-section" id="faq">
+      <div class="col faq-grid">
+        <div>
+          <div class="section-tag">FAQ</div>
+          <h2 class="section-title">Short <span class="hl">answers.</span></h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Do I have to save context manually?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-answer">No. Once you run cxt setup in your clone, cxt reads what Claude Code or Codex already recorded, cuts each session at the commits it made, and uploads it when you push.</div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Which agents does CXTHub support?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-answer">Claude Code (terminal, IDE, Desktop Code tab) and Codex (CLI, app, IDE). The Chat tab of Claude Desktop is not covered.</div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>What happens to my secrets?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-answer">Known secret formats and the values you list in .cxtsecrets are masked before anything leaves your computer. The shared .cxtsecrets list is end-to-end encrypted with AES-256-GCM.</div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Can other agents read the kept sessions?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-answer">Yes. Agents can read the kept sessions through CXTHub's read-only MCP server.</div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>What does a seat mean?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-answer">A seat is a person with write access. People who only read are free, there is no limit on teammates, and there is no charge per agent or session.</div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Can I try it on a public repository?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-answer">Yes. Public repositories are free with unlimited storage (fair use), and include all five repository roles: viewer, puller, member, maintainer, and owner.</div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Is CXTHub open source?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-answer">Yes. The source code is open on GitHub at github.com/wnsdy95/cxthub.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="col">
+        <div class="footer-top">
+          <a href="#" class="brand" aria-label="CXTHub home">
+            <svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="1"/>
+              <polyline points="7 9 11 12 7 15"/>
+              <line x1="13" y1="15" x2="17" y2="15"/>
+            </svg>
+            <span>CXTHub</span>
+          </a>
+
+          <div class="footer-links">
+            <a href="https://github.com/wnsdy95/cxthub" class="footer-link is-oss" target="_blank" rel="noopener noreferrer">Open source</a>
+            <a href="#setup" class="footer-link">Docs</a>
+            <a href="#pricing" class="footer-link">Pricing</a>
+            <a href="https://github.com/wnsdy95/cxthub" class="footer-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+
+          <span class="footer-copy">&copy; 2026 CXTHub</span>
+        </div>
+
+        <div class="footer-bottom-rule" aria-hidden="true"></div>
+
+        <div class="footer-tabs">
+          <a href="#terms" class="footer-tab">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <span>TERMS OF SERVICE</span>
+          </a>
+          <a href="#privacy" class="footer-tab">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span>PRIVACY POLICY</span>
+          </a>
+          <a href="#data" class="footer-tab">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/></svg>
+            <span>REFUND POLICY</span>
+          </a>
+          <a href="#security" class="footer-tab">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            <span>SECURITY</span>
+          </a>
+          <a href="#changelog" class="footer-tab">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>
+            <span>CHANGELOG</span>
+          </a>
+          <a href="#cookies" class="footer-tab">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1"/><circle cx="15" cy="14" r="1"/></svg>
+            <span>ANALYTICS CHOICE</span>
+          </a>
+          <a href="#contact" class="footer-tab">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><polyline points="3 7 12 13 21 7"/></svg>
+            <span>CONTACT</span>
+          </a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      // FAQ accordion
+      document.querySelectorAll('.faq-trigger').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var item = btn.closest('.faq-item');
+          var isOpen = item.classList.toggle('is-open');
+          btn.setAttribute('aria-expanded', String(isOpen));
+        });
+      });
+
+      // Billing switch
+      document.querySelectorAll('.billing-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var mode = btn.getAttribute('data-billing');
+          document.querySelectorAll('.billing-btn').forEach(function (b) {
+            b.classList.toggle('is-active', b === btn);
+          });
+          document.querySelectorAll('[data-price-monthly]').forEach(function (el) {
+            el.textContent = mode === 'monthly'
+              ? el.getAttribute('data-price-monthly')
+              : el.getAttribute('data-price-annual');
+          });
+        });
+      });
+
+      // Copy to clipboard for setup commands
+      document.querySelectorAll('[data-copy]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var text = btn.getAttribute('data-copy');
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).catch(function () {});
+          }
+          if (btn.classList.contains('copy-btn')) {
+            btn.classList.add('is-copied');
+            setTimeout(function () { btn.classList.remove('is-copied'); }, 900);
+          }
+        });
+      });
+
+      // Motion: plotter-pen drafting sheet
+      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReduced) return;
+
+      document.documentElement.classList.add('js-anim');
+
+      // 1. On load: column edge lines, hero headline, subtitle/buttons, crosshair seal
+      requestAnimationFrame(function () {
+        document.querySelectorAll('.edge-line').forEach(function (el) {
+          el.classList.add('is-drawn');
+        });
+
+        var lines = document.querySelectorAll('[data-hero-line]');
+        lines.forEach(function (line, i) {
+          setTimeout(function () {
+            line.classList.add('is-drawn');
+          }, 80 + i * 90);
+        });
+
+        setTimeout(function () {
+          document.querySelectorAll('.hero-fade').forEach(function (el) {
+            el.classList.add('is-drawn');
+          });
+        }, 280);
+
+        // Crosshair seal line drawing
+        var seal = document.getElementById('hero-seal');
+        if (seal) {
+          var groups = [
+            { sel: '.seal-rect', delay: 300, dur: 300 },
+            { sel: '.seal-cross', delay: 520, dur: 220 },
+            { sel: '.seal-circle', delay: 700, dur: 240 },
+            { sel: '.seal-arrow', delay: 900, dur: 220 }
+          ];
+          groups.forEach(function (g) {
+            seal.querySelectorAll(g.sel).forEach(function (shape) {
+              var len = typeof shape.getTotalLength === 'function' ? shape.getTotalLength() : 200;
+              shape.style.strokeDasharray = len;
+              shape.style.strokeDashoffset = len;
+              shape.style.transition = 'stroke-dashoffset ' + g.dur + 'ms linear ' + g.delay + 'ms';
+              requestAnimationFrame(function () {
+                shape.style.strokeDashoffset = '0';
+              });
+            });
+          });
+        }
+      });
+
+      // 2. On scroll: Workflow, Session reader, Commit ledger, Setup glow
+      if (!('IntersectionObserver' in window)) {
+        document.documentElement.classList.remove('js-anim');
+        return;
+      }
+
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          var target = entry.target;
+          io.unobserve(target);
+
+          if (target.id === 'workflow-rows') {
+            var rows = target.querySelectorAll('.workflow-row');
+            rows.forEach(function (row, idx) {
+              setTimeout(function () {
+                row.classList.add('is-plotted');
+              }, idx * 80);
+            });
+            var liveRow = document.getElementById('workflow-live');
+            if (liveRow) {
+              setTimeout(function () {
+                liveRow.classList.add('is-lit');
+              }, rows.length * 80 + 260);
+            }
+          } else if (target.id === 'session-reader') {
+            target.querySelectorAll('.reader-step').forEach(function (step, idx) {
+              setTimeout(function () {
+                step.classList.add('is-drawn');
+              }, idx * 70);
+            });
+          } else if (target.id === 'commit-ledger') {
+            target.querySelectorAll('.ledger-row').forEach(function (row, idx) {
+              setTimeout(function () {
+                row.classList.add('is-drawn');
+              }, idx * 50);
+            });
+          } else if (target.id === 'repo-address-box') {
+            target.classList.add('is-lit');
+          }
+        });
+      }, { threshold: 0.15 });
+
+      ['workflow-rows', 'session-reader', 'commit-ledger', 'repo-address-box'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) io.observe(el);
+      });
+    })();
+  </script>
+</body>
+</html>
