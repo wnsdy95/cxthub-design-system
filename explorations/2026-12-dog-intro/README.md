@@ -26,10 +26,12 @@ Stage 1 is a storyboard and a plan. Nothing here is the finished intro.
 
 | File | What it is |
 |---|---|
-| `run.html` | The run scene, playing by itself: no text, centred line, top view, head down. Each landing leaves a commit node. Respects reduced motion and Save-Data (`?still=1` forces the still). |
-| `run/` | Recordings of `run.html` at 1440 and 375 in both themes (`.webm`), a still of each, and `frames-strip.png` and `sprint-strip.png`, the walk and sprint frames. |
+| `run.html` | The run scene, playing by itself: no text, centred line. Top view with the head down, a speed-up into a sprint, then the camera comes down in front of the dog (the line tilts back to a horizon, 0.8 s) and it runs toward the viewer. Each landing leaves a commit node. Respects reduced motion and Save-Data (`?still=1` forces the still). |
+| `run/` | Recordings of `run.html` at 1440 and 375 in both themes (`.webm`), a still of each, and `frames-strip.png` and `sprint-strip.png`, the walk and sprint frames, plus `turn-strip.png` and `front-strip.png`. |
 | `dog-top.svg` | The eight top-view walk frames as SVG symbols: the outline of the owner's own dog, traced from video, with the head and ears redrawn. |
 | `dog-sprint.svg` | Eight top-view sprint frames: the same real body and tail, with a gallop drawn on (front legs reaching past the head and hind legs trailing straight back beside the tail; then gathered, the hind paws swung under the body and just showing at the flanks). |
+| `dog-turn.svg` | Ten in-between frames for the camera coming down: the top-view sprint outline foreshortened toward the head and blended into the front view. |
+| `dog-front.svg` | Twelve front-view run frames, drawn: the dog bounds toward the viewer with flapping ears and alternating front legs. Timing (bounce and ear lift per frame) follows a reference clip the owner supplied; nothing from that clip is traced or stored here. |
 | `dog-sprites.svg` | Side-view poses. `dog-sit` is the logo silhouette itself, traced from `cxt-logo-light-theme.svg` (1.4 KB instead of about 700 KB). Run and leap reuse the logo's head and tail. |
 | `frame.html` | Key frames of the six scenes: `frame.html?s=1..6&theme=light|dark`. |
 | `stills/` | `scene{1..6}-{1440,375}-{light,dark}.png`, 24 stills. |
