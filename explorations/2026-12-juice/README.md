@@ -162,7 +162,9 @@ One shared file. All four pages load it after their own styles, so its tokens
 win. Every color is a `light-dark()` pair.
 
 - **Theme.** Each page follows `prefers-color-scheme` and has a toggle (Auto,
-  Light, Dark) built from three radio buttons, CSS only. `#light` or `#dark` at
+  Light, Dark) built from three radio buttons, CSS only. Inside a viewer that
+  sets `data-theme` on the root, as claude.ai does, Auto follows the viewer
+  instead of the system. `#light` or `#dark` at
   the end of an address pins a theme. The logo is drawn twice, one drawing for
   each theme.
 - **Neutrals.** Ten steps. Paper and ink stay `#fff` and `#000` (dark: `#000`

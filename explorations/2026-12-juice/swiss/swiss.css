@@ -98,7 +98,10 @@
   :root { --dur-1: 0ms; --dur-2: 0ms; --dur-3: 0ms; }
 }
 
-/* ---- Theme: Auto follows the system; Light and Dark pin it. #light and #dark in the address pin it too. ---- */
+/* ---- Theme: Auto follows the viewer that shows the page (claude.ai sets data-theme on the root), else the system.
+   Light and Dark pin it. #light and #dark in the address pin it too. The id rules below outrank data-theme. ---- */
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
 :root:has(#dark:target):has(#t-auto:checked), :root:has(#t-dark:checked) { color-scheme: dark; }
 :root:has(#light:target):has(#t-auto:checked), :root:has(#t-light:checked) { color-scheme: light; }
 
@@ -135,11 +138,14 @@
 .note-bad { border-color: var(--bad-edge); background: var(--bad-bg); }
 .note-bad > b:first-child { color: var(--bad); }
 
-/* The logo is drawn twice: .logo-l for paper in the light theme, .logo-d for the dark theme. */
+/* The logo is drawn twice: .logo-l for paper in the light theme, .logo-d for the dark theme.
+   Dark shows when it is pinned, named in the address, set by the viewer, or the system's with no viewer theme. */
 .logo-d { display: none; }
-:root:has(#t-dark:checked) .logo-l, :root:has(#t-auto:checked):has(#dark:target) .logo-l { display: none; }
-:root:has(#t-dark:checked) .logo-d, :root:has(#t-auto:checked):has(#dark:target) .logo-d { display: block; }
+:root:has(#t-dark:checked) .logo-l, :root:has(#t-auto:checked):has(#dark:target) .logo-l,
+:root[data-theme=dark]:has(#t-auto:checked):not(:has(#light:target)) .logo-l { display: none; }
+:root:has(#t-dark:checked) .logo-d, :root:has(#t-auto:checked):has(#dark:target) .logo-d,
+:root[data-theme=dark]:has(#t-auto:checked):not(:has(#light:target)) .logo-d { display: block; }
 @media (prefers-color-scheme: dark) {
-  :root:has(#t-auto:checked):not(:has(#light:target)) .logo-l { display: none; }
-  :root:has(#t-auto:checked):not(:has(#light:target)) .logo-d { display: block; }
+  :root:not([data-theme=light]):has(#t-auto:checked):not(:has(#light:target)) .logo-l { display: none; }
+  :root:not([data-theme=light]):has(#t-auto:checked):not(:has(#light:target)) .logo-d { display: block; }
 }
