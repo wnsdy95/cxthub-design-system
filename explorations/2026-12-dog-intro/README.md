@@ -34,13 +34,31 @@ Stage 1 is a storyboard and a plan. Nothing here is the finished intro.
 | `dog-front.svg` | Twelve front-view run frames: the same gallop as the turn, seen from the front, drawn from the same rounded volumes so it is the same dog as the frames before and after it. Three frames between each of the four poses, with a stronger rise and fall, higher paws and one side leading so the gallop reads from this angle. |
 | `dog-spin.svg` | The frames after the dog stops, all drawn from one set of rounded volumes with the proportions of the front-view frames, so each angle is the same dog; the output is a flat outline per frame. `dog-look-0..6`: standing, turning from facing the viewer to facing the laptop. `dog-spin-0..11`: one turn while running, one frame every 30 degrees; the owner's video shows the dog turning this way (galloping round, about a second per turn) and set the motion. Three bounds in the turn, four frames a bound: gathered on the ground, hind legs pushing off, a short stretch in the air, front paws landing; the body leans about 22 degrees into the circle and the dog heads along the circle it runs. `dog-jump-0..3`: the jump seen from behind: a bend, a deep bend, the drive off the hind legs, the stretch. |
 | `dog-sprites.svg` | Side-view poses. `dog-sit` is the logo silhouette itself, traced from `cxt-logo-light-theme.svg` (1.4 KB instead of about 700 KB). Run and leap reuse the logo's head and tail. |
-| `frame.html` | Key frames of the six scenes: `frame.html?s=1..6&theme=light|dark`. |
-| `stills/` | `scene{1..6}-{1440,375}-{light,dark}.png`, 24 stills. |
-| `intro.css`, `contrast.json` | Tokens and styles; the token pairs measured by `scripts/contrast.mjs` (48 pairs, 0 failures). |
+| `run.css`, `contrast.json` | What the intro adds to the Swiss system (`../2026-12-juice/swiss/swiss.css`): the fixed colors of the stage, the laptop, and the layout of the product on its screen. The token pairs are measured by `scripts/contrast.mjs` (20 measured, 0 failures). |
 
-The stills of scenes 1 and 2 were made before the owner's third decision. They
-still show the hero text and a side-view dog. `run.html` replaces them; the
-stills are redrawn in stage 2.
+The first storyboard (`frame.html`, `stills/`, `intro.css`) was drawn in the
+Core styling before the design direction was chosen. It no longer matched
+`run.html` and has been removed.
+
+## The graph follows the design system
+
+`run.html` is built on the Swiss system on `main`:
+
+- The intro plays on the slab, as the landing hero does, so the white dog needs
+  no outline in either theme.
+- The graph is drawn with the system's own classes (`.cg-line`, `.cg-node`) and
+  proportions (line 2, node 9, lane 20), scaled up by one factor. Main is the
+  first lane; the dog runs its own lane beside it (lane 1). A commit is a
+  circle, a merge a diamond, the head of an open branch a triangle, so no
+  meaning rests on color alone. Lines are solid: every join shown is a Git
+  parent.
+- Seen from above the dog's lane is the system's line. Once the camera is down
+  it is a broad band of the same lane with bright edges, and that band becomes
+  the laptop.
+- The laptop is square with ink edges. The product on its screen is the Swiss
+  app: the slab top bar, commit rows at the real row height with their rails,
+  branch labels, the squash-merge label, agent tags, and the session behind the
+  selected commit.
 
 ## How the owner's videos were used
 
@@ -73,7 +91,7 @@ plays it in reverse. The entrance plays once on load and is not tied to scroll.
 | Scene | Scroll | What happens |
 |---|---|---|
 | 1. Entrance | on load, about 1 s | The dog bursts in from the top and lands on the line. |
-| 2. Top-down run | 0 to 30% | No text. Each landing leaves a commit node with one soft pulse. A second lane branches off and returns as a dotted squash join. |
+| 2. Top-down run | 0 to 30% | No text. Each landing leaves a commit node with one soft pulse. Beside the dog's lane, main carries commits; a branch leaves it and merges back, another stays open. |
 | 3. The fold | 30 to 50% | The camera pitch drops; the far half of the graph sheet folds up and becomes a lid, the near half a base. A generic laptop, no brand marks. |
 | 4. Toward the viewer | 50 to 68% | The dog runs to the front, spins once (the silhouette flips), then leaps into the screen. |
 | 5. Into the logo | 68 to 82% | Inside the screen the dog shrinks and runs to the empty dark circle in the app header. It sits: that frame is the logo path itself, so the hand-off is exact. |
@@ -90,23 +108,15 @@ in the session, and the owner ruled out 3D.
 - The product screen is real DOM inside the lid.
 - A small scroll driver sets those variables. No library, no WebGL, no canvas.
 
-Spike (`frame.html?s=3&spike=1`): the fold and a run cycle looping for 5 s in
-headless Chromium with software rendering, so the numbers are only indicative:
-
-| Profile | Frames per second |
-|---|---|
-| 1440 × 900 | 27.8 |
-| 375 × 812 phone emulation, 4× CPU throttle | 58.8 |
-
-The desktop number is the cost of rasterising a large 3D layer on the CPU. It
-needs checking on real hardware in stage 2.
+An early spike of the fold ran at 27.8 fps at 1440 × 900 and 58.8 fps in 375 × 812 phone emulation with 4× CPU
+throttle, in headless Chromium with software rendering. The numbers are only indicative and are measured
+again in stage 2.
 
 ## A white dog on a light theme
 
-In light, the silhouette gets a fine outline of its outer contour (an SVG
-dilate filter, so inner joins never show) and a soft contact shadow. In dark the
-outline is off. Measured: dog on outline, outline on ground and outline on
-the sheet are all 3:1 or more.
+The stage is the slab, dark in both themes, so the dog is white on near-black
+everywhere (21:1 in light, 17:1 in dark). The light theme changes the slab's
+value and the product on the laptop's screen, which follows the page's theme.
 
 ## Payload estimate
 
@@ -143,7 +153,3 @@ Fonts are the landing page's own and are not counted.
 4. What is the dog's name, for the description that screen readers get?
 5. Should the side-view run for scenes 4 and 5 be redrawn from the videos too,
    frame by frame, or are the logo-built poses enough?
-
-## Open after the spin and the jump
-
-- `frame.html` and `stills/` still show the first storyboard and do not match `run.html`.

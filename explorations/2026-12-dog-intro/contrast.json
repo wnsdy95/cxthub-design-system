@@ -1,16 +1,8 @@
 {
-  "css": "intro.css",
+  "css": "run.css",
   "pairs": [
-    ["i-ink", "i-ground", "text"], ["i-soft", "i-ground", "text"],
-    ["i-ink", "i-face", "text"], ["i-soft", "i-face", "text"],
-    ["i-ink", "i-plane", "text"], ["i-soft", "i-plane", "text"],
-    ["i-on-brand", "i-brand", "text"],
-    ["i-claude", "i-face", "text"], ["i-codex", "i-face", "text"],
-    ["i-brand", "i-face", "text"], ["i-claude", "i-ground", "text"], ["i-codex", "i-ground", "text"],
-    ["i-lane", "i-face", "ui"], ["i-lane", "i-ground", "ui"], ["i-lane", "i-plane", "ui"],
-    ["i-brand", "i-plane", "ui"], ["i-claude", "i-plane", "ui"], ["i-codex", "i-plane", "ui"],
-    ["i-focus", "i-ground", "ui"], ["i-focus", "i-face", "ui"],
-    ["i-dog", "i-dog-line", "ui"], ["i-dog-line", "i-plane", "ui"], ["i-dog-line", "i-ground", "ui"],
-    ["i-dog", "i-bezel", "ui"]
+    ["r-dog", "r-stage", "ui"], ["r-dog", "r-band", "ui"], ["r-dog", "r-shell", "ui"],
+    ["r-lane-main", "r-stage", "ui"], ["r-lane-1", "r-stage", "ui"], ["r-lane-2", "r-stage", "ui"], ["r-lane-3", "r-stage", "ui"],
+    ["r-lane-1", "r-band", "ui"], ["r-key", "r-shell", "ui"], ["r-dog", "r-badge", "ui"]
   ]
 }
