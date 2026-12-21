@@ -26,12 +26,13 @@ Stage 1 is a storyboard and a plan. Nothing here is the finished intro.
 
 | File | What it is |
 |---|---|
-| `run.html` | The run scene, playing by itself: no text, centred line. Top view with the head down, a speed-up into a sprint, then the camera comes down in front of the dog (the line tilts back to a horizon, 0.8 s) and it runs toward the viewer. Each landing leaves a commit node. Respects reduced motion and Save-Data (`?still=1` forces the still). |
-| `run/` | Recordings of `run.html` at 1440 and 375 in both themes (`.webm`), a still of each, and `frames-strip.png` and `sprint-strip.png`, the walk and sprint frames, plus `turn-strip.png` and `front-strip.png`. |
+| `run.html` | The run scene, playing by itself: no text, centred line. Top view with the head down, a speed-up into a sprint, then the camera comes down in front of the dog (the line tilts back to a horizon, 0.8 s) and it runs toward the viewer. It stops, the camera pulls back and a laptop opens on the line behind it (1 s), the dog spins once with a small hop (0.9 s), jumps into the screen (0.8 s) and lands as the logo badge. Each landing of the run leaves a commit node. Respects reduced motion and Save-Data (`?still=1` forces the still). |
+| `run/` | Recordings of `run.html` at 1440 and 375 in both themes (`.webm`), a still of each, and `frames-strip.png` and `sprint-strip.png`, the walk and sprint frames, plus `turn-strip.png`, `front-strip.png` and `spin-strip.png`. |
 | `dog-top.svg` | The eight top-view walk frames as SVG symbols: the outline of the owner's own dog, traced from video, with the head and ears redrawn. |
 | `dog-sprint.svg` | Eight top-view sprint frames: the same real body and tail, with a gallop drawn on (front legs reaching past the head and hind legs trailing straight back beside the tail; then gathered, the hind paws swung under the body and just showing at the flanks). |
 | `dog-turn.svg` | Ten in-between frames for the camera coming down: the top-view sprint outline foreshortened toward the head and blended into the front view. |
 | `dog-front.svg` | Twelve front-view run frames, drawn: the dog bounds toward the viewer with flapping ears and alternating front legs. Timing (bounce and ear lift per frame) follows a reference clip the owner supplied; nothing from that clip is traced or stored here. |
+| `dog-spin.svg` | Twelve frames of one spin in place: front, side, back, side, front. The side is the logo-built side pose; the in-betweens are blends. A silhouette from the back is the same as from the front. |
 | `dog-sprites.svg` | Side-view poses. `dog-sit` is the logo silhouette itself, traced from `cxt-logo-light-theme.svg` (1.4 KB instead of about 700 KB). Run and leap reuse the logo's head and tail. |
 | `frame.html` | Key frames of the six scenes: `frame.html?s=1..6&theme=light|dark`. |
 | `stills/` | `scene{1..6}-{1440,375}-{light,dark}.png`, 24 stills. |
@@ -142,3 +143,14 @@ Fonts are the landing page's own and are not counted.
 4. What is the dog's name, for the description that screen readers get?
 5. Should the side-view run for scenes 4 and 5 be redrawn from the videos too,
    frame by frame, or are the logo-built poses enough?
+
+## Open after the spin and the jump
+
+- The in-between frames of the camera coming down (`dog-turn.svg`) are soft: two or three of them read as a
+  blob. Left as they are for now by the owner's choice; to be redrawn.
+- The spin in-betweens are blends as well and could be drawn by hand.
+- The laptop in `run.html` is a plain lid and foot. It opens on the line; it is not yet the graph folding
+  into a laptop as in the storyboard, and the screen shows only the logo badge, not the product.
+- In the light theme the white dog crosses a white screen for a few frames, held only by its outline.
+- The reduced-motion still is the first frame (top view). It should probably be the last one, the logo.
+- `frame.html` and `stills/` still show the first storyboard and do not match `run.html`.
