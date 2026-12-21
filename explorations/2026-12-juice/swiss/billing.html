@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Billing: CXTHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #ffffff; --ink: #000000; --muted: #777777; --term-ink: #111111; --term-gfx: #333333;
+      --term-lbl: #888888; --graph-ink: #222222; --pale-mark: #e4e4e4;
+      --font-sans: 'Arimo', 'Helvetica Neue', Arial, sans-serif;
+      --font-mono: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --gutter: 32px; --max-w: 1680px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { background-color: var(--paper); color: var(--ink); font-family: var(--font-sans); font-size: 14px; line-height: 18px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    body { background-color: var(--paper); color: var(--ink); overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; color: inherit; }
+    .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    :focus-visible { outline: 1px solid var(--ink); outline-offset: 2px; }
+    .dark :focus-visible { outline-color: var(--paper); }
+
+    .section-heading { font-size: 24px; line-height: 28px; font-weight: 400; letter-spacing: -0.6px; color: var(--ink); }
+    .body-text { font-size: 14px; line-height: 18px; font-weight: 400; letter-spacing: -0.3px; color: var(--ink); }
+    .label { font-family: var(--font-mono); font-size: 11px; line-height: 16px; font-weight: 400; letter-spacing: 0.4px; text-transform: uppercase; color: var(--ink); }
+    .mono { font-family: var(--font-mono); font-size: 12px; line-height: 18px; letter-spacing: 0; }
+    .spec-list { list-style: none; }
+    .spec-list li { position: relative; padding-left: 30px; font-size: 14px; line-height: 18px; letter-spacing: -0.3px; }
+    .spec-list li + li { margin-top: 12px; }
+    .spec-list li::before { content: ''; position: absolute; left: 0; top: 6px; width: 5px; height: 5px; background-color: var(--ink); }
+    .tag { font-family: var(--font-mono); font-size: 11px; line-height: 16px; padding: 1px 6px; border: 1px solid var(--ink); white-space: nowrap; }
+    em.tag { font-style: normal; margin-left: 6px; }
+
+    /* Buttons: the landing page's flat blocks (black on white, white on black) */
+    .btn { display: flex; align-items: center; width: 100%; min-height: 35px; padding: 8px 12px; font-family: var(--font-sans); font-size: 14px; line-height: 18px; letter-spacing: -0.3px; font-weight: 400; text-align: left; border: none; border-radius: 0; cursor: pointer; transition: background-color 150ms ease, color 150ms ease, box-shadow 150ms ease; }
+    .btn-white { background-color: var(--paper); color: var(--ink); }
+    .btn-white:hover, .btn-white:focus-visible { background-color: var(--ink); color: var(--paper); box-shadow: inset 0 0 0 1px var(--paper); }
+    .btn-black { background-color: var(--ink); color: var(--paper); }
+    .btn-black:hover, .btn-black:focus-visible { background-color: var(--paper); color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+    /* The app page's outline button, for secondary actions */
+    .btn-line { display: inline-flex; align-items: center; justify-content: center; min-height: 32px; padding: 6px 12px; font-size: 13px; line-height: 18px; letter-spacing: -0.2px; border: 1px solid var(--ink); border-radius: 0; background-color: var(--paper); color: var(--ink); cursor: pointer; white-space: nowrap; transition: background-color 140ms ease, color 140ms ease; }
+    .btn-line:hover, .btn-line:focus-visible { background-color: var(--ink); color: var(--paper); }
+    .btn-line.wide { display: flex; width: 100%; justify-content: flex-start; }
+    .quiet { display: inline; padding: 0; border: none; background: none; cursor: pointer; font-size: 14px; line-height: 18px; letter-spacing: -0.3px; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+    .quiet:hover { text-decoration-thickness: 2px; }
+
+    /* Segmented control: the app page's view toggle */
+    .seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--ink); }
+    .seg label { position: relative; padding: 5px 12px; font-size: 12px; line-height: 16px; letter-spacing: -0.2px; background-color: var(--paper); color: var(--ink); border-right: 1px solid var(--ink); cursor: pointer; }
+    .seg label:last-of-type { border-right: none; }
+    .seg input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+    .seg label:has(:checked) { background-color: var(--ink); color: var(--paper); }
+    .seg label:has(:focus-visible) { outline: 1px solid var(--ink); outline-offset: 2px; }
+
+    /* Footer: the landing page's last band */
+    .band-footer { max-width: var(--max-w); margin: 0 auto; padding: 32px var(--gutter) 42px; display: grid; grid-template-columns: 3fr 1fr 1fr; align-items: start; }
+    .band-footer > div { padding-right: 32px; border-top: 1px solid var(--ink); padding-top: 32px; }
+    .band-footer > div:last-child { padding-right: 0; }
+    .footer-mark { width: 100px; height: 100px; display: block; }
+    .footer-copy-mono { font-family: var(--font-mono); font-size: 14px; line-height: 18px; }
+    .footer-rights { margin-top: 12px; font-size: 14px; line-height: 18px; letter-spacing: -0.3px; }
+    .footer-links { list-style: none; }
+    .footer-links li + li { margin-top: 8px; }
+    .footer-links a { display: inline-block; font-size: 14px; line-height: 18px; letter-spacing: -0.3px; transition: transform 160ms ease; }
+    .footer-links a:hover, .footer-links a:focus-visible { transform: translateX(4px); }
+    .states { border: none; margin-top: 24px; }
+    .states .label { margin-bottom: 8px; }
+
+    @media (max-width: 800px) {
+      :root { --gutter: 16px; }
+      .section-heading { font-size: 22px; line-height: 26px; }
+      .body-text, .spec-list li { font-size: 15px; line-height: 21px; }
+      .band-footer { grid-template-columns: 1fr; gap: 24px; }
+      .band-footer > div { padding-right: 0; }
+      .band-footer > div + div { border-top: none; padding-top: 0; }
+      .footer-mark { width: 70px; height: 70px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+
+    /* Signed-in black bar: the app page's top bar */
+    .topbar { background-color: var(--ink); color: var(--paper); padding: 0 var(--gutter); }
+    .topbar-row { max-width: var(--max-w); margin: 0 auto; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 24px; padding: 12px 0; }
+    .wordmark { font-size: 20px; line-height: 24px; color: var(--paper); letter-spacing: -0.4px; display: inline-flex; align-items: center; gap: 10px; }
+    .wordmark svg { width: 14px; height: 14px; display: block; }
+    .topnav { display: flex; gap: 24px; font-size: 14px; letter-spacing: -0.3px; }
+    .topnav a { padding: 6px 0; border-bottom: 1px solid transparent; }
+    .topnav a:hover, .topnav a[aria-current] { border-bottom-color: var(--paper); }
+    .user-pill { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 12px; line-height: 18px; color: var(--paper); padding: 6px 0; }
+    .user-sq { width: 8px; height: 8px; background-color: var(--paper); display: inline-block; }
+
+    .workspace { max-width: var(--max-w); margin: 0 auto; padding: 0 var(--gutter); display: grid; grid-template-columns: 396px minmax(0, 1fr); align-items: start; }
+    .side { border-right: 1px solid var(--ink); padding: 20px 24px 48px 0; align-self: stretch; }
+    .side .label { margin-bottom: 10px; }
+    .side ul { list-style: none; border-top: 1px solid var(--ink); }
+    .side a { display: block; padding: 8px 10px; font-size: 12px; line-height: 16px; letter-spacing: -0.2px; border-bottom: 1px solid var(--ink); }
+    .side a:hover { text-decoration: underline; }
+    .side a[aria-current] { background-color: var(--ink); color: var(--paper); }
+    main { padding: 24px 0 48px 32px; min-width: 0; }
+    h1.section-heading { margin-bottom: 20px; }
+
+    /* Next payment: a row of summary cells, the amount at the hero step */
+    .total { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+    .total > div { padding: 16px 20px; border-right: 1px solid var(--ink); }
+    .total > div:first-child { padding-left: 0; }
+    .total > div:last-child { border-right: none; padding-right: 0; }
+    .total .due { font-size: 72px; line-height: 76px; letter-spacing: -2px; margin-top: 8px; }
+    .total .v { margin-top: 6px; font-size: 14px; line-height: 19px; letter-spacing: -0.25px; }
+    .total .v a { text-decoration: underline; text-underline-offset: 3px; }
+
+    .space { margin-top: 48px; }
+    .space > header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding-bottom: 12px; }
+    .space > header p { margin-top: 8px; }
+    .sumline { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 16px 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); font-size: 14px; line-height: 18px; }
+    .sumline span { font-family: var(--font-mono); font-size: 14px; }
+    .row { display: grid; grid-template-columns: 1fr 3fr; gap: 32px; padding: 20px 0; border-bottom: 1px solid var(--ink); }
+    .row h3 { font-size: 14px; font-weight: 700; letter-spacing: -0.3px; }
+
+    /* Seat stepper: the view toggle's cells, three wide */
+    .seatrow { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; }
+    .stepper { position: relative; border: 1px solid var(--ink); }
+    .stepper input { position: absolute; inset: 0; opacity: 0; pointer-events: none; margin: 0; }
+    .stepper .face { display: grid; grid-template-columns: 44px 56px 44px; height: 44px; align-items: center; text-align: center; }
+    .stepper label, .stepper .off { height: 44px; line-height: 44px; font-size: 18px; font-style: normal; cursor: pointer; }
+    .stepper label:hover { background-color: var(--ink); color: var(--paper); }
+    .stepper .off { color: var(--muted); cursor: default; }
+    .stepper b { font-family: var(--font-mono); font-size: 18px; font-weight: 400; line-height: 44px; border-inline: 1px solid var(--ink); }
+    .stepper:has(:focus-visible) { outline: 1px solid var(--ink); outline-offset: 3px; }
+    :root:not(:has(#s5:checked)) .a5:not(.a6, .a7, .a8), :root:has(#s5:checked) :is(.a6, .a7, .a8), :root:has(#s6:checked) :is(.a7, .a8):not(.a6), :root:has(#s7:checked) :is(.a6, .a8):not(.a7), :root:has(#s8:checked) :is(.a6, .a7):not(.a8) { display: none; }
+    .cap { max-width: 420px; }
+    .preview { margin-top: 16px; }
+    .pre p + p { margin-top: 12px; }
+    .do2 { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+    .do2 .btn { width: auto; }
+
+    /* Storage: one ruled bar in the landing's three drawing inks */
+    .meter { display: flex; height: 16px; border: 1px solid var(--ink); margin: 12px 0; }
+    .meter i, .key i { display: block; background-color: var(--ink); }
+    .meter .s2, .key .s2 { background-color: var(--term-gfx); }
+    .meter .s1, .key .s1 { background-color: var(--term-lbl); }
+    details.fold summary, details.compare summary { list-style: none; cursor: pointer; }
+    details summary::-webkit-details-marker { display: none; }
+    details.fold summary { display: flex; justify-content: space-between; max-width: 420px; padding: 6px 12px; border: 1px solid var(--ink); font-family: var(--font-mono); font-size: 12px; line-height: 18px; }
+    details.fold summary::after { content: '+'; }
+    details.fold[open] summary::after { content: '\2212'; }
+    .key { list-style: none; max-width: 420px; margin-top: 8px; }
+    .key li { display: flex; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--ink); }
+    .key i { width: 8px; height: 8px; border: 1px solid var(--ink); background-color: transparent; }
+    .key .s3 { background-color: var(--ink); }
+    .key span { margin-left: auto; font-family: var(--font-mono); font-size: 12px; }
+    .ends { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding-top: 20px; }
+
+    /* Notices: the app page's sub-agent row, a thick ink edge between rules */
+    .notice { border-left: 3px solid var(--ink); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 16px; font-size: 14px; line-height: 19px; }
+    .notice .do2 { margin-top: 12px; }
+    .notice a { text-decoration: underline; text-underline-offset: 3px; }
+    .whenfail { display: none; margin-top: 16px; }
+    :root:has(#st-fail:checked) .whenfail { display: block; }
+
+    /* Upgrade in place: three cells between rules */
+    details.compare summary { display: inline-flex; margin-top: 16px; }
+    details.compare ul { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--ink); margin-top: 16px; }
+    details.compare li { padding: 20px; border-right: 1px solid var(--ink); display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+    details.compare li:last-child { border-right: none; }
+    details.compare h4 { font-size: 24px; line-height: 28px; font-weight: 400; letter-spacing: -0.6px; }
+    details.compare .p { font-size: 24px; line-height: 28px; letter-spacing: -0.6px; }
+    details.compare .p small { font-size: 14px; }
+    details.compare .cur { font-family: var(--font-mono); font-size: 12px; margin-top: auto; }
+    details.compare .btn { margin-top: auto; }
+    .badge { font-family: var(--font-mono); font-size: 11px; line-height: 16px; padding: 1px 6px; border: 1px solid var(--ink); white-space: nowrap; }
+    .badge.ok { background-color: var(--ink); color: var(--paper); }
+
+    /* Sheets: a white sheet with an ink frame */
+    .slip { margin: auto; width: min(560px, calc(100vw - 32px)); max-height: calc(100vh - 32px); overflow: auto; padding: 32px; border: 1px solid var(--ink); background-color: var(--paper); color: var(--ink); }
+    .slip::backdrop { background-color: transparent; }
+    .slip h2 { font-size: 24px; line-height: 28px; font-weight: 400; letter-spacing: -0.6px; margin-bottom: 20px; }
+    .slip h3 { font-size: 14px; font-weight: 700; }
+    .nb { white-space: nowrap; }
+    .when div, .when dt { font-family: var(--font-mono); font-size: 11px; line-height: 16px; letter-spacing: 0.4px; text-transform: uppercase; }
+    .when dt { padding-top: 12px; border-top: 1px solid var(--ink); }
+    .when dd { padding: 6px 0 12px; }
+    .to { list-style: none; border-top: 1px solid var(--ink); }
+    .to li { padding: 16px 0; border-bottom: 1px solid var(--ink); display: grid; gap: 8px; justify-items: start; }
+    .btns { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 24px; }
+    .btns .btn { width: auto; }
+    .notice.info { margin-bottom: 20px; }
+    .ci { margin-bottom: 4px; }
+    .slip .label { margin-bottom: 8px; }
+    .ci input.r { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; }
+    .bill { margin: 20px 0 14px; }
+    .bill > div { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-top: 1px solid var(--ink); }
+    .bill .now2 { font-size: 24px; line-height: 28px; letter-spacing: -0.6px; border-top-width: 3px; }
+    :root:has(#ci-m:checked) .cy, :root:has(#ci-y:checked) .cm { display: none !important; }
+    .fine { font-size: 13px; line-height: 18px; }
+    .fine a { text-decoration: underline; text-underline-offset: 3px; }
+    .stop { color: var(--ink); }
+
+    @media (max-width: 980px) {
+      .workspace { grid-template-columns: 240px minmax(0, 1fr); }
+      .total { grid-template-columns: 1fr 1fr; }
+      .total > div:nth-child(2) { border-right: none; }
+      .total > div:nth-child(-n+2) { border-bottom: 1px solid var(--ink); }
+      .total > div:nth-child(3) { padding-left: 0; }
+    }
+    @media (max-width: 800px) {
+      .topbar-row { grid-template-columns: 1fr auto; gap: 8px 12px; padding: 10px 0; }
+      .topnav { grid-column: 1 / -1; order: 2; }
+      .workspace { display: block; }
+      .side { border-right: none; padding: 16px 0 0; }
+      .side ul { display: flex; flex-wrap: wrap; border-top: none; }
+      .side li { flex: 1 1 auto; }
+      .side a { border: 1px solid var(--ink); margin: 0 -1px -1px 0; }
+      main { padding: 24px 0 48px; }
+      .total { grid-template-columns: 1fr; }
+      .total > div { padding: 14px 0 !important; border-right: none; border-bottom: 1px solid var(--ink); }
+      .total > div:last-child { border-bottom: none; }
+      .total .due { font-size: 43px; line-height: 46px; letter-spacing: -1.2px; }
+      .row { grid-template-columns: 1fr; gap: 12px; }
+      details.compare ul { grid-template-columns: 1fr; }
+      details.compare li { border-right: none; border-bottom: 1px solid var(--ink); }
+      details.compare li:last-child { border-bottom: none; }
+      .slip { padding: 24px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar dark">
+    <div class="topbar-row">
+      <a href="landing.html" class="wordmark" aria-label="CXTHub home"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M 50 0 A 50 50 0 1 0 50 100 L 50 50 L 100 50 A 50 50 0 0 0 50 0 Z" fill="#ffffff" /></svg><span>CXTHub</span></a>
+      <nav class="topnav" aria-label="Personal navigation"><a href="app.html">Repositories</a><a href="billing.html" aria-current="page">Settings</a></nav>
+      <div class="user-pill" aria-label="Signed in as alex"><span class="user-sq" aria-hidden="true"></span><span>alex</span></div>
+    </div>
+  </header>
+  <div class="workspace">
+    <nav class="side" aria-label="Settings"><p class="label">Settings</p><ul><li><a href="#main">My profile</a></li><li><a href="#main">My organizations</a></li><li><a href="#main">My enterprises</a></li><li><a href="billing.html" aria-current="page">Billing</a></li></ul></nav>
+    <main id="main">
+      <h1 class="section-heading">Billing</h1>
+      <section class="total" aria-label="Next payment">
+        <div><h2 class="label">Next payment, January 14, 2027</h2><p class="due">$48</p></div>
+        <div><p class="label">For</p><p class="v">acme-labs, on Pro</p></div><div><p class="label">Paid with</p><p class="v">PayPal, by alex</p></div><div><p class="label">Last receipt</p><p class="v"><a href="#main">December 14, 2026: $48</a></p></div>
+      </section>
+      <section class="space" aria-labelledby="sp1">
+        <header><div><h2 class="section-heading" id="sp1">acme-labs</h2><p class="body-text">Organization. You are one of its 2 owners.</p></div><span class="badge ok">Active</span></header>
+        <p class="sumline"><b>Pro, monthly</b><span>6 seats &times; $8 = <b>$48/mo</b></span></p>
+        <div class="notice bad whenfail" role="alert"><p><b>PayPal did not approve the change to 7 seats.</b> The problem is at PayPal, not at CXTHub. acme-labs keeps its 6 seats, and nothing was charged.</p><p class="do2"><button class="btn-line" type="button">Try again</button><a href="#main">Contact us</a></p></div>
+        <div class="row"><h3>Seats</h3><div><div class="seatrow"><fieldset class="stepper"><legend class="vh">Seats for acme-labs</legend><input type="radio" name="seats" id="s5" aria-label="5 seats"><input type="radio" name="seats" id="s6" aria-label="6 seats"><input type="radio" name="seats" id="s7" aria-label="7 seats" checked><input type="radio" name="seats" id="s8" aria-label="8 seats"><span class="face" aria-hidden="true"><i class="a5 off">&minus;</i><label class="a6" for="s5">&minus;</label><label class="a7" for="s6">&minus;</label><label class="a8" for="s7">&minus;</label><b><span class="a5">5</span><span class="a6">6</span><span class="a7">7</span><span class="a8">8</span></b><label class="a5" for="s6">+</label><label class="a6" for="s7">+</label><label class="a7" for="s8">+</label><i class="a8 off">+</i></span></fieldset>
+    <p class="cap">5 people have write access, so you need at least 5. People who only read are free.</p></div>
+    <div class="preview" aria-live="polite"><div class="pre a6"><p>6 seats now, $48/mo. 1 seat is open.</p></div><div class="pre a5"><p><b>From the next payment: $40/mo</b>, in place of $48. Nothing is charged today.</p><p class="do2"><button class="btn btn-black" type="button">Confirm 5 seats at PayPal</button><label class="quiet" for="s6">Keep 6 seats</label></p></div><div class="pre a7"><p><b>From the next payment: $56/mo</b>, in place of $48. Nothing is charged today.</p><p class="do2"><button class="btn btn-black" type="button">Confirm 7 seats at PayPal</button><label class="quiet" for="s6">Keep 6 seats</label></p></div><div class="pre a8"><p><b>From the next payment: $64/mo</b>, in place of $48. Nothing is charged today.</p><p class="do2"><button class="btn btn-black" type="button">Confirm 8 seats at PayPal</button><label class="quiet" for="s6">Keep 6 seats</label></p></div></div></div></div>
+        <div class="row"><h3>Storage</h3><div><p class="body-text"><b>21.4 GiB of 60 GiB</b>, shared by the whole space</p>
+          <div class="meter" role="meter" aria-label="Storage used by acme-labs" aria-valuemin="0" aria-valuemax="60" aria-valuenow="21.4"><i class="s3" style="width:21%"></i><i class="s2" style="width:10.5%"></i><i class="s1" style="width:4.2%"></i></div>
+          <details class="fold"><summary>Show storage by repository</summary><ul class="key"><li><i class="s3"></i>ledger-core<span>12.6 GiB</span></li><li><i class="s2"></i>mobile-app<span>6.3 GiB</span></li><li><i class="s1"></i>infra<span>2.5 GiB</span></li><li><i></i>checkout-service, public<span>free</span></li></ul></details></div></div>
+        <div class="ends"><button class="btn-line" type="button" popovertarget="change">Change plan</button><button class="quiet stop" type="button" popovertarget="cancel">Cancel subscription</button></div>
+      </section>
+      <section class="space" aria-labelledby="sp2">
+        <header><div><h2 class="section-heading" id="sp2">alex</h2><p class="body-text">Your personal space. 1 private repository, 0.6 GiB of 1 GiB.</p></div><span class="badge">Free</span></header>
+        <details class="compare"><summary class="btn-line">Compare plans and upgrade</summary><ul>
+    <li><h4>Free</h4><p class="p">$0</p><p>1 GiB for each private repository</p><p class="cur">Your plan now</p></li>
+    <li><h4>Basic</h4><p class="p">$6<small>/seat/mo</small></p><p>10 GiB for one repository</p><button class="btn-line" type="button">Choose Basic</button></li>
+    <li><h4>Pro</h4><p class="p">$8<small>/seat/mo</small></p><p>10 GiB for each seat, shared by the space</p><button class="btn btn-black" type="button" popovertarget="checkout">Choose Pro</button></li></ul></details>
+      </section>
+    </main>
+  </div>
+<dialog popover class="slip" id="cancel" aria-labelledby="cancel-h"><h2 id="cancel-h">Cancel Pro for <span class="nb">acme-labs</span>?</h2>
+  <dl class="when"><dt>Until January 14, 2027</dt><dd>Nothing changes: 6 seats and 60 GiB. Nothing more is charged.</dd>
+  <dt>After that</dt><dd>acme-labs is on Free, with 1 GiB for each private repository. ledger-core, mobile-app and infra hold more, so they take no new uploads.</dd>
+  <dt>Always</dt><dd>Nothing stored is deleted, and everything stays readable.</dd></dl>
+  <p class="btns"><button class="btn-line" type="button" popovertarget="cancel" popovertargetaction="hide">Cancel at period end</button><button class="btn-line" type="button" autofocus popovertarget="cancel" popovertargetaction="hide">Keep Pro</button></p></dialog>
+<dialog popover class="slip" id="change" aria-labelledby="change-h"><h2 id="change-h">Change plan for acme-labs</h2>
+  <ul class="to"><li><h3>Pro, billed annually</h3><p>$480 a year for 6 seats. Two months free compared with $576 paid monthly.</p><button class="btn-line" type="button">Switch to annual</button></li>
+  <li><h3>Enterprise</h3><p>$190 a month for up to 10 people. Adds SSO, SCIM and domains, with no storage limit.</p><button class="btn-line" type="button">Choose Enterprise</button></li></ul>
+  <p class="btns"><button class="quiet" type="button" autofocus popovertarget="change" popovertargetaction="hide">Keep Pro, monthly</button></p></dialog>
+<dialog popover class="slip" id="checkout" aria-labelledby="checkout-h"><h2 id="checkout-h">Pro for alex</h2>
+  <p class="notice info"><b>PayPal accounts registered in South Korea cannot pay for now.</b> PayPal does not allow payments between two accounts registered in Korea.</p>
+  <p class="label">Billing period</p><fieldset class="seg ci"><legend class="vh">Billing period</legend><label><input class="r" type="radio" name="ci" id="ci-m" checked>Monthly</label><label><input class="r" type="radio" name="ci" id="ci-y">Annual, two months free</label></fieldset>
+  <dl class="bill"><div><dt>Seats</dt><dd>1, for you</dd></div>
+  <div class="now2"><dt>Today</dt><dd><span class="cm">$0.00</span><span class="cy">$56.00</span></dd></div>
+  <div class="cm"><dt>From January 21, 2027</dt><dd>$8.00 a month</dd></div><div class="cy"><dt>From December 21, 2027</dt><dd>$80.00 a year</dd></div></dl>
+  <p class="fine"><span class="cm">The first month is free with the launch offer.</span><span class="cy">The first year is 30% off with the launch offer.</span> The plan renews until you cancel. Going to PayPal means you accept the <a href="#main">terms</a> and the <a href="#main">refund policy</a>.</p>
+  <p class="btns"><button class="btn btn-black" type="button" autofocus>Continue with PayPal</button><button class="quiet" type="button" popovertarget="checkout" popovertargetaction="hide">Not now</button></p></dialog>
+  <footer class="band-footer">
+    <div><svg class="footer-mark" viewBox="0 0 100 100" role="img" aria-label="CXTHub mark"><path d="M 50 0 A 50 50 0 1 0 50 100 L 50 50 L 100 50 A 50 50 0 0 0 50 0 Z" fill="#000000" /></svg></div>
+    <div><p class="footer-copy-mono">&copy;2026 CXTHUB</p><p class="footer-rights">All rights reserved.</p>
+      <p class="footer-rights">Mock-up with sample data. The repositories and people are invented.</p><div class="states"><p class="label">Show this page</p><fieldset class="seg"><legend class="vh">Show this page</legend><label><input type="radio" name="st" id="st-ok" checked>As usual</label><label><input type="radio" name="st" id="st-fail">After PayPal refuses</label></fieldset></div></div>
+    <div><ul class="footer-links">
+      <li><a href="landing.html#workflow">Workflow</a></li>
+      <li><a href="landing.html#features">Features</a></li>
+      <li><a href="landing.html#security">Security</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="https://github.com/wnsdy95/cxthub" target="_blank" rel="noopener noreferrer">Support</a></li>
+    </ul></div>
+  </footer>
+</body>
+</html>

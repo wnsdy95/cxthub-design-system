@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pricing: CXTHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #0e1015;
+      --bg-reader: #0d1015;
+      --bg-ledger: #0d1014;
+      --bg-setup: #0f1218;
+      --bg-ledger-hover: #11141b;
+      --bg-faq-hover: #141720;
+
+      --ink-primary: #f5f6f8;
+      --ink-secondary: #c7cbd3;
+      --ink-body: #8b919c;
+      --ink-meta: #6e7582;
+      --ink-dim: #565d69;
+
+      --cyan: #5eb4d0;
+      --cyan-rule: #3d9ab5;
+      --cyan-toggle: #468ea8;
+      --cyan-hl: #7cc0d8;
+      --cyan-hover: #a8d8e8;
+      --cyan-tick: #6ab0c8;
+      --cyan-edge: #24788e;
+      --cyan-wash: #1b4b5c;
+      --cyan-btn-hover: #122b36;
+      --cyan-link-hover: #1d3d4a;
+
+      --line-edge: #1c2029;
+      --line-rule: #20242d;
+      --line-strong: #242934;
+      --line-hover: #2d3340;
+
+      --status-green: #3fb950;
+      --status-violet: #a78bfa;
+      --status-red: #e05252;
+      --status-amber: #d29922;
+
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --col-width: 950px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background-color: var(--bg-page);
+      color: var(--ink-body);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 20px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      background: none;
+      border: none;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    .hl {
+      color: var(--cyan-hl);
+    }
+
+    .sheet {
+      width: 100%;
+      position: relative;
+    }
+
+    .col {
+      width: var(--col-width);
+      max-width: calc(100% - 48px);
+      margin-left: auto;
+      margin-right: auto;
+      position: relative;
+    }
+
+    /* Full-width section rule with centered cyan cross tick */
+    .section-divider {
+      width: 100%;
+      height: 1px;
+      background-color: var(--line-rule);
+      position: relative;
+    }
+
+    .section-divider::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 7px;
+      height: 7px;
+      transform: translate(-50%, -50%);
+      background:
+        linear-gradient(var(--cyan-tick), var(--cyan-tick)) center / 7px 1px no-repeat,
+        linear-gradient(var(--cyan-tick), var(--cyan-tick)) center / 1px 7px no-repeat;
+    }
+
+    /* Header */
+    .site-header {
+      padding: 16px 0;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--ink-primary);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+      line-height: 1;
+    }
+
+    .brand-mark {
+      width: 14px;
+      height: 14px;
+      color: var(--ink-dim);
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-link {
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 22px;
+      color: var(--ink-body);
+      transition: color 150ms ease;
+    }
+
+    .nav-link:hover {
+      color: var(--cyan-hover);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 14px;
+      padding: 5px 11px;
+      border: 1px solid var(--line-strong);
+      border-radius: 2px;
+      background: transparent;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+      white-space: nowrap;
+    }
+
+    .btn-cyan {
+      color: var(--cyan);
+    }
+
+    .btn-cyan:hover {
+      background-color: var(--cyan-btn-hover);
+      border-color: var(--line-hover);
+    }
+
+    .btn-light {
+      color: var(--ink-primary);
+    }
+
+    .btn-light:hover {
+      background-color: var(--bg-faq-hover);
+      border-color: var(--line-hover);
+    }
+
+    .nav .btn-cyan {
+      height: 26px;
+    }
+
+    /* Column edge lines (Hero & Workflow) */
+    .ruled-col {
+      position: relative;
+    }
+
+    .edge-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background-color: var(--line-edge);
+      pointer-events: none;
+      transform-origin: top center;
+    }
+
+    .edge-line-left { left: 0; }
+    .edge-line-right { right: 0; }
+
+    /* Hero */
+    .hero-wrap {
+      position: relative;
+    }
+
+    .hero {
+      height: 502px;
+      position: relative;
+      padding: 0 24px;
+    }
+
+    .hero-content {
+      position: absolute;
+      top: 296px;
+      left: 24px;
+      max-width: 540px;
+    }
+
+    .hero-title {
+      font-size: 34px;
+      line-height: 40px;
+      font-weight: 500;
+      letter-spacing: -0.7px;
+      color: var(--ink-primary);
+    }
+
+    .hero-line-mask {
+      display: block;
+      overflow: hidden;
+    }
+
+    .hero-line-inner {
+      display: block;
+    }
+
+    .hero-subtitle {
+      margin-top: 18px;
+      max-width: 510px;
+      font-size: 13px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--ink-body);
+    }
+
+    .hero-actions {
+      margin-top: 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hero-actions .btn {
+      padding: 6px 12px;
+      height: 28px;
+    }
+
+    .hero-seal {
+      position: absolute;
+      right: 10px;
+      bottom: 108px;
+      width: 112px;
+      height: 112px;
+      color: var(--ink-secondary);
+      pointer-events: none;
+    }
+
+    /* Problem statement */
+    .problem-section {
+      padding-top: 38px;
+      padding-bottom: 58px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .problem-heading {
+      font-size: 20px;
+      line-height: 27px;
+      font-weight: 500;
+      letter-spacing: -0.2px;
+      color: var(--ink-primary);
+    }
+
+    .problem-copy {
+      font-size: 13px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--ink-body);
+      padding-top: 4px;
+    }
+
+    /* Section head */
+    .section-head {
+      position: relative;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--cyan-rule);
+    }
+
+    .section-head-flex {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .section-tag {
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 400;
+      color: var(--cyan);
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      font-size: 20px;
+      line-height: 27px;
+      font-weight: 500;
+      letter-spacing: -0.2px;
+      color: var(--ink-primary);
+    }
+
+    .section-subtitle {
+      margin-top: 10px;
+      font-size: 13px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--ink-body);
+    }
+
+    /* Workflow */
+    .workflow-section {
+      padding-top: 58px;
+    }
+
+    .workflow-rows {
+      margin-top: 42px;
+      position: relative;
+    }
+
+    .workflow-row {
+      position: relative;
+      min-height: 58px;
+      display: grid;
+      grid-template-columns: 36px 162px 1fr auto;
+      gap: 12px;
+      align-items: center;
+      padding: 12px 18px;
+    }
+
+    .workflow-row-rule {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background-color: var(--line-rule);
+      transform-origin: left center;
+    }
+
+    .row-tick {
+      position: absolute;
+      bottom: -3px;
+      width: 7px;
+      height: 7px;
+      pointer-events: none;
+      background:
+        linear-gradient(var(--cyan-tick), var(--cyan-tick)) center / 7px 1px no-repeat,
+        linear-gradient(var(--cyan-tick), var(--cyan-tick)) center / 1px 7px no-repeat;
+    }
+
+    .row-tick-left { left: -3px; }
+    .row-tick-right { right: -3px; }
+
+    .wf-step {
+      font-size: 12px;
+      color: var(--ink-body);
+    }
+
+    .wf-emblem-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+    }
+
+    .wf-icon {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      color: var(--ink-secondary);
+    }
+
+    .wf-desc {
+      font-size: 12.5px;
+      line-height: 20px;
+      color: var(--ink-body);
+    }
+
+    .wf-status {
+      font-size: 12px;
+      color: var(--ink-meta);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .workflow-row.is-live {
+      background-color: var(--cyan-wash);
+      border-left: 2px solid var(--cyan-edge);
+      box-shadow: 0 0 14px rgba(94, 180, 208, 0.52);
+    }
+
+    .workflow-row.is-live .wf-emblem-wrap {
+      color: var(--cyan);
+    }
+
+    .workflow-row.is-live .wf-icon {
+      color: var(--cyan);
+      filter: drop-shadow(0 0 6px rgba(94, 180, 208, 0.7));
+    }
+
+    .workflow-row.is-live .wf-status {
+      color: var(--cyan-hl);
+    }
+
+    /* Feature rows */
+    .features-section {
+      padding-top: 64px;
+    }
+
+    .feature-list {
+      margin-top: 12px;
+    }
+
+    .feature-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      padding: 36px 0;
+      border-bottom: 1px solid var(--line-rule);
+      align-items: start;
+    }
+
+    .feature-title {
+      font-size: 20px;
+      line-height: 27px;
+      font-weight: 500;
+      letter-spacing: -0.2px;
+      color: var(--ink-primary);
+    }
+
+    .feature-copy {
+      font-size: 12.5px;
+      line-height: 20px;
+      color: var(--ink-body);
+      padding-top: 8px;
+    }
+
+    /* Session reader panel */
+    .reader-panel {
+      margin-top: 52px;
+      background-color: var(--bg-reader);
+      border: 1px solid var(--line-edge);
+      padding: 28px 32px;
+      overflow: hidden;
+    }
+
+    .reader-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      font-size: 11px;
+      color: var(--ink-meta);
+    }
+
+    .reader-meta-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .reader-commit-title {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .reader-meta-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .reader-entry {
+      padding-left: 34px;
+    }
+
+    .reader-prompt {
+      font-size: 13px;
+      line-height: 21px;
+      color: var(--cyan-hl);
+      margin-bottom: 14px;
+    }
+
+    .reader-answer {
+      font-size: 13px;
+      line-height: 21px;
+      color: var(--ink-body);
+      margin-bottom: 16px;
+    }
+
+    .reader-tools {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tool-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 11px;
+      color: var(--ink-meta);
+    }
+
+    .tool-row-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tool-icon {
+      width: 14px;
+      height: 14px;
+      color: var(--cyan);
+      flex-shrink: 0;
+    }
+
+    .tool-detail {
+      color: var(--ink-dim);
+    }
+
+    .subagent-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--ink-body);
+      padding-top: 2px;
+    }
+
+    .subagent-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      line-height: 14px;
+      color: var(--status-violet);
+      background-color: rgba(167, 139, 250, 0.1);
+      border: 1px solid rgba(167, 139, 250, 0.45);
+      border-radius: 2px;
+      padding: 2px 6px;
+    }
+
+    /* Commit ledger panel */
+    .ledger-panel {
+      margin-top: 56px;
+      background-color: var(--bg-ledger);
+      border: 1px solid var(--line-edge);
+      padding: 28px 26px;
+    }
+
+    .ledger-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      font-size: 12px;
+      color: var(--ink-meta);
+    }
+
+    .ledger-title {
+      color: var(--ink-secondary);
+      font-weight: 500;
+    }
+
+    .ledger-branch {
+      color: var(--status-green);
+      font-size: 11.5px;
+    }
+
+    .ledger-row {
+      height: 44px;
+      display: grid;
+      grid-template-columns: 26px 22px 74px 1fr auto;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid var(--line-rule);
+      border-left: 2px solid transparent;
+      padding: 0 10px 0 8px;
+      font-size: 12px;
+      transition: background-color 150ms ease, border-left-color 150ms ease;
+    }
+
+    .ledger-row:hover,
+    .ledger-row.is-active {
+      background-color: var(--bg-ledger-hover);
+      border-left-color: var(--cyan);
+    }
+
+    .ledger-row:hover .ledger-msg,
+    .ledger-row.is-active .ledger-msg {
+      color: var(--ink-body);
+    }
+
+    .ledger-num {
+      font-size: 10.5px;
+      color: var(--ink-meta);
+    }
+
+    .ledger-glyph {
+      width: 14px;
+      height: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ledger-hash {
+      color: var(--cyan-hl);
+    }
+
+    .ledger-msg {
+      color: var(--ink-dim);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: color 150ms ease;
+    }
+
+    .ledger-date {
+      color: var(--ink-meta);
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    /* Setup section */
+    .setup-section {
+      padding-top: 64px;
+    }
+
+    .setup-grid {
+      margin-top: 42px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .setup-panel {
+      background-color: var(--bg-setup);
+      border: 1px solid var(--line-edge);
+      padding: 20px 24px;
+    }
+
+    .setup-caption {
+      font-size: 10.5px;
+      line-height: 15px;
+      color: var(--ink-meta);
+      margin-bottom: 8px;
+    }
+
+    .setup-caption-spaced {
+      margin-top: 18px;
+    }
+
+    .cmd-block {
+      display: block;
+      width: 100%;
+      text-align: left;
+      font-size: 13px;
+      line-height: 20px;
+      color: var(--cyan-hl);
+      transition: color 120ms ease;
+      cursor: pointer;
+    }
+
+    .cmd-block:hover {
+      color: var(--cyan-hover);
+    }
+
+    .cmd-indent {
+      display: block;
+      padding-left: 18px;
+    }
+
+    .repo-address-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      background-color: var(--cyan-wash);
+      border-left: 2px solid var(--cyan-edge);
+      box-shadow: 0 0 14px rgba(94, 180, 208, 0.52);
+      margin-bottom: 12px;
+      transition: box-shadow 500ms ease;
+    }
+
+    .repo-address-text {
+      font-size: 15px;
+      line-height: 20px;
+      color: var(--cyan-hl);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .copy-btn {
+      width: 24px;
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--cyan);
+      border-radius: 2px;
+      flex-shrink: 0;
+      transition: background-color 120ms ease, color 120ms ease;
+    }
+
+    .copy-btn:hover {
+      background-color: var(--bg-faq-hover);
+      color: var(--cyan-hover);
+    }
+
+    .copy-btn.is-copied {
+      background-color: var(--cyan);
+      color: var(--bg-page);
+    }
+
+    /* Pricing section */
+    .pricing-section {
+      padding-top: 64px;
+    }
+
+    .billing-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .billing-btn {
+      height: 28px;
+      padding: 7px 12px;
+      font-size: 12px;
+      line-height: 12px;
+      border-radius: 2px;
+      border: 1px solid var(--line-strong);
+      color: var(--ink-body);
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    }
+
+    .billing-btn:hover:not(.is-active) {
+      background-color: var(--bg-faq-hover);
+      border-color: var(--line-hover);
+    }
+
+    .billing-btn.is-active {
+      color: var(--cyan);
+      background-color: var(--cyan-wash);
+      border-color: var(--cyan-toggle);
+    }
+
+    .pricing-scroll {
+      margin-top: 32px;
+      overflow-x: auto;
+    }
+
+    .pricing-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    .pricing-table th {
+      text-align: left;
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--ink-body);
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--line-strong);
+    }
+
+    .pricing-table td {
+      padding: 22px 18px;
+      font-size: 12.5px;
+      line-height: 19px;
+      color: var(--ink-body);
+      border-bottom: 1px solid var(--line-rule);
+      vertical-align: top;
+    }
+
+    .pricing-table td:first-child {
+      color: var(--ink-primary);
+      width: 24%;
+    }
+
+    .price-num {
+      font-size: 22px;
+      line-height: 26px;
+      font-weight: 500;
+      letter-spacing: -0.4px;
+      color: var(--cyan-hl);
+    }
+
+    .price-num.is-free {
+      font-size: 26px;
+      color: var(--ink-primary);
+    }
+
+    .price-suffix {
+      display: block;
+      margin-top: 2px;
+      font-size: 10.5px;
+      line-height: 15px;
+      color: var(--ink-meta);
+    }
+
+    .dash {
+      color: var(--ink-meta);
+    }
+
+    .pricing-notes {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: 24% 19% 19% 19% 19%;
+      font-size: 10.5px;
+      line-height: 15px;
+      color: var(--ink-meta);
+    }
+
+    .pricing-note-left {
+      grid-column: 1 / 4;
+    }
+
+    .pricing-note-ent {
+      grid-column: 5 / 6;
+      color: var(--status-amber);
+      padding-left: 18px;
+    }
+
+    .swipe-cue {
+      display: none;
+      margin-top: 10px;
+      font-size: 10px;
+      color: var(--ink-meta);
+    }
+
+    /* FAQ section */
+    .faq-section {
+      padding-top: 64px;
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--line-rule);
+    }
+
+    .faq-trigger {
+      width: 100%;
+      min-height: 39px;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-align: left;
+      font-size: 13px;
+      line-height: 20px;
+      color: var(--ink-secondary);
+      transition: background-color 150ms ease;
+    }
+
+    .faq-trigger:hover {
+      background-color: var(--bg-faq-hover);
+    }
+
+    .faq-chevron {
+      width: 14px;
+      height: 14px;
+      color: var(--ink-meta);
+      flex-shrink: 0;
+      transition: transform 200ms ease;
+    }
+
+    .faq-item.is-open .faq-chevron {
+      transform: rotate(180deg);
+    }
+
+    .faq-answer {
+      display: none;
+      padding: 0 18px 16px;
+      font-size: 12.5px;
+      line-height: 20px;
+      color: var(--ink-body);
+    }
+
+    .faq-item.is-open .faq-answer {
+      display: block;
+    }
+
+    /* Footer */
+    .site-footer {
+      margin-top: 56px;
+      border-top: 1px solid var(--line-strong);
+      padding: 28px 0 36px;
+    }
+
+    .footer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-link {
+      font-size: 12px;
+      line-height: 26px;
+      color: var(--ink-body);
+      transition: color 150ms ease;
+    }
+
+    .footer-link:hover {
+      color: var(--cyan-hover);
+    }
+
+    .footer-link.is-oss {
+      color: var(--status-violet);
+    }
+
+    .footer-link.is-oss:hover {
+      color: #c4b5fd;
+    }
+
+    .footer-copy {
+      font-size: 12px;
+      color: var(--ink-meta);
+    }
+
+    .footer-bottom-rule {
+      margin-top: 36px;
+      height: 1px;
+      background-color: var(--ink-meta);
+      opacity: 0.35;
+    }
+
+    .footer-tabs {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .footer-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 9.5px;
+      line-height: 16px;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--ink-meta);
+      transition: color 150ms ease;
+    }
+
+    .footer-tab:hover {
+      color: var(--cyan-hover);
+    }
+
+    .footer-tab svg {
+      width: 11px;
+      height: 11px;
+      flex-shrink: 0;
+    }
+
+    /* Motion states (activated only when JS adds .js-anim) */
+    .js-anim .edge-line {
+      transform: scaleY(0);
+      transition: transform 700ms linear;
+    }
+    .js-anim .edge-line.is-drawn {
+      transform: scaleY(1);
+    }
+
+    .js-anim .hero-line-inner {
+      transform: translateY(105%);
+      transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .js-anim .hero-line-inner.is-drawn {
+      transform: translateY(0);
+    }
+
+    .js-anim .hero-fade {
+      opacity: 0;
+      transition: opacity 300ms ease;
+    }
+    .js-anim .hero-fade.is-drawn {
+      opacity: 1;
+    }
+
+    .js-anim .workflow-row-rule {
+      transform: scaleX(0);
+      transition: transform 400ms linear;
+    }
+    .js-anim .workflow-row.is-plotted .workflow-row-rule {
+      transform: scaleX(1);
+    }
+
+    .js-anim .row-tick {
+      opacity: 0;
+      transition: opacity 150ms ease 320ms;
+    }
+    .js-anim .workflow-row.is-plotted .row-tick {
+      opacity: 1;
+    }
+
+    .js-anim .workflow-row.is-live {
+      background-color: transparent;
+      border-left-color: transparent;
+      box-shadow: none;
+      transition: background-color 300ms ease, border-left-color 300ms ease, box-shadow 300ms ease;
+    }
+    .js-anim .workflow-row.is-live.is-lit {
+      background-color: var(--cyan-wash);
+      border-left-color: var(--cyan-edge);
+      box-shadow: 0 0 14px rgba(94, 180, 208, 0.52);
+    }
+
+    .js-anim .reader-step {
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 350ms ease, transform 350ms ease;
+    }
+    .js-anim .reader-step.is-drawn {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .js-anim .ledger-row {
+      opacity: 0;
+      transition: opacity 220ms ease, background-color 150ms ease, border-left-color 150ms ease;
+    }
+    .js-anim .ledger-row.is-drawn {
+      opacity: 1;
+    }
+
+    .js-anim .repo-address-box {
+      box-shadow: 0 0 0 rgba(94, 180, 208, 0);
+    }
+    .js-anim .repo-address-box.is-lit {
+      box-shadow: 0 0 14px rgba(94, 180, 208, 0.52);
+    }
+
+    /* Responsive */
+    @media (max-width: 1080px) {
+      .col {
+        max-width: calc(100% - 40px);
+      }
+      .hero-seal {
+        right: 84px;
+      }
+      .two-col,
+      .feature-row {
+        gap: 28px;
+      }
+      .ledger-date {
+        display: none;
+      }
+      .ledger-row {
+        grid-template-columns: 26px 22px 74px 1fr;
+      }
+      .pricing-table th,
+      .pricing-table td {
+        padding: 18px 12px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .col {
+        max-width: calc(100% - 32px);
+      }
+      .edge-line,
+      .row-tick {
+        display: none;
+      }
+      .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .nav {
+        width: 100%;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .hero {
+        height: auto;
+        min-height: 440px;
+        padding: 32px 0 24px;
+        display: flex;
+        flex-direction: column;
+      }
+      .hero-seal {
+        position: static;
+        width: 84px;
+        height: 84px;
+        margin-bottom: 24px;
+      }
+      .hero-content {
+        position: static;
+      }
+      .hero-title {
+        font-size: 28px;
+        line-height: 34px;
+      }
+      .two-col,
+      .feature-row,
+      .setup-grid,
+      .faq-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+      .workflow-row {
+        grid-template-columns: 36px 1fr auto;
+        padding: 14px 12px;
+      }
+      .wf-desc {
+        grid-column: 1 / -1;
+      }
+      .ledger-msg {
+        display: none;
+      }
+      .ledger-row {
+        grid-template-columns: 26px 22px 1fr;
+      }
+      .section-head-flex {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .pricing-table {
+        min-width: 680px;
+      }
+      .pricing-notes {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .pricing-note-ent {
+        padding-left: 0;
+      }
+      .swipe-cue {
+        display: block;
+      }
+      .footer-tabs {
+        justify-content: flex-start;
+        gap: 12px 18px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .nav-link, .footer-link, .btn, .ledger-row, .faq-trigger {
+        transition-duration: 150ms !important;
+      }
+    }
+  
+
+    *, *::before, *::after { box-sizing: border-box; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; background: none; border: 0; color: inherit; }
+    .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    :focus-visible { outline: 1px solid var(--cyan); outline-offset: 2px; }
+    /* Small grey text: the landing's body grey, the one grey that passes AA on the page ground */
+    .footer-copy, .footer-tab, .price-suffix, .pricing-notes, .swipe-cue, .dash { color: var(--ink-body); }
+    .mock { margin-top: 14px; font-size: 10.5px; line-height: 15px; color: var(--ink-body); }
+
+    /* Two-way switch: the landing's billing switch, driven by radios */
+    .seg { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; border: 0; margin: 0; padding: 0; min-width: 0; }
+    .seg label { position: relative; display: inline-flex; align-items: center; height: 28px; padding: 7px 12px; font-size: 12px; line-height: 12px; border-radius: 2px; border: 1px solid var(--line-strong); color: var(--ink-body); cursor: pointer; transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease; }
+    .seg label:hover:not(:has(:checked)) { background-color: var(--bg-faq-hover); border-color: var(--line-hover); }
+    .seg input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+    /* The landing's active switch sets cyan on the wash (4.04:1); the app page's cyan-hl on the same wash passes. */
+    .seg label:has(:checked) { color: var(--cyan-hl); background-color: var(--cyan-wash); border-color: var(--cyan-toggle); }
+    .seg label:has(:focus-visible) { outline: 1px solid var(--cyan); outline-offset: 2px; }
+    .quiet { display: inline; padding: 0; font-size: 12px; line-height: 20px; color: var(--ink-secondary); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-hover); }
+    .quiet:hover { color: var(--cyan-hover); }
+    .tag-k { font-size: 10.5px; line-height: 15px; letter-spacing: 0.4px; text-transform: uppercase; color: var(--cyan); }
+    .chip { display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; line-height: 14px; padding: 1px 6px; border-radius: 2px; border: 1px solid var(--line-strong); color: var(--ink-body); white-space: nowrap; font-style: normal; }
+    .chip.ok { color: var(--status-green); background-color: rgba(63, 185, 80, 0.1); border-color: rgba(63, 185, 80, 0.35); }
+    .chip.soon { color: var(--status-amber); background-color: rgba(210, 153, 34, 0.1); border-color: rgba(210, 153, 34, 0.35); }
+
+    .nav-link[aria-current] { color: var(--ink-primary); }
+    .p-hero { padding: 56px 0 0; }
+    .p-hero .section-head { padding: 0 18px 28px; }
+    .p-hero .hero-title { margin-top: 0; }
+    .p-hero .hero-subtitle { max-width: 560px; }
+    .p-hero .row-end { margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; }
+    .p-hero .row-end p { max-width: 470px; font-size: 10.5px; line-height: 15px; color: var(--ink-body); }
+    :root:has(#annual:checked) .m, :root:has(#monthly:checked) .y { display: none; }
+    .pricing-table td { color: var(--ink-body); }
+    .pricing-table th { color: var(--ink-primary); font-weight: 500; }
+    .pricing-table th:first-child, .pricing-table td:first-child { width: 20%; }
+    .pricing-table td ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+    .pricing-table .btn { margin-top: 2px; }
+    .pricing-table tr.go td { border-bottom: 0; }
+    .under { padding-top: 64px; }
+    .under ul { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; }
+    .under li { display: flex; align-items: center; gap: 10px; padding: 12px 18px; border-bottom: 1px solid var(--line-rule); font-size: 13px; line-height: 20px; color: var(--ink-secondary); }
+    .under li svg { width: 14px; height: 14px; color: var(--cyan); flex-shrink: 0; }
+    .faq-item summary { list-style: none; }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item[open] .faq-chevron { transform: rotate(180deg); }
+    .faq-item[open] .faq-answer { display: block; }
+    @media (max-width: 760px) {
+      .pricing-table { min-width: 760px; }
+      .under ul { grid-template-columns: 1fr; }
+      .p-hero .section-head { padding: 0 0 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <header class="site-header">
+      <div class="col header-inner">
+        <a href="landing.html" class="brand" aria-label="CXTHub home">
+          <svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="1"/>
+            <polyline points="7 9 11 12 7 15"/>
+            <line x1="13" y1="15" x2="17" y2="15"/>
+          </svg>
+          <span>CXTHub</span>
+        </a>
+        <nav class="nav" aria-label="Primary">
+          <a href="landing.html#setup" class="nav-link">Docs</a>
+          <a href="pricing.html" class="nav-link" aria-current="page">Pricing</a>
+          <a href="https://github.com/wnsdy95/cxthub" class="nav-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="billing.html" class="btn btn-cyan">Sign up</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+    <section class="p-hero">
+      <div class="col ruled-col">
+        <div class="edge-line edge-line-left" aria-hidden="true"></div>
+        <div class="edge-line edge-line-right" aria-hidden="true"></div>
+        <div class="section-head">
+          <div class="section-tag">Pricing</div>
+          <h1 class="hero-title">Start <span class="hl">free</span>. Pay only for the people who <span class="hl">write.</span></h1>
+          <p class="hero-subtitle">No plan limits how many people you work with. Paid plans count only the people with write access; everyone who only reads is free.</p>
+          <div class="row-end">
+            <fieldset class="seg"><legend class="vh">Billing interval</legend><label><input type="radio" name="interval" id="monthly">Monthly</label><label><input type="radio" name="interval" id="annual" checked>Annual, two months free</label></fieldset>
+            <p>The launch offer applies to the first subscription of a repository or a space until December 31, 2026, once for each person who pays.</p>
+          </div>
+          <span class="row-tick row-tick-left" aria-hidden="true"></span><span class="row-tick row-tick-right" aria-hidden="true"></span>
+        </div>
+        <div class="pricing-scroll" tabindex="0" role="region" aria-label="Plans compared">
+          <table class="pricing-table">
+            <thead><tr><th scope="col"><span class="vh">Plan detail</span></th><th scope="col">Free</th><th scope="col">Basic</th><th scope="col">Pro</th><th scope="col">Enterprise</th></tr></thead>
+            <tbody>
+              <tr><td>For</td><td>To get started, alone or as a team.</td><td>More room for one repository, priced per seat.</td><td>For a personal space or an organization, priced per seat.</td><td>For companies that manage access with SSO and domains.</td></tr>
+              <tr><td>Price</td><td><span class="price-num is-free">$0</span></td><td><span class="y"><span class="price-num">$60</span><span class="price-suffix">/seat/yr</span></span><span class="m"><span class="price-num">$6</span><span class="price-suffix">/seat/mo</span></span></td><td><span class="y"><span class="price-num">$80</span><span class="price-suffix">/seat/yr</span></span><span class="m"><span class="price-num">$8</span><span class="price-suffix">/seat/mo</span></span></td><td><span class="y"><span class="price-num">$1,900</span><span class="price-suffix">/10 people/yr</span></span><span class="m"><span class="price-num">$190</span><span class="price-suffix">/10 people/mo</span></span></td></tr>
+              <tr><td>First period</td><td>Free for as long as you like</td><td><span class="y">First year $42, 30% off, then $60</span><span class="m">First month $0, then $6</span></td><td><span class="y">First year $56, 30% off, then $80</span><span class="m">First month $0, then $8</span></td><td><span class="y">First year $1,140, 40% off, then $1,900</span><span class="m">First month $0, then $190</span></td></tr>
+              <tr><td>Covers</td><td>Each repository</td><td>One repository</td><td>A personal space or an organization</td><td>An enterprise account</td></tr>
+              <tr><td>Storage</td><td>1 GiB for each private repository</td><td>10 GiB for the repository, whatever its seats</td><td>10 GiB for each seat, shared by the space: 3 seats give 30 GiB</td><td>No storage limit, in several teams</td></tr>
+              <tr><td>Repositories</td><td>Any number of repositories, private ones included</td><td>For a private repository; a public one is already free</td><td>Any number of repositories</td><td><span class="dash">&mdash;</span></td></tr>
+              <tr><td>Seats</td><td><span class="dash">&mdash;</span></td><td>A seat for each person with write access to it</td><td>A seat for each person with write access in the space</td><td><span class="dash">&mdash;</span></td></tr>
+              <tr><td>Sign-in and control</td><td><span class="dash">&mdash;</span></td><td><span class="dash">&mdash;</span></td><td><span class="dash">&mdash;</span></td><td><ul><li>Domain verification</li><li>OIDC and SAML sign-in, required SSO</li><li>SCIM provisioning</li><li>Owner recovery, SAML signing key management</li><li>CLI and MCP access approval</li><li>Retention policies</li><li>Audit log export and SIEM delivery</li><li>MFA and IP policy enforcement <em class="chip soon">Coming</em></li></ul></td></tr>
+              <tr class="go"><td></td><td><a class="btn btn-light" href="billing.html">Start for free</a></td><td><a class="btn btn-light" href="billing.html">Choose Basic</a></td><td><a class="btn btn-cyan" href="billing.html">Choose Pro</a></td><td><a class="btn btn-light" href="billing.html">Choose Enterprise</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="swipe-cue">Swipe to compare plans &rsaquo;</div>
+      </div>
+    </section>
+    <section class="under" aria-labelledby="under-h">
+      <div class="col">
+        <div class="section-head">
+          <div class="section-tag">Every plan</div>
+          <h2 class="section-title" id="under-h">Under every plan, <span class="hl">Free included.</span></h2>
+        </div>
+        <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Unlimited teammates</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>People who only read are free</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>No charge per agent or session</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Public repositories: free, unlimited storage (fair use)</li></ul>
+      </div>
+    </section>
+    <section class="faq-section" aria-labelledby="faq-h">
+      <div class="col faq-grid">
+        <div>
+          <div class="section-tag">FAQ</div>
+          <h2 class="section-title" id="faq-h">Short <span class="hl">answers.</span></h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item"><summary class="faq-trigger"><span>What happens when I go over the storage limit?</span><svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="faq-answer">Only new uploads are refused. Nothing stored is deleted and everything stays readable.</div></details>
+          <details class="faq-item"><summary class="faq-trigger"><span>How do I cancel?</span><svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="faq-answer">Under Settings, then Billing. After that nothing more is charged, and the plan stays until the end of the period already paid for.</div></details>
+          <details class="faq-item"><summary class="faq-trigger"><span>Does my plan renew automatically?</span><svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="faq-answer">Yes. A paid plan is a PayPal subscription that renews every month or year, on the day of the first payment, until you cancel.</div></details>
+          <details class="faq-item"><summary class="faq-trigger"><span>Can everyone pay with PayPal?</span><svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="faq-answer">For now a PayPal account registered in South Korea cannot pay: PayPal does not allow payments between two accounts registered in Korea.</div></details>
+        </div>
+      </div>
+    </section>
+    </main>
+    <footer class="site-footer" id="footer">
+      <div class="col">
+        <div class="footer-top">
+          <a href="landing.html" class="brand" aria-label="CXTHub home">
+            <svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="1"/>
+            <polyline points="7 9 11 12 7 15"/>
+            <line x1="13" y1="15" x2="17" y2="15"/>
+          </svg>
+            <span>CXTHub</span>
+          </a>
+          <div class="footer-links">
+            <a href="https://github.com/wnsdy95/cxthub" class="footer-link is-oss" target="_blank" rel="noopener noreferrer">Open source</a>
+            <a href="landing.html#setup" class="footer-link">Docs</a>
+            <a href="pricing.html" class="footer-link">Pricing</a>
+            <a href="https://github.com/wnsdy95/cxthub" class="footer-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+          <span class="footer-copy">&copy; 2026 CXTHub</span>
+        </div>
+        <div class="footer-bottom-rule" aria-hidden="true"></div>
+        <div class="footer-tabs">
+          <a href="#footer" class="footer-tab">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <span>TERMS OF SERVICE</span>
+          </a>
+          <a href="#footer" class="footer-tab">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span>PRIVACY POLICY</span>
+          </a>
+          <a href="#footer" class="footer-tab">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/></svg>
+            <span>REFUND POLICY</span>
+          </a>
+          <a href="#footer" class="footer-tab">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1"/><circle cx="15" cy="14" r="1"/></svg>
+            <span>ANALYTICS CHOICE</span>
+          </a>
+        </div>
+        <p class="mock">Mock-up with sample data. The repositories and people are invented.</p>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

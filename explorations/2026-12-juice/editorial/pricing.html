@@ -1,0 +1,1669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pricing: CXTHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=JetBrains+Mono:wght@400;700&family=Manrope:wght@400;700&family=Newsreader:opsz,wght@6..72,400;6..72,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #fffdf8;
+      --panel-bg: #f9f6ec;
+      --sidebar-active: #f5f2e8;
+      --bubble-bg: #f7f4ef;
+      --light-btn: #fbf9f5;
+
+      --ink: #121212;
+      --black: #000000;
+      --panel-ink: #222222;
+      --muted: #595959;
+      --secondary: #888888;
+      --dim: #aaaaaa;
+      --footer-link: #999999;
+
+      --rule-header: #e2ded4;
+      --rule-panel: #ddd9d0;
+      --rule-step: #d5d0c5;
+      --rule-inner: #eeeeee;
+
+      --rust: #8c2d19;
+
+      --term-bg: #211f1f;
+      --term-border: #3a3737;
+      --term-text: #bbbbbb;
+      --term-title: #302d2d;
+      --term-tab-rule: #3b3838;
+      --term-tab-active: #444444;
+      --term-dot: #d9534f;
+
+      --code-paper: #514a3b;
+      --code-term: #b5838d;
+      --kw-paper: #8a6d1b;
+      --str-paper: #687a3d;
+      --kw-term: #c8a46a;
+      --str-term: #a8bf72;
+
+      --footer-bg: #121010;
+      --footer-rule: #3a3737;
+      --footer-head: #d4d0c9;
+      --footer-copy-rule: #555555;
+      --footer-wordmark: #817d76;
+
+      --font-serif: 'Newsreader', Georgia, serif;
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--paper);
+      color: var(--ink);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 23px;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .container {
+      width: 86%;
+      max-width: 1238px;
+      margin: 0 auto;
+    }
+
+    /* Animated Hairline Rules */
+    .rule-draw {
+      position: relative;
+      height: 1px;
+      width: 100%;
+      background: transparent;
+      overflow: hidden;
+    }
+
+    .rule-draw::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--rule-color, var(--rule-header));
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 600ms linear;
+    }
+
+    .rule-draw.from-center::after {
+      transform-origin: center center;
+      transition: transform 700ms ease-out;
+    }
+
+    .rule-draw.is-drawn::after {
+      transform: scaleX(1);
+    }
+
+    /* Header */
+    .site-header {
+      width: 100%;
+      background: var(--paper);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .header-nav a {
+      position: relative;
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--ink);
+      padding: 4px 0;
+      white-space: nowrap;
+    }
+
+    .header-nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background: var(--ink);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 180ms ease-out;
+    }
+
+    .header-nav a:hover::after,
+    .header-nav a:focus-visible::after {
+      transform: scaleX(1);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      line-height: 18px;
+      font-weight: 400;
+      border-radius: 0;
+      white-space: nowrap;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    }
+
+    .btn-black {
+      background: var(--black);
+      color: #ffffff;
+      border: 1px solid var(--black);
+    }
+
+    .btn-black:hover,
+    .btn-black:focus-visible {
+      background: var(--panel-ink);
+      border-color: var(--panel-ink);
+    }
+
+    .btn-light {
+      background: var(--light-btn);
+      color: var(--ink);
+      border: 1px solid var(--rule-panel);
+    }
+
+    .btn-light:hover,
+    .btn-light:focus-visible {
+      border-color: var(--secondary);
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 12px;
+      line-height: 16px;
+    }
+
+    /* Issue Bar */
+    .issue-bar-wrap {
+      width: 100%;
+    }
+
+    .issue-bar {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding: 9px 0;
+      font-size: 11px;
+      line-height: 16px;
+      color: var(--muted);
+    }
+
+    .issue-bar .issue-left {
+      text-align: left;
+    }
+
+    .issue-bar .issue-center {
+      text-align: center;
+    }
+
+    .issue-bar .issue-right {
+      text-align: right;
+    }
+
+    /* Hero */
+    .hero {
+      padding-top: 58px;
+      padding-bottom: 64px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 62fr 38fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .hero-headline {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 50px;
+      line-height: 52.5px;
+      font-weight: 400;
+      letter-spacing: -1.8px;
+      color: var(--ink);
+    }
+
+    .hero-line-mask {
+      display: block;
+      overflow: hidden;
+      padding-bottom: 4px;
+    }
+
+    .hero-line {
+      display: block;
+      transform: translateY(105%);
+      transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hero-line.is-visible {
+      transform: translateY(0);
+    }
+
+    .hero-right {
+      opacity: 0;
+      transition: opacity 400ms ease;
+    }
+
+    .hero-right.is-visible {
+      opacity: 1;
+    }
+
+    .hero-deck {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 17px;
+      line-height: 26px;
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    .hero-byline {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .byline-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid var(--rule-panel);
+    }
+
+    .byline-text {
+      font-size: 12px;
+      line-height: 17px;
+      color: var(--muted);
+    }
+
+    .byline-text div {
+      margin: 0;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    /* Terminal Windows */
+    .install-section {
+      padding-top: 8px;
+    }
+
+    .terminal-wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 700ms ease, transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .terminal-wrap.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .terminal {
+      background: var(--term-bg);
+      border: 12px solid var(--term-border);
+      border-radius: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .terminal-large {
+      min-height: 460px;
+    }
+
+    .terminal-small {
+      border-width: 8px;
+      min-height: 290px;
+    }
+
+    .term-titlebar {
+      height: 28px;
+      background: var(--term-title);
+      display: flex;
+      align-items: center;
+      padding: 0 12px;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .term-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .term-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--term-dot);
+      display: block;
+    }
+
+    .term-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--term-text);
+    }
+
+    .term-tabs {
+      position: relative;
+      display: flex;
+      align-items: center;
+      background: var(--term-bg);
+      border-bottom: 1px solid var(--term-tab-rule);
+      padding: 0 8px;
+      flex-shrink: 0;
+    }
+
+    .term-tab {
+      position: relative;
+      background: transparent;
+      border: 0;
+      padding: 8px 14px;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      color: var(--secondary);
+      transition: color 180ms ease;
+    }
+
+    .term-tab.is-active {
+      color: #ffffff;
+    }
+
+    .term-tab-indicator {
+      position: absolute;
+      bottom: -1px;
+      height: 1px;
+      background: var(--term-tab-active);
+      transition: left 220ms ease-in-out, width 220ms ease-in-out;
+      pointer-events: none;
+    }
+
+    .term-body {
+      display: flex;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .term-sidebar {
+      width: 162px;
+      background: var(--light-btn);
+      padding: 14px;
+      flex-shrink: 0;
+      border-right: 1px solid var(--term-tab-rule);
+    }
+
+    .term-sidebar-head {
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .term-sidebar-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      height: 24px;
+      padding: 0 6px;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      color: var(--secondary);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .term-sidebar-row.is-dark {
+      color: var(--panel-ink);
+    }
+
+    .term-sidebar-row.is-active {
+      background: var(--sidebar-active);
+      color: var(--panel-ink);
+      font-weight: 700;
+    }
+
+    .term-content {
+      flex: 1;
+      padding: 18px 20px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 17.6px;
+      color: var(--term-text);
+      overflow-x: auto;
+    }
+
+    .term-content pre {
+      margin: 0;
+      font-family: inherit;
+      font-size: inherit;
+      line-height: inherit;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    .t-comment { color: var(--muted); }
+    .t-kw { color: var(--kw-term); }
+    .t-str { color: var(--str-term); }
+    .t-dim { color: var(--dim); }
+    .t-pink { color: var(--code-term); }
+    .t-muted { color: var(--secondary); }
+
+    .install-caption {
+      margin: 14px auto 0;
+      text-align: center;
+      font-size: 12px;
+      line-height: 17px;
+      color: var(--muted);
+    }
+
+    /* Pull Quote */
+    .pull-quote-section {
+      padding: 56px 0 64px;
+    }
+
+    .pull-quote-wrap {
+      max-width: 690px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .pull-quote-text {
+      margin: 0;
+      padding: 28px 0;
+      font-family: var(--font-display);
+      font-size: 38px;
+      line-height: 45px;
+      font-weight: 700;
+      letter-spacing: -1px;
+      color: var(--ink);
+    }
+
+    /* Steps Section */
+    .steps-section {
+      padding-top: 8px;
+    }
+
+    .step-row {
+      display: grid;
+      grid-template-columns: 1fr 620px;
+      gap: 48px;
+      align-items: start;
+      margin-bottom: 58px;
+    }
+
+    .step-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .step-text-col {
+      padding-top: 0;
+    }
+
+    .step-text-body {
+      padding-top: 24px;
+    }
+
+    .step-num {
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--rust);
+      text-transform: uppercase;
+    }
+
+    .step-title {
+      margin: 8px 0 10px;
+      font-family: var(--font-display);
+      font-size: 28px;
+      line-height: 33px;
+      font-weight: 700;
+      letter-spacing: -0.7px;
+      color: var(--ink);
+    }
+
+    .step-text-body p {
+      margin: 0 0 18px;
+      font-size: 15px;
+      line-height: 23px;
+      color: var(--ink);
+    }
+
+    .step-text-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .inline-cmd {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--code-paper);
+      border: 1px solid var(--rule-panel);
+      background: var(--panel-bg);
+      padding: 1px 5px;
+    }
+
+    /* Step Panels */
+    .step-panel {
+      background: var(--panel-bg);
+      border: 1px solid var(--rule-panel);
+      padding: 20px;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 500ms ease, transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .step-panel.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .panel-split {
+      display: flex;
+      gap: 20px;
+      min-height: 280px;
+    }
+
+    .panel-sidebar {
+      width: 190px;
+      flex-shrink: 0;
+      border-right: 1px solid var(--rule-panel);
+      padding-right: 14px;
+    }
+
+    .panel-sidebar.wide {
+      width: 210px;
+    }
+
+    .panel-repo-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--panel-ink);
+      margin-bottom: 12px;
+      padding: 0 6px;
+    }
+
+    .panel-nav-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      height: 24px;
+      padding: 0 6px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .panel-nav-row.is-active {
+      background: var(--sidebar-active);
+      color: var(--panel-ink);
+      font-weight: 700;
+    }
+
+    .panel-nav-row.indent {
+      padding-left: 24px;
+      font-size: 11px;
+    }
+
+    .panel-nav-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--rust);
+      margin-left: auto;
+    }
+
+    .panel-main {
+      flex: 1;
+      min-width: 0;
+      font-size: 12px;
+      color: var(--panel-ink);
+    }
+
+    .panel-heading {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+
+    .panel-heading.dark {
+      color: var(--panel-ink);
+    }
+
+    .panel-list-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--rule-inner);
+      font-size: 12px;
+      color: var(--panel-ink);
+    }
+
+    .panel-list-row:last-child {
+      border-bottom: 0;
+    }
+
+    .panel-list-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .panel-meta-group {
+      margin-bottom: 14px;
+    }
+
+    .panel-meta-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .panel-meta-val {
+      font-size: 12px;
+      color: var(--panel-ink);
+      font-family: var(--font-mono);
+    }
+
+    /* Step 5 Signature Push Lines */
+    .push-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 280ms ease, transform 280ms ease;
+    }
+
+    .push-line.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Capabilities Section ("What you get") */
+    .capabilities-section {
+      padding-top: 80px;
+    }
+
+    .section-kicker {
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0 0 20px;
+    }
+
+    .cap-ledger {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--rule-panel);
+      border-left: 1px solid var(--rule-panel);
+    }
+
+    .cap-col {
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid var(--rule-panel);
+      border-bottom: 1px solid var(--rule-panel);
+    }
+
+    .cap-item {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--rule-panel);
+      flex: 1;
+    }
+
+    .cap-item:last-child {
+      border-bottom: 0;
+    }
+
+    .cap-item-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .cap-item-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .cap-icon {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+
+    .cap-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 20px;
+      line-height: 24px;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+      color: var(--ink);
+    }
+
+    .cap-plus {
+      width: 26px;
+      height: 26px;
+      flex-shrink: 0;
+      background: var(--rust);
+      color: var(--paper);
+      border: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      transition: transform 200ms ease;
+    }
+
+    .cap-plus svg {
+      width: 14px;
+      height: 14px;
+      transition: transform 200ms ease;
+    }
+
+    .cap-item.is-collapsed .cap-plus svg {
+      transform: rotate(0deg);
+    }
+
+    .cap-item:not(.is-collapsed) .cap-plus svg {
+      transform: rotate(45deg);
+    }
+
+    .cap-desc-wrap {
+      display: grid;
+      grid-template-rows: 1fr;
+      transition: grid-template-rows 250ms ease;
+      padding-left: 36px;
+    }
+
+    .cap-item.is-collapsed .cap-desc-wrap {
+      grid-template-rows: 0fr;
+    }
+
+    .cap-desc {
+      overflow: hidden;
+      margin: 6px 0 0;
+      font-size: 12px;
+      line-height: 17px;
+      color: var(--muted);
+    }
+
+    .cap-item.is-collapsed .cap-desc {
+      margin-top: 0;
+    }
+
+    /* Sessions Preview */
+    .sessions-preview-wrap {
+      display: grid;
+      grid-template-columns: 3fr 1fr;
+      border-left: 1px solid var(--rule-panel);
+      border-right: 1px solid var(--rule-panel);
+      border-bottom: 1px solid var(--rule-panel);
+    }
+
+    .sessions-preview {
+      padding: 22px;
+      background: var(--paper);
+      border-right: 1px solid var(--rule-panel);
+    }
+
+    .sessions-aside {
+      padding: 22px;
+      background: var(--panel-bg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .sessions-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .sessions-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .commit-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--rule-inner);
+      gap: 16px;
+    }
+
+    .commit-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .commit-hash {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--secondary);
+      flex-shrink: 0;
+    }
+
+    .commit-msg {
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    .commit-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .sessions-subhead {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin: 22px 0 12px;
+      text-transform: uppercase;
+    }
+
+    .chat-thread {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .chat-bubble {
+      max-width: 78%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      line-height: 19.5px;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 400ms ease, transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .chat-bubble.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .chat-bubble.user {
+      align-self: flex-end;
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    .chat-bubble.agent {
+      align-self: flex-start;
+      background: var(--bubble-bg);
+      color: var(--panel-ink);
+    }
+
+    .agent-bubble-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .agent-more {
+      color: var(--secondary);
+      font-size: 12px;
+      letter-spacing: 1px;
+      flex-shrink: 0;
+    }
+
+    .agent-todo {
+      margin-top: 8px;
+      color: var(--muted);
+    }
+
+    .show-work {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 8px;
+      font-size: 11px;
+      color: var(--secondary);
+      background: transparent;
+      border: 0;
+      padding: 0;
+    }
+
+    /* Code Panels */
+    .code-panels {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 24px;
+    }
+
+    .code-panel {
+      background: var(--panel-bg);
+      border: 1px solid var(--rule-panel);
+      padding: 20px;
+      overflow: hidden;
+    }
+
+    .code-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .code-panel-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .code-panel pre {
+      margin: 16px 0 0;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 18.7px;
+      color: var(--code-paper);
+      overflow-x: auto;
+    }
+
+    .c-kw { color: var(--kw-paper); }
+    .c-str { color: var(--str-paper); }
+    .c-cmd { color: var(--panel-ink); }
+
+    /* Pricing Section */
+    .pricing-section {
+      padding-top: 72px;
+      padding-bottom: 88px;
+    }
+
+    .pricing-intro {
+      font-size: 13px;
+      color: var(--muted);
+      margin: -10px 0 20px;
+    }
+
+    .pricing-ledger {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--rule-panel);
+      border-left: 1px solid var(--rule-panel);
+    }
+
+    .price-col {
+      padding: 24px;
+      min-height: 330px;
+      border-right: 1px solid var(--rule-panel);
+      border-bottom: 1px solid var(--rule-panel);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--paper);
+    }
+
+    .price-name {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .price-amount {
+      margin-top: 12px;
+      font-family: var(--font-serif);
+      font-size: 36px;
+      line-height: 40px;
+      font-weight: 400;
+      letter-spacing: -1px;
+      color: var(--ink);
+    }
+
+    .price-unit {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      letter-spacing: 0;
+      color: var(--muted);
+      margin-left: 4px;
+    }
+
+    .price-note {
+      margin-top: 12px;
+      font-size: 12px;
+      line-height: 18px;
+      color: var(--muted);
+    }
+
+    .price-list {
+      list-style: none;
+      margin: 24px 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .price-list li {
+      position: relative;
+      padding-left: 14px;
+      font-size: 12px;
+      line-height: 19px;
+      color: var(--ink);
+    }
+
+    .price-list li::before {
+      content: "\2022";
+      position: absolute;
+      left: 0;
+      color: var(--secondary);
+    }
+
+    /* Footer */
+    .site-footer {
+      width: 100%;
+      background: var(--footer-bg);
+      color: #dddddd;
+      padding-top: 56px;
+      padding-bottom: 32px;
+      overflow: hidden;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 32px;
+    }
+
+    .footer-desc {
+      margin: 0;
+      font-size: 13px;
+      line-height: 20px;
+      color: #dddddd;
+      max-width: 380px;
+    }
+
+    .footer-cmd {
+      margin-top: 24px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border: 1px solid var(--footer-rule);
+      background: #1a1818;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--term-text);
+      max-width: 100%;
+    }
+
+    .footer-cmd code {
+      font-family: inherit;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .footer-copy-btn {
+      background: transparent;
+      border: 0;
+      color: var(--footer-link);
+      padding: 2px;
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .footer-copy-btn:hover {
+      color: #ffffff;
+    }
+
+    .footer-col-head {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--footer-head);
+      margin: 0 0 14px;
+    }
+
+    .footer-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .footer-links a {
+      font-size: 12px;
+      color: var(--footer-link);
+      transition: color 150ms ease;
+    }
+
+    .footer-links a:hover {
+      color: #ffffff;
+    }
+
+    .footer-wordmark-wrap {
+      margin-top: 48px;
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .footer-wordmark {
+      font-family: var(--font-serif);
+      font-size: 295px;
+      line-height: 0.85;
+      font-weight: 400;
+      letter-spacing: -12px;
+      color: var(--footer-wordmark);
+      white-space: nowrap;
+      user-select: none;
+      will-change: transform;
+      padding-left: 7%;
+    }
+
+    .footer-bottom {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--footer-copy-rule);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--secondary);
+    }
+
+    .footer-socials {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .footer-socials a {
+      color: var(--secondary);
+      display: inline-flex;
+      align-items: center;
+      transition: color 150ms ease;
+    }
+
+    .footer-socials a:hover {
+      color: #ffffff;
+    }
+
+    /* Icons */
+    .icon-16 {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .icon-14 {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    /* Responsive: <= 1100px */
+    @media (max-width: 1100px) {
+      .hero-grid {
+        grid-template-columns: 1.4fr 1fr;
+        gap: 32px;
+      }
+
+      .hero-headline {
+        font-size: 40px;
+        line-height: 44px;
+      }
+
+      .step-row {
+        grid-template-columns: 1fr 1fr;
+        gap: 32px;
+      }
+
+      .panel-sidebar,
+      .panel-sidebar.wide {
+        width: 140px;
+      }
+
+      .term-content {
+        font-size: 10px;
+      }
+
+      .cap-ledger {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .pricing-ledger {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .footer-wordmark {
+        font-size: 220px;
+        letter-spacing: -8px;
+      }
+    }
+
+    /* Responsive: <= 760px */
+    @media (max-width: 760px) {
+      .container {
+        width: 92%;
+      }
+
+      .header-nav {
+        display: none;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .hero-headline {
+        font-size: 36px;
+        line-height: 40px;
+      }
+
+      .pull-quote-text {
+        font-size: 28px;
+        line-height: 34px;
+      }
+
+      .step-row {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .term-sidebar {
+        display: none;
+      }
+
+      .panel-split {
+        flex-direction: column;
+      }
+
+      .panel-sidebar,
+      .panel-sidebar.wide {
+        width: 100%;
+        border-right: 0;
+        border-bottom: 1px solid var(--rule-panel);
+        padding-right: 0;
+        padding-bottom: 12px;
+      }
+
+      .cap-ledger,
+      .sessions-preview-wrap,
+      .code-panels,
+      .pricing-ledger,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .sessions-preview {
+        border-right: 0;
+        border-bottom: 1px solid var(--rule-panel);
+      }
+
+      .footer-wordmark {
+        font-size: 110px;
+        letter-spacing: -4px;
+      }
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+
+      .rule-draw::after {
+        transform: scaleX(1) !important;
+      }
+
+      .hero-line,
+      .hero-right,
+      .terminal-wrap,
+      .step-panel,
+      .chat-bubble,
+      .push-line {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+
+      .btn,
+      .header-nav a,
+      .footer-links a {
+        transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease !important;
+      }
+    }
+  
+
+    /* No script on these pages: rules and reveals start in their finished state. */
+    .rule-draw::after { transform: scaleX(1); }
+    .hero-line { transform: none; }
+    .hero-right { opacity: 1; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; }
+    .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    :focus-visible { outline: 1px solid var(--ink); outline-offset: 2px; }
+    .site-footer :focus-visible { outline-color: #dddddd; }
+    /* The install line truncates instead of widening its grid column on a phone. */
+    .footer-grid > div { min-width: 0; }
+    .footer-cmd { display: flex; }
+
+    /* Kickers: the landing's step numbers and the app's panel labels */
+    .kick { font-family: var(--font-sans); font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+    .kick.rust { color: var(--rust); }
+    .tag { font-family: var(--font-mono); font-size: 10px; padding: 1px 5px; border: 1px solid var(--rule-panel); background: var(--panel-bg); color: var(--muted); font-style: normal; white-space: nowrap; }
+    .tag.on { border-color: var(--rule-step); background: var(--sidebar-active); color: var(--panel-ink); }
+
+    /* Segmented toggle: the app page's conversation toggle */
+    .seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--rule-panel); background: var(--paper); margin: 0; padding: 0; min-width: 0; }
+    .seg label { position: relative; border-right: 1px solid var(--rule-panel); padding: 5px 11px; font-size: 12px; line-height: 18px; color: var(--muted); cursor: pointer; }
+    .seg label:last-of-type { border-right: 0; }
+    .seg label:hover { color: var(--ink); }
+    .seg input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+    .seg label:has(:checked) { background: var(--ink); color: var(--paper); }
+    .seg label:has(:focus-visible) { outline: 1px solid var(--ink); outline-offset: 2px; }
+    .quiet { display: inline; padding: 0; border: 0; background: none; font-size: 13px; line-height: 18px; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--rule-step); }
+    .quiet:hover { text-decoration-color: var(--ink); }
+    .mock-note { font-size: 11px; color: var(--secondary); }
+    .states { border: 0; margin: 0; padding: 0; }
+
+    .hero-deck + .hero-deck { margin-top: 16px; }
+    .interval { margin-top: 24px; }
+    .interval .kick { margin-bottom: 8px; }
+    .hero .price-note { margin-top: 16px; max-width: 420px; }
+    .pricing-section.first { padding-top: 8px; }
+    .price-col { justify-content: flex-start; gap: 0; }
+    .price-col p { margin-bottom: 0; }
+    .price-col .price-name { color: var(--ink); font-weight: 700; }
+    .price-col .about { margin-top: 6px; font-size: 13px; line-height: 19px; color: var(--muted); min-height: 38px; }
+    .price-col .btn { margin-top: 20px; align-self: flex-start; }
+    .price-col .kick { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--rule-inner); }
+    .price-col .price-list { margin-top: 4px; }
+    :root:has(#annual:checked) .m, :root:has(#monthly:checked) .y { display: none; }
+    .under { padding-bottom: 72px; }
+    .under-ledger { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--rule-panel); border-left: 1px solid var(--rule-panel); list-style: none; margin: 0; padding: 0; }
+    .under-ledger li { padding: 20px 24px; border-right: 1px solid var(--rule-panel); border-bottom: 1px solid var(--rule-panel); font-family: var(--font-display); font-size: 20px; line-height: 24px; font-weight: 700; letter-spacing: -0.4px; color: var(--ink); }
+    .faq { padding-bottom: 88px; }
+    .faq-grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; }
+    .faq-grid article { padding: 24px 0 28px; border-top: 1px solid var(--rule-step); }
+    .faq-grid h3 { margin: 0 0 10px; }
+    .faq-grid p { margin: 0; font-size: 15px; line-height: 23px; color: var(--ink); max-width: 520px; }
+    @media (max-width: 1100px) { .under-ledger { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 760px) {
+      .site-header .btn-light { display: none; }
+      .header-actions .btn-black { white-space: normal; text-align: left; }
+      .issue-bar { grid-template-columns: 1fr auto; }
+      .issue-bar .issue-center { display: none; }
+      .under-ledger, .faq-grid { grid-template-columns: 1fr; }
+      .price-col { min-height: 0; }
+      .price-col .about { min-height: 0; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; gap: 6px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <a href="landing.html" class="brand" aria-label="CXTHub Home">
+          <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="12" fill="#121212"></circle>
+            <path d="M6.5 11.8L17.5 7.2L13.8 17.5L11.5 13.1L6.5 11.8Z" fill="none" stroke="#fffdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span>CXTHUB</span>
+        </a>
+        <nav class="header-nav" aria-label="Primary">
+          <a href="landing.html#features">Features</a>
+          <a href="landing.html#how-it-works">How It Works</a>
+          <a href="https://github.com/wnsdy95/cxthub" target="_blank" rel="noopener">Open Source</a>
+          <a href="landing.html#mcp">MCP Server</a>
+          <a href="pricing.html" aria-current="page">Pricing</a>
+        </nav>
+        <div class="header-actions">
+          <a href="billing.html" class="btn btn-light">Sign in</a>
+          <a href="billing.html" class="btn btn-black">Sign up &mdash; create a repository, free</a>
+        </div>
+      </div>
+    </div>
+    <div class="rule-draw" style="--rule-color: var(--rule-header);"></div>
+  </header>
+  <div class="issue-bar-wrap">
+    <div class="container">
+      <div class="issue-bar">
+        <span class="issue-left">Issue No. 001 &mdash; Open Source</span>
+        <span class="issue-center">Plans and prices</span>
+        <span class="issue-right">Prices in US dollars</span>
+      </div>
+    </div>
+    <div class="rule-draw" style="--rule-color: var(--rule-header);"></div>
+  </div>
+  <main id="main">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <h1 class="hero-headline">Start free. Pay only for the people who write.</h1>
+          <div class="hero-right">
+            <p class="hero-deck">No plan limits how many people you work with. Paid plans count only the people with write access; everyone who only reads is free.</p>
+            <div class="interval"><p class="kick" id="interval-h">Billing interval</p>
+              <fieldset class="seg" aria-labelledby="interval-h"><label><input type="radio" name="interval" id="monthly">Monthly</label><label><input type="radio" name="interval" id="annual" checked>Annual, two months free</label></fieldset></div>
+            <p class="price-note">The launch offer applies to the first subscription of a repository or a space until December 31, 2026, once for each person who pays.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="pricing-section first" aria-labelledby="plans-h">
+      <div class="container">
+        <h2 class="section-kicker" id="plans-h">Plans</h2>
+        <div class="pricing-ledger">
+          <section class="price-col" aria-labelledby="p-Free">
+            <h3 class="price-name" id="p-Free">Free</h3>
+            <p class="about">To get started, alone or as a team.</p>
+            <p class="price-amount">$0</p>
+            <p class="price-note">Free for as long as you like</p>
+            <a class="btn btn-light" href="billing.html">Start for free</a>
+            <p class="kick">Each repository</p>
+            <ul class="price-list"><li>1 GiB for each private repository</li><li>Any number of repositories, private ones included</li></ul>
+          </section>
+          <section class="price-col" aria-labelledby="p-Basic">
+            <h3 class="price-name" id="p-Basic">Basic</h3>
+            <p class="about">More room for one repository, priced per seat.</p>
+            <p class="price-amount y">$60<span class="price-unit">per seat / year</span></p><p class="price-amount m">$6<span class="price-unit">per seat / month</span></p>
+            <p class="price-note y">First year $42, 30% off, then $60</p><p class="price-note m">First month $0, then $6</p>
+            <a class="btn btn-light" href="billing.html">Choose Basic</a>
+            <p class="kick">One repository</p>
+            <ul class="price-list"><li>10 GiB for the repository, whatever its seats</li><li>A seat for each person with write access to it</li><li>For a private repository; a public one is already free</li></ul>
+          </section>
+          <section class="price-col" aria-labelledby="p-Pro">
+            <h3 class="price-name" id="p-Pro">Pro</h3>
+            <p class="about">For a personal space or an organization, priced per seat.</p>
+            <p class="price-amount y">$80<span class="price-unit">per seat / year</span></p><p class="price-amount m">$8<span class="price-unit">per seat / month</span></p>
+            <p class="price-note y">First year $56, 30% off, then $80</p><p class="price-note m">First month $0, then $8</p>
+            <a class="btn btn-black" href="billing.html">Choose Pro</a>
+            <p class="kick">A personal space or an organization</p>
+            <ul class="price-list"><li>10 GiB for each seat, shared by the space: 3 seats give 30 GiB</li><li>Any number of repositories</li><li>A seat for each person with write access in the space</li></ul>
+          </section>
+          <section class="price-col" aria-labelledby="p-Enterprise">
+            <h3 class="price-name" id="p-Enterprise">Enterprise</h3>
+            <p class="about">For companies that manage access with SSO and domains.</p>
+            <p class="price-amount y">$1,900<span class="price-unit">per 10 people / year</span></p><p class="price-amount m">$190<span class="price-unit">per 10 people / month</span></p>
+            <p class="price-note y">First year $1,140, 40% off, then $1,900</p><p class="price-note m">First month $0, then $190</p>
+            <a class="btn btn-light" href="billing.html">Choose Enterprise</a>
+            <p class="kick">An enterprise account</p>
+            <ul class="price-list"><li>No storage limit, in several teams</li><li>Domain verification</li><li>OIDC and SAML sign-in, required SSO</li><li>SCIM provisioning</li><li>Owner recovery, SAML signing key management</li><li>CLI and MCP access approval</li><li>Retention policies</li><li>Audit log export and SIEM delivery</li><li>MFA and IP policy enforcement <em class="tag">Coming</em></li></ul>
+          </section>
+        </div>
+      </div>
+    </section>
+    <section class="under" aria-labelledby="under-h">
+      <div class="container">
+        <h2 class="section-kicker" id="under-h">Under every plan, Free included</h2>
+        <ul class="under-ledger"><li>Unlimited teammates</li><li>People who only read are free</li><li>No charge per agent or session</li><li>Public repositories: free, unlimited storage (fair use)</li></ul>
+      </div>
+    </section>
+    <section class="faq" aria-labelledby="faq-h">
+      <div class="container">
+        <h2 class="section-kicker" id="faq-h">Questions</h2>
+        <div class="faq-grid">
+          <article><h3 class="cap-title">What happens when I go over the storage limit?</h3><p>Only new uploads are refused. Nothing stored is deleted and everything stays readable.</p></article>
+          <article><h3 class="cap-title">How do I cancel?</h3><p>Under Settings, then Billing. After that nothing more is charged, and the plan stays until the end of the period already paid for.</p></article>
+          <article><h3 class="cap-title">Does my plan renew automatically?</h3><p>Yes. A paid plan is a PayPal subscription that renews every month or year, on the day of the first payment, until you cancel.</p></article>
+          <article><h3 class="cap-title">Can everyone pay with PayPal?</h3><p>For now a PayPal account registered in South Korea cannot pay: PayPal does not allow payments between two accounts registered in Korea.</p></article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer" id="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-desc">CXTHub keeps each Claude Code and Codex session with the Git commits it produced. Open source, free to read and fork on GitHub.</p>
+          <div class="footer-cmd">
+            <code>curl -fsSL https://raw.githubusercontent.com/wnsdy95/cxthub/main/distrib/install | sh</code>
+          </div>
+        </div>
+        <div>
+          <h3 class="footer-col-head">Product</h3>
+          <ul class="footer-links">
+            <li><a href="landing.html#features">Features</a></li>
+            <li><a href="landing.html#how-it-works">How it works</a></li>
+            <li><a href="landing.html#mcp">MCP Server</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-col-head">Repository</h3>
+          <ul class="footer-links">
+            <li><a href="https://github.com/wnsdy95/cxthub" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://github.com/wnsdy95/cxthub/issues" target="_blank" rel="noopener">Issues</a></li>
+            <li><a href="https://github.com/wnsdy95/cxthub/releases" target="_blank" rel="noopener">Releases</a></li>
+            <li><a href="landing.html#how-it-works">Documentation</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-col-head">Legal</h3>
+          <ul class="footer-links">
+            <li><a href="#site-footer">Privacy</a></li>
+            <li><a href="#site-footer">Terms</a></li>
+            <li><a href="#site-footer">Refunds</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-wordmark-wrap">
+      <div class="footer-wordmark" aria-hidden="true">CXTHUB</div>
+    </div>
+    <div class="container">
+      <div class="footer-bottom">
+        <span>&copy; 2026 CXTHub. The source code is open.</span>
+        <span>Mock-up with sample data. The repositories and people are invented.</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

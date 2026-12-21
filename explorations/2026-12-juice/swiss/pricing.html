@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pricing: CXTHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #ffffff; --ink: #000000; --muted: #777777; --term-ink: #111111; --term-gfx: #333333;
+      --term-lbl: #888888; --graph-ink: #222222; --pale-mark: #e4e4e4;
+      --font-sans: 'Arimo', 'Helvetica Neue', Arial, sans-serif;
+      --font-mono: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --gutter: 32px; --max-w: 1680px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { background-color: var(--paper); color: var(--ink); font-family: var(--font-sans); font-size: 14px; line-height: 18px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    body { background-color: var(--paper); color: var(--ink); overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; color: inherit; }
+    .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    :focus-visible { outline: 1px solid var(--ink); outline-offset: 2px; }
+    .dark :focus-visible { outline-color: var(--paper); }
+
+    .section-heading { font-size: 24px; line-height: 28px; font-weight: 400; letter-spacing: -0.6px; color: var(--ink); }
+    .body-text { font-size: 14px; line-height: 18px; font-weight: 400; letter-spacing: -0.3px; color: var(--ink); }
+    .label { font-family: var(--font-mono); font-size: 11px; line-height: 16px; font-weight: 400; letter-spacing: 0.4px; text-transform: uppercase; color: var(--ink); }
+    .mono { font-family: var(--font-mono); font-size: 12px; line-height: 18px; letter-spacing: 0; }
+    .spec-list { list-style: none; }
+    .spec-list li { position: relative; padding-left: 30px; font-size: 14px; line-height: 18px; letter-spacing: -0.3px; }
+    .spec-list li + li { margin-top: 12px; }
+    .spec-list li::before { content: ''; position: absolute; left: 0; top: 6px; width: 5px; height: 5px; background-color: var(--ink); }
+    .tag { font-family: var(--font-mono); font-size: 11px; line-height: 16px; padding: 1px 6px; border: 1px solid var(--ink); white-space: nowrap; }
+    em.tag { font-style: normal; margin-left: 6px; }
+
+    /* Buttons: the landing page's flat blocks (black on white, white on black) */
+    .btn { display: flex; align-items: center; width: 100%; min-height: 35px; padding: 8px 12px; font-family: var(--font-sans); font-size: 14px; line-height: 18px; letter-spacing: -0.3px; font-weight: 400; text-align: left; border: none; border-radius: 0; cursor: pointer; transition: background-color 150ms ease, color 150ms ease, box-shadow 150ms ease; }
+    .btn-white { background-color: var(--paper); color: var(--ink); }
+    .btn-white:hover, .btn-white:focus-visible { background-color: var(--ink); color: var(--paper); box-shadow: inset 0 0 0 1px var(--paper); }
+    .btn-black { background-color: var(--ink); color: var(--paper); }
+    .btn-black:hover, .btn-black:focus-visible { background-color: var(--paper); color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+    /* The app page's outline button, for secondary actions */
+    .btn-line { display: inline-flex; align-items: center; justify-content: center; min-height: 32px; padding: 6px 12px; font-size: 13px; line-height: 18px; letter-spacing: -0.2px; border: 1px solid var(--ink); border-radius: 0; background-color: var(--paper); color: var(--ink); cursor: pointer; white-space: nowrap; transition: background-color 140ms ease, color 140ms ease; }
+    .btn-line:hover, .btn-line:focus-visible { background-color: var(--ink); color: var(--paper); }
+    .btn-line.wide { display: flex; width: 100%; justify-content: flex-start; }
+    .quiet { display: inline; padding: 0; border: none; background: none; cursor: pointer; font-size: 14px; line-height: 18px; letter-spacing: -0.3px; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+    .quiet:hover { text-decoration-thickness: 2px; }
+
+    /* Segmented control: the app page's view toggle */
+    .seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--ink); }
+    .seg label { position: relative; padding: 5px 12px; font-size: 12px; line-height: 16px; letter-spacing: -0.2px; background-color: var(--paper); color: var(--ink); border-right: 1px solid var(--ink); cursor: pointer; }
+    .seg label:last-of-type { border-right: none; }
+    .seg input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+    .seg label:has(:checked) { background-color: var(--ink); color: var(--paper); }
+    .seg label:has(:focus-visible) { outline: 1px solid var(--ink); outline-offset: 2px; }
+
+    /* Footer: the landing page's last band */
+    .band-footer { max-width: var(--max-w); margin: 0 auto; padding: 32px var(--gutter) 42px; display: grid; grid-template-columns: 3fr 1fr 1fr; align-items: start; }
+    .band-footer > div { padding-right: 32px; border-top: 1px solid var(--ink); padding-top: 32px; }
+    .band-footer > div:last-child { padding-right: 0; }
+    .footer-mark { width: 100px; height: 100px; display: block; }
+    .footer-copy-mono { font-family: var(--font-mono); font-size: 14px; line-height: 18px; }
+    .footer-rights { margin-top: 12px; font-size: 14px; line-height: 18px; letter-spacing: -0.3px; }
+    .footer-links { list-style: none; }
+    .footer-links li + li { margin-top: 8px; }
+    .footer-links a { display: inline-block; font-size: 14px; line-height: 18px; letter-spacing: -0.3px; transition: transform 160ms ease; }
+    .footer-links a:hover, .footer-links a:focus-visible { transform: translateX(4px); }
+    .states { border: none; margin-top: 24px; }
+    .states .label { margin-bottom: 8px; }
+
+    @media (max-width: 800px) {
+      :root { --gutter: 16px; }
+      .section-heading { font-size: 22px; line-height: 26px; }
+      .body-text, .spec-list li { font-size: 15px; line-height: 21px; }
+      .band-footer { grid-template-columns: 1fr; gap: 24px; }
+      .band-footer > div { padding-right: 0; }
+      .band-footer > div + div { border-top: none; padding-top: 0; }
+      .footer-mark { width: 70px; height: 70px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+
+    /* Opening black slab, as on the landing page */
+    .slab { background-color: var(--ink); color: var(--paper); padding: 12px var(--gutter) 0; }
+    .slab-inner { max-width: var(--max-w); margin: 0 auto; }
+    .nav-grid { display: grid; grid-template-columns: 1fr 0.7fr 1fr 1fr 1fr 1.7fr; align-items: center; padding-bottom: 12px; }
+    .nav-rule { display: block; height: 1px; background-color: var(--paper); }
+    .wordmark { font-size: 24px; line-height: 28px; font-weight: 400; color: var(--paper); padding: 12px 16px 12px 0; display: inline-block; }
+    .nav-link { font-size: 14px; line-height: 18px; letter-spacing: -0.3px; color: var(--paper); padding: 12px 16px; display: inline-block; }
+    .nav-link span { position: relative; display: inline-block; }
+    .nav-link span::after { content: ''; position: absolute; left: 0; bottom: -2px; width: 100%; height: 1px; background-color: var(--paper); transform: scaleX(0); transform-origin: left center; transition: transform 180ms ease-out; }
+    .nav-link:hover span::after, .nav-link:focus-visible span::after, .nav-link[aria-current] span::after { transform: scaleX(1); }
+    .hero { padding: 63px 0 96px; max-width: 1240px; }
+    .hero-statement { font-size: 72px; line-height: 76px; font-weight: 400; letter-spacing: -2px; color: var(--paper); max-width: 1180px; }
+
+    .sheet { max-width: var(--max-w); margin: 0 auto; padding: 0 var(--gutter); }
+    .band { padding: 32px 0 48px; }
+    .band-terms { display: grid; grid-template-columns: repeat(3, 1fr); align-items: start; }
+    .band-terms > * { padding-right: 32px; }
+    .band-terms .label { margin-bottom: 12px; }
+
+    /* Plans: the feature matrix, four cells wide */
+    .plans { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--ink); }
+    .plan { padding: 32px; display: grid; grid-row: span 6; grid-template-rows: subgrid; row-gap: 12px; align-content: start; border-right: 1px solid var(--ink); }
+    .plan > * { align-self: start; }
+    .plan:last-child { border-right: none; }
+    .plan .price { font-size: 24px; line-height: 28px; letter-spacing: -0.6px; margin-top: 12px; }
+    .plan .stack { align-self: stretch; }
+    .plan .price small { font-size: 14px; letter-spacing: -0.3px; }
+    .plan .btn, .plan .btn-line { margin-top: 18px; }
+    .plan .stack { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--ink); }
+    .plan .stack .label { margin-bottom: 16px; }
+    :root:has(#annual:checked) .m, :root:has(#monthly:checked) .y { display: none; }
+
+    .band-under { display: grid; grid-template-columns: 1fr 2fr; border-bottom: 1px solid var(--ink); }
+    .band-under ul { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 32px; }
+    .band-under .spec-list li + li { margin-top: 0; }
+
+    .faq { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--ink); }
+    .faq section { padding: 32px; }
+    .faq section:nth-child(odd) { border-right: 1px solid var(--ink); }
+    .faq section:nth-child(-n+2) { border-bottom: 1px solid var(--ink); }
+    .faq p { margin-top: 20px; max-width: 520px; }
+
+    @media (max-width: 1100px) {
+      .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .plan:nth-child(2) { border-right: none; }
+      .plan:nth-child(-n+2) { border-bottom: 1px solid var(--ink); }
+    }
+    @media (max-width: 800px) {
+      .slab { padding: 12px var(--gutter) 0; }
+      .nav-grid { grid-template-columns: repeat(3, 1fr); row-gap: 8px; }
+      .wordmark { font-size: 20px; line-height: 24px; grid-column: 1 / -1; padding: 8px 0; }
+      .nav-empty { display: none; }
+      .nav-link { font-size: 12px; line-height: 16px; padding: 8px 8px 8px 0; }
+      .nav-cta-cell { grid-column: 1 / -1; margin-top: 4px; }
+      .hero { padding: 40px 0 48px; }
+      .hero-statement { font-size: 43px; line-height: 46px; letter-spacing: -1.2px; }
+      .band-terms, .band-under, .faq { grid-template-columns: 1fr; gap: 24px; }
+      .band-terms > * { padding-right: 0; }
+      .band-under ul { grid-template-columns: 1fr; }
+      .plans { grid-template-columns: 1fr; border: none; }
+      .plan { padding: 24px 0; grid-row: auto; grid-template-rows: none; border-right: none; border-bottom: 1px solid var(--ink); }
+      .plan:first-child { border-top: 1px solid var(--ink); }
+      .faq { border: none; gap: 0; }
+      .faq section { padding: 24px 0; border-right: none !important; border-bottom: 1px solid var(--ink); }
+      .faq section:first-child { border-top: 1px solid var(--ink); }
+    }
+  </style>
+</head>
+<body>
+  <header class="slab dark">
+    <div class="slab-inner">
+      <nav class="nav-grid" aria-label="Primary navigation">
+          <div><a href="landing.html" class="wordmark">CXTHub</a></div>
+          <div class="nav-empty" aria-hidden="true"></div>
+          <div><a href="landing.html#workflow" class="nav-link"><span>Workflow</span></a></div>
+          <div><a href="landing.html#features" class="nav-link"><span>Features</span></a></div>
+          <div><a href="landing.html#security" class="nav-link"><span>Security</span></a></div>
+          <div class="nav-cta-cell"><a href="billing.html" class="btn btn-white">Sign up &mdash; create a repository, free</a></div>
+        </nav>
+      <span class="nav-rule" aria-hidden="true"></span>
+      <div class="hero"><h1 class="hero-statement">Start free. Pay only for the people who write.</h1></div>
+    </div>
+  </header>
+  <main class="sheet" id="main">
+    <section class="band band-terms" aria-label="Billing">
+      <p class="body-text">No plan limits how many people you work with. Paid plans count only the people with write access; everyone who only reads is free.</p>
+      <div><p class="label" id="interval-h">Billing interval</p>
+        <fieldset class="seg" aria-labelledby="interval-h"><label><input type="radio" name="interval" id="monthly">Monthly</label><label><input type="radio" name="interval" id="annual" checked>Annual, two months free</label></fieldset></div>
+      <p class="body-text">The launch offer applies to the first subscription of a repository or a space until December 31, 2026, once for each person who pays.</p>
+    </section>
+    <div class="plans">
+      <section class="plan" aria-labelledby="p-free">
+        <h2 class="section-heading" id="p-free">Free</h2>
+        <p class="body-text">To get started, alone or as a team.</p>
+        <p class="price">$0</p>
+        <p class="body-text">Free for as long as you like</p>
+        <a class="btn-line wide" href="billing.html">Start for free</a>
+        <div class="stack"><h3 class="label">Each repository</h3><ul class="spec-list"><li>1 GiB for each private repository</li><li>Any number of repositories, private ones included</li></ul></div>
+      </section>
+      <section class="plan" aria-labelledby="p-basic">
+        <h2 class="section-heading" id="p-basic">Basic</h2>
+        <p class="body-text">More room for one repository, priced per seat.</p>
+        <p class="price y">$60<small>/seat/yr</small></p><p class="price m">$6<small>/seat/mo</small></p>
+        <p class="body-text y">First year $42, 30% off, then $60</p><p class="body-text m">First month $0, then $6</p>
+        <a class="btn-line wide" href="billing.html">Choose Basic</a>
+        <div class="stack"><h3 class="label">One repository</h3><ul class="spec-list"><li>10 GiB for the repository, whatever its seats</li><li>A seat for each person with write access to it</li><li>For a private repository; a public one is already free</li></ul></div>
+      </section>
+      <section class="plan" aria-labelledby="p-pro">
+        <h2 class="section-heading" id="p-pro">Pro</h2>
+        <p class="body-text">For a personal space or an organization, priced per seat.</p>
+        <p class="price y">$80<small>/seat/yr</small></p><p class="price m">$8<small>/seat/mo</small></p>
+        <p class="body-text y">First year $56, 30% off, then $80</p><p class="body-text m">First month $0, then $8</p>
+        <a class="btn btn-black" href="billing.html">Choose Pro</a>
+        <div class="stack"><h3 class="label">A personal space or an organization</h3><ul class="spec-list"><li>10 GiB for each seat, shared by the space: 3 seats give 30 GiB</li><li>Any number of repositories</li><li>A seat for each person with write access in the space</li></ul></div>
+      </section>
+      <section class="plan" aria-labelledby="p-ent">
+        <h2 class="section-heading" id="p-ent">Enterprise</h2>
+        <p class="body-text">For companies that manage access with SSO and domains.</p>
+        <p class="price y">$1,900<small>/10 people/yr</small></p><p class="price m">$190<small>/10 people/mo</small></p>
+        <p class="body-text y">First year $1,140, 40% off, then $1,900</p><p class="body-text m">First month $0, then $190</p>
+        <a class="btn-line wide" href="billing.html">Choose Enterprise</a>
+        <div class="stack"><h3 class="label">An enterprise account</h3><ul class="spec-list"><li>No storage limit, in several teams</li><li>Domain verification</li><li>OIDC and SAML sign-in, required SSO</li><li>SCIM provisioning</li><li>Owner recovery, SAML signing key management</li><li>CLI and MCP access approval</li><li>Retention policies</li><li>Audit log export and SIEM delivery</li><li>MFA and IP policy enforcement <em class="tag">Coming</em></li></ul></div>
+      </section>
+    </div>
+    <section class="band band-under" aria-labelledby="under">
+      <h2 class="section-heading" id="under">Under every plan, Free included</h2>
+      <ul class="spec-list"><li>Unlimited teammates</li><li>People who only read are free</li><li>No charge per agent or session</li><li>Public repositories: free, unlimited storage (fair use)</li></ul>
+    </section>
+    <div class="band"><div class="faq">
+      <section><h2 class="section-heading">What happens when I go over the storage limit?</h2><p class="body-text">Only new uploads are refused. Nothing stored is deleted and everything stays readable.</p></section>
+      <section><h2 class="section-heading">How do I cancel?</h2><p class="body-text">Under Settings, then Billing. After that nothing more is charged, and the plan stays until the end of the period already paid for.</p></section>
+      <section><h2 class="section-heading">Does my plan renew automatically?</h2><p class="body-text">Yes. A paid plan is a PayPal subscription that renews every month or year, on the day of the first payment, until you cancel.</p></section>
+      <section><h2 class="section-heading">Can everyone pay with PayPal?</h2><p class="body-text">For now a PayPal account registered in South Korea cannot pay: PayPal does not allow payments between two accounts registered in Korea.</p></section>
+    </div></div>
+  </main>
+  <footer class="band-footer">
+    <div><svg class="footer-mark" viewBox="0 0 100 100" role="img" aria-label="CXTHub mark"><path d="M 50 0 A 50 50 0 1 0 50 100 L 50 50 L 100 50 A 50 50 0 0 0 50 0 Z" fill="#000000" /></svg></div>
+    <div><p class="footer-copy-mono">&copy;2026 CXTHUB</p><p class="footer-rights">All rights reserved.</p>
+      <p class="footer-rights">Mock-up with sample data. The repositories and people are invented.</p></div>
+    <div><ul class="footer-links">
+      <li><a href="landing.html#workflow">Workflow</a></li>
+      <li><a href="landing.html#features">Features</a></li>
+      <li><a href="landing.html#security">Security</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="https://github.com/wnsdy95/cxthub" target="_blank" rel="noopener noreferrer">Support</a></li>
+    </ul></div>
+  </footer>
+</body>
+</html>
