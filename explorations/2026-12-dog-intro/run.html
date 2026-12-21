@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>CXTHub intro: the run, seen from above</title>
+<link rel="stylesheet" href="intro.css">
+<style>
+  body { overflow: hidden; }
+  .field { position: fixed; inset: 0; }
+  .field svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .line { stroke: var(--i-lane); stroke-width: 3; }
+  .node { fill: var(--i-brand); stroke: var(--i-ground); stroke-width: 4; }
+  .ring { fill: none; stroke: var(--i-brand); stroke-width: 2; }
+  .shade { fill: var(--i-shadow); opacity: .45; filter: blur(6px); }
+  #runner { color: var(--i-dog); }
+  #runner g { filter: var(--i-dog-filter); }
+  #theme { position: fixed; top: 16px; right: 16px; z-index: 2; }
+</style>
+</head>
+<!-- The run scene on its own: no text, the graph line in the centre, the dog seen from above with its
+     head toward the bottom. Eight drawn frames loop; each landing leaves a commit node on the line.
+     This page plays by itself for review. In the intro the same frames are driven by scroll. -->
+<body>
+<button class="btn toggle" type="button" id="theme" aria-label="Switch between light and dark">
+  <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg>
+</button>
+<div class="field" aria-hidden="true">
+  <svg id="scene">
+    <line class="line" id="line" x1="0" y1="0" x2="0" y2="0"/>
+    <g id="nodes"></g>
+    <ellipse class="shade" id="shade" rx="60" ry="90"/>
+    <svg id="runner" viewBox="0 0 720 720" overflow="visible"><g><use id="pose" href="#dog-top-0"/></g></svg>
+  </svg>
+</div>
+<p class="sr-only">A small white dog, seen from above, runs down a line. Each time it lands, a commit appears on the line behind it.</p>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="dog-top-0" viewBox="0 0 720 720" overflow="visible"><g fill="currentColor"><path d="M360 199Q368 125 386 97T405 67" fill="none" stroke="currentColor" stroke-width="62" stroke-linecap="round"/><line x1="298" y1="239" x2="230" y2="157" stroke="currentColor" stroke-width="64" stroke-linecap="round"/><line x1="422" y1="239" x2="490" y2="129" stroke="currentColor" stroke-width="64" stroke-linecap="round"/><line x1="300" y1="441" x2="280" y2="665" stroke="currentColor" stroke-width="60" stroke-linecap="round"/><line x1="420" y1="441" x2="440" y2="697" stroke="currentColor" stroke-width="60" stroke-linecap="round"/><ellipse cx="360" cy="325" rx="81" ry="166" transform="rotate(0.0 360 325)"/><ellipse cx="276" cy="533" rx="36" ry="60" transform="rotate(16 290 491)"/><ellipse cx="444" cy="533" rx="36" ry="60" transform="rotate(-16 430 491)"/><circle cx="360" cy="541" r="90"/><ellipse cx="360" cy="489" rx="62" ry="46"/><ellipse cx="360" cy="621" rx="40" ry="38"/></g></symbol>
+<symbol id="dog-top-1" viewBox="0 0 720 720" overflow="visible"><g fill="currentColor"><path d="M360 207Q374 133 405 105T439 75" fill="none" stroke="currentColor" stroke-width="62" stroke-linecap="round"/><line x1="298" y1="247" x2="238" y2="182" stroke="currentColor" stroke-width="64" stroke-linecap="round"/><line x1="422" y1="247" x2="482" y2="161" stroke="currentColor" stroke-width="64" stroke-linecap="round"/><line x1="300" y1="433" x2="281" y2="642" stroke="currentColor" stroke-width="60" stroke-linecap="round"/><line x1="420" y1="433" x2="439" y2="666" stroke="currentColor" stroke-width="60" stroke-linecap="round"/><ellipse cx="360" cy="325" rx="84" ry="158" transform="rotate(2.8 360 325)"/><ellipse cx="276" cy="525" rx="36" ry="60" transform="rotate(16 290 483)"/><ellipse cx="444" cy="525" rx="36" ry="60" transform="rotate(-16 430 483)"/><circle cx="360" cy="533" r="90"/><ellipse cx="360" cy="481" rx="62" ry="46"/><ellipse cx="360" cy="613" rx="40" ry="38"/></g></symbol>
+<symbol id="dog-top-2" viewBox="0 0 720 720" overflow="visible"><g fill="currentColor"><path d="M360 225Q372 151 398 123T426 93" fill="none" stroke="currentColor" stroke-width="62" stroke-linecap="round"/><line x1="298" y1="265" x2="258" y2="243" stroke="currentColor" stroke-width="64" stroke-linecap="round"/><line x1="422" y1="265" x2="462" y2="238" stroke="currentColor" stroke-width="64" stroke-linecap="round"/><line x1="300" y1="415" x2="285" y2="587" stroke="currentColor" stroke-width="60" stroke-linecap="round"/><line x1="420" y1="415" x2="435" y2="593" stroke="currentColor" stroke-width="60" stroke-linecap="round"/><ellipse cx="360" cy="325" rx="90" ry="140" transform="rotate(4.0 360 325)"/><ellipse cx="276" cy="507" rx="36" ry="60" transform="rotate(16 290 465)"/><ellipse cx="444" cy="507" rx="36" ry="60" transform="rotate(-16 430 465)"/><circle cx="360" cy="515" r="90"/><ellipse cx="360" cy="463" rx="62" ry="46"/><ellipse cx="360" cy="595" rx="40" ry="38"/></g></symbol>
+<symbol id="dog-top-3" viewBox="0 0 720 720" overflow="visible"><g fill="currentColor"><path d="M360 243Q363 169 368 141T375 111" fill="none" stroke="currentColor" stroke-width="62" stroke-linecap="round"/><line x1="300" y1="377" x2="264" y2="363" stroke="currentColor" stroke-width="56" stroke-linecap="round"/><line x1="420" y1="377" x2="456" y2="363" stroke="currentColor" stroke-width="56" stroke-linecap="round"/><ellipse cx="360" cy="325" rx="96" ry="122" transform="rotate(2.8 360 325)"/><ellipse cx="276" cy="489" rx="36" ry="60" transform="rotate(16 290 447)"/><ellipse cx="444" cy="489" rx="36" ry="60" transform="rotate(-16 430 447)"/><circle cx="360" cy="497" r="90"/><ellipse cx="360" cy="445" rx="62" ry="46"/><ellipse cx="360" cy="577" rx="40" ry="38"/></g></symbol>
+<symbol id="dog-top-4" viewBox="0 0 720 720" overflow="visible"><g fill="currentColor"><path d="M360 251Q352 177 334 149T315 119" fill="none" stroke="currentColor" stroke-width="62" stroke-linecap="round"/><line x1="300" y1="369" x2="264" y2="355" stroke="currentColor" stroke-width="56" stroke-linecap="round"/><line x1="420" y1="369" x2="456" y2="355" stroke="currentColor" stroke-width="56" stroke-linecap="round"/><ellipse cx="360" cy="325" rx="99" ry="114" transform="rotate(0.0 360 325)"/><ellipse cx="276" cy="481" rx="36" ry="60" transform="rotate(16 290 439)"/><ellipse cx="444" cy="481" rx="36" ry="60" transform="rotate(-16 430 439)"/><circle cx="360" cy="489" r="90"/><ellipse cx="360" cy="437" rx="62" ry="46"/><ellipse cx="360" cy="569" rx="40" ry="38"/></g></symbol>
+<symbol id="dog-top-5" viewBox="0 0 720 720" overflow="visible"><g fill="currentColor"><path d="M360 243Q346 169 315 141T281 111" fill="none" stroke="currentColor" stroke-width="62" stroke-linecap="round"/><line x1="300" y1="377" x2="264" y2="363" stroke="currentColor" stroke-width="56" stroke-linecap="round"/><line x1="420" y1="377" x2="456" y2="363" stroke="currentColor" stroke-width="56" stroke-linecap="round"/><ellipse cx="360" cy="325" rx="96" ry="122" transform="rotate(-2.8 360 325)"/><ellipse cx="269" cy="489" rx="36" ry="60" transform="rotate(34 290 447)"/><ellipse cx="451" cy="489" rx="36" ry="60" transform="rotate(-34 430 447)"/><circle cx="360" cy="497" r="90"/><ellipse cx="360" cy="445" rx="62" ry="46"/><ellipse cx="360" cy="577" rx="40" ry="38"/></g></symbol>
+<symbol id="dog-top-6" viewBox="0 0 720 720" overflow="visible"><g fill="currentColor"><path d="M360 225Q348 151 322 123T294 93" fill="none" stroke="currentColor" stroke-width="62" stroke-linecap="round"/><line x1="298" y1="265" x2="258" y2="243" stroke="currentColor" stroke-width="64" stroke-linecap="round"/><line x1="422" y1="265" x2="462" y2="238" stroke="currentColor" stroke-width="64" stroke-linecap="round"/><line x1="300" y1="415" x2="285" y2="587" stroke="currentColor" stroke-width="60" stroke-linecap="round"/><line x1="420" y1="415" x2="435" y2="593" stroke="currentColor" stroke-width="60" stroke-linecap="round"/><ellipse cx="360" cy="325" rx="90" ry="140" transform="rotate(-4.0 360 325)"/><ellipse cx="266" cy="507" rx="36" ry="60" transform="rotate(42 290 465)"/><ellipse cx="454" cy="507" rx="36" ry="60" transform="rotate(-42 430 465)"/><circle cx="360" cy="515" r="90"/><ellipse cx="360" cy="463" rx="62" ry="46"/><ellipse cx="360" cy="595" rx="40" ry="38"/></g></symbol>
+<symbol id="dog-top-7" viewBox="0 0 720 720" overflow="visible"><g fill="currentColor"><path d="M360 207Q357 133 352 105T345 75" fill="none" stroke="currentColor" stroke-width="62" stroke-linecap="round"/><line x1="298" y1="247" x2="238" y2="182" stroke="currentColor" stroke-width="64" stroke-linecap="round"/><line x1="422" y1="247" x2="482" y2="161" stroke="currentColor" stroke-width="64" stroke-linecap="round"/><line x1="300" y1="433" x2="281" y2="642" stroke="currentColor" stroke-width="60" stroke-linecap="round"/><line x1="420" y1="433" x2="439" y2="666" stroke="currentColor" stroke-width="60" stroke-linecap="round"/><ellipse cx="360" cy="325" rx="84" ry="158" transform="rotate(-2.8 360 325)"/><ellipse cx="269" cy="525" rx="36" ry="60" transform="rotate(34 290 483)"/><ellipse cx="451" cy="525" rx="36" ry="60" transform="rotate(-34 430 483)"/><circle cx="360" cy="533" r="90"/><ellipse cx="360" cy="481" rx="62" ry="46"/><ellipse cx="360" cy="613" rx="40" ry="38"/></g></symbol>
+</defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="dog-outline" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="7" result="fat"/><feFlood/><feComposite in2="fat" operator="in" result="line"/><feMerge><feMergeNode in="line"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg>
+<script>
+const root = document.documentElement, q = new URLSearchParams(location.search);
+if (q.get('theme')) root.dataset.theme = q.get('theme');
+document.getElementById('theme').onclick = () => {
+  const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  root.dataset.theme = dark ? 'light' : 'dark';
+};
+const NS = 'http://www.w3.org/2000/svg', FRAMES = 8;
+const STRIDE = 360;   // ms for one stride: the videos show about 300 ms; a little slower reads as gentle
+const line = document.getElementById('line'), nodes = document.getElementById('nodes'), runner = document.getElementById('runner'),
+  pose = document.getElementById('pose'), shade = document.getElementById('shade');
+let W, H, size, cx, cy, speed;
+function layout() {
+  W = innerWidth; H = innerHeight; size = Math.min(W * .5, H * .34, 300); cx = W / 2; cy = H * .5;
+  speed = size * .95 / STRIDE;   // px per ms: one stride covers about a body length
+  line.setAttribute('x1', cx); line.setAttribute('x2', cx); line.setAttribute('y2', H);
+  for (const [k, v] of [['x', cx - size / 2], ['y', cy - size / 2], ['width', size], ['height', size]]) runner.setAttribute(k, v);
+  shade.setAttribute('rx', size * .17); shade.setAttribute('ry', size * .3);
+}
+function node(y, pulse) {
+  const g = document.createElementNS(NS, 'g'); g.y = y; g.born = pulse ? performance.now() : -1e9;
+  g.innerHTML = '<circle class="ring" r="11"/><circle class="node" r="11"/>'; nodes.append(g); return g;
+}
+function draw(t) {
+  const k = (t % STRIDE) / STRIDE, f = Math.floor(k * FRAMES);
+  pose.setAttribute('href', '#dog-top-' + f);
+  // In the air while gathered (frames 3 to 5): the shadow slips away a little and shrinks.
+  const air = Math.max(0, -Math.cos(k * 2 * Math.PI));
+  shade.setAttribute('cx', cx + size * .05 * air); shade.setAttribute('cy', cy + size * (.02 + .07 * air));
+  shade.style.opacity = .45 - .2 * air;
+  for (const g of [...nodes.children]) {
+    const y = g.y - (t - g.t0) * speed; if (y < -40) { g.remove(); continue; }
+    const age = (performance.now() - g.born) / 700, ring = g.firstChild;
+    g.setAttribute('transform', 'translate(' + cx + ' ' + y + ')');
+    ring.setAttribute('r', 11 + 30 * Math.min(1, age)); ring.style.opacity = Math.max(0, .7 * (1 - age));
+  }
+}
+layout(); addEventListener('resize', layout);
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData) || q.get('still');
+if (still) {   // one frame, nothing moves
+  for (let i = 1; i < 5; i++) { const g = node(cy - i * size * .95, false); g.t0 = 0; }
+  draw(0);
+} else {
+  let last = -1; const t0 = performance.now();
+  (function tick(now) {
+    const t = now - t0, stride = Math.floor(t / STRIDE);
+    if (stride !== last) { last = stride; const g = node(cy + size * .28, true); g.t0 = t; }   // front paws land: a commit
+    draw(t); requestAnimationFrame(tick);
+  })(t0);
+}
+document.title = 'done';
+</script>
+</body>
+</html>

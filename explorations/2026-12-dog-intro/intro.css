@@ -1,0 +1,164 @@
+/* Landing scroll intro, stage 1 storyboard.
+   Every color is a token. A landing direction maps its own tokens onto these
+   (--i-brand: var(--slab) in Core, for example); the defaults below are Core's. */
+:root {
+  color-scheme: light dark;
+  --i-ground: light-dark(#e6ecec, #10212a);
+  --i-face: light-dark(#ffffff, #1a313c);
+  --i-plane: light-dark(#d5dfdf, #0a171e);
+  --i-ink: light-dark(#12262e, #ecf3f1);
+  --i-soft: light-dark(#435860, #a8bec3);
+  --i-hair: light-dark(#bccaca, #2f4b57);
+  --i-lane: light-dark(#6c8087, #7c969e);
+  --i-brand: light-dark(#00566b, #86d8e8);
+  --i-on-brand: light-dark(#ffffff, #06232c);
+  --i-claude: light-dark(#8f3a1c, #ffbba3);
+  --i-codex: light-dark(#3a41b8, #c0c5ff);
+  --i-focus: light-dark(#0b57c9, #b7d8ff);
+  --i-dog: #ffffff;
+  /* The white dog on a light ground: a fine outline and a contact shadow. In dark the
+     outline width is 0, so the line color only has to pass against the dog. */
+  --i-dog-line: light-dark(#5b7078, #7c969e);
+  --i-dog-filter: url(#dog-outline);
+  --i-shadow: light-dark(#8fa3a6, #02080b);
+  --i-shell: light-dark(#c3cecf, #2a4350);
+  --i-bezel: #0d171c;
+  --i-badge: #2f2f2f;
+
+  --i-display: "Besley", Georgia, serif;
+  --i-text: "Public Sans", "Segoe UI", system-ui, sans-serif;
+  --i-code: "Spline Sans Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --i-dog-filter: none; } }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; --i-dog-filter: none; }
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--i-ground); color: var(--i-ink); font: 16px/1.5 var(--i-text); overflow: hidden; }
+:focus-visible { outline: 3px solid var(--i-focus); outline-offset: 2px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+code { font-family: var(--i-code); }
+
+/* Bar: brand left; the compact install line and the main action appear once the hero is gone. */
+.bar { position: fixed; inset: 0 0 auto; height: 60px; z-index: 5; display: flex; align-items: center; gap: 16px;
+  padding: 0 32px; background: var(--i-ground); border-bottom: 1px solid var(--i-hair); }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--i-ink); font: 700 18px var(--i-display); text-decoration: none; }
+.badge { width: 30px; height: 30px; border-radius: 50%; background: var(--i-badge); display: grid; place-items: center; overflow: hidden; }
+.badge svg { width: 100%; height: 100%; color: #fff; }
+.bar .grow { flex: 1; }
+.compact { display: none; align-items: center; gap: 10px; }
+[data-compact] .compact { display: flex; }
+.cmd { display: flex; align-items: center; gap: 8px; border: 1px solid var(--i-lane); background: var(--i-face); border-radius: 6px; padding: 6px 6px 6px 12px; font-size: 13px; }
+.cmd code { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 30ch; }
+.btn { font: 600 14px var(--i-text); border-radius: 6px; padding: 8px 14px; border: 1px solid var(--i-lane); background: var(--i-face); color: var(--i-ink); cursor: pointer; text-decoration: none; white-space: nowrap; }
+.btn.primary { background: var(--i-brand); border-color: var(--i-brand); color: var(--i-on-brand); }
+.btn.small { padding: 4px 10px; font-size: 13px; }
+.toggle { width: 40px; height: 40px; padding: 0; display: grid; place-items: center; }
+
+/* Hero: real text, rendered before any animation code. */
+.hero { position: absolute; z-index: 3; left: 64px; top: 140px; width: 540px; transition: opacity .2s; }
+.eyebrow { margin: 0 0 12px; color: var(--i-soft); font-weight: 600; font-size: 15px; }
+h1 { margin: 0 0 18px; font: 700 52px/1.08 var(--i-display); letter-spacing: -.01em; }
+.sub { margin: 0 0 28px; color: var(--i-soft); font-size: 18px; }
+.install { margin: 0 0 8px; font-size: 13px; font-weight: 600; color: var(--i-soft); }
+.hero .cmd code { max-width: none; }
+.hero .actions { display: flex; gap: 12px; margin-top: 20px; }
+[data-hero="off"] .hero { opacity: 0; visibility: hidden; }
+
+.skip-intro { position: fixed; z-index: 6; right: 32px; bottom: 28px; }
+
+/* Stage: CSS 3D. --pitch tilts the sheet away (0 = straight down);
+   --lid is the far half's angle to the viewer once folded (0 = flat on the sheet). */
+.stage { position: absolute; inset: 60px 0 0; perspective: 1500px; perspective-origin: 50% 20%; overflow: hidden; }
+.sheet { position: absolute; left: var(--sx); top: var(--sy); width: var(--pw); height: var(--ph);
+  transform-style: preserve-3d; transform: translate(-50%, -50%) scale(var(--zoom)) rotateX(var(--pitch)); }
+.half { position: absolute; left: 0; width: 100%; height: 50%; transform-style: preserve-3d; }
+.base { bottom: 0; }
+.lid { top: 0; transform-origin: 50% 100%; transform: rotateX(calc(-1 * var(--fold))); }
+.skin { position: absolute; inset: 0; background: var(--i-plane); border: 1px solid var(--i-hair); }
+.lid .skin { border-bottom: 0; } .base .skin { border-top: 0; }
+.graph { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.graph .lane { stroke: var(--i-lane); stroke-width: 3; fill: none; }
+.graph .lane.claude { stroke: var(--i-claude); } .graph .lane.codex { stroke: var(--i-codex); }
+.graph .join { stroke: var(--i-codex); stroke-width: 3; fill: none; stroke-dasharray: 1 7; stroke-linecap: round; }
+.graph .node { fill: var(--i-brand); stroke: var(--i-plane); stroke-width: 4; }
+.graph .node.claude { fill: var(--i-claude); } .graph .node.codex { fill: var(--i-codex); }
+.graph .pulse { fill: none; stroke: var(--i-brand); stroke-width: 2; }
+.graph .label { fill: var(--i-ink); font: 600 15px var(--i-text); }
+.graph .hash { fill: var(--i-soft); font: 13px var(--i-code); }
+
+/* The laptop grows out of the sheet: --laptop 0..1 fades in the shell, bezel and deck. */
+.shell { position: absolute; inset: -14px; border-radius: 18px; background: var(--i-shell); opacity: var(--laptop); transform: translateZ(-1px); }
+.base .shell { inset: 0 -40px -22px; border-radius: 4px 4px 26px 26px; }
+.bezel { position: absolute; inset: 0; border-radius: 12px; background: var(--i-bezel); opacity: var(--laptop); }
+.deck { position: absolute; left: 9%; right: 9%; top: 12%; height: 48%; border-radius: 8px; opacity: calc(var(--laptop) * .9);
+  background: repeating-linear-gradient(90deg, transparent 0 4px, var(--i-hair) 4px 6px, transparent 6px 7.5%), var(--i-plane);
+  border: 1px solid var(--i-hair); }
+.pad { position: absolute; left: 36%; right: 36%; top: 66%; height: 24%; border-radius: 8px; border: 1px solid var(--i-lane); opacity: var(--laptop); }
+.screen { position: absolute; inset: 14px 14px 14px; border-radius: 4px; overflow: hidden; background: var(--i-face); opacity: var(--screen); }
+
+/* The dog is a flat white silhouette drawn over the scene, with a soft contact shadow. */
+.dog { position: absolute; z-index: 2; left: var(--dx); top: var(--dy); width: var(--ds); height: var(--ds); transform: translate(-50%, -100%) scaleX(var(--dflip, 1)); transform-origin: 50% 100%; }
+.dog svg { width: 100%; height: 100%; overflow: visible; color: var(--i-dog); display: block; }
+/* Outer contour only: the silhouette is dilated in the line color and drawn behind (SVG feMorphology). */
+.dog svg g { filter: var(--i-dog-filter); }
+#dog-outline feFlood { flood-color: var(--i-dog-line); }
+.dog::after { content: ""; position: absolute; left: 22%; right: 18%; bottom: calc(var(--dlift, 0px) * -1 - 4%); height: 9%; border-radius: 50%;
+  background: var(--i-shadow); opacity: var(--dshadow, .55); filter: blur(4px); z-index: -1; transform: scaleX(var(--dshadowx, 1)); }
+.motion { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.motion path { stroke: var(--i-soft); stroke-width: 3; fill: none; stroke-linecap: round; opacity: .7; }
+
+/* The app on the screen: real DOM so the text stays crisp. */
+.app { position: absolute; inset: 0; display: grid; grid-template-rows: 44px 1fr; font-size: 12px; line-height: 1.45; color: var(--i-ink); }
+.app header { display: flex; align-items: center; gap: 8px; padding: 0 12px; border-bottom: 1px solid var(--i-hair); }
+.app header .badge { width: 26px; height: 26px; }
+.app header b { font: 700 14px var(--i-display); }
+.app header .repo { color: var(--i-soft); font-family: var(--i-code); }
+/* The logo's dark circle waits empty until the dog sits down in it. */
+.slot { width: 26px; height: 26px; border-radius: 50%; background: var(--i-badge); }
+.app main { display: grid; grid-template-columns: 44% 1fr; min-height: 0; }
+.commits { border-right: 1px solid var(--i-hair); padding: 8px 0; margin: 0; list-style: none; }
+.commits li { display: grid; grid-template-columns: 26px 1fr; padding: 6px 10px 6px 0; position: relative; }
+.commits li::before { content: ""; position: absolute; left: 12px; top: 0; bottom: 0; width: 2px; background: var(--i-lane); }
+.commits li i { position: relative; z-index: 1; width: 10px; height: 10px; margin: 4px 0 0 8px; border-radius: 50%; background: var(--c, var(--i-brand)); }
+.commits li.on { background: color-mix(in srgb, var(--i-brand) 12%, var(--i-face)); }
+.commits .subj { font-weight: 600; }
+.commits small { display: block; color: var(--i-soft); font-size: 11px; }
+.by-claude { color: var(--i-claude); font-weight: 600; } .by-codex { color: var(--i-codex); font-weight: 600; }
+.read { padding: 10px 14px; overflow: hidden; }
+.read h2 { margin: 0 0 2px; font: 700 14px var(--i-display); }
+.read .meta { margin: 0 0 10px; color: var(--i-soft); font-size: 11px; }
+.turn { margin: 0 0 8px; padding: 7px 9px; border-radius: 6px; background: var(--i-ground); }
+.turn b { display: block; font-size: 11px; color: var(--i-soft); }
+.turn.agent b { color: var(--i-claude); }
+.cut { display: flex; align-items: center; gap: 8px; margin: 10px 0; color: var(--i-brand); font-weight: 700; font-size: 11px; }
+.cut::before, .cut::after { content: ""; flex: 1; height: 2px; background: var(--i-brand); }
+[data-app="empty"] .app main, [data-app="empty"] .app header .badge { visibility: hidden; }
+[data-app="landing"] .app header .slot { display: none; }
+[data-app="product"] .app header .slot { display: none; }
+[data-app="landing"] .app main, [data-app="landing"] .app header .badge { visibility: hidden; }
+.next { position: fixed; z-index: 3; left: 50%; bottom: 28px; margin: 0; transform: translateX(-50%); padding: 8px 14px; border-radius: 6px; background: var(--i-ground); color: var(--i-soft); font-size: 14px; display: none; }
+[data-next] .next { display: block; }
+
+@media (max-width: 700px) {
+  .bar { padding: 0 16px; gap: 10px; }
+  .compact .cmd { display: none; }
+  .hero { left: 16px; right: 16px; top: 84px; width: auto; }
+  h1 { font-size: 34px; margin-bottom: 12px; }
+  .sub { font-size: 15px; margin-bottom: 16px; }
+  .hero .cmd code { white-space: normal; word-break: break-all; font-size: 12px; }
+  .hero .actions { margin-top: 12px; }
+  .skip-intro { right: 16px; bottom: 16px; }
+  .next { left: 16px; transform: none; bottom: 16px; font-size: 13px; }
+  .app { grid-template-rows: 34px 1fr; font-size: 10px; }
+  .app header .badge, .slot { width: 20px; height: 20px; }
+  .app header b { font-size: 12px; }
+  .app header .repo { display: none; }
+  .app main { grid-template-columns: 1fr; }
+  .commits { display: none; }
+  .read { padding: 8px 10px; }
+  .turn { padding: 5px 7px; margin-bottom: 6px; }
+}
+/* Scene 5: only the empty logo slot waits in the header; the wordmark arrives with the dog. */
+[data-app="empty"] .app header b { visibility: hidden; }

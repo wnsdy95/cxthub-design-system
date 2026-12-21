@@ -1,0 +1,126 @@
+# Landing scroll intro: the CXTHub dog (stage 1)
+
+The CXTHub logo is the owner's dog, a white Maltese. In this intro the dog runs
+again: down a commit graph, into a laptop, and into the logo.
+
+Stage 1 is a storyboard and a plan. Nothing here is the finished intro.
+
+## Decisions the owner made during stage 1
+
+- **No 3D.** The dog is a flat white silhouette, like the logo, in every scene.
+- **Frame-by-frame.** The dog is animated as drawn frames, like a cartoon.
+- **The run scene has no text.** The graph line sits in the centre, the dog is
+  seen from above, and its head points to the bottom of the screen.
+
+## What is here
+
+| File | What it is |
+|---|---|
+| `run.html` | The run scene, playing by itself: no text, centred line, top view, head down. Each landing leaves a commit node. Respects reduced motion and Save-Data (`?still=1` forces the still). |
+| `run/` | Recordings of `run.html` at 1440 and 375 in both themes (`.webm`), a still of each, and `frames-strip.png`, the eight drawn frames. |
+| `dog-top.svg`, `make-dog-top.py` | The eight top-view frames as SVG symbols, and the script that draws them. |
+| `dog-sprites.svg` | Side-view poses. `dog-sit` is the logo silhouette itself, traced from `cxt-logo-light-theme.svg` (1.4 KB instead of about 700 KB). Run and leap reuse the logo's head and tail. |
+| `frame.html` | Key frames of the six scenes: `frame.html?s=1..6&theme=light|dark`. |
+| `stills/` | `scene{1..6}-{1440,375}-{light,dark}.png`, 24 stills. |
+| `intro.css`, `contrast.json` | Tokens and styles; the token pairs measured by `scripts/contrast.mjs` (48 pairs, 0 failures). |
+
+The stills of scenes 1 and 2 were made before the owner's third decision. They
+still show the hero text and a side-view dog. `run.html` replaces them; the
+stills are redrawn in stage 2.
+
+## How the owner's videos were used
+
+Four videos of the dog were analysed in the session and **are not in this
+repository**. No frame, crop or mask from them is committed either.
+
+- The dog was separated from the background in each frame (a salient-object
+  model; colour thresholds failed on the floor's reflections).
+- Traced directly, the top-view masks do not read as a dog: the camera is
+  oblique and the frames are motion-blurred. So the videos supply the motion and
+  the character is drawn:
+  - one stride takes about 0.3 s (8 to 9 video frames at 30 fps);
+  - the dog bounds: front pair and hind pair move together;
+  - the body is about 1.3 times longer stretched than gathered;
+  - the tail stays up and swings; the ears flare while the dog is in the air.
+- `make-dog-top.py` turns those numbers into eight frames. `run.html` plays them
+  at 360 ms per stride, a little slower than life, to stay gentle.
+
+Because the frames are drawn by code, they hold no photo data and no metadata.
+
+## Timing
+
+The pinned section is 350 vh on desktop and 250 vh on mobile. Scrolling back
+plays it in reverse. The entrance plays once on load and is not tied to scroll.
+
+| Scene | Scroll | What happens |
+|---|---|---|
+| 1. Entrance | on load, about 1 s | The dog bursts in from the top and lands on the line. |
+| 2. Top-down run | 0 to 30% | No text. Each landing leaves a commit node with one soft pulse. A second lane branches off and returns as a dotted squash join. |
+| 3. The fold | 30 to 50% | The camera pitch drops; the far half of the graph sheet folds up and becomes a lid, the near half a base. A generic laptop, no brand marks. |
+| 4. Toward the viewer | 50 to 68% | The dog runs to the front, spins once (the silhouette flips), then leaps into the screen. |
+| 5. Into the logo | 68 to 82% | Inside the screen the dog shrinks and runs to the empty dark circle in the app header. It sits: that frame is the logo path itself, so the hand-off is exact. |
+| 6. The product | 82 to 100% | The screen shows the commit list, an open commit and the session cut at it, as real DOM text. Then the landing sections follow. |
+
+## Technique and the spike
+
+Route **(c)**: 2D vector frames with a faked camera. No Tripo tool was available
+in the session, and the owner ruled out 3D.
+
+- The graph sheet, the fold and the laptop are DOM elements with CSS 3D
+  transforms (`--pitch`, `--fold`, `--laptop` on one element).
+- The dog is an inline SVG that swaps a `<use>` between drawn frames.
+- The product screen is real DOM inside the lid.
+- A small scroll driver sets those variables. No library, no WebGL, no canvas.
+
+Spike (`frame.html?s=3&spike=1`): the fold and a run cycle looping for 5 s in
+headless Chromium with software rendering, so the numbers are only indicative:
+
+| Profile | Frames per second |
+|---|---|
+| 1440 × 900 | 27.8 |
+| 375 × 812 phone emulation, 4× CPU throttle | 58.8 |
+
+The desktop number is the cost of rasterising a large 3D layer on the CPU. It
+needs checking on real hardware in stage 2.
+
+## A white dog on a light theme
+
+In light, the silhouette gets a fine outline of its outer contour (an SVG
+dilate filter, so inner joins never show) and a soft contact shadow. In dark the
+outline is off. Measured: dog on outline, outline on ground and outline on
+the sheet are all 3:1 or more.
+
+## Payload estimate
+
+| Part | Size, uncompressed |
+|---|---|
+| Styles | about 9 KB |
+| Side-view sprites, with the logo path | about 6 KB |
+| Top-view frames | about 9 KB |
+| Scroll driver and scene code | under 15 KB |
+| **Total** | **under 40 KB**, against a budget of 2.5 MB (desktop) and 1.2 MB (mobile) |
+
+Fonts are the landing page's own and are not counted.
+
+## Not done in stage 1
+
+- Side-view frames traced from the videos. In the one side-view video the
+  owner's feet are in front of the dog while it runs, and the separation fails
+  on those frames. The side poses here are built from the logo instead.
+- The scroll driver, the entrance, the recordings of the full scroll and the
+  Lighthouse numbers: all stage 2.
+- On mobile, scene 6 text is 10 px. Stage 2 zooms until the screen fills the
+  viewport.
+
+## Questions for the owner
+
+1. With no text in the run scene, where do the H1, the install line and the
+   main action go? Options: (a) a slim bar that stays on top, as in scenes 3 to
+   6; (b) a text hero first, then the intro below it; (c) text only after the
+   intro. The brief asks that they render first and stay reachable.
+2. Does the top-view character look right? It can be fluffier, rounder, or have
+   a bigger tail.
+3. Is 360 ms per stride the right mood, or should it be closer to the real 300 ms?
+4. What is the dog's name, for the description that screen readers get?
+5. Should the side-view run for scenes 4 and 5 be redrawn from the videos too,
+   frame by frame, or are the logo-built poses enough?
