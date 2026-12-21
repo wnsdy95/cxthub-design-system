@@ -11,6 +11,14 @@ Stage 1 is a storyboard and a plan. Nothing here is the finished intro.
 - **Frame-by-frame.** The dog is animated as drawn frames, like a cartoon.
 - **The run scene has no text.** The graph line sits in the centre, the dog is
   seen from above, and its head points to the bottom of the screen.
+- **The top view borrows the real dog's outline**, with the head and ears made
+  clearer. Flat white, no shading (shading was tried and dropped).
+- **The order of the shots:** top view first; the camera comes down to a front
+  view; the dog spins once; it jumps into the laptop. The front-view run follows
+  the motion of a stock reference clip the owner showed (a 12-frame loop: the
+  body bounces, the ears follow a beat late, the front legs alternate). That clip
+  is licensed stock, so it is a reference for timing only; no frame of it is
+  traced or committed.
 
 ## What is here
 
@@ -18,7 +26,7 @@ Stage 1 is a storyboard and a plan. Nothing here is the finished intro.
 |---|---|
 | `run.html` | The run scene, playing by itself: no text, centred line, top view, head down. Each landing leaves a commit node. Respects reduced motion and Save-Data (`?still=1` forces the still). |
 | `run/` | Recordings of `run.html` at 1440 and 375 in both themes (`.webm`), a still of each, and `frames-strip.png`, the eight drawn frames. |
-| `dog-top.svg`, `make-dog-top.py` | The eight top-view frames as SVG symbols, and the script that draws them. |
+| `dog-top.svg` | The eight top-view frames as SVG symbols: the outline of the owner's own dog, traced from video, with the head and ears redrawn. |
 | `dog-sprites.svg` | Side-view poses. `dog-sit` is the logo silhouette itself, traced from `cxt-logo-light-theme.svg` (1.4 KB instead of about 700 KB). Run and leap reuse the logo's head and tail. |
 | `frame.html` | Key frames of the six scenes: `frame.html?s=1..6&theme=light|dark`. |
 | `stills/` | `scene{1..6}-{1440,375}-{light,dark}.png`, 24 stills. |
@@ -35,17 +43,17 @@ repository**. No frame, crop or mask from them is committed either.
 
 - The dog was separated from the background in each frame (a salient-object
   model; colour thresholds failed on the floor's reflections).
-- Traced directly, the top-view masks do not read as a dog: the camera is
-  oblique and the frames are motion-blurred. So the videos supply the motion and
-  the character is drawn:
-  - one stride takes about 0.3 s (8 to 9 video frames at 30 fps);
-  - the dog bounds: front pair and hind pair move together;
-  - the body is about 1.3 times longer stretched than gathered;
-  - the tail stays up and swings; the ears flare while the dog is in the air.
-- `make-dog-top.py` turns those numbers into eight frames. `run.html` plays them
-  at 360 ms per stride, a little slower than life, to stay gentle.
+- The top-view frames are the dog's real outline from eight consecutive video
+  frames in which it walks toward the camera, head down: the body, the swinging
+  tail and the front legs are as filmed. Each outline is turned upright, scaled
+  to the same size and smoothed.
+- Seen from above with short fur, the head and ears merge into the body, so a
+  round head, a muzzle and two floppy ears are drawn onto each frame.
+- The eight frames loop (the first and the ninth outline nearly match).
+  `run.html` plays them at 420 ms per stride; the filmed walk is about 270 ms.
 
-Because the frames are drawn by code, they hold no photo data and no metadata.
+The committed frames are vector outlines only. They hold no pixels from the
+videos and no metadata.
 
 ## Timing
 
@@ -96,7 +104,7 @@ the sheet are all 3:1 or more.
 |---|---|
 | Styles | about 9 KB |
 | Side-view sprites, with the logo path | about 6 KB |
-| Top-view frames | about 9 KB |
+| Top-view frames | about 7 KB |
 | Scroll driver and scene code | under 15 KB |
 | **Total** | **under 40 KB**, against a budget of 2.5 MB (desktop) and 1.2 MB (mobile) |
 
@@ -104,6 +112,8 @@ Fonts are the landing page's own and are not counted.
 
 ## Not done in stage 1
 
+- The front-view run, the turn of the camera from top to front, the spin and
+  the jump: not drawn yet.
 - Side-view frames traced from the videos. In the one side-view video the
   owner's feet are in front of the dog while it runs, and the separation fails
   on those frames. The side poses here are built from the logo instead.
@@ -118,9 +128,8 @@ Fonts are the landing page's own and are not counted.
    main action go? Options: (a) a slim bar that stays on top, as in scenes 3 to
    6; (b) a text hero first, then the intro below it; (c) text only after the
    intro. The brief asks that they render first and stay reachable.
-2. Does the top-view character look right? It can be fluffier, rounder, or have
-   a bigger tail.
-3. Is 360 ms per stride the right mood, or should it be closer to the real 300 ms?
+2. Does the top-view dog look right now?
+3. Is 420 ms per stride the right mood, or should it be faster?
 4. What is the dog's name, for the description that screen readers get?
 5. Should the side-view run for scenes 4 and 5 be redrawn from the videos too,
    frame by frame, or are the logo-built poses enough?
