@@ -68,8 +68,8 @@ thinking happened, and with which agent, before reading a word.
 
 - The commit list carries information no other tool shows: which commits were
   argued over, with which agent, and which belong to one session.
-- The motif works at every size: the logo, the button, a public repository's
-  summary, the seats, the storage meter, the pricing stacks.
+- The motif works at every size: the button, a public repository's summary,
+  the seats, the storage meter, the pricing stacks.
 - Two panes in place of three. Worktrees, branches and pull requests move into
   one strip, which answers "not easy to use" most directly.
 - Agent names are always written out and every layer has a pattern, so color is
@@ -141,6 +141,23 @@ conversation.
   screen, anything new has to borrow one of them.
 - Four type families for two scripts is the heaviest font load of the three.
 
+## The logo
+
+The mark beside the name is CXTHub's puppy logo, from the owner's light-theme
+and dark-theme files (December 2026), in place of the placeholder marks. Each
+header carries both, painted with `light-dark()`, so the page's theme picks one:
+Auto, Light, Dark, or a link ending in `#light` or `#dark`. The dark circle sits
+on light ground, the light circle on dark ground. The puppy is cut out of the
+circle, so it takes the color behind it.
+
+- Size: 28px in Core and Greenbar, 30px in Duet (24px in Duet's app on a phone).
+- Duet's green field is dark in both themes, so its landing and pricing headers
+  always show the light circle (`.field .brand svg { color-scheme: dark; }`).
+- Greenbar's landing, pricing and billing pages show the name alone on a phone,
+  as they did with the old mark: with the logo, the Menu button wraps at 375px
+  and the header runs 8px past the edge at 320px. The app page keeps it.
+- How the two files were prepared: "The logo" in `../2026-12-juice/README.md`.
+
 ## What was checked
 
 Every page was rendered at 1440 px and 375 px, in light and in dark, and looked
@@ -154,7 +171,9 @@ at. On each render:
 The same was measured with each of these open: search, the commit list, the
 summary, the agent's work, monthly prices, the phone menu, the Windows install
 command, the plan comparison, the checkout, change and cancel sheets, the
-refused payment, and every seat count. One result was set aside: with Core's
+refused payment, and every seat count. The logo was looked at in every header
+at both widths, in Auto with a light and a dark system setting, Light and Dark.
+One result was set aside: with Core's
 search results open, axe-core reports a button that the results partly cover as
 too small. Every focusable element was reached with the Tab key and shows a
 focus ring. The color tokens are checked by a script that stays in this
@@ -175,8 +194,6 @@ used.
 
 - **The public repositories are invented**, and so are their numbers. The
   landing page's proof needs real public repositories before it ships.
-- **The marks next to the name are placeholders.** CXTHub's puppy logo is not
-  copied here, because its license does not cover brand assets.
 - **The pages have no JavaScript.** The theme toggle works, but the choice does
   not follow you to the next page; links that end in `#light` or `#dark` open a
   page in that theme. Copy and confirm buttons do nothing, and the seat stepper
