@@ -1,0 +1,145 @@
+/* CXTHub, Swiss direction: the shared system for landing, pricing, billing, app and system pages.
+   Loaded after each page's own <style>, so its tokens win. Light and dark come from one token set:
+   every color is light-dark(light, dark), read by scripts/contrast.mjs through contrast.json. */
+
+:root {
+  color-scheme: light dark;
+
+  /* ---- Neutrals: ten steps, black to white. The page names below map onto them. ---- */
+  --n-0: light-dark(#ffffff, #000000);
+  --n-1: light-dark(#f4f4f4, #141414);
+  --n-2: light-dark(#e4e4e4, #262626);
+  --n-3: light-dark(#c6c6c6, #3d3d3d);
+  --n-4: light-dark(#9e9e9e, #6b6b6b);
+  --n-5: light-dark(#767676, #9a9a9a);
+  --n-6: light-dark(#555555, #b3b3b3);
+  --n-7: light-dark(#333333, #cccccc);
+  --n-8: light-dark(#1a1a1a, #e6e6e6);
+  --n-9: light-dark(#000000, #ffffff);
+
+  /* The names the four pages already use. Ink is text, rules and filled blocks; paper is the sheet. */
+  --paper: light-dark(#ffffff, #000000);
+  --ink: light-dark(#000000, #ffffff);
+  --term-ink: light-dark(#111111, #eeeeee);
+  --term-gfx: light-dark(#333333, #cccccc);
+  --graph-ink: light-dark(#222222, #dddddd);
+  --muted: light-dark(#767676, #9a9a9a);
+  --term-lbl: light-dark(#888888, #8a8a8a);
+  --pale-mark: light-dark(#e4e4e4, #262626);
+  --surface-tint: light-dark(#ffffff, #000000);
+  --tint: light-dark(#f4f4f4, #141414);
+
+  /* The slab: the black bar the pages open with. It stays dark in both themes. */
+  --slab: light-dark(#000000, #1c1c1c);
+  --on-slab: light-dark(#ffffff, #ffffff);
+  --slab-soft: light-dark(#c6c6c6, #c6c6c6);
+  --slab-rule: light-dark(#4d4d4d, #4d4d4d);
+  --slab-dim: light-dark(#8a8a8a, #8a8a8a);
+
+  /* Mark: signal yellow, a fill under ink text. Current tab, the chosen branch or pull request,
+     marked commits, the open pull request. Never text on paper, never an agent. */
+  --mark: light-dark(#ffd500, #ffd500);
+  --on-mark: light-dark(#000000, #000000);
+  --mark-tint: light-dark(#fff4b8, #3a3100);
+
+  /* Branch lanes. main is ink; the others sit between the agents' hues (orange, indigo),
+     so a lane never reads as an agent. Lanes are lines and swatches, never text. */
+  --lane-main: light-dark(#000000, #ffffff);
+  --lane-1: light-dark(#00875a, #2fd48f);
+  --lane-2: light-dark(#00788f, #38c8e8);
+  --lane-3: light-dark(#6e7d00, #c2d23a);
+  /* The same lanes where they cross an inverted (ink) fill: the selected row, a solid branch tag. */
+  --lane-main-on-ink: light-dark(#ffffff, #000000);
+  --lane-1-on-ink: light-dark(#2fd48f, #00875a);
+  --lane-2-on-ink: light-dark(#38c8e8, #00788f);
+  --lane-3-on-ink: light-dark(#c2d23a, #6e7d00);
+
+  /* Status: text, background and border for each of the four levels. */
+  --info: light-dark(#00607a, #6fd3ee);
+  --info-bg: light-dark(#e3f4f8, #00242c);
+  --info-edge: light-dark(#00788f, #38c8e8);
+  --ok: light-dark(#00704a, #5be0a5);
+  --ok-bg: light-dark(#e2f5ec, #00291a);
+  --ok-edge: light-dark(#00875a, #2fd48f);
+  --warn: light-dark(#7a5a00, #ffd54f);
+  --warn-bg: light-dark(#fff4cc, #2e2400);
+  --warn-edge: light-dark(#b38600, #ffd500);
+  --bad: light-dark(#c2001b, #ff7a85);
+  --bad-bg: light-dark(#fde7e9, #33060b);
+  --bad-edge: light-dark(#c2001b, #ff5c69);
+
+  /* The agents, in cxthub's own colors (frontend/web/src/toolDisplay.ts). A mark beside the name. */
+  --agent-claude: light-dark(#d97757, #d97757);
+  --agent-codex: light-dark(#5e68f0, #5e68f0);
+
+  --focus: light-dark(#000000, #ffffff);
+  --scrim: rgb(0 0 0 / 0.55);
+
+  /* Type: Arimo for what is read, Roboto Mono for what Git or a terminal prints
+     (SHAs, branch names, commands, paths, counts in a transcript). Eight sizes, three line heights. */
+  --font-sans: 'Arimo', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --fs-12: 12px; --fs-14: 14px; --fs-16: 16px; --fs-20: 20px; --fs-24: 24px; --fs-32: 32px; --fs-48: 48px; --fs-72: 72px;
+  --lh-tight: 1.15; --lh-ui: 1.4; --lh-read: 1.6;
+  --measure: 68ch;
+
+  /* Space: a 4px grid in ten steps. One radius (0); the circle is for nothing. */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 20px; --s-6: 24px; --s-7: 32px; --s-8: 40px; --s-9: 48px; --s-10: 64px;
+  --radius: 0;
+
+  /* Layers, named. */
+  --z-sticky: 10; --z-drawer: 20; --z-sheet: 30; --z-toast: 40;
+
+  /* Motion: three durations, two easings; none when motion is reduced. */
+  --dur-1: 100ms; --dur-2: 160ms; --dur-3: 240ms;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1); --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-1: 0ms; --dur-2: 0ms; --dur-3: 0ms; }
+}
+
+/* ---- Theme: Auto follows the system; Light and Dark pin it. #light and #dark in the address pin it too. ---- */
+:root:has(#dark:target):has(#t-auto:checked), :root:has(#t-dark:checked) { color-scheme: dark; }
+:root:has(#light:target):has(#t-auto:checked), :root:has(#t-light:checked) { color-scheme: light; }
+
+.theme { display: inline-flex; margin: 0; padding: 0; border: 1px solid var(--slab-soft); min-inline-size: 0; }
+.theme legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.theme label { position: relative; padding: 4px 8px; font-family: var(--font-mono); font-size: 12px; line-height: 16px; color: var(--on-slab); cursor: pointer; }
+.theme input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.theme label:has(:checked) { background: var(--on-slab); color: var(--slab); font-weight: 700; }
+.theme label:has(:focus-visible) { outline: 2px solid var(--mark); outline-offset: -2px; }
+
+/* ---- Shared pieces ---- */
+.vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ag::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 6px; vertical-align: 1px; background-color: var(--agent-claude); }
+.ag-codex::before { background-color: var(--agent-codex); }
+
+/* Badges: visibility, role, plan, status, agent. Square, mono only where Git prints it. */
+.b { display: inline-flex; align-items: center; gap: 4px; padding: 1px 6px; border: 1px solid var(--ink); font-family: var(--font-sans); font-size: 12px; line-height: 16px; color: var(--ink); background: var(--paper); white-space: nowrap; }
+.b-mark { background: var(--mark); color: var(--on-mark); border-color: var(--on-mark); font-weight: 700; }
+.b-info { color: var(--info); background: var(--info-bg); border-color: var(--info-edge); }
+.b-ok { color: var(--ok); background: var(--ok-bg); border-color: var(--ok-edge); }
+.b-warn { color: var(--warn); background: var(--warn-bg); border-color: var(--warn-edge); }
+.b-bad { color: var(--bad); background: var(--bad-bg); border-color: var(--bad-edge); }
+.b-dash { border-style: dashed; }
+
+/* Notices: four levels, each with a word, never color alone. */
+.note { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; padding: 12px 16px; border: 1px solid var(--ink); border-left-width: 4px; background: var(--paper); color: var(--ink); font-size: 14px; line-height: 20px; }
+.note > b:first-child { font-weight: 700; }
+.note-info { border-color: var(--info-edge); background: var(--info-bg); }
+.note-info > b:first-child { color: var(--info); }
+.note-ok { border-color: var(--ok-edge); background: var(--ok-bg); }
+.note-ok > b:first-child { color: var(--ok); }
+.note-warn { border-color: var(--warn-edge); background: var(--warn-bg); }
+.note-warn > b:first-child { color: var(--warn); }
+.note-bad { border-color: var(--bad-edge); background: var(--bad-bg); }
+.note-bad > b:first-child { color: var(--bad); }
+
+/* The logo is drawn twice: .logo-l for paper in the light theme, .logo-d for the dark theme. */
+.logo-d { display: none; }
+:root:has(#t-dark:checked) .logo-l, :root:has(#t-auto:checked):has(#dark:target) .logo-l { display: none; }
+:root:has(#t-dark:checked) .logo-d, :root:has(#t-auto:checked):has(#dark:target) .logo-d { display: block; }
+@media (prefers-color-scheme: dark) {
+  :root:has(#t-auto:checked):not(:has(#light:target)) .logo-l { display: none; }
+  :root:has(#t-auto:checked):not(:has(#light:target)) .logo-d { display: block; }
+}

@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
   <title>CXTHub — Git-native context for coding agents</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,913 +14,244 @@
     }
   </script>
   <style>
-    :root {
-      --paper: #ffffff;
-      --ink: #000000;
-      --muted: #777777;
-      --term-ink: #111111;
-      --term-gfx: #333333;
-      --term-lbl: #888888;
-      --graph-ink: #222222;
-      --pale-mark: #e4e4e4;
-      --font-sans: 'Arimo', 'Helvetica Neue', Arial, sans-serif;
-      --font-mono: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      --gutter: 32px;
-      --max-w: 1680px;
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      background-color: var(--paper);
-      color: var(--ink);
-      font-family: var(--font-sans);
-      font-size: 14px;
-      line-height: 18px;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-
-    body {
-      background-color: var(--paper);
-      color: var(--ink);
-      overflow-x: hidden;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
+    :root { --gutter: 32px; --max-w: 1680px; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background-color: var(--paper); color: var(--ink); font-family: var(--font-sans); font-size: 14px; line-height: 18px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    body { background-color: var(--paper); color: var(--ink); overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+   
     /* ==================== OPENING BLACK SLAB ==================== */
-    .slab {
-      width: 100%;
-      min-height: 532px;
-      background-color: var(--ink);
-      color: var(--paper);
-      padding: 12px var(--gutter);
-    }
-
-    .slab-inner {
-      max-width: var(--max-w);
-      margin: 0 auto;
-    }
-
+    .slab { width: 100%; min-height: 532px; background-color: var(--slab); color: var(--on-slab); padding: 12px var(--gutter); }
+    .slab-inner { max-width: var(--max-w); margin: 0 auto; }
+   
     /* Navigation: 6-column row (1, 0.7, 1, 1, 1, 1.7) */
-    .nav-wrap {
-      position: relative;
-    }
-
-    .nav-grid {
-      display: grid;
-      grid-template-columns: 1fr 0.7fr 1fr 1fr 1fr 1.7fr;
-      align-items: center;
-      padding-bottom: 12px;
-    }
-
-    .nav-rule {
-      display: block;
-      width: 100%;
-      height: 1px;
-      background-color: var(--paper);
-      transform-origin: left center;
-    }
-
-    .anim-ready .nav-rule {
-      transform: scaleX(0);
-      animation: drawX 500ms linear 0ms forwards;
-    }
-
-    .anim-ready .nav-grid {
-      opacity: 0;
-      animation: fadeIn 300ms ease-out 400ms forwards;
-    }
-
-    .wordmark {
-      font-size: 24px;
-      line-height: 28px;
-      font-weight: 400;
-      color: var(--paper);
-      padding: 12px 16px 12px 0;
-      display: inline-block;
-    }
-
-    .nav-empty {
-      display: block;
-    }
-
-    .nav-link {
-      font-size: 14px;
-      line-height: 18px;
-      letter-spacing: -0.3px;
-      font-weight: 400;
-      color: var(--paper);
-      padding: 12px 16px;
-      display: inline-block;
-      justify-self: start;
-      position: relative;
-    }
-
-    .nav-link span {
-      position: relative;
-      display: inline-block;
-    }
-
-    .nav-link span::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      bottom: -2px;
-      width: 100%;
-      height: 1px;
-      background-color: var(--paper);
-      transform: scaleX(0);
-      transform-origin: left center;
-      transition: transform 180ms ease-out;
-    }
-
-    .nav-link:hover span::after,
-    .nav-link:focus-visible span::after {
-      transform: scaleX(1);
-    }
-
+    .nav-wrap { position: relative; }
+    .nav-grid { display: grid; grid-template-columns: 1fr 0.7fr 1fr 1fr 1fr 1.7fr; align-items: center; padding-bottom: 12px; }
+    .nav-rule { display: block; width: 100%; height: 1px; background-color: var(--on-slab); transform-origin: left center; }
+    .anim-ready .nav-rule { transform: scaleX(0); animation: drawX 500ms linear 0ms forwards; }
+    .anim-ready .nav-grid { opacity: 0; animation: fadeIn 300ms ease-out 400ms forwards; }
+    .wordmark { font-size: 24px; line-height: 28px; font-weight: 400; color: var(--on-slab); padding: 12px 16px 12px 0; display: inline-block; }
+    .nav-empty { display: block; }
+    .nav-link { font-size: 14px; line-height: 18px; letter-spacing: -0.3px; font-weight: 400; color: var(--on-slab); padding: 12px 16px; display: inline-block; justify-self: start; position: relative; }
+    .nav-link span { position: relative; display: inline-block; }
+    .nav-link span::after { content: ''; position: absolute; left: 0; bottom: -2px; width: 100%; height: 1px; background-color: var(--on-slab); transform: scaleX(0); transform-origin: left center; transition: transform 180ms ease-out; }
+    .nav-link:hover span::after, .nav-link:focus-visible span::after { transform: scaleX(1); }
+   
     /* Buttons */
-    .btn {
-      display: flex;
-      align-items: center;
-      width: 100%;
-      min-height: 35px;
-      padding: 8px 12px;
-      font-family: var(--font-sans);
-      font-size: 14px;
-      line-height: 18px;
-      letter-spacing: -0.3px;
-      font-weight: 400;
-      text-align: left;
-      border: none;
-      border-radius: 0;
-      cursor: pointer;
-      transition: background-color 150ms ease, color 150ms ease, box-shadow 150ms ease, transform 80ms ease;
-    }
-
-    .btn:active {
-      transform: translateY(1px);
-    }
-
-    .btn-white {
-      background-color: var(--paper);
-      color: var(--ink);
-    }
-
-    .btn-white:hover,
-    .btn-white:focus-visible {
-      background-color: var(--ink);
-      color: var(--paper);
-      box-shadow: inset 0 0 0 1px var(--paper);
-    }
-
-    .btn-black {
-      background-color: var(--ink);
-      color: var(--paper);
-    }
-
-    .btn-black:hover,
-    .btn-black:focus-visible {
-      background-color: var(--paper);
-      color: var(--ink);
-      box-shadow: inset 0 0 0 1px var(--ink);
-    }
-
+    .btn { display: flex; align-items: center; width: 100%; min-height: 35px; padding: 8px 12px; font-family: var(--font-sans); font-size: 14px; line-height: 18px; letter-spacing: -0.3px; font-weight: 400; text-align: left; border: none; border-radius: 0; cursor: pointer; transition: background-color 150ms ease, color 150ms ease, box-shadow 150ms ease, transform 80ms ease; }
+    .btn:active { transform: translateY(1px); }
+    .btn-white { background-color: var(--on-slab); color: var(--slab); }
+    .btn-white:hover, .btn-white:focus-visible { background-color: var(--slab); color: var(--on-slab); box-shadow: inset 0 0 0 1px var(--on-slab); }
+    .btn-black { background-color: var(--ink); color: var(--paper); }
+    .btn-black:hover, .btn-black:focus-visible { background-color: var(--paper); color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+   
     /* Hero Statement */
-    .hero {
-      padding-top: 63px;
-      padding-bottom: 140px;
-      max-width: 1240px;
-    }
-
-    .hero-statement {
-      font-size: 72px;
-      line-height: 76px;
-      font-weight: 400;
-      letter-spacing: -2px;
-      color: var(--paper);
-      transform: scaleX(1.05);
-      transform-origin: left top;
-      max-width: 1180px;
-    }
-
-    .hero-line-mask {
-      display: block;
-      overflow: hidden;
-      padding-bottom: 4px;
-    }
-
-    .hero-line {
-      display: block;
-    }
-
-    .anim-ready .hero-line-1 {
-      transform: translateY(110%);
-      animation: revealUp 700ms cubic-bezier(0.16, 1, 0.3, 1) 150ms forwards;
-    }
-
-    .anim-ready .hero-line-2 {
-      transform: translateY(110%);
-      animation: revealUp 700ms cubic-bezier(0.16, 1, 0.3, 1) 270ms forwards;
-    }
-
+    .hero { padding-top: 63px; padding-bottom: 140px; max-width: 1240px; }
+    .hero-statement { font-size: 72px; line-height: 76px; font-weight: 400; letter-spacing: -2px; color: var(--on-slab); transform: scaleX(1.05); transform-origin: left top; max-width: 1180px; }
+    .hero-line-mask { display: block; overflow: hidden; padding-bottom: 4px; }
+    .hero-line { display: block; }
+    .anim-ready .hero-line-1 { transform: translateY(110%); animation: revealUp 700ms cubic-bezier(0.16, 1, 0.3, 1) 150ms forwards; }
+    .anim-ready .hero-line-2 { transform: translateY(110%); animation: revealUp 700ms cubic-bezier(0.16, 1, 0.3, 1) 270ms forwards; }
+   
     /* ==================== MAIN CONTENT CONTAINER ==================== */
-    .sheet {
-      max-width: var(--max-w);
-      margin: 0 auto;
-      padding: 0 var(--gutter);
-      background-color: var(--paper);
-    }
-
-    .section-heading {
-      font-size: 24px;
-      line-height: 28px;
-      font-weight: 400;
-      letter-spacing: -0.6px;
-      color: var(--ink);
-    }
-
-    .body-text {
-      font-size: 14px;
-      line-height: 18px;
-      font-weight: 400;
-      letter-spacing: -0.3px;
-      color: var(--ink);
-    }
-
-    .body-muted {
-      color: var(--muted);
-    }
-
-    .term-caption {
-      font-size: 24px;
-      line-height: 28px;
-      font-weight: 400;
-      letter-spacing: -0.7px;
-      color: var(--term-ink);
-      margin-top: 20px;
-    }
-
-    .term-cmd {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      line-height: 18px;
-      font-weight: 400;
-      letter-spacing: 0;
-      color: var(--term-ink);
-      margin-top: 8px;
-    }
-
+    .sheet { max-width: var(--max-w); margin: 0 auto; padding: 0 var(--gutter); background-color: var(--paper); }
+    .section-heading { font-size: 24px; line-height: 28px; font-weight: 400; letter-spacing: -0.6px; color: var(--ink); }
+    .body-text { font-size: 14px; line-height: 18px; font-weight: 400; letter-spacing: -0.3px; color: var(--ink); }
+    .body-muted { color: var(--muted); }
+    .term-caption { font-size: 24px; line-height: 28px; font-weight: 400; letter-spacing: -0.7px; color: var(--term-ink); margin-top: 20px; }
+    .term-cmd { font-family: var(--font-mono); font-size: 12px; line-height: 18px; font-weight: 400; letter-spacing: 0; color: var(--term-ink); margin-top: 8px; }
+   
     /* Square Marker Lists */
-    .spec-list {
-      list-style: none;
-    }
-
-    .spec-list li {
-      position: relative;
-      padding-left: 30px;
-      font-size: 14px;
-      line-height: 18px;
-      letter-spacing: -0.3px;
-      color: var(--ink);
-    }
-
-    .spec-list li + li {
-      margin-top: 12px;
-    }
-
-    .spec-list li::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 6px;
-      width: 5px;
-      height: 5px;
-      background-color: var(--ink);
-    }
-
-    .sub-list {
-      list-style: none;
-      margin-top: 12px;
-      padding-left: 28px;
-    }
-
-    .sub-list li {
-      position: relative;
-      padding-left: 16px;
-      font-size: 14px;
-      line-height: 18px;
-      letter-spacing: -0.3px;
-    }
-
-    .sub-list li + li {
-      margin-top: 10px;
-    }
-
-    .sub-list li::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 7px;
-      width: 4px;
-      height: 4px;
-      background-color: var(--ink);
-    }
-
-    .inline-code {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      line-height: 18px;
-      letter-spacing: 0;
-      color: var(--term-ink);
-      word-break: break-all;
-      display: inline-block;
-      margin-top: 2px;
-    }
-
+    .spec-list { list-style: none; }
+    .spec-list li { position: relative; padding-left: 30px; font-size: 14px; line-height: 18px; letter-spacing: -0.3px; color: var(--ink); }
+    .spec-list li + li { margin-top: 12px; }
+    .spec-list li::before { content: ''; position: absolute; left: 0; top: 6px; width: 5px; height: 5px; background-color: var(--ink); }
+    .sub-list { list-style: none; margin-top: 12px; padding-left: 28px; }
+    .sub-list li { position: relative; padding-left: 16px; font-size: 14px; line-height: 18px; letter-spacing: -0.3px; }
+    .sub-list li + li { margin-top: 10px; }
+    .sub-list li::before { content: ''; position: absolute; left: 0; top: 7px; width: 4px; height: 4px; background-color: var(--ink); }
+    .inline-code { font-family: var(--font-mono); font-size: 12px; line-height: 18px; letter-spacing: 0; color: var(--term-ink); word-break: break-all; display: inline-block; margin-top: 2px; }
+   
     /* ==================== PROPOSITION BAND ==================== */
-    .band-prop {
-      min-height: 760px;
-      padding-top: 32px;
-      padding-bottom: 48px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      align-items: start;
-    }
-
-    .prop-col {
-      padding-right: 32px;
-    }
-
-    .prop-col:last-child {
-      padding-right: 0;
-    }
-
-    .prop-lead-p {
-      margin-top: 12px;
-    }
-
-    .prop-btn-wrap {
-      margin-top: 30px;
-    }
-
-    .prop-list {
-      margin-top: 28px;
-    }
-
-    .graphic-box {
-      width: 100%;
-      max-width: 400px;
-    }
-
-    .graphic-box svg {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-
+    .band-prop { min-height: 760px; padding-top: 32px; padding-bottom: 48px; display: grid; grid-template-columns: repeat(3, 1fr); align-items: start; }
+    .prop-col { padding-right: 32px; }
+    .prop-col:last-child { padding-right: 0; }
+    .prop-lead-p { margin-top: 12px; }
+    .prop-btn-wrap { margin-top: 30px; }
+    .prop-list { margin-top: 28px; }
+    .graphic-box { width: 100%; max-width: 400px; }
+    .graphic-box svg { display: block; width: 100%; height: auto; }
+   
     /* SVG Draw Animations */
-    .anim-ready .term-bar {
-      transform: scaleX(0);
-      transform-origin: left center;
-      transition: transform 400ms linear;
-    }
-
-    .anim-ready .in-view .term-bar {
-      transform: scaleX(1);
-    }
-
-    .anim-ready .term-dots {
-      opacity: 0;
-      transition: opacity 300ms ease 380ms;
-    }
-
-    .anim-ready .in-view .term-dots {
-      opacity: 1;
-    }
-
-    .anim-ready .term-menu {
-      opacity: 0;
-      transition: opacity 300ms ease 520ms;
-    }
-
-    .anim-ready .in-view .term-menu {
-      opacity: 1;
-    }
-
-    .graph-path {
-      fill: none;
-      stroke: var(--graph-ink);
-      stroke-width: 1.2;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .graph-node {
-      fill: var(--paper);
-      stroke: var(--graph-ink);
-      stroke-width: 1.5;
-    }
-
-    .anim-ready .graph-path {
-      stroke-dasharray: var(--len, 600);
-      stroke-dashoffset: var(--len, 600);
-      transition: stroke-dashoffset 900ms cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms);
-    }
-
-    .anim-ready .in-view .graph-path {
-      stroke-dashoffset: 0;
-    }
-
-    .anim-ready .graph-node {
-      opacity: 0;
-      transition: opacity 220ms ease var(--node-delay, 0ms);
-    }
-
-    .anim-ready .in-view .graph-node {
-      opacity: 1;
-    }
-
+    .anim-ready .term-bar { transform: scaleX(0); transform-origin: left center; transition: transform 400ms linear; }
+    .anim-ready .in-view .term-bar { transform: scaleX(1); }
+    .anim-ready .term-dots { opacity: 0; transition: opacity 300ms ease 380ms; }
+    .anim-ready .in-view .term-dots { opacity: 1; }
+    .anim-ready .term-menu { opacity: 0; transition: opacity 300ms ease 520ms; }
+    .anim-ready .in-view .term-menu { opacity: 1; }
+    .graph-path { fill: none; stroke: var(--graph-ink); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+    .graph-node { fill: var(--paper); stroke: var(--graph-ink); stroke-width: 1.5; }
+    .gfx { fill: var(--term-gfx); }
+    .gfx-line { stroke: var(--term-gfx); }
+    .gfx-label { fill: var(--muted); }
+    .anim-ready .graph-path { stroke-dasharray: var(--len, 600); stroke-dashoffset: var(--len, 600); transition: stroke-dashoffset 900ms cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms); }
+    .anim-ready .in-view .graph-path { stroke-dashoffset: 0; }
+    .anim-ready .graph-node { opacity: 0; transition: opacity 220ms ease var(--node-delay, 0ms); }
+    .anim-ready .in-view .graph-node { opacity: 1; }
+   
     /* ==================== PROBLEM BAND ==================== */
-    .band-problem {
-      min-height: 550px;
-      padding-top: 32px;
-      padding-bottom: 48px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      align-items: start;
-      position: relative;
-    }
-
-    .problem-col {
-      padding-right: 32px;
-    }
-
-    .problem-col:last-child {
-      padding-right: 0;
-    }
-
-    .problem-p {
-      margin-top: 12px;
-      max-width: 480px;
-    }
-
-    .band-closing-rule {
-      width: 100%;
-      height: 1px;
-      background-color: var(--ink);
-      transform-origin: left center;
-    }
-
-    .anim-ready .band-closing-rule {
-      transform: scaleX(0);
-      transition: transform 600ms linear;
-    }
-
-    .anim-ready .in-view .band-closing-rule,
-    .anim-ready .band-closing-rule.in-view {
-      transform: scaleX(1);
-    }
-
+    .band-problem { min-height: 550px; padding-top: 32px; padding-bottom: 48px; display: grid; grid-template-columns: 1fr 1fr; align-items: start; position: relative; }
+    .problem-col { padding-right: 32px; }
+    .problem-col:last-child { padding-right: 0; }
+    .problem-p { margin-top: 12px; max-width: 480px; }
+    .band-closing-rule { width: 100%; height: 1px; background-color: var(--ink); transform-origin: left center; }
+    .anim-ready .band-closing-rule { transform: scaleX(0); transition: transform 600ms linear; }
+    .anim-ready .in-view .band-closing-rule, .anim-ready .band-closing-rule.in-view { transform: scaleX(1); }
+   
     /* ==================== EXECUTION GRID ==================== */
-    .band-execution {
-      min-height: 850px;
-      padding-top: 32px;
-      padding-bottom: 48px;
-    }
-
-    .exec-row {
-      display: grid;
-      position: relative;
-    }
-
-    .exec-row-top {
-      grid-template-columns: 1.5fr 1fr 1.5fr;
-    }
-
-    .exec-row-bottom {
-      grid-template-columns: 1fr 1fr 1fr;
-    }
-
-    .exec-row-divider {
-      width: 100%;
-      height: 1px;
-      background-color: var(--ink);
-      transform-origin: left center;
-    }
-
-    .exec-cell {
-      padding: 32px;
-      min-height: 360px;
-      position: relative;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .exec-cell-rule-r {
-      position: absolute;
-      top: 0;
-      right: 0;
-      width: 1px;
-      height: 100%;
-      background-color: var(--ink);
-      transform-origin: top center;
-    }
-
-    .anim-ready .exec-row-divider {
-      transform: scaleX(0);
-      transition: transform 400ms linear 120ms;
-    }
-
-    .anim-ready .band-execution.in-view .exec-row-divider {
-      transform: scaleX(1);
-    }
-
-    .anim-ready .exec-cell-rule-r {
-      transform: scaleY(0);
-      transition: transform 400ms linear var(--r-delay, 0ms);
-    }
-
-    .anim-ready .band-execution.in-view .exec-cell-rule-r {
-      transform: scaleY(1);
-    }
-
-    .exec-cell .spec-list,
-    .exec-cell .exec-body {
-      margin-top: 20px;
-    }
-
-    .exec-cell .exec-btn-wrap {
-      margin-top: 24px;
-    }
-
+    .band-execution { min-height: 850px; padding-top: 32px; padding-bottom: 48px; }
+    .exec-row { display: grid; position: relative; }
+    .exec-row-top { grid-template-columns: 1.5fr 1fr 1.5fr; }
+    .exec-row-bottom { grid-template-columns: 1fr 1fr 1fr; }
+    .exec-row-divider { width: 100%; height: 1px; background-color: var(--ink); transform-origin: left center; }
+    .exec-cell { padding: 32px; min-height: 360px; position: relative; display: flex; flex-direction: column; }
+    .exec-cell-rule-r { position: absolute; top: 0; right: 0; width: 1px; height: 100%; background-color: var(--ink); transform-origin: top center; }
+    .anim-ready .exec-row-divider { transform: scaleX(0); transition: transform 400ms linear 120ms; }
+    .anim-ready .band-execution.in-view .exec-row-divider { transform: scaleX(1); }
+    .anim-ready .exec-cell-rule-r { transform: scaleY(0); transition: transform 400ms linear var(--r-delay, 0ms); }
+    .anim-ready .band-execution.in-view .exec-cell-rule-r { transform: scaleY(1); }
+    .exec-cell .spec-list, .exec-cell .exec-body { margin-top: 20px; }
+    .exec-cell .exec-btn-wrap { margin-top: 24px; }
+   
     /* ==================== FEATURE MATRIX ==================== */
-    .band-features {
-      padding-top: 32px;
-      padding-bottom: 48px;
-    }
-
-    .feature-matrix {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      border: 1px solid var(--ink);
-    }
-
-    .feature-cell {
-      padding: 32px;
-      min-height: 280px;
-    }
-
-    .feature-cell:nth-child(odd) {
-      border-right: 1px solid var(--ink);
-    }
-
-    .feature-cell:nth-child(1),
-    .feature-cell:nth-child(2) {
-      border-bottom: 1px solid var(--ink);
-    }
-
-    .feature-cell p {
-      margin-top: 20px;
-      max-width: 520px;
-    }
-
+    .band-features { padding-top: 32px; padding-bottom: 48px; }
+    .feature-matrix { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--ink); }
+    .feature-cell { padding: 32px; min-height: 280px; }
+    .feature-cell:nth-child(odd) { border-right: 1px solid var(--ink); }
+    .feature-cell:nth-child(-n+4) { border-bottom: 1px solid var(--ink); }
+    .feature-cell p { margin-top: 20px; max-width: 520px; }
+   
     /* ==================== PRICING ==================== */
-    .band-pricing {
-      min-height: 700px;
-      padding-top: 32px;
-      padding-bottom: 48px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      align-items: start;
-    }
-
-    .pricing-left {
-      padding-right: 32px;
-    }
-
-    .pricing-intro {
-      margin-top: 12px;
-      max-width: 540px;
-    }
-
-    .pricing-btn-wrap {
-      margin-top: 30px;
-    }
-
-    .pricing-summary-list {
-      margin-top: 28px;
-    }
-
-    .pricing-right {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .plan-cell {
-      border-left: 1px solid var(--ink);
-      border-bottom: 1px solid var(--ink);
-      padding: 32px;
-      min-height: 290px;
-    }
-
-    .anim-ready .plan-cell {
-      opacity: 0;
-      transform: translateY(8px);
-      transition: opacity 400ms ease var(--p-delay, 0ms), transform 400ms ease var(--p-delay, 0ms);
-    }
-
-    .anim-ready .band-pricing.in-view .plan-cell {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .plan-price {
-      margin-top: 12px;
-      font-size: 14px;
-      line-height: 18px;
-      letter-spacing: -0.3px;
-      color: var(--ink);
-    }
-
-    .plan-list {
-      margin-top: 12px;
-    }
-
+    .band-pricing { min-height: 700px; padding-top: 32px; padding-bottom: 48px; display: grid; grid-template-columns: 1fr 1fr; align-items: start; }
+    .pricing-left { padding-right: 32px; }
+    .pricing-intro { margin-top: 12px; max-width: 540px; }
+    .pricing-btn-wrap { margin-top: 30px; }
+    .pricing-summary-list { margin-top: 28px; }
+    .pricing-right { display: flex; flex-direction: column; }
+    .plan-cell { border-left: 1px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 32px; min-height: 290px; }
+    .anim-ready .plan-cell { opacity: 0; transform: translateY(8px); transition: opacity 400ms ease var(--p-delay, 0ms), transform 400ms ease var(--p-delay, 0ms); }
+    .anim-ready .band-pricing.in-view .plan-cell { opacity: 1; transform: translateY(0); }
+    .plan-price { margin-top: 12px; font-size: 14px; line-height: 18px; letter-spacing: -0.3px; color: var(--ink); }
+    .plan-list { margin-top: 12px; }
+   
     /* ==================== OPEN SOURCE & MODELS ==================== */
-    .band-meta {
-      min-height: 340px;
-      padding-top: 32px;
-      padding-bottom: 48px;
-    }
-
-    .meta-row {
-      display: grid;
-      grid-template-columns: 1fr 2fr;
-      padding: 20px 0;
-      border-bottom: 1px solid var(--ink);
-      align-items: baseline;
-    }
-
-    .meta-row:first-child {
-      border-top: 1px solid var(--ink);
-    }
-
-    .meta-label {
-      font-family: var(--font-mono);
-      font-size: 14px;
-      line-height: 18px;
-      font-weight: 400;
-      color: var(--pale-mark);
-      padding-right: 32px;
-    }
-
-    .meta-btn-wrap {
-      margin-top: 24px;
-    }
-
+    .band-meta { min-height: 340px; padding-top: 32px; padding-bottom: 48px; }
+    .meta-row { display: grid; grid-template-columns: 1fr 2fr; padding: 20px 0; border-bottom: 1px solid var(--ink); align-items: baseline; }
+    .meta-row:first-child { border-top: 1px solid var(--ink); }
+    .meta-label { font-family: var(--font-mono); font-size: 14px; line-height: 18px; font-weight: 700; color: var(--ink); text-transform: uppercase; padding-right: 32px; }
+    .meta-btn-wrap { margin-top: 24px; }
+   
     /* ==================== FOOTER ==================== */
-    .band-footer {
-      min-height: 430px;
-      padding-top: 32px;
-      border-top: 1px solid var(--ink);
-      display: grid;
-      grid-template-columns: 3fr 1fr 1fr;
-      align-items: start;
-    }
-
-    .footer-col {
-      padding-right: 32px;
-    }
-
-    .footer-col:last-child {
-      padding-right: 0;
-    }
-
-    .footer-mark {
-      width: 100px;
-      height: 100px;
-      display: block;
-    }
-
-    .footer-copy-mono {
-      font-family: var(--font-mono);
-      font-size: 14px;
-      line-height: 18px;
-      color: var(--ink);
-    }
-
-    .footer-rights {
-      margin-top: 12px;
-      font-size: 14px;
-      line-height: 18px;
-      letter-spacing: -0.3px;
-      color: var(--muted);
-    }
-
-    .footer-links {
-      list-style: none;
-    }
-
-    .footer-links li + li {
-      margin-top: 8px;
-    }
-
-    .footer-links a {
-      display: inline-block;
-      font-size: 14px;
-      line-height: 18px;
-      letter-spacing: -0.3px;
-      color: var(--ink);
-      transition: transform 160ms ease;
-    }
-
-    .footer-links a:hover,
-    .footer-links a:focus-visible {
-      transform: translateX(4px);
-    }
-
-    .bottom-strip {
-      height: 42px;
-      background-color: var(--paper);
-    }
-
+    .band-footer { min-height: 430px; padding-top: 32px; border-top: 1px solid var(--ink); display: grid; grid-template-columns: 3fr 1fr 1fr; align-items: start; }
+    .footer-col { padding-right: 32px; }
+    .footer-col:last-child { padding-right: 0; }
+    .footer-mark { width: 100px; height: 100px; display: block; }
+    .footer-copy-mono { font-family: var(--font-mono); font-size: 14px; line-height: 18px; color: var(--ink); }
+    .footer-rights { margin-top: 12px; font-size: 14px; line-height: 18px; letter-spacing: -0.3px; color: var(--muted); }
+    .footer-links { list-style: none; }
+    .footer-links li + li { margin-top: 8px; }
+    .footer-links a { display: inline-block; font-size: 14px; line-height: 18px; letter-spacing: -0.3px; color: var(--ink); transition: transform 160ms ease; }
+    .footer-links a:hover, .footer-links a:focus-visible { transform: translateX(4px); }
+    .bottom-strip { height: 42px; background-color: var(--paper); }
+   
     /* ==================== KEYFRAMES ==================== */
-    @keyframes drawX {
-      from { transform: scaleX(0); }
-      to { transform: scaleX(1); }
+    /* ---- Fitted to the product (Swiss system) ---- */
+    :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+    .slab :focus-visible { outline-color: var(--on-slab); }
+    .nav-grid { grid-template-columns: 1fr 3.4fr auto auto; column-gap: 16px; }
+    .nav-links { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: center; }
+    .nav-link[aria-current] { font-weight: 700; }
+    .nav-link[aria-current] span::after { transform: scaleX(1); }
+    .nav-cta-cell { display: flex; align-items: center; gap: 8px; }
+    .nav-cta-cell .btn { width: auto; }
+    .nav-theme { justify-self: end; }
+    .hero { padding-bottom: 96px; }
+    .hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 48px; }
+    .hero-cta .btn { width: auto; font-size: 16px; line-height: 20px; min-height: 44px; padding: 12px 16px; }
+    .hero-link { color: var(--on-slab); font-size: 16px; line-height: 20px; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+    .hero-link:hover { text-decoration-thickness: 2px; }
+    .term-cmd { overflow-wrap: anywhere; }
+    .feature-cell code, .exec-cell code, .spec-list code { font-family: var(--font-mono); font-size: 12px; }
+    .agent-list { list-style: none; }
+    .agent-list li { font-size: 14px; line-height: 18px; letter-spacing: -0.3px; }
+    .agent-list li + li { margin-top: 12px; }
+    .caption-note { margin-top: 8px; }
+    .exec-note { margin-top: 12px; }
+    .plan-offer { margin-top: 12px; font-size: 14px; line-height: 18px; letter-spacing: -0.3px; color: var(--muted); }
+    .plan-price b { font-size: 24px; line-height: 28px; letter-spacing: -0.6px; font-weight: 400; }
+    .pricing-note { margin-top: 20px; max-width: 540px; }
+    .meta-row .spec-list { margin-top: 0; }
+    .meta-note { margin-top: 12px; }
+    .footer-links a[target]::after { content: " \2197"; }
+    .cxg-lead { display: block; margin-top: 12px; max-width: 320px; font-size: 14px; line-height: 18px; letter-spacing: -0.3px; color: var(--muted); }
+    @media (max-width: 1199px) {
+      .nav-grid { grid-template-columns: 1fr auto; row-gap: 4px; }
+      .nav-theme { grid-column: 2; grid-row: 1; }
+      .nav-links, .nav-cta-cell { grid-column: 1 / -1; }
+      .nav-cta-cell { padding-top: 4px; }
     }
-
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-
-    @keyframes revealUp {
-      from { transform: translateY(110%); }
-      to { transform: translateY(0); }
-    }
-
-    /* ==================== RESPONSIVE (<= 800px) ==================== */
     @media (max-width: 800px) {
-      :root {
-        --gutter: 16px;
-      }
-
-      .slab {
-        min-height: 420px;
-        padding: 12px var(--gutter) 32px;
-      }
-
-      .nav-grid {
-        grid-template-columns: repeat(3, 1fr);
-        row-gap: 8px;
-      }
-
-      .wordmark {
-        font-size: 20px;
-        line-height: 24px;
-        grid-column: 1 / -1;
-        padding: 8px 0;
-      }
-
-      .nav-empty {
-        display: none;
-      }
-
-      .nav-link {
-        font-size: 12px;
-        line-height: 16px;
-        padding: 8px 8px 8px 0;
-      }
-
-      .nav-cta-cell {
-        grid-column: 1 / -1;
-        margin-top: 4px;
-      }
-
-      .hero {
-        padding-top: 40px;
-        padding-bottom: 48px;
-      }
-
-      .hero-statement {
-        font-size: 43px;
-        line-height: 46px;
-        letter-spacing: -1.2px;
-        transform: none;
-        max-width: 100%;
-      }
-
-      .section-heading,
-      .term-caption {
-        font-size: 22px;
-        line-height: 26px;
-      }
-
-      .body-text,
-      .spec-list li,
-      .sub-list li,
-      .plan-price {
-        font-size: 15px;
-        line-height: 21px;
-      }
-
-      .band-prop,
-      .band-problem,
-      .band-pricing,
-      .band-footer {
-        grid-template-columns: 1fr;
-        min-height: auto;
-        gap: 24px;
-      }
-
-      .prop-col,
-      .problem-col,
-      .pricing-left,
-      .footer-col {
-        padding-right: 0;
-      }
-
-      .graphic-box {
-        max-width: 350px;
-      }
-
-      .exec-row-top,
-      .exec-row-bottom {
-        grid-template-columns: 1fr;
-      }
-
-      .exec-cell {
-        padding: 24px 0;
-        min-height: auto;
-        border-bottom: 1px solid var(--ink);
-      }
-
-      .exec-cell-rule-r,
-      .exec-row-divider {
-        display: none;
-      }
-
-      .feature-matrix {
-        grid-template-columns: 1fr;
-        border: none;
-      }
-
-      .feature-cell {
-        padding: 24px 0;
-        min-height: auto;
-        border-right: none !important;
-        border-bottom: 1px solid var(--ink);
-      }
-
-      .feature-cell:first-child {
-        border-top: 1px solid var(--ink);
-      }
-
-      .plan-cell {
-        border-left: none;
-        padding: 24px 0;
-        min-height: auto;
-      }
-
-      .meta-row {
-        grid-template-columns: 1fr;
-        gap: 8px;
-      }
-
-      .footer-mark {
-        width: 70px;
-        height: 70px;
-      }
-
-      .bottom-strip {
-        height: 24px;
-      }
+      .nav-grid { grid-template-columns: 1fr auto; }
+      .wordmark { grid-column: auto; }
+      .nav-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .nav-cta-cell { grid-column: 1 / -1; margin-top: 4px; }
+      .hero { padding-bottom: 48px; }
+      .hero-cta { margin-top: 32px; }
+      .hero-cta .btn { width: 100%; }
     }
 
+    @keyframes drawX { from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+    }
+    @keyframes fadeIn { from { opacity: 0; }
+    to { opacity: 1; }
+    }
+    @keyframes revealUp { from { transform: translateY(110%); }
+    to { transform: translateY(0); }
+    }
+   
+    /* ==================== RESPONSIVE (<= 800px) ==================== */
+    @media (max-width: 800px) { :root { --gutter: 16px; }
+    .slab { min-height: 420px; padding: 12px var(--gutter) 32px; }
+    .nav-grid { row-gap: 8px; }
+    .wordmark { font-size: 20px; line-height: 24px; grid-column: 1 / -1; padding: 8px 0; }
+    .nav-empty { display: none; }
+    .nav-link { font-size: 12px; line-height: 16px; padding: 8px 8px 8px 0; }
+    .nav-cta-cell { grid-column: 1 / -1; margin-top: 4px; }
+    .hero { padding-top: 40px; padding-bottom: 48px; }
+    .hero-statement { font-size: 43px; line-height: 46px; letter-spacing: -1.2px; transform: none; max-width: 100%; }
+    .section-heading, .term-caption { font-size: 22px; line-height: 26px; }
+    .body-text, .spec-list li, .sub-list li, .plan-price { font-size: 15px; line-height: 21px; }
+    .band-prop, .band-problem, .band-pricing, .band-footer { grid-template-columns: 1fr; min-height: auto; gap: 24px; }
+    .prop-col, .problem-col, .pricing-left, .footer-col { padding-right: 0; }
+    .graphic-box { max-width: 350px; }
+    .exec-row-top, .exec-row-bottom { grid-template-columns: 1fr; }
+    .exec-cell { padding: 24px 0; min-height: auto; border-bottom: 1px solid var(--ink); }
+    .exec-cell-rule-r, .exec-row-divider { display: none; }
+    .feature-matrix { grid-template-columns: 1fr; border: none; }
+    .feature-cell { padding: 24px 0; min-height: auto; border-right: none !important; border-bottom: 1px solid var(--ink); }
+    .feature-cell:first-child { border-top: 1px solid var(--ink); }
+    .plan-cell { border-left: none; padding: 24px 0; min-height: auto; }
+    .meta-row { grid-template-columns: 1fr; gap: 8px; }
+    .footer-mark { width: 70px; height: 70px; }
+    .bottom-strip { height: 24px; }
+    }
+   
     /* ==================== REDUCED MOTION ==================== */
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation: none !important;
-        transition: none !important;
-      }
-
-      .btn {
-        transition: background-color 100ms linear, color 100ms linear, box-shadow 100ms linear !important;
-      }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; }
+    .btn { transition: background-color 100ms linear, color 100ms linear, box-shadow 100ms linear !important; }
     }
-  
+   
     /* ---- Commit graph excerpt: a few rows, one commit opened to the conversation that produced it ---- */
     .cxg { margin: 0; }
     .cxg-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -949,16 +281,14 @@
     .cxg-time { margin-left: 4px; }
     .cxg-text { margin: 0; }
     .cxg-cut { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; margin: 0; }
-
     .band-graph { padding-top: 32px; padding-bottom: 48px; }
-    .cxg { --cxg-l0: var(--graph-ink); --cxg-l1: var(--graph-ink); --cxg-l2: var(--graph-ink); --cxg-w: 1.5px; --cxg-node-fill: var(--paper); --cxg-node-w: 1.5px;
-           display: grid; grid-template-columns: 1fr 2fr; align-items: start; }
+    .cxg { --cxg-l0: var(--lane-main); --cxg-l1: var(--lane-1); --cxg-l2: var(--lane-2); --cxg-w: 1.5px; --cxg-node-fill: var(--paper); --cxg-node-w: 1.5px; display: grid; grid-template-columns: 1fr 2fr; align-items: start; }
     .cxg-cap { grid-column: 1; grid-row: 1 / span 2; padding-right: 32px; }
     .cxg-title { display: block; font-size: 24px; line-height: 28px; font-weight: 400; letter-spacing: -0.6px; color: var(--ink); }
     .cxg-repo { display: block; margin-top: 8px; font-family: var(--font-mono); font-size: 12px; line-height: 18px; color: var(--term-ink); }
     .cxg-list { grid-column: 2; border-top: 1px solid var(--ink); }
     .cxg-more { grid-column: 2; }
-    .cxg-row { padding-top: 11px; padding-bottom: 11px; padding-right: 12px; border-bottom: 1px solid var(--pale-mark); }
+    .cxg-row { padding-top: 15px; padding-bottom: 15px; padding-right: 12px; border-bottom: 1px solid var(--pale-mark); }
     .cxg-row:hover .cxg-subj { text-decoration: underline; text-underline-offset: 3px; }
     .cxg { --cxg-dot-on: 2px; --cxg-dot-period: 6px; --cxg-dot-dash: 2 4; }
     .cxg-elbow path.dot { stroke: var(--muted); }
@@ -966,24 +296,24 @@
     .cxg-row:focus-visible, .cxg-more:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
     .cxg-top { justify-content: space-between; }
     .cxg-sha { order: 2; font-family: var(--font-mono); font-size: 11px; line-height: 16px; color: var(--term-gfx); flex-shrink: 0; }
-    .cxg-subj { font-size: 14px; line-height: 18px; letter-spacing: -0.25px; }
+    .cxg-subj { font-size: 14px; line-height: 20px; letter-spacing: -0.25px; font-weight: 700; }
     .cxg-tags { margin-top: 5px; }
-    .cxg-tag { font-family: var(--font-mono); font-size: 10px; line-height: 14px; padding: 1px 5px; border: 1px solid var(--ink); color: var(--ink); background: var(--paper); white-space: nowrap; }
-    .cxg-tag.cxg-br { background: var(--ink); color: var(--paper); }
+    .cxg-tag { font-family: var(--font-mono); font-size: 11px; line-height: 15px; padding: 1px 5px; border: 1px solid var(--ink); color: var(--ink); background: var(--paper); white-space: nowrap; }
+    .cxg-tag.cxg-br { background: var(--ink); color: var(--paper); font-weight: 700; }
+    .cxg-tag.cxg-br::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 5px; vertical-align: 0; background: var(--c); box-shadow: 0 0 0 1px var(--paper); }
     .cxg-meta { margin-top: 5px; font-size: 12px; line-height: 16px; color: var(--term-gfx); }
     .cxg-sess { font-family: var(--font-mono); font-size: 11px; line-height: 15px; color: var(--term-ink); }
     .cxg-row.is-open { background: var(--ink); color: var(--paper); border-bottom-color: var(--ink); }
-    .cxg-row.is-open .cxg-rail { --cxg-l0: var(--paper); --cxg-l1: var(--paper); --cxg-node-fill: var(--ink); }
+    .cxg-row.is-open .cxg-rail { --cxg-l0: var(--lane-main-on-ink); --cxg-l1: var(--lane-1-on-ink); --cxg-l2: var(--lane-2-on-ink); --cxg-node-fill: var(--ink); }
     .cxg-row.is-open :is(.cxg-sha, .cxg-meta, .cxg-sess) { color: var(--pale-mark); }
     .cxg-row.is-open .cxg-tag { border-color: var(--paper); color: var(--paper); background: transparent; }
     .cxg-row.is-open .cxg-tag.cxg-br { background: var(--paper); color: var(--ink); }
+    .cxg-row.is-open .cxg-tag.cxg-br::before { box-shadow: 0 0 0 1px var(--ink); }
     .cxg-row.is-open .cxg-node circle { fill: var(--paper); stroke: var(--paper); }
     .cxg-conv { padding-top: 18px; padding-bottom: 18px; padding-right: 12px; border-bottom: 1px solid var(--pale-mark); }
     .cxg-line + .cxg-line { margin-top: 14px; }
     .cxg-who { font-family: var(--font-mono); font-size: 11px; line-height: 16px; color: var(--ink); }
     .cxg-user .cxg-who { display: inline-block; background: var(--ink); color: var(--paper); padding: 0 5px; }
-    .cxg-user .cxg-time { color: var(--pale-mark); }
-    .cxg-time { color: var(--term-gfx); }
     .cxg-text { margin-top: 4px; font-size: 14px; line-height: 18px; letter-spacing: -0.25px; color: var(--ink); max-width: 640px; }
     .cxg-cut { margin-top: 18px; padding: 10px 0; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
     .cxg-cut-title { font-size: 14px; font-weight: 700; letter-spacing: -0.2px; }
@@ -991,342 +321,235 @@
     .cxg-more { padding-top: 12px; padding-bottom: 12px; font-family: var(--font-mono); font-size: 11px; line-height: 16px; text-transform: uppercase; letter-spacing: 0.4px; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
     .cxg-ag::before { width: 5px; height: 5px; background-color: var(--agent-claude); }
     .cxg-ag-codex::before { background-color: var(--agent-codex); }
-    .cxg { --agent-claude: #D97757; --agent-codex: #5E68F0; }
-    @media (max-width: 800px) {
-      .cxg { grid-template-columns: 1fr; }
-      .cxg-cap { grid-row: auto; padding-right: 0; margin-bottom: 24px; }
-      .cxg-title { font-size: 22px; line-height: 26px; }
-      .cxg-list, .cxg-more { grid-column: 1; }
+    @media (max-width: 800px) { .cxg { grid-template-columns: 1fr; }
+    .cxg-cap { grid-row: auto; padding-right: 0; margin-bottom: 24px; }
+    .cxg-title { font-size: 22px; line-height: 26px; }
+    .cxg-list, .cxg-more { grid-column: 1; }
     }
   </style>
+  <link rel="stylesheet" href="swiss.css">
 </head>
 <body>
-<svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false"><symbol id="cxt-logo-l" viewBox="151.02 141.73 723.15 723.15"><path fill="#2f2f2f" d="M158.28 461.67C157.19 454.41 168.09 399.69 171.87 393.41 171.29 394.38 170.54 396.48 169.69 399.39 170.48 396.27 171.02 393.8 171.03 393.18 171.05 392.26 171.94 389.7 173 387.5 174.06 385.3 174.95 382.68 174.97 381.67 174.98 380.66 176.35 376.76 178 373 178.19 372.58 178.37 372.16 178.54 371.75 178.21 372.67 178.15 373.16 178.36 373.4 177.94 372.91 178.59 371.48 180.35 367.57 179.99 368.36 179.68 369.05 179.42 369.64 180.36 367.33 181 365.53 181 365.14 181 364.57 183.65 358.58 186.89 351.81 190.13 345.04 194.39 336.12 196.36 332 198.33 327.88 200.51 323.6 201.22 322.5 201.92 321.4 204.3 317.58 206.5 314 208.7 310.42 211.07 306.6 211.77 305.5 212.47 304.4 214.27 301.53 215.77 299.13 217.27 296.72 220.19 292.68 222.25 290.15 222.73 289.56 223.18 288.98 223.6 288.43 222.14 290.47 221 292.22 221 292.58 221 291.63 228.94 281 229.65 281 229.28 281 226.95 283.89 224.8 286.79 225.54 285.72 226 284.93 226 284.69 226 284.22 230.37 278.36 235.71 271.67 247.09 257.41 272.5 231.74 286.01 220.86 296.07 212.76 316.48 198.14 319 197.24 319.83 196.94 321.4 195.91 322.5 194.95 325.37 192.43 338.95 185.17 357.29 176.29 358.2 176.69 361.74 177.65 363.32 177.88 361.39 177.6 356.55 176.23 357.13 176.12 357.47 176.05 360.3 174.87 363.41 173.5 362.22 174.02 361.07 174.52 360.08 174.94 362.8 173.63 365.61 172.3 368.5 170.94 374.97 167.89 392.31 161.31 396.01 160.5 397.89 160.08 400.12 159.34 400.97 158.85 402.57 157.92 427.19 151.49 435 149.97 448.25 147.38 458.97 145.71 462.75 145.64 465.09 145.59 467 145.26 467 144.9 467 142.96 527.27 141.73 545 143.3 558.24 144.48 574.24 146.99 589.63 150.16 578.55 147.94 567.04 146.04 561 145.62 572.48 146.42 603.73 152.57 614.22 156.08 613.48 155.84 612.63 155.57 611.7 155.3 616.44 156.55 620.92 157.84 625 159.13 636.22 162.7 651 168.28 651 168.94 651 169.29 651.84 169.64 652.86 169.71 655.1 169.88 665.34 174.71 675.98 180.19 674.84 179.87 674.05 180.11 673.55 180.92 674.48 179.42 676.42 179.86 679.78 182.34 679.47 182.11 679.17 181.9 678.88 181.7 682.39 183.54 685.87 185.41 689.05 187.17 687.83 186.85 687 187.21 687 188.3 687 186.44 689.4 186.7 692.06 188.85L694.35 190.7L692.09 188.87C698.45 192.48 703 195.36 703 196.08 703 196.59 703.41 196.89 703.92 196.75 704.46 196.6 707.32 198.22 711.29 200.81 711.18 200.77 711.08 200.73 710.98 200.71 712 200.97 713.88 202.33 715.16 203.73 714.81 203.34 714.4 202.95 713.98 202.59 719.13 206.06 725.47 210.62 731.1 215 753.9 232.74 774.92 253.78 792.99 276.84 792.2 275.88 791.04 274.65 789.75 273.45 792.09 275.63 794 277.88 794 278.47 794 278.27 793.78 277.88 793.4 277.37 798.77 284.25 803.87 291.3 808.67 298.5 832.07 333.55 848.53 370.95 858.85 412.5 860.51 419.18 861.98 425.94 863.26 432.76 856.91 399.34 846.1 367.15 831.04 337 856.68 388.31 869.98 445.53 870 504.62 870 519.39 869.4 523 866.94 523 868.25 523 869.03 521.97 869.48 518.78 869.06 529.53 868.2 540.25 866.91 550.87 867.57 544.9 867.89 539.64 867.81 535.5 868.14 552.02 861.96 586.38 853.95 612.65 857.82 599.98 861.25 585.43 863.74 571.9 861.24 585.83 857.96 599.51 853.91 612.81 849.64 626.81 844.49 640.54 838.5 653.87 838.6 653.55 838.7 653.23 838.79 652.91 838.26 654.89 837.24 657.11 836.52 657.86 836.64 657.73 836.78 657.55 836.92 657.34 835.46 660.49 833.96 663.61 832.42 666.71 832.65 666.12 832.84 665.55 832.99 665.04 832.48 666.8 831.37 669.32 830.51 670.62 829.65 671.93 828.83 673 828.67 673 828.81 673 829.45 672.19 830.18 671.12 828.67 674.03 827.13 676.93 825.54 679.79 825.66 679.53 825.75 679.29 825.83 679.07 823.36 686.14 800.39 720.41 794.08 726.44 797.4 723.26 805.34 712.26 812.48 701.52 804.25 714.14 795.21 726.19 785.44 737.55 778.27 745.89 748.93 775.26 748.35 774.69 748.35 774.68 748.35 774.67 748.35 774.65 752.15 771.79 791 731.68 791 730.5 791 731.74 748.14 775.94 748.05 774.79 748.02 774.4 750.09 770.27 752.64 765.61 752.16 766.49 751.69 767.36 751.25 768.18 752.76 765 754.73 760.9 756.91 756.46 761.76 746.58 766.76 735.01 768.01 730.75 769.27 726.49 770.63 723 771.03 723 771.71 723 772.85 718.68 773.55 713.5 773.69 712.4 774.38 709.47 775.06 707 775.89 704.01 776.34 694.09 776.4 677.5 776.45 664.8 776.43 658.39 776.07 654.1 776.54 657.73 777.15 661.42 777.61 662.89 776.6 659.66 774.88 645.79 775.41 645.25 775.19 645.48 775.36 648.01 775.71 651.13 775.37 649.09 774.89 647.4 774.2 645.23 772.94 641.23 772.18 637.52 772.51 636.98 772.84 636.44 772.59 636 771.95 636 771.31 636 771.05 635.33 771.36 634.5 771.68 633.67 771.5 633 770.97 633 770.44 633 770 632.21 770 631.25 769.99 629.61 767.69 624.77 760.12 610.5 755.89 602.52 747.04 592.11 738.79 585.42 730.98 579.08 728.55 578 722.18 578 714.07 578.01 708.16 583.65 708.28 590.77 707.65 585.79 707.12 585.28 705.29 587.11 707.25 585.15 707.73 585.88 708.42 591.98 708.86 595.85 709.87 598.94 711.3 600.73 710.06 599.17 709.13 596.63 708.62 593.44 709.31 595.77 712.04 600.94 715.02 605.5 722.16 616.43 726.03 624.62 729.65 636.5 731.23 641.68 731.91 644.43 732.2 649.6 731.84 649.18 731.39 649.46 730.37 650.49 731.75 649.11 732.09 649.08 732.56 650.29 732.86 651.08 732.97 654.37 732.8 657.61 732.58 661.94 732.24 663.1 731.5 662 731.91 662.62 732.2 662.52 732.42 661.56 732.42 661.87 732.42 662.18 732.42 662.5 732.44 675.71 732.05 680.95 730.67 686 728.02 695.73 718.85 713.7 713.38 719.87 708.86 724.98 701.31 731.47 698.54 732.77 699.83 731.87 703.64 728.48 707.86 724.47 702.93 729.16 698.55 733 698.12 733 697.7 733 697.59 731.54 697.89 729.75 697.62 731.38 697.68 732.74 698.02 732.97 697.93 732.99 697.85 733 697.78 733 697.1 733 696.9 729.05 697.19 721.5 697.43 715.17 697.29 710 696.88 710 696.46 710 695.93 705.16 695.7 699.25 695.28 688.73 692.09 668.48 689.28 656.01L691.52 651.35L689.25 656.06L688.14 651.66C687.53 649.24 686.8 646.64 686.51 645.88 686.65 646.26 686.91 647.09 687.2 648.13 686.78 646.85 686.39 645.97 686.06 645.57 685.52 644.92 684.42 641.94 683.62 638.94 682.32 634.05 676.32 620.52 672.56 614 666 602.61 663.29 598.54 657.96 592 651.79 584.43 637.44 569.35 634.66 567.5 633.84 566.95 627.49 561.89 620.55 556.25 613.62 550.61 607.7 546 607.4 546 607.1 546 603.76 543.64 599.99 540.75 596.21 537.86 590.46 533.6 587.21 531.28 573.24 521.29 552.27 498.47 551.36 492.27 551.22 491.32 550.63 490.38 550.04 490.18 548.86 489.79 540.36 472.61 537.12 464.07L535.08 458.7L539.54 453.74C540.56 452.61 541.49 451.51 542.25 450.56 541.41 451.84 540.52 453.09 539.57 454.34 543.69 448.95 546.56 443.55 549.07 436.51 547.6 440.64 546 444.21 544.1 447.54 544.43 446.47 545.56 443.74 546.9 440.82 548.49 437.34 550.11 432.11 550.5 429.18 551.03 425.22 551.56 424 552.6 424.4 553.37 424.7 554 424.5 554 423.97 554 423.44 555.06 423 556.37 423 561.05 423 572.48 416.24 578.33 410.01 581.43 406.7 583.74 404 583.47 404 582.01 404 587.79 395.05 591.07 392.23 591.73 391.66 592.35 391.06 592.92 390.43 592.33 391.14 591.69 391.82 591.01 392.49 596.89 386.75 599.26 379.78 599.64 367.1 599.54 370.58 599.28 373.62 598.85 376.33 599.28 373.51 599.52 370.31 599.6 366.66 599.78 358.93 600.27 355.34 601.3 354.16 603.33 351.83 605.31 347.17 606.2 342.77 606.1 343.81 605.97 344.89 605.8 346 606.67 340.33 606.6 335.67 605.56 330.25 605.89 332 606.13 333.68 606.26 335.33 605.57 330.91 603.88 325.59 601.67 321.33 599.23 316.62 592.07 309.13 587.4 306.39 584.45 304.66 583.3 304.02 583.19 303.24 583.13 302.76 583.46 302.23 584.02 301.34 584.06 301.28 584.1 301.21 584.15 301.14 584.46 300.63 584.67 300.11 584.78 299.57 584.77 299.92 584.73 300.27 584.68 300.6 585 298.62 584.61 296.14 583.69 294.37 584.1 295.16 584.41 296.1 584.59 297.07 583.95 294.99 582.17 292.4 579.05 288.88 573.81 282.98 567.97 279.58 556.02 275.48 555.45 275.29 554.93 275.11 554.45 274.94 555.27 275.13 556.2 275.32 557.27 275.52 550.67 274.29 549.11 273.31 549.75 270.86 549.61 271.39 549.57 271.85 549.67 272.26 549.26 271.66 549.05 270.92 548.84 269.88 548.19 266.7 545.32 263.55 541.16 260.99 543.14 262.02 544.55 262.79 544.58 262.85 544.54 262.77 542.03 261.42 539 259.86 530.22 255.33 519.68 254.22 507.5 256.54 511.65 255.75 515.6 255.36 519.36 255.36 510.55 255.82 500.33 259.38 493.38 264.66 490.42 266.91 489.99 266.97 484.88 265.78 484.77 265.76 484.65 265.73 484.53 265.71 488.77 266 491.03 265.76 491.49 265.01 490.84 266.07 486.61 266.1 478.31 265.09 471.41 264.25 470.46 263.03 476.58 262.88 470.81 263.02 471.32 264.11 477.17 264.94 473.06 264.7 467.81 264.58 462 264.6 446.44 264.67 443.42 264.96 434.72 267.29 424.21 270.1 409.11 276.78 401.32 282.09 394.4 286.8 382.48 298.51 377.51 305.5 372.79 312.13 368.51 320.63 365.5 329L365.56 328.81C362.89 336.84 362.82 336.93 360.6 335.47 362.4 336.65 362.79 336.82 364.3 332.55 362.92 336.87 361.93 341.06 361.42 344.86 360.77 349.82 360.66 349.95 356.13 351.42 353.58 352.25 348.43 353.44 344.68 354.08 338.74 355.08 337.13 354.99 332.18 353.4 326.62 351.61 318.87 351.1 312.93 351.85 315.77 351.33 318.69 351 321.14 351 314.47 351 304.29 353.43 301.9 355.59 302.8 354.78 304.82 353.92 307.34 353.17 307.07 353.28 306.81 353.4 306.56 353.52 299.92 356.86 298.49 359.78 298.58 369.82 298.6 371.88 298.64 374.12 298.69 376.18 298.62 375.4 298.55 374.59 298.47 373.75 299.46 384.24 299.3 389.93 297.96 391.54 298.39 391.03 298.7 390.11 298.88 388.74 298.8 391.42 298.66 394.54 298.48 397.5 297.64 411.04 299.22 418.77 305.12 430.12 314.78 448.68 336.24 464.62 363 473.12 367.12 474.43 370.64 475.81 370.81 476.19 370.99 476.58 371.78 476.64 372.56 476.34 373.35 476.03 374 476.27 374 476.86 374 477.45 374.6 477.71 375.34 477.42 376.07 477.14 378.66 477.59 381.09 478.41 383.51 479.23 387.42 480.21 389.77 480.58 392.12 480.96 394.27 481.63 394.55 482.09 394.62 482.2 394.51 482.77 394.25 483.7 394.41 481.75 393.55 481.44 386 479.86 394.01 481.54 394.48 481.78 394.22 484.07 394.06 485.41 393.1 488.3 392.09 490.5 390.24 494.49 378 527.45 378 528.43 378 527.52 388.65 498.78 391.58 491.68 390.8 493.83 389.91 496.22 388.94 498.7 372.67 540.71 368.04 558.74 367.29 583 366.36 613.35 373.53 639.65 389.09 662.91L391.15 665.98C390.91 665.67 390.64 665.35 390.34 664.99 392.95 668.1 393 668.42 393 682.58 393 671.83 392.97 669.05 391.82 666.98L393.39 669.33L393.82 697.68C393.88 701.58 393.91 705.58 393.9 709.6 393.79 706.15 393.51 704.81 393.02 704.51 394.05 705.15 394.18 710.42 393.66 730.55 393.31 744.43 392.65 756.76 392.21 757.95 392.3 757.71 392.4 757.02 392.5 755.95 391.98 763.22 391.35 768 390.69 768.63 390.59 768.73 390.43 768.84 390.22 768.97 390.8 768.28 390.94 767.22 390.88 765.27 390.98 768.34 390.57 769.21 388.75 769.88 387.51 770.33 384.92 770.97 383 771.3 384.36 771.07 386.05 770.68 387.36 770.31 386.33 770.73 385.17 771.15 384 771.52 371.57 775.49 362.35 782.14 357.27 790.8 355.33 794.11 354.57 797.05 354.21 802.58 353.74 809.93 353.75 809.95 357.3 813.5L360.86 817.06L406.36 816.78C450.42 816.51 451.94 816.44 454.68 814.45 458.72 811.51 466.06 796.48 468.11 786.93 468.69 784.22 469.61 782 470.14 782 470.68 782 470.86 781.58 470.55 781.07 470.23 780.56 470.67 778.09 471.52 775.58 472.87 771.62 473.85 767.57 477.97 749 478.35 747.3 478.73 745.89 479.11 744.79 478.9 745.62 479.2 745.99 480 745.5 478.78 746.25 478.72 744.99 479.89 743.15 479.69 743.46 479.53 743.75 479.4 744.03 479.94 742.69 480.47 742 480.96 742 481.12 742 481.57 742.23 482.2 742.61 481.17 742.25 480.36 742.41 479.89 743.15 480.89 741.57 483.44 742.62 486.3 745.78 485.96 745.4 485.62 745.05 485.29 744.74 485.56 744.94 485.83 745.14 486.11 745.35 493.8 751.22 504.86 757.94 515.61 763.29L526.05 768.48L525.84 768.51C524.44 767.33 517.12 765.4 517.29 766.29 517.11 765.38 524.74 767.41 525.91 768.58 526.14 768.81 523.22 768.96 519.42 768.9 520.63 768.92 521.75 768.92 522.71 768.9L517.04 769.6C501.75 771.49 491.91 777.79 487.4 788.58 485.32 793.56 485.43 803.99 487.6 808.23 489.38 811.7 494 817.64 494 816.45 494 816.07 494.74 816.37 495.65 817.13 497.02 818.26 513.51 818.59 590.4 819L597.36 819.04C594.78 819.1 595.08 819.35 597 820.42 594.61 819.09 594.74 819.03 599.75 819.01 604.85 819 606.63 820.16 603.42 821.39 606.24 820.31 605.21 819.28 601.46 819.06L613.36 819.12C611.33 819.22 611.24 819.58 612 820.5 610.91 819.19 611.57 819.01 617.13 819.12 620.63 819.18 622.6 819.45 621.5 819.71 622.46 819.48 621.09 819.25 618.4 819.15L635.08 819.24C631.85 819.31 632.58 819.56 635.5 820.53 631.55 819.23 631.62 819.21 640 819.22 644.67 819.23 647.71 819.44 646.75 819.69 647.39 819.52 646.24 819.37 644.01 819.29L670.5 819.43L670.5 822.38C670.5 824.88 670.66 825.72 673.08 824.82L671.41 825.68C668.39 827.22 665.22 828.77 661.96 830.3 662.71 829.83 663.25 829.4 663.42 829.13 663.05 829.73 660.9 831.05 658.63 832.08 653.03 834.62 652.27 834.5 652.77 831.12 652.44 833.37 652.66 834.18 654.49 833.72 649.79 835.81 645.02 837.83 640.41 839.68 640.75 839.49 641.1 839.27 641.45 839.04 638.11 841.24 635.46 841.55 634.4 839.85 634.99 840.79 636.06 841.11 637.47 840.85 626.21 845.26 616.17 848.55 610.5 849.51 608.3 849.88 604.62 851.04 602.32 852.08 600.02 853.13 594.88 854.45 590.9 855.01 586.91 855.58 583.17 856.42 582.58 856.89 581.98 857.36 578.55 857.96 574.95 858.24 571.34 858.51 567.52 859.21 566.45 859.8 563.77 861.26 549.79 862.93 531.15 864.02 522.54 864.52 513.03 864.88 510 864.82 495.85 864.51 475.49 863.04 473.13 862.15 471.68 861.61 466.73 860.91 462.13 860.6 457.52 860.3 453.25 859.65 452.63 859.17 451.26 858.11 440.75 856 436.83 856 435.27 856 434 855.55 434 855 434 854.45 432.49 854 430.65 854 427.45 854 410.39 849.37 403 846.49 401.08 845.74 397.77 844.6 395.65 843.96 393.54 843.31 390.61 842.16 389.15 841.4 387.69 840.64 385.99 840.01 385.37 840.01 383.01 839.99 347.53 823.08 336.23 816.57 322.79 808.83 315.16 803.85 314.63 802.47 314.32 801.66 313.3 801 312.36 801 310.74 801 303.92 796.29 292.8 787.5 290.01 785.3 286.33 782.55 284.62 781.39 282.9 780.22 279.04 776.96 276.04 774.14 273.03 771.31 270.3 769 269.96 769 268.81 769 242.45 741.51 234.96 732.5 227.2 723.16 215 706.68 215 705.53 215 705.17 213.43 702.82 211.5 700.3 209.57 697.78 208 695.32 208 694.84 208 694.36 206.45 691.61 204.56 688.73 200.62 682.76 196.06 674.56 193 668 191.84 665.53 189.61 660.8 188.03 657.5 182.09 645.06 179.98 639.87 177.03 630.5 176.34 628.3 175.21 625.15 174.54 623.5 172.72 619.07 170.22 610.99 169.45 607 169.08 605.08 168.41 603.05 167.97 602.5 167.54 601.95 166.71 599.25 166.13 596.5 161.88 576.16 158.87 559.03 157.87 549.5 157.39 544.93 156.89 537.3 156.46 528.89 156.69 530.13 156.89 527.73 156.99 521.5 156.79 533.52 156.25 531.28 155.72 516.18 155.38 506.67 155.59 503.55 156.64 502.5 155.98 503.17 155.65 504.66 155.58 508.08 155.29 498.86 155.18 491.06 155.39 488 157.3 460.23 158.01 452.16 158.94 448.1 159.51 445.57 161.3 436.75 162.92 428.5 164.14 422.27 165.85 414.5 167.22 408.86 162.75 427.55 157.5 456.53 158.28 461.67ZM678.97 822.02C670.86 826.15 670.5 826.17 670.5 822.38L670.5 819L676.75 819C680.19 819 683 819.22 683 819.48 683 819.74 681.18 820.89 678.97 822.02Z"/></symbol></svg>
-
-  <!-- OPENING BLACK SLAB -->
+<i id="light" hidden></i><i id="dark" hidden></i>
+<svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false"><symbol id="cxt-logo-l" viewBox="151.02 141.73 723.15 723.15"><path fill="#2f2f2f" d="M158.28 461.67C157.19 454.41 168.09 399.69 171.87 393.41 171.29 394.38 170.54 396.48 169.69 399.39 170.48 396.27 171.02 393.8 171.03 393.18 171.05 392.26 171.94 389.7 173 387.5 174.06 385.3 174.95 382.68 174.97 381.67 174.98 380.66 176.35 376.76 178 373 178.19 372.58 178.37 372.16 178.54 371.75 178.21 372.67 178.15 373.16 178.36 373.4 177.94 372.91 178.59 371.48 180.35 367.57 179.99 368.36 179.68 369.05 179.42 369.64 180.36 367.33 181 365.53 181 365.14 181 364.57 183.65 358.58 186.89 351.81 190.13 345.04 194.39 336.12 196.36 332 198.33 327.88 200.51 323.6 201.22 322.5 201.92 321.4 204.3 317.58 206.5 314 208.7 310.42 211.07 306.6 211.77 305.5 212.47 304.4 214.27 301.53 215.77 299.13 217.27 296.72 220.19 292.68 222.25 290.15 222.73 289.56 223.18 288.98 223.6 288.43 222.14 290.47 221 292.22 221 292.58 221 291.63 228.94 281 229.65 281 229.28 281 226.95 283.89 224.8 286.79 225.54 285.72 226 284.93 226 284.69 226 284.22 230.37 278.36 235.71 271.67 247.09 257.41 272.5 231.74 286.01 220.86 296.07 212.76 316.48 198.14 319 197.24 319.83 196.94 321.4 195.91 322.5 194.95 325.37 192.43 338.95 185.17 357.29 176.29 358.2 176.69 361.74 177.65 363.32 177.88 361.39 177.6 356.55 176.23 357.13 176.12 357.47 176.05 360.3 174.87 363.41 173.5 362.22 174.02 361.07 174.52 360.08 174.94 362.8 173.63 365.61 172.3 368.5 170.94 374.97 167.89 392.31 161.31 396.01 160.5 397.89 160.08 400.12 159.34 400.97 158.85 402.57 157.92 427.19 151.49 435 149.97 448.25 147.38 458.97 145.71 462.75 145.64 465.09 145.59 467 145.26 467 144.9 467 142.96 527.27 141.73 545 143.3 558.24 144.48 574.24 146.99 589.63 150.16 578.55 147.94 567.04 146.04 561 145.62 572.48 146.42 603.73 152.57 614.22 156.08 613.48 155.84 612.63 155.57 611.7 155.3 616.44 156.55 620.92 157.84 625 159.13 636.22 162.7 651 168.28 651 168.94 651 169.29 651.84 169.64 652.86 169.71 655.1 169.88 665.34 174.71 675.98 180.19 674.84 179.87 674.05 180.11 673.55 180.92 674.48 179.42 676.42 179.86 679.78 182.34 679.47 182.11 679.17 181.9 678.88 181.7 682.39 183.54 685.87 185.41 689.05 187.17 687.83 186.85 687 187.21 687 188.3 687 186.44 689.4 186.7 692.06 188.85L694.35 190.7L692.09 188.87C698.45 192.48 703 195.36 703 196.08 703 196.59 703.41 196.89 703.92 196.75 704.46 196.6 707.32 198.22 711.29 200.81 711.18 200.77 711.08 200.73 710.98 200.71 712 200.97 713.88 202.33 715.16 203.73 714.81 203.34 714.4 202.95 713.98 202.59 719.13 206.06 725.47 210.62 731.1 215 753.9 232.74 774.92 253.78 792.99 276.84 792.2 275.88 791.04 274.65 789.75 273.45 792.09 275.63 794 277.88 794 278.47 794 278.27 793.78 277.88 793.4 277.37 798.77 284.25 803.87 291.3 808.67 298.5 832.07 333.55 848.53 370.95 858.85 412.5 860.51 419.18 861.98 425.94 863.26 432.76 856.91 399.34 846.1 367.15 831.04 337 856.68 388.31 869.98 445.53 870 504.62 870 519.39 869.4 523 866.94 523 868.25 523 869.03 521.97 869.48 518.78 869.06 529.53 868.2 540.25 866.91 550.87 867.57 544.9 867.89 539.64 867.81 535.5 868.14 552.02 861.96 586.38 853.95 612.65 857.82 599.98 861.25 585.43 863.74 571.9 861.24 585.83 857.96 599.51 853.91 612.81 849.64 626.81 844.49 640.54 838.5 653.87 838.6 653.55 838.7 653.23 838.79 652.91 838.26 654.89 837.24 657.11 836.52 657.86 836.64 657.73 836.78 657.55 836.92 657.34 835.46 660.49 833.96 663.61 832.42 666.71 832.65 666.12 832.84 665.55 832.99 665.04 832.48 666.8 831.37 669.32 830.51 670.62 829.65 671.93 828.83 673 828.67 673 828.81 673 829.45 672.19 830.18 671.12 828.67 674.03 827.13 676.93 825.54 679.79 825.66 679.53 825.75 679.29 825.83 679.07 823.36 686.14 800.39 720.41 794.08 726.44 797.4 723.26 805.34 712.26 812.48 701.52 804.25 714.14 795.21 726.19 785.44 737.55 778.27 745.89 748.93 775.26 748.35 774.69 748.35 774.68 748.35 774.67 748.35 774.65 752.15 771.79 791 731.68 791 730.5 791 731.74 748.14 775.94 748.05 774.79 748.02 774.4 750.09 770.27 752.64 765.61 752.16 766.49 751.69 767.36 751.25 768.18 752.76 765 754.73 760.9 756.91 756.46 761.76 746.58 766.76 735.01 768.01 730.75 769.27 726.49 770.63 723 771.03 723 771.71 723 772.85 718.68 773.55 713.5 773.69 712.4 774.38 709.47 775.06 707 775.89 704.01 776.34 694.09 776.4 677.5 776.45 664.8 776.43 658.39 776.07 654.1 776.54 657.73 777.15 661.42 777.61 662.89 776.6 659.66 774.88 645.79 775.41 645.25 775.19 645.48 775.36 648.01 775.71 651.13 775.37 649.09 774.89 647.4 774.2 645.23 772.94 641.23 772.18 637.52 772.51 636.98 772.84 636.44 772.59 636 771.95 636 771.31 636 771.05 635.33 771.36 634.5 771.68 633.67 771.5 633 770.97 633 770.44 633 770 632.21 770 631.25 769.99 629.61 767.69 624.77 760.12 610.5 755.89 602.52 747.04 592.11 738.79 585.42 730.98 579.08 728.55 578 722.18 578 714.07 578.01 708.16 583.65 708.28 590.77 707.65 585.79 707.12 585.28 705.29 587.11 707.25 585.15 707.73 585.88 708.42 591.98 708.86 595.85 709.87 598.94 711.3 600.73 710.06 599.17 709.13 596.63 708.62 593.44 709.31 595.77 712.04 600.94 715.02 605.5 722.16 616.43 726.03 624.62 729.65 636.5 731.23 641.68 731.91 644.43 732.2 649.6 731.84 649.18 731.39 649.46 730.37 650.49 731.75 649.11 732.09 649.08 732.56 650.29 732.86 651.08 732.97 654.37 732.8 657.61 732.58 661.94 732.24 663.1 731.5 662 731.91 662.62 732.2 662.52 732.42 661.56 732.42 661.87 732.42 662.18 732.42 662.5 732.44 675.71 732.05 680.95 730.67 686 728.02 695.73 718.85 713.7 713.38 719.87 708.86 724.98 701.31 731.47 698.54 732.77 699.83 731.87 703.64 728.48 707.86 724.47 702.93 729.16 698.55 733 698.12 733 697.7 733 697.59 731.54 697.89 729.75 697.62 731.38 697.68 732.74 698.02 732.97 697.93 732.99 697.85 733 697.78 733 697.1 733 696.9 729.05 697.19 721.5 697.43 715.17 697.29 710 696.88 710 696.46 710 695.93 705.16 695.7 699.25 695.28 688.73 692.09 668.48 689.28 656.01L691.52 651.35L689.25 656.06L688.14 651.66C687.53 649.24 686.8 646.64 686.51 645.88 686.65 646.26 686.91 647.09 687.2 648.13 686.78 646.85 686.39 645.97 686.06 645.57 685.52 644.92 684.42 641.94 683.62 638.94 682.32 634.05 676.32 620.52 672.56 614 666 602.61 663.29 598.54 657.96 592 651.79 584.43 637.44 569.35 634.66 567.5 633.84 566.95 627.49 561.89 620.55 556.25 613.62 550.61 607.7 546 607.4 546 607.1 546 603.76 543.64 599.99 540.75 596.21 537.86 590.46 533.6 587.21 531.28 573.24 521.29 552.27 498.47 551.36 492.27 551.22 491.32 550.63 490.38 550.04 490.18 548.86 489.79 540.36 472.61 537.12 464.07L535.08 458.7L539.54 453.74C540.56 452.61 541.49 451.51 542.25 450.56 541.41 451.84 540.52 453.09 539.57 454.34 543.69 448.95 546.56 443.55 549.07 436.51 547.6 440.64 546 444.21 544.1 447.54 544.43 446.47 545.56 443.74 546.9 440.82 548.49 437.34 550.11 432.11 550.5 429.18 551.03 425.22 551.56 424 552.6 424.4 553.37 424.7 554 424.5 554 423.97 554 423.44 555.06 423 556.37 423 561.05 423 572.48 416.24 578.33 410.01 581.43 406.7 583.74 404 583.47 404 582.01 404 587.79 395.05 591.07 392.23 591.73 391.66 592.35 391.06 592.92 390.43 592.33 391.14 591.69 391.82 591.01 392.49 596.89 386.75 599.26 379.78 599.64 367.1 599.54 370.58 599.28 373.62 598.85 376.33 599.28 373.51 599.52 370.31 599.6 366.66 599.78 358.93 600.27 355.34 601.3 354.16 603.33 351.83 605.31 347.17 606.2 342.77 606.1 343.81 605.97 344.89 605.8 346 606.67 340.33 606.6 335.67 605.56 330.25 605.89 332 606.13 333.68 606.26 335.33 605.57 330.91 603.88 325.59 601.67 321.33 599.23 316.62 592.07 309.13 587.4 306.39 584.45 304.66 583.3 304.02 583.19 303.24 583.13 302.76 583.46 302.23 584.02 301.34 584.06 301.28 584.1 301.21 584.15 301.14 584.46 300.63 584.67 300.11 584.78 299.57 584.77 299.92 584.73 300.27 584.68 300.6 585 298.62 584.61 296.14 583.69 294.37 584.1 295.16 584.41 296.1 584.59 297.07 583.95 294.99 582.17 292.4 579.05 288.88 573.81 282.98 567.97 279.58 556.02 275.48 555.45 275.29 554.93 275.11 554.45 274.94 555.27 275.13 556.2 275.32 557.27 275.52 550.67 274.29 549.11 273.31 549.75 270.86 549.61 271.39 549.57 271.85 549.67 272.26 549.26 271.66 549.05 270.92 548.84 269.88 548.19 266.7 545.32 263.55 541.16 260.99 543.14 262.02 544.55 262.79 544.58 262.85 544.54 262.77 542.03 261.42 539 259.86 530.22 255.33 519.68 254.22 507.5 256.54 511.65 255.75 515.6 255.36 519.36 255.36 510.55 255.82 500.33 259.38 493.38 264.66 490.42 266.91 489.99 266.97 484.88 265.78 484.77 265.76 484.65 265.73 484.53 265.71 488.77 266 491.03 265.76 491.49 265.01 490.84 266.07 486.61 266.1 478.31 265.09 471.41 264.25 470.46 263.03 476.58 262.88 470.81 263.02 471.32 264.11 477.17 264.94 473.06 264.7 467.81 264.58 462 264.6 446.44 264.67 443.42 264.96 434.72 267.29 424.21 270.1 409.11 276.78 401.32 282.09 394.4 286.8 382.48 298.51 377.51 305.5 372.79 312.13 368.51 320.63 365.5 329L365.56 328.81C362.89 336.84 362.82 336.93 360.6 335.47 362.4 336.65 362.79 336.82 364.3 332.55 362.92 336.87 361.93 341.06 361.42 344.86 360.77 349.82 360.66 349.95 356.13 351.42 353.58 352.25 348.43 353.44 344.68 354.08 338.74 355.08 337.13 354.99 332.18 353.4 326.62 351.61 318.87 351.1 312.93 351.85 315.77 351.33 318.69 351 321.14 351 314.47 351 304.29 353.43 301.9 355.59 302.8 354.78 304.82 353.92 307.34 353.17 307.07 353.28 306.81 353.4 306.56 353.52 299.92 356.86 298.49 359.78 298.58 369.82 298.6 371.88 298.64 374.12 298.69 376.18 298.62 375.4 298.55 374.59 298.47 373.75 299.46 384.24 299.3 389.93 297.96 391.54 298.39 391.03 298.7 390.11 298.88 388.74 298.8 391.42 298.66 394.54 298.48 397.5 297.64 411.04 299.22 418.77 305.12 430.12 314.78 448.68 336.24 464.62 363 473.12 367.12 474.43 370.64 475.81 370.81 476.19 370.99 476.58 371.78 476.64 372.56 476.34 373.35 476.03 374 476.27 374 476.86 374 477.45 374.6 477.71 375.34 477.42 376.07 477.14 378.66 477.59 381.09 478.41 383.51 479.23 387.42 480.21 389.77 480.58 392.12 480.96 394.27 481.63 394.55 482.09 394.62 482.2 394.51 482.77 394.25 483.7 394.41 481.75 393.55 481.44 386 479.86 394.01 481.54 394.48 481.78 394.22 484.07 394.06 485.41 393.1 488.3 392.09 490.5 390.24 494.49 378 527.45 378 528.43 378 527.52 388.65 498.78 391.58 491.68 390.8 493.83 389.91 496.22 388.94 498.7 372.67 540.71 368.04 558.74 367.29 583 366.36 613.35 373.53 639.65 389.09 662.91L391.15 665.98C390.91 665.67 390.64 665.35 390.34 664.99 392.95 668.1 393 668.42 393 682.58 393 671.83 392.97 669.05 391.82 666.98L393.39 669.33L393.82 697.68C393.88 701.58 393.91 705.58 393.9 709.6 393.79 706.15 393.51 704.81 393.02 704.51 394.05 705.15 394.18 710.42 393.66 730.55 393.31 744.43 392.65 756.76 392.21 757.95 392.3 757.71 392.4 757.02 392.5 755.95 391.98 763.22 391.35 768 390.69 768.63 390.59 768.73 390.43 768.84 390.22 768.97 390.8 768.28 390.94 767.22 390.88 765.27 390.98 768.34 390.57 769.21 388.75 769.88 387.51 770.33 384.92 770.97 383 771.3 384.36 771.07 386.05 770.68 387.36 770.31 386.33 770.73 385.17 771.15 384 771.52 371.57 775.49 362.35 782.14 357.27 790.8 355.33 794.11 354.57 797.05 354.21 802.58 353.74 809.93 353.75 809.95 357.3 813.5L360.86 817.06L406.36 816.78C450.42 816.51 451.94 816.44 454.68 814.45 458.72 811.51 466.06 796.48 468.11 786.93 468.69 784.22 469.61 782 470.14 782 470.68 782 470.86 781.58 470.55 781.07 470.23 780.56 470.67 778.09 471.52 775.58 472.87 771.62 473.85 767.57 477.97 749 478.35 747.3 478.73 745.89 479.11 744.79 478.9 745.62 479.2 745.99 480 745.5 478.78 746.25 478.72 744.99 479.89 743.15 479.69 743.46 479.53 743.75 479.4 744.03 479.94 742.69 480.47 742 480.96 742 481.12 742 481.57 742.23 482.2 742.61 481.17 742.25 480.36 742.41 479.89 743.15 480.89 741.57 483.44 742.62 486.3 745.78 485.96 745.4 485.62 745.05 485.29 744.74 485.56 744.94 485.83 745.14 486.11 745.35 493.8 751.22 504.86 757.94 515.61 763.29L526.05 768.48L525.84 768.51C524.44 767.33 517.12 765.4 517.29 766.29 517.11 765.38 524.74 767.41 525.91 768.58 526.14 768.81 523.22 768.96 519.42 768.9 520.63 768.92 521.75 768.92 522.71 768.9L517.04 769.6C501.75 771.49 491.91 777.79 487.4 788.58 485.32 793.56 485.43 803.99 487.6 808.23 489.38 811.7 494 817.64 494 816.45 494 816.07 494.74 816.37 495.65 817.13 497.02 818.26 513.51 818.59 590.4 819L597.36 819.04C594.78 819.1 595.08 819.35 597 820.42 594.61 819.09 594.74 819.03 599.75 819.01 604.85 819 606.63 820.16 603.42 821.39 606.24 820.31 605.21 819.28 601.46 819.06L613.36 819.12C611.33 819.22 611.24 819.58 612 820.5 610.91 819.19 611.57 819.01 617.13 819.12 620.63 819.18 622.6 819.45 621.5 819.71 622.46 819.48 621.09 819.25 618.4 819.15L635.08 819.24C631.85 819.31 632.58 819.56 635.5 820.53 631.55 819.23 631.62 819.21 640 819.22 644.67 819.23 647.71 819.44 646.75 819.69 647.39 819.52 646.24 819.37 644.01 819.29L670.5 819.43L670.5 822.38C670.5 824.88 670.66 825.72 673.08 824.82L671.41 825.68C668.39 827.22 665.22 828.77 661.96 830.3 662.71 829.83 663.25 829.4 663.42 829.13 663.05 829.73 660.9 831.05 658.63 832.08 653.03 834.62 652.27 834.5 652.77 831.12 652.44 833.37 652.66 834.18 654.49 833.72 649.79 835.81 645.02 837.83 640.41 839.68 640.75 839.49 641.1 839.27 641.45 839.04 638.11 841.24 635.46 841.55 634.4 839.85 634.99 840.79 636.06 841.11 637.47 840.85 626.21 845.26 616.17 848.55 610.5 849.51 608.3 849.88 604.62 851.04 602.32 852.08 600.02 853.13 594.88 854.45 590.9 855.01 586.91 855.58 583.17 856.42 582.58 856.89 581.98 857.36 578.55 857.96 574.95 858.24 571.34 858.51 567.52 859.21 566.45 859.8 563.77 861.26 549.79 862.93 531.15 864.02 522.54 864.52 513.03 864.88 510 864.82 495.85 864.51 475.49 863.04 473.13 862.15 471.68 861.61 466.73 860.91 462.13 860.6 457.52 860.3 453.25 859.65 452.63 859.17 451.26 858.11 440.75 856 436.83 856 435.27 856 434 855.55 434 855 434 854.45 432.49 854 430.65 854 427.45 854 410.39 849.37 403 846.49 401.08 845.74 397.77 844.6 395.65 843.96 393.54 843.31 390.61 842.16 389.15 841.4 387.69 840.64 385.99 840.01 385.37 840.01 383.01 839.99 347.53 823.08 336.23 816.57 322.79 808.83 315.16 803.85 314.63 802.47 314.32 801.66 313.3 801 312.36 801 310.74 801 303.92 796.29 292.8 787.5 290.01 785.3 286.33 782.55 284.62 781.39 282.9 780.22 279.04 776.96 276.04 774.14 273.03 771.31 270.3 769 269.96 769 268.81 769 242.45 741.51 234.96 732.5 227.2 723.16 215 706.68 215 705.53 215 705.17 213.43 702.82 211.5 700.3 209.57 697.78 208 695.32 208 694.84 208 694.36 206.45 691.61 204.56 688.73 200.62 682.76 196.06 674.56 193 668 191.84 665.53 189.61 660.8 188.03 657.5 182.09 645.06 179.98 639.87 177.03 630.5 176.34 628.3 175.21 625.15 174.54 623.5 172.72 619.07 170.22 610.99 169.45 607 169.08 605.08 168.41 603.05 167.97 602.5 167.54 601.95 166.71 599.25 166.13 596.5 161.88 576.16 158.87 559.03 157.87 549.5 157.39 544.93 156.89 537.3 156.46 528.89 156.69 530.13 156.89 527.73 156.99 521.5 156.79 533.52 156.25 531.28 155.72 516.18 155.38 506.67 155.59 503.55 156.64 502.5 155.98 503.17 155.65 504.66 155.58 508.08 155.29 498.86 155.18 491.06 155.39 488 157.3 460.23 158.01 452.16 158.94 448.1 159.51 445.57 161.3 436.75 162.92 428.5 164.14 422.27 165.85 414.5 167.22 408.86 162.75 427.55 157.5 456.53 158.28 461.67ZM678.97 822.02C670.86 826.15 670.5 826.17 670.5 822.38L670.5 819L676.75 819C680.19 819 683 819.22 683 819.48 683 819.74 681.18 820.89 678.97 822.02Z"/></symbol><symbol id="cxt-logo-d" viewBox="59.33 51.8 905.58 905.58"><path fill="#f6f6f6" d="M 562.50 953.95 C533.55,957.30 495.44,957.38 468.50,954.15 C463.55,953.56 455.65,952.61 450.94,952.05 C435.11,950.15 402.55,942.69 379.50,935.67 C358.82,929.37 320.94,913.25 299.50,901.62 C269.00,885.08 234.93,860.78 211.04,838.52 C207.49,835.21 202.64,830.70 200.27,828.50 C192.82,821.58 169.12,795.51 162.84,787.34 C140.91,758.77 136.12,751.79 123.01,729.29 C115.85,717.00 103.46,692.08 97.86,678.70 C93.55,668.39 82.45,635.92 80.02,626.50 C69.27,584.87 65.28,557.29 64.30,518.00 C63.04,467.28 69.34,420.67 83.97,372.47 C97.45,328.07 119.54,283.50 148.38,242.50 C174.10,205.95 216.55,163.21 251.49,138.69 C278.40,119.81 310.48,101.81 331.84,93.60 C336.98,91.62 342.61,89.36 344.34,88.57 C346.08,87.78 352.90,85.33 359.50,83.12 C432.21,58.85 509.31,51.80 579.81,62.99 C591.97,64.92 598.27,66.04 617.00,69.62 C626.39,71.41 657.55,80.48 668.50,84.61 C672.35,86.06 679.10,88.61 683.50,90.28 C695.94,94.99 727.13,110.48 741.50,119.09 C779.90,142.09 803.44,161.00 837.50,196.17 C856.56,215.85 867.63,229.81 885.36,256.50 C898.30,275.98 902.70,283.61 913.94,306.11 C945.27,368.83 961.19,436.32 961.20,506.50 C961.21,541.60 958.60,567.10 951.39,602.50 C939.40,661.32 912.96,722.05 878.68,769.52 C864.89,788.62 860.78,793.70 844.72,811.52 C837.07,820.00 813.47,841.70 805.97,847.14 C798.53,852.54 784.69,861.00 783.30,861.00 C781.27,861.00 781.77,858.14 784.25,855.64 C795.59,844.19 813.29,816.72 825.49,791.61 C852.23,736.60 856.04,676.90 835.86,629.08 C822.55,597.54 807.21,579.36 786.63,570.71 C775.67,566.10 762.00,566.91 762.00,572.16 C762.00,573.38 763.95,576.88 766.32,579.94 C771.47,586.55 780.17,603.90 782.92,613.00 C795.98,656.27 789.63,709.31 767.24,744.00 C759.15,756.53 740.87,774.00 735.85,774.00 C733.60,774.00 733.54,772.57 735.54,766.88 C736.39,764.48 738.26,756.89 739.69,750.01 C741.95,739.16 742.30,734.98 742.34,718.50 C742.39,697.16 741.29,689.48 735.34,669.56 C725.07,635.19 706.13,604.74 678.38,577.98 C666.64,566.66 644.89,548.20 640.18,545.56 C639.26,545.05 634.01,541.34 628.51,537.33 C613.27,526.23 610.51,524.26 597.63,515.37 C571.50,497.32 557.61,480.39 553.07,461.07 C547.54,437.50 552.65,418.77 568.79,403.55 C572.13,400.40 572.27,400.05 570.47,399.43 C565.06,397.57 558.00,394.00 558.00,393.12 C558.00,391.91 559.89,391.35 566.94,390.45 C574.48,389.49 581.57,386.89 588.03,382.73 C599.75,375.17 605.06,366.69 610.68,346.58 C611.34,344.22 612.45,343.35 616.50,342.01 C621.15,340.46 621.72,339.89 624.66,333.94 C630.34,322.43 631.30,311.91 628.09,296.36 C623.56,274.44 607.69,251.96 589.00,241.02 C578.82,235.06 577.94,233.00 585.56,233.00 C593.11,233.00 591.16,230.91 575.97,222.69 C565.68,217.12 550.08,213.00 539.31,213.00 C535.35,213.00 531.88,212.61 531.58,212.13 C530.09,209.72 543.09,203.62 552.10,202.50 C557.51,201.83 560.94,200.59 559.97,199.65 C559.71,199.40 555.24,197.53 550.03,195.50 C541.34,192.12 539.51,191.77 527.53,191.27 C516.20,190.80 513.39,191.02 506.00,192.93 C496.62,195.36 483.95,201.64 477.81,206.90 L 473.83 210.30 L 465.43 209.05 C453.54,207.28 425.51,207.47 414.91,209.39 C406.09,211.00 388.49,216.69 381.78,220.11 C351.35,235.64 330.37,265.91 325.02,302.00 C324.41,306.12 323.24,310.17 322.42,311.00 C321.16,312.27 316.13,312.50 289.71,312.50 C259.57,312.50 258.36,312.57 254.43,314.68 C249.22,317.47 248.43,318.48 245.89,325.61 C243.07,333.54 242.81,359.30 245.43,371.50 C251.19,398.39 268.38,424.12 290.44,438.89 C309.57,451.69 340.18,460.85 372.86,463.54 C385.39,464.57 386.38,466.12 383.51,480.18 C380.86,493.20 377.59,502.54 370.47,517.50 C364.97,529.06 361.34,540.02 357.33,557.13 C353.92,571.68 353.48,594.46 356.36,607.80 C361.06,629.57 368.55,644.44 381.29,657.29 L 387.44 663.50 L 387.61 730.46 C387.71,767.29 387.42,798.39 386.98,799.56 C386.22,801.54 385.23,801.75 373.83,802.29 C359.70,802.97 350.37,804.75 344.02,807.99 C337.44,811.35 328.41,820.45 325.28,826.90 C322.89,831.83 322.56,833.69 322.53,842.50 C322.50,851.62 322.76,853.01 325.45,858.32 C331.27,869.81 339.87,874.60 357.20,876.03 C363.64,876.55 453.24,876.97 565.42,876.98 C673.73,876.99 762.60,877.27 762.92,877.59 C766.24,880.91 705.70,914.49 676.50,925.52 C673.20,926.76 667.35,928.98 663.50,930.43 C642.48,938.40 610.90,946.88 589.00,950.44 C583.78,951.29 571.85,952.87 562.50,953.95 ZM 492.79 852.42 C492.04,853.76 489.48,854.00 476.03,854.00 C464.23,854.00 460.06,853.68 459.74,852.75 C459.51,852.06 460.62,848.44 462.21,844.70 C468.28,830.39 477.63,789.22 480.99,762.00 C483.07,745.13 483.23,745.02 491.03,754.63 C497.68,762.82 507.89,771.70 518.46,778.46 C527.73,784.39 533.42,787.00 547.91,791.95 C558.79,795.66 561.62,797.83 558.98,800.42 C557.93,801.45 554.08,802.03 545.79,802.42 C532.58,803.05 527.96,803.90 518.37,807.51 C510.60,810.44 502.11,817.23 498.58,823.33 C494.43,830.53 491.99,840.17 492.89,845.86 C493.32,848.59 493.28,851.54 492.79,852.42 Z"/></symbol></svg>
   <header class="slab">
-    <div class="slab-inner">
-      <div class="nav-wrap">
-        <nav class="nav-grid" aria-label="Primary navigation">
-          <div><a href="#" class="wordmark">CXTHub</a></div>
-          <div class="nav-empty" aria-hidden="true"></div>
-          <div><a href="#workflow" class="nav-link"><span>Workflow</span></a></div>
-          <div><a href="#features" class="nav-link"><span>Features</span></a></div>
-          <div><a href="#security" class="nav-link"><span>Security</span></a></div>
-          <div class="nav-cta-cell">
-            <a href="#workflow" class="btn btn-white">Sign up — create a repository, free</a>
+      <div class="slab-inner">
+        <div class="nav-wrap">
+          <div class="nav-grid">
+            <div><a href="landing.html" class="wordmark">CXTHub<span class="vh"> home</span></a></div>
+            <nav class="nav-links" aria-label="Landing page navigation">
+              <div><a href="#workflow" class="nav-link"><span>Sessions at commits</span></a></div>
+              <div><a href="#timeline" class="nav-link"><span>Product</span></a></div>
+              <div><a href="#security" class="nav-link"><span>Security</span></a></div>
+              <div><a href="pricing.html" class="nav-link"><span>Pricing</span></a></div>
+            </nav>
+            <div class="nav-cta-cell"><a href="app.html" class="nav-link"><span>Sign in</span></a><a href="app.html" class="btn btn-white">Sign up</a></div>
+            <div class="nav-theme"><fieldset class="theme"><legend>Theme</legend><label><input type="radio" name="theme" id="t-auto" checked>Auto</label><label><input type="radio" name="theme" id="t-light">Light</label><label><input type="radio" name="theme" id="t-dark">Dark</label></fieldset></div>
           </div>
-        </nav>
-        <span class="nav-rule" aria-hidden="true"></span>
-      </div>
-
-      <div class="hero">
-        <h1 class="hero-statement">
-          <span class="hero-line-mask"><span class="hero-line hero-line-1">Git-native context for</span></span>
-          <span class="hero-line-mask"><span class="hero-line hero-line-2">coding agents.</span></span>
-        </h1>
-      </div>
-    </div>
-  </header>
-
-  <!-- WHITE SPECIFICATION SHEET -->
-  <main class="sheet">
-
-    <!-- PROPOSITION BAND -->
-    <section class="band-prop observe-section" aria-label="Product proposition">
-      <div class="prop-col">
-        <h2 class="section-heading">A tool that works as Git does.</h2>
-        <p class="body-text body-muted prop-lead-p">
-          CXTHub keeps each Claude Code and Codex session with the Git commits it produced. Once a commit is pushed, teammates read the conversation behind it, right beside the code.
-        </p>
-        <div class="prop-btn-wrap">
-          <a href="#workflow" class="btn btn-black">Open the workflow</a>
+          <span class="nav-rule" aria-hidden="true"></span>
         </div>
-        <ul class="spec-list prop-list">
-          <li>Nothing to save: cxt reads what the tools already record.</li>
-          <li>Local sessions stay yours until you push.</li>
-          <li>Known secrets are masked before upload; the shared list is encrypted.</li>
-          <li>Agents read kept sessions through a read-only MCP server.</li>
-        </ul>
+        <div class="hero">
+          <h1 class="hero-statement">
+            <span class="hero-line-mask"><span class="hero-line hero-line-1">Where the code goes,</span></span>
+            <span class="hero-line-mask"><span class="hero-line hero-line-2">the context follows.</span></span>
+          </h1>
+          <div class="hero-cta">
+            <a href="app.html" class="btn btn-white">Sign up &mdash; create a repository, free</a>
+            <a href="pricing.html" class="hero-link">See plans and prices</a>
+          </div>
+        </div>
       </div>
+    </header>
+  <main class="sheet" id="main">
 
-      <!-- Column 2: Terminal Vector (#2) -->
-      <div class="prop-col">
-        <div class="graphic-box">
-          <svg viewBox="0 0 400 340" role="img" aria-label="Minimalist CXTHub terminal interface showing repositories, settings, and logout menu items">
-            <!-- Solid 6px black title bar -->
-            <rect class="term-bar" x="0" y="16" width="400" height="6" fill="#333333" />
-            <!-- 2px dotted rule 15px below -->
-            <line class="term-dots" x1="0" y1="37" x2="400" y2="37" stroke="#333333" stroke-width="2" stroke-dasharray="2 6" />
-            <!-- Menu row -->
+    <section class="band-prop observe-section" aria-labelledby="prop-h">
+        <div class="prop-col">
+          <h2 class="section-heading" id="prop-h">Git-native context for coding agents</h2>
+          <p class="body-text body-muted prop-lead-p">CXTHub keeps each Claude Code and Codex session with the Git commits it produced. Once a commit is pushed, your teammates read the conversation behind it, right beside the code.</p>
+          <div class="prop-btn-wrap"><a href="#workflow" class="btn btn-black">Get started</a></div>
+          <ul class="spec-list prop-list">
+            <li>Sessions read from what the tools recorded</li>
+            <li>Each session cut at the commits it made</li>
+            <li>Secrets masked before upload &middot; <code>.cxtsecrets</code> end-to-end encrypted</li>
+          </ul>
+        </div>
+        <div class="prop-col">
+          <div class="graphic-box">
+          <svg viewBox="0 0 400 340" role="img" aria-label="The CXTHub menu: Repositories, Settings and Sign out">
+            <rect class="term-bar gfx" x="0" y="16" width="400" height="6" />
+            <line class="term-dots gfx-line" x1="0" y1="37" x2="400" y2="37" stroke-width="2" stroke-dasharray="2 6" />
             <g class="term-menu">
-              <!-- Solid 16px square beside REPOSITORIES -->
-              <rect x="0" y="64" width="16" height="16" fill="#333333" />
-              <text x="28" y="76" font-family="'Roboto Mono', monospace" font-size="10" fill="#888888">REPOSITORIES</text>
-
-              <!-- Dashed 16px circle beside SETTINGS -->
-              <circle cx="152" cy="72" r="7.5" fill="none" stroke="#333333" stroke-width="1.2" stroke-dasharray="3 2.5" />
-              <text x="172" y="76" font-family="'Roboto Mono', monospace" font-size="10" fill="#888888">SETTINGS</text>
-
-              <!-- Solid 6px square beside LOGOUT on the right -->
-              <rect x="336" y="69" width="6" height="6" fill="#333333" />
-              <text x="354" y="76" font-family="'Roboto Mono', monospace" font-size="10" fill="#888888">LOGOUT</text>
+              <rect x="0" y="64" width="16" height="16" class="gfx" />
+              <text x="28" y="76" font-family="'Roboto Mono', monospace" font-size="10" class="gfx-label">REPOSITORIES</text>
+              <circle cx="152" cy="72" r="7.5" fill="none" class="gfx-line" stroke-width="1.2" stroke-dasharray="3 2.5" />
+              <text x="172" y="76" font-family="'Roboto Mono', monospace" font-size="10" class="gfx-label">SETTINGS</text>
+              <rect x="328" y="69" width="6" height="6" class="gfx" />
+              <text x="346" y="76" font-family="'Roboto Mono', monospace" font-size="10" class="gfx-label">SIGN OUT</text>
             </g>
           </svg>
         </div>
-        <h3 class="term-caption">Work with Claude Code or Codex, then commit and push.</h3>
-        <p class="term-cmd">$ cxt</p>
-      </div>
-
-      <!-- Column 3: Commit Graph 1 Vector (#0) -->
-      <div class="prop-col">
-        <div class="graphic-box">
+          <h3 class="term-caption">Work with Claude Code or Codex as usual, then commit and push.</h3>
+          <p class="term-cmd">$ git push</p>
+        </div>
+        <div class="prop-col">
+          <div class="graphic-box">
           <svg viewBox="0 0 400 340" role="img" aria-label="Commit graph showing a horizontal main branch with an upper feature branch and a lower branch merging back into the right node">
-            <!-- Main horizontal line -->
             <path class="graph-path" style="--len: 336; --delay: 120ms;" d="M 32 170 L 368 170" />
-            <!-- Upper branch: leaves left node on rounded elbow, runs right, ends in ring -->
             <path class="graph-path" style="--len: 310; --delay: 280ms;" d="M 32 170 L 76 170 Q 96 170 96 150 L 96 114 Q 96 94 116 94 L 278 94" />
-            <!-- Lower branch: drops from left node, runs right, climbs back into main line at right node -->
             <path class="graph-path" style="--len: 420; --delay: 420ms;" d="M 32 170 L 76 170 Q 96 170 96 190 L 96 226 Q 96 246 116 246 L 284 246 Q 304 246 304 226 L 304 190 Q 304 170 324 170 L 368 170" />
-            <!-- Nodes -->
             <circle class="graph-node" style="--node-delay: 80ms;" cx="32" cy="170" r="3.5" />
             <circle class="graph-node" style="--node-delay: 860ms;" cx="278" cy="94" r="3.5" />
             <circle class="graph-node" style="--node-delay: 1020ms;" cx="368" cy="170" r="3.5" />
           </svg>
         </div>
-        <h3 class="term-caption">Work not pushed yet.</h3>
-        <p class="term-cmd">$ cxt segments</p>
-      </div>
-    </section>
+          <h3 class="term-caption">Each session cut at the commits it made.</h3>
+          <p class="term-cmd">$ cxt segments</p>
+        </div>
+      </section>
 
-    <section class="band-graph" aria-label="Commit and pull request graph"><figure class="cxg" aria-labelledby="cxg-title"><figcaption class="cxg-cap"><span class="cxg-title" id="cxg-title">Commits</span><span class="cxg-repo">acme-labs/checkout-service</span></figcaption><ol class="cxg-list"><li><a class="cxg-row" href="app.html#c-2c90e7d51a"><span class="cxg-rail" aria-hidden="true"><i class="cxg-v" style="left: 12px; top: 20px; bottom: -1px; --c: var(--cxg-l0)"></i><svg class="cxg-node" width="60" height="12" viewBox="0 0 60 12" style="top: 14px"><circle style="--c: var(--cxg-l0)" cx="12" cy="6" r="4"/></svg></span><span class="cxg-top"><span class="cxg-sha">2c90e7d51a</span><i class="cxg-vh">, </i><span class="cxg-subj">Update the README with the retry flow</span><i class="cxg-vh">, </i></span><span class="cxg-tags"><span class="cxg-tag cxg-br" style="--c: var(--cxg-l0)"><i class="cxg-vh">branch </i>main</span><i class="cxg-vh">, </i></span><span class="cxg-meta"><span>mina &middot; Dec 18</span><i class="cxg-vh">, </i><span class="cxg-sess"><span class="cxg-ag cxg-ag-claude">Claude Code</span>, 6 turns</span></span></a></li><li><a class="cxg-row is-open" href="app.html#c-b7d20f6e91"><span class="cxg-rail" aria-hidden="true"><i class="cxg-v" style="left: 12px; top: 0; bottom: -1px; --c: var(--cxg-l0)"></i><i class="cxg-v" style="left: 32px; top: 20px; bottom: -1px; --c: var(--cxg-l1)"></i><svg class="cxg-node" width="60" height="12" viewBox="0 0 60 12" style="top: 14px"><circle style="--c: var(--cxg-l1)" cx="32" cy="6" r="4"/></svg></span><span class="cxg-top"><span class="cxg-sha">b7d20f6e91</span><i class="cxg-vh">, </i><span class="cxg-subj">Skip duplicate events in the retry queue</span><i class="cxg-vh">, </i></span><span class="cxg-tags"><span class="cxg-tag cxg-br" style="--c: var(--cxg-l1)"><i class="cxg-vh">branch </i>retry-queue</span><i class="cxg-vh">, </i><span class="cxg-tag">PR #42</span><i class="cxg-vh">, </i></span><span class="cxg-meta"><span>alex &middot; Dec 17</span><i class="cxg-vh">, </i><span class="cxg-sess"><span class="cxg-ag cxg-ag-claude">Claude Code</span>, 22 turns, part 2 of 3</span></span></a><div class="cxg-conv"><span class="cxg-rail" aria-hidden="true"><i class="cxg-v" style="left: 12px; top: 0; bottom: -1px; --c: var(--cxg-l0)"></i><i class="cxg-v" style="left: 32px; top: 0; bottom: -1px; --c: var(--cxg-l1)"></i></span><div class="cxg-lines" aria-label="The conversation that produced b7d20f6e91" role="group"><div class="cxg-line cxg-user"><p class="cxg-who">alex <span class="cxg-time">14:02</span></p><p class="cxg-text">Some webhooks are charged twice. Find out why before you change anything.</p></div><div class="cxg-line cxg-agent"><p class="cxg-who"><span class="cxg-ag cxg-ag-claude">Claude</span> <span class="cxg-time">14:05</span></p><p class="cxg-text">The queue keys each job by delivery id. The provider sends a new delivery id with every retry, so a retried event looks new and runs again. The event id stays the same. Two ways to fix it: 1. Key the queue by event id. 2. Record handled events and check them before running. This also covers an event that comes back after its job has left the queue.</p></div><div class="cxg-line cxg-user"><p class="cxg-who">alex <span class="cxg-time">14:11</span></p><p class="cxg-text">Take the second. How long do we keep handled events?</p></div><div class="cxg-line cxg-agent"><p class="cxg-who"><span class="cxg-ag cxg-ag-claude">Claude</span> <span class="cxg-time">14:12</span></p><p class="cxg-text">The provider retries for three days. I would keep them for seven, so a late retry never finds an empty table.</p></div><div class="cxg-line cxg-agent"><p class="cxg-who"><span class="cxg-ag cxg-ag-claude">Claude</span> <span class="cxg-time">14:40</span></p><p class="cxg-text">Done. The queue checks handled_events first and skips what it has seen. The nightly job removes rows older than seven days. 42 tests pass, including one that replays the same event three times.</p></div><p class="cxg-cut"><span class="cxg-cut-title">Skip duplicate events in the retry queue</span><span class="cxg-cut-meta">b7d20f6e91 &middot; committed at 14:41 &middot; 4 files, +118 −4</span></p></div></div></li><li><a class="cxg-row" href="app.html#c-93ab5c1f7e"><span class="cxg-rail" aria-hidden="true"><i class="cxg-v" style="left: 12px; top: 0; bottom: -1px; --c: var(--cxg-l0)"></i><i class="cxg-v" style="left: 32px; top: 0; bottom: -1px; --c: var(--cxg-l1)"></i><svg class="cxg-node" width="60" height="12" viewBox="0 0 60 12" style="top: 14px"><circle style="--c: var(--cxg-l1)" cx="32" cy="6" r="4"/></svg></span><span class="cxg-top"><span class="cxg-sha">93ab5c1f7e</span><i class="cxg-vh">, </i><span class="cxg-subj">Log each retry with its event id</span><i class="cxg-vh">, </i></span><span class="cxg-tags"><span class="cxg-tag">PR #42</span><i class="cxg-vh">, </i></span><span class="cxg-meta"><span>alex &middot; Dec 17 &middot; on retry-queue</span><i class="cxg-vh">, </i><span class="cxg-sess"><span class="cxg-ag cxg-ag-claude">Claude Code</span>, 5 turns, part 1 of 3</span></span></a></li><li><a class="cxg-row" href="app.html#c-6f3a9c2e17"><span class="cxg-rail" aria-hidden="true"><i class="cxg-v" style="left: 12px; top: 0; bottom: -1px; --c: var(--cxg-l0)"></i><svg class="cxg-elbow" width="60" height="20" viewBox="0 0 60 20"><path class="" style="--c: var(--cxg-l1)" d="M 32 0 L 32 2 Q 32 12 22 12 L 22 12 Q 12 12 12 20"/></svg><svg class="cxg-node" width="60" height="12" viewBox="0 0 60 12" style="top: 14px"><circle style="--c: var(--cxg-l0)" cx="12" cy="6" r="4"/></svg></span><span class="cxg-top"><span class="cxg-sha">6f3a9c2e17</span><i class="cxg-vh">, </i><span class="cxg-subj">Add a retry queue for failed deliveries (#40)</span><i class="cxg-vh">, </i></span><span class="cxg-tags"><span class="cxg-tag">PR #40 merged by squash</span><i class="cxg-vh">, </i></span><span class="cxg-meta"><span>priya &middot; Dec 16 &middot; on main</span><i class="cxg-vh">, </i><span class="cxg-sess"><span class="cxg-ag cxg-ag-codex">Codex</span>, 2 sessions, 19 turns, via #40</span></span></a></li><li><a class="cxg-row" href="app.html#c-d41c7b9e02"><span class="cxg-rail" aria-hidden="true"><i class="cxg-v" style="left: 12px; top: 0; bottom: -1px; --c: var(--cxg-l0)"></i><svg class="cxg-elbow" width="60" height="20" viewBox="0 0 60 20"><path class="dot" style="--c: var(--cxg-l2)" d="M 12 0 L 12 2 Q 12 12 22 12 L 42 12 Q 52 12 52 20"/></svg><i class="cxg-v" style="left: 52px; top: 20px; bottom: -1px; --c: var(--cxg-l2)"></i><svg class="cxg-node" width="60" height="12" viewBox="0 0 60 12" style="top: 14px"><circle style="--c: var(--cxg-l2)" cx="52" cy="6" r="4"/></svg></span><span class="cxg-top"><span class="cxg-sha">d41c7b9e02</span><i class="cxg-vh">, </i><span class="cxg-subj">Back off between retries</span><i class="cxg-vh">, </i></span><span class="cxg-tags"><span class="cxg-tag cxg-br" style="--c: var(--cxg-l2)"><i class="cxg-vh">branch </i>retry-backoff</span><i class="cxg-vh">, </i><span class="cxg-tag">PR #40</span><i class="cxg-vh">, </i></span><span class="cxg-meta"><span>priya &middot; Dec 16</span><i class="cxg-vh">, </i><span class="cxg-sess"><span class="cxg-ag cxg-ag-codex">Codex</span>, 8 turns</span></span></a></li></ol><a class="cxg-more" href="app.html"><span class="cxg-rail" aria-hidden="true"><i class="cxg-v dash" style="left: 12px; top: 0; bottom: 0; --c: var(--cxg-l0)"></i><i class="cxg-v dash" style="left: 52px; top: 0; bottom: 0; --c: var(--cxg-l2)"></i></span>Show older commits</a></figure></section>
-
-    <!-- PROBLEM BAND -->
-    <section class="band-problem observe-section" aria-label="The problem">
-      <div class="problem-col">
-        <h2 class="section-heading">The code survives, the “why” behind it does not.</h2>
-        <p class="body-text body-muted problem-p">
-          Context feels obvious as you write it and is gone a week later; left to people, it never gets saved.
-        </p>
-      </div>
-
-      <!-- Column 2: Commit Graph 2 Vector (#1) -->
-      <div class="problem-col">
-        <div class="graphic-box">
+    <section class="band-graph" id="timeline" aria-label="Commit and pull request graph"><figure class="cxg" aria-labelledby="cxg-title"><figcaption class="cxg-cap"><span class="cxg-title" id="cxg-title">Commits</span><span class="cxg-repo">acme-labs/checkout-service</span><span class="cxg-lead">Each commit leads to the part of the session that produced it.</span></figcaption><ol class="cxg-list"><li><a class="cxg-row" href="app.html#c-2c90e7d51a"><span class="cxg-rail" aria-hidden="true"><i class="cxg-v" style="left: 12px; top: 20px; bottom: -1px; --c: var(--cxg-l0)"></i><svg class="cxg-node" width="60" height="12" viewBox="0 0 60 12" style="top: 14px"><circle style="--c: var(--cxg-l0)" cx="12" cy="6" r="4"/></svg></span><span class="cxg-top"><span class="cxg-sha">2c90e7d51a</span><i class="cxg-vh">, </i><span class="cxg-subj">Update the README with the retry flow</span><i class="cxg-vh">, </i></span><span class="cxg-tags"><span class="cxg-tag cxg-br" style="--c: var(--cxg-l0)"><i class="cxg-vh">branch </i>main</span><i class="cxg-vh">, </i></span><span class="cxg-meta"><span>mina &middot; 12-18 10:14</span><i class="cxg-vh">, </i><span class="cxg-sess"><span class="cxg-ag cxg-ag-claude">Claude Code on a computer</span> &middot; 1 segment</span></span></a></li><li><a class="cxg-row is-open" href="app.html#c-b7d20f6e91"><span class="cxg-rail" aria-hidden="true"><i class="cxg-v" style="left: 12px; top: 0; bottom: -1px; --c: var(--cxg-l0)"></i><i class="cxg-v" style="left: 32px; top: 20px; bottom: -1px; --c: var(--cxg-l1)"></i><svg class="cxg-node" width="60" height="12" viewBox="0 0 60 12" style="top: 14px"><circle style="--c: var(--cxg-l1)" cx="32" cy="6" r="4"/></svg></span><span class="cxg-top"><span class="cxg-sha">b7d20f6e91</span><i class="cxg-vh">, </i><span class="cxg-subj">Skip duplicate events in the retry queue</span><i class="cxg-vh">, </i></span><span class="cxg-tags"><span class="cxg-tag cxg-br" style="--c: var(--cxg-l1)"><i class="cxg-vh">branch </i>retry-queue</span><i class="cxg-vh">, </i></span><span class="cxg-meta"><span>alex &middot; 12-17 14:41</span><i class="cxg-vh">, </i><span class="cxg-sess"><span class="cxg-ag cxg-ag-claude">Claude Code on a computer</span> &middot; 1 segment</span></span></a><div class="cxg-conv"><span class="cxg-rail" aria-hidden="true"><i class="cxg-v" style="left: 12px; top: 0; bottom: -1px; --c: var(--cxg-l0)"></i><i class="cxg-v" style="left: 32px; top: 0; bottom: -1px; --c: var(--cxg-l1)"></i></span><div class="cxg-lines" aria-label="The conversation that produced b7d20f6e91" role="group"><div class="cxg-line cxg-user"><p class="cxg-who">user</p><p class="cxg-text">Some webhooks are charged twice. Find out why before you change anything.</p></div><div class="cxg-line cxg-agent"><p class="cxg-who"><span class="cxg-ag cxg-ag-claude">Claude</span></p><p class="cxg-text">The queue keys each job by delivery id. The provider sends a new delivery id with every retry, so a retried event looks new and runs again. The event id stays the same. Two ways to fix it: 1. Key the queue by event id. 2. Record handled events and check them before running. This also covers an event that comes back after its job has left the queue.</p></div><div class="cxg-line cxg-user"><p class="cxg-who">user</p><p class="cxg-text">Take the second. How long do we keep handled events?</p></div><div class="cxg-line cxg-agent"><p class="cxg-who"><span class="cxg-ag cxg-ag-claude">Claude</span></p><p class="cxg-text">The provider retries for three days. I would keep them for seven, so a late retry never finds an empty table.</p></div><div class="cxg-line cxg-agent"><p class="cxg-who"><span class="cxg-ag cxg-ag-claude">Claude</span></p><p class="cxg-text">Done. The queue checks handled_events first and skips what it has seen. The nightly job removes rows older than seven days. 42 tests pass, including one that replays the same event three times.</p></div><p class="cxg-cut"><span class="cxg-cut-title">Skip duplicate events in the retry queue</span><span class="cxg-cut-meta">Commit b7d20f6e91 &middot; 12-17 14:41</span></p></div></div></li><li><a class="cxg-row" href="app.html#c-93ab5c1f7e"><span class="cxg-rail" aria-hidden="true"><i class="cxg-v" style="left: 12px; top: 0; bottom: -1px; --c: var(--cxg-l0)"></i><i class="cxg-v" style="left: 32px; top: 0; bottom: -1px; --c: var(--cxg-l1)"></i><svg class="cxg-node" width="60" height="12" viewBox="0 0 60 12" style="top: 14px"><circle style="--c: var(--cxg-l1)" cx="32" cy="6" r="4"/></svg></span><span class="cxg-top"><span class="cxg-sha">93ab5c1f7e</span><i class="cxg-vh">, </i><span class="cxg-subj">Log each retry with its event id</span><i class="cxg-vh">, </i></span><span class="cxg-meta"><span>alex &middot; 12-17 13:58 &middot; on retry-queue</span><i class="cxg-vh">, </i><span class="cxg-sess"><span class="cxg-ag cxg-ag-claude">Claude Code on a computer</span> &middot; 1 segment</span></span></a></li><li><a class="cxg-row" href="app.html#c-6f3a9c2e17"><span class="cxg-rail" aria-hidden="true"><i class="cxg-v" style="left: 12px; top: 0; bottom: -1px; --c: var(--cxg-l0)"></i><svg class="cxg-elbow" width="60" height="20" viewBox="0 0 60 20"><path class="" style="--c: var(--cxg-l1)" d="M 32 0 L 32 2 Q 32 12 22 12 L 22 12 Q 12 12 12 20"/></svg><svg class="cxg-node" width="60" height="12" viewBox="0 0 60 12" style="top: 14px"><circle style="--c: var(--cxg-l0)" cx="12" cy="6" r="4"/></svg></span><span class="cxg-top"><span class="cxg-sha">6f3a9c2e17</span><i class="cxg-vh">, </i><span class="cxg-subj">Add a retry queue for failed deliveries (#40)</span><i class="cxg-vh">, </i></span><span class="cxg-tags"><span class="cxg-tag">#40</span><i class="cxg-vh">, </i></span><span class="cxg-meta"><span>priya &middot; 12-16 18:22 &middot; on main</span><i class="cxg-vh">, </i><span class="cxg-sess"><span class="cxg-ag cxg-ag-codex">Codex</span> &middot; 2 sessions via #40</span></span></a></li><li><a class="cxg-row" href="app.html#c-d41c7b9e02"><span class="cxg-rail" aria-hidden="true"><i class="cxg-v" style="left: 12px; top: 0; bottom: -1px; --c: var(--cxg-l0)"></i><svg class="cxg-elbow" width="60" height="20" viewBox="0 0 60 20"><path class="dot" style="--c: var(--cxg-l2)" d="M 12 0 L 12 2 Q 12 12 22 12 L 42 12 Q 52 12 52 20"/></svg><i class="cxg-v" style="left: 52px; top: 20px; bottom: -1px; --c: var(--cxg-l2)"></i><svg class="cxg-node" width="60" height="12" viewBox="0 0 60 12" style="top: 14px"><circle style="--c: var(--cxg-l2)" cx="52" cy="6" r="4"/></svg></span><span class="cxg-top"><span class="cxg-sha">d41c7b9e02</span><i class="cxg-vh">, </i><span class="cxg-subj">Back off between retries</span><i class="cxg-vh">, </i></span><span class="cxg-tags"><span class="cxg-tag cxg-br" style="--c: var(--cxg-l2)"><i class="cxg-vh">branch </i>retry-backoff</span><i class="cxg-vh">, </i></span><span class="cxg-meta"><span>priya &middot; 12-16 17:45</span><i class="cxg-vh">, </i><span class="cxg-sess"><span class="cxg-ag cxg-ag-codex">Codex</span> &middot; 1 segment</span></span></a></li></ol><a class="cxg-more" href="app.html"><span class="cxg-rail" aria-hidden="true"><i class="cxg-v dash" style="left: 12px; top: 0; bottom: 0; --c: var(--cxg-l0)"></i><i class="cxg-v dash" style="left: 52px; top: 0; bottom: 0; --c: var(--cxg-l2)"></i></span>Show older commits</a></figure></section>
+    <section class="band-problem observe-section" aria-labelledby="problem-h">
+        <div class="problem-col">
+          <h2 class="section-heading" id="problem-h">Carry the &ldquo;why&rdquo; that code alone leaves behind</h2>
+          <p class="body-text body-muted problem-p">Context feels obvious as you write it, but it is gone a week later. Leave saving to people and it never happens, so it follows from using Git.</p>
+        </div>
+        <div class="problem-col">
+          <div class="graphic-box">
           <svg viewBox="0 0 400 280" role="img" aria-label="Commit graph showing an abandoned upper branch whose conversation never merges back into the main commit line">
-            <!-- Main horizontal line -->
             <path class="graph-path" style="--len: 336; --delay: 160ms;" d="M 32 140 L 368 140" />
-            <!-- Upper branch: dangling ring that never returns -->
             <path class="graph-path" style="--len: 290; --delay: 320ms;" d="M 32 140 L 76 140 Q 96 140 96 120 L 96 84 Q 96 64 116 64 L 258 64" />
-            <!-- Lower branch: merges back into main line -->
             <path class="graph-path" style="--len: 420; --delay: 460ms;" d="M 32 140 L 76 140 Q 96 140 96 160 L 96 196 Q 96 216 116 216 L 284 216 Q 304 216 304 196 L 304 160 Q 304 140 324 140 L 368 140" />
-            <!-- Nodes -->
             <circle class="graph-node" style="--node-delay: 120ms;" cx="32" cy="140" r="3.5" />
             <circle class="graph-node" style="--node-delay: 900ms;" cx="258" cy="64" r="3.5" />
             <circle class="graph-node" style="--node-delay: 1060ms;" cx="368" cy="140" r="3.5" />
           </svg>
         </div>
-        <h3 class="term-caption">Read the session, not just its result.</h3>
-        <p class="term-cmd">$ cxt segments</p>
-      </div>
-    </section>
+          <h3 class="term-caption">See work that isn&rsquo;t pushed yet.</h3>
+          <p class="body-text body-muted caption-note">Only you read them until what they explain is pushed.</p>
+        </div>
+      </section>
     <div class="band-closing-rule observe-section" aria-hidden="true"></div>
-
-    <!-- EXECUTION GRID -->
-    <section id="workflow" class="band-execution observe-section" aria-label="How it works">
-      <div class="exec-row exec-row-top">
-        <div class="exec-cell">
-          <h2 class="section-heading">Create a repository</h2>
-          <ul class="spec-list">
-            <li>Sign up and create a repository on CXTHub. It is free.</li>
-          </ul>
-          <div class="exec-btn-wrap">
-            <a href="#pricing" class="btn btn-black">Sign up — create a repository, free</a>
+    <section id="workflow" class="band-execution observe-section" aria-label="Get started">
+        <div class="exec-row exec-row-top">
+          <div class="exec-cell">
+            <h2 class="section-heading">Create a repository</h2>
+            <ul class="spec-list"><li>Sign up, then create a repository on CXTHub. It is free.</li></ul>
+            <div class="exec-btn-wrap"><a href="app.html" class="btn btn-black">Sign up &mdash; create a repository, free</a></div>
+            <span class="exec-cell-rule-r" style="--r-delay: 0ms;" aria-hidden="true"></span>
           </div>
-          <span class="exec-cell-rule-r" style="--r-delay: 0ms;" aria-hidden="true"></span>
+          <div class="exec-cell">
+            <h2 class="section-heading">Connect GitHub</h2>
+            <ul class="spec-list"><li>Connect it to its GitHub repository with the CXTHub GitHub App. Teammates can read sessions only for repositories on GitHub.</li></ul>
+            <span class="exec-cell-rule-r" style="--r-delay: 60ms;" aria-hidden="true"></span>
+          </div>
+          <div class="exec-cell" id="install">
+            <h2 class="section-heading">Install cxt</h2>
+            <ul class="spec-list">
+              <li>Install
+                <ul class="sub-list">
+                  <li>macOS &middot; Linux<br><span class="inline-code">curl -fsSL https://raw.githubusercontent.com/wnsdy95/cxthub/main/distrib/install | sh</span></li>
+                  <li>Windows &middot; PowerShell<br><span class="inline-code">irm https://raw.githubusercontent.com/wnsdy95/cxthub/main/distrib/install.ps1 | iex</span></li>
+                </ul>
+              </li>
+            </ul>
+            <span class="exec-cell-rule-r" style="--r-delay: 120ms;" aria-hidden="true"></span>
+          </div>
         </div>
+        <div class="exec-row-divider" aria-hidden="true"></div>
+        <div class="exec-row exec-row-bottom">
+          <div class="exec-cell">
+            <h2 class="section-heading">Set up the clone</h2>
+            <ul class="spec-list"><li>In your clone of the code, run setup with the address shown on your repository page:</li></ul>
+            <p class="term-cmd" style="margin-top: 20px;">$ cxt setup https://cxthub.io/&lt;creator&gt;/&lt;repository&gt;</p>
+            <p class="body-text body-muted exec-note">It installs Git and agent hooks, signs you in and checks the GitHub connection. From then on, the session behind each commit is uploaded by itself; teammates read it once the commit is pushed.</p>
+            <span class="exec-cell-rule-r" style="--r-delay: 180ms;" aria-hidden="true"></span>
+          </div>
+          <div class="exec-cell">
+            <h2 class="section-heading">Work and push</h2>
+            <ul class="spec-list"><li>Work with Claude Code or Codex as usual, then commit and push. Each commit links to the part of the session that made it.</li></ul>
+            <span class="exec-cell-rule-r" style="--r-delay: 240ms;" aria-hidden="true"></span>
+          </div>
+          <div class="exec-cell">
+            <h2 class="section-heading">Read it in Sessions</h2>
+            <ul class="spec-list"><li>Open the Sessions tab. Each commit leads to the part of the session that produced it, with a summary of what was done and what was left to do.</li></ul>
+            <div class="exec-btn-wrap"><a href="app.html" class="btn btn-black">Open the Sessions tab</a></div>
+            <span class="exec-cell-rule-r" style="--r-delay: 300ms;" aria-hidden="true"></span>
+          </div>
+        </div>
+      </section>
 
-        <div class="exec-cell">
-          <h2 class="section-heading">Connect Git</h2>
-          <ul class="spec-list">
-            <li>Connect it to its GitHub repository with the CXTHub GitHub App.</li>
+    <section id="features" class="band-features" aria-label="Product tour">
+        <div class="feature-matrix">
+          <div class="feature-cell"><h2 class="section-heading">Nothing to save by hand</h2>
+            <p class="body-text">One <code>cxt setup</code> installs Git and agent hooks. A hook only wakes a reader: cxt reads what Claude Code and Codex already recorded and what Git holds, cuts each session at the commits it made, and uploads it. You start your agent as usual, and you never copy a conversation by hand: cxt uploads it for you, after masking.</p></div>
+          <div class="feature-cell"><h2 class="section-heading">The conversation behind every commit</h2>
+            <p class="body-text">Each commit leads to the part of the session that produced it, with a summary of what was done and what was left to do. Teammates read the &ldquo;why&rdquo; beside the code once the commit is pushed.</p></div>
+          <div class="feature-cell"><h2 class="section-heading">See work that isn&rsquo;t pushed yet</h2>
+            <p class="body-text">Your own sessions whose commits are not pushed, and work no commit explains yet, are listed apart inside the Sessions tab. Only you read them until what they explain is pushed.</p></div>
+          <div class="feature-cell"><h2 class="section-heading">Read the session, not just its result</h2>
+            <p class="body-text">Open any part of a session to read it: the prompts and the agent&rsquo;s answers first, with the tool work before each answer one click away. Requests to sub-agents and their reports are rows of their own, linked to the sub-session.</p></div>
+          <div id="security" class="feature-cell"><h2 class="section-heading">Mask secrets before anything leaves your computer</h2>
+            <p class="body-text">Known secret formats and the values you list in <code>.cxtsecrets</code> are masked before a conversation is uploaded. The shared <code>.cxtsecrets</code> list is end-to-end encrypted (AES-256-GCM): the server never sees it in plain text. Share the team&rsquo;s agent settings (.claude &middot; .agents &middot; .codex) too, so a new teammate starts in one step. The conversation itself is kept on the server. Once its commit is pushed, whoever may view the repository reads it; in a public repository that is anyone.</p></div>
+          <div class="feature-cell"><h2 class="section-heading">Public or private, five roles</h2>
+            <p class="body-text">Each repository is public or private. A viewer reads sessions on the web; a puller also downloads the team settings and encrypted secrets; a member uploads sessions; a maintainer manages team settings and secrets; an owner changes the repository settings.</p></div>
+        </div>
+      </section>
+
+    <section id="pricing" class="band-pricing observe-section" aria-labelledby="pricing-h">
+        <div class="pricing-left">
+          <h2 class="section-heading" id="pricing-h">Start free. Pay only for the people who write.</h2>
+          <p class="body-text pricing-intro">No plan limits how many people you work with. Paid plans count only the people with write access; everyone who only reads is free.</p>
+          <div class="pricing-btn-wrap"><a href="pricing.html" class="btn btn-black">See plans and prices</a></div>
+          <ul class="spec-list pricing-summary-list">
+            <li>Unlimited teammates</li>
+            <li>A seat is a person with write access</li>
+            <li>People who only read are free</li>
+            <li>No charge per agent or session</li>
+            <li>Public repositories: free, unlimited storage (fair use)</li>
           </ul>
-          <span class="exec-cell-rule-r" style="--r-delay: 60ms;" aria-hidden="true"></span>
+          <p class="body-text body-muted pricing-note">The launch offer applies to the first subscription of a repository or a space until December 31, 2026, once for each person who pays.</p>
         </div>
+        <div id="pricing-plans" class="pricing-right">
+          <div class="plan-cell" style="--p-delay: 0ms;"><h3 class="section-heading">Free</h3><p class="plan-price">To get started, alone or as a team.</p><p class="plan-price"><b>$0</b></p><ul class="spec-list plan-list"><li>1 GiB for each private repository</li></ul></div>
+          <div class="plan-cell" style="--p-delay: 80ms;"><h3 class="section-heading">Basic</h3><p class="plan-price">More room for one repository, priced per seat.</p><p class="plan-price"><b>$6/seat/mo</b></p><p class="plan-offer">First month $0, then $6/seat/mo</p><ul class="spec-list plan-list"><li>One repository, 10 GiB for the repository</li></ul></div>
+          <div class="plan-cell" style="--p-delay: 160ms;"><h3 class="section-heading">Pro</h3><p class="plan-price">For a personal space or an organization, priced per seat.</p><p class="plan-price"><b>$8/seat/mo</b></p><p class="plan-offer">First month $0, then $8/seat/mo</p><ul class="spec-list plan-list"><li>A personal space or an organization, 10 GiB per seat, shared by all its repositories</li></ul></div>
+          <div class="plan-cell" style="--p-delay: 240ms;"><h3 class="section-heading">Enterprise</h3><p class="plan-price">For companies that manage access with SSO and domains.</p><p class="plan-price"><b>$190/10 people/mo</b></p><p class="plan-offer">First month $0, then $190/10 people/mo</p><ul class="spec-list plan-list"><li>Several teams, no storage limit, $190/mo per 10 people</li></ul></div>
+        </div>
+      </section>
 
-        <div class="exec-cell">
-          <h2 class="section-heading">Install cxt</h2>
-          <ul class="spec-list">
-            <li>Install the cxt command-line tool.
-              <ul class="sub-list">
-                <li>macOS and Linux:<br><span class="inline-code">curl -fsSL https://raw.githubusercontent.com/wnsdy95/cxthub/main/distrib/install | sh</span></li>
-                <li>Windows (PowerShell):<br><span class="inline-code">irm https://raw.githubusercontent.com/wnsdy95/cxthub/main/distrib/install.ps1 | iex</span></li>
-              </ul>
-            </li>
+    <section class="band-meta" aria-label="Source code and supported agents">
+        <div class="meta-row">
+          <div class="meta-label">Source code</div>
+          <div><p class="body-text">The cxt command-line client, the agent integrations and the schemas are under the Apache License 2.0. The server and the web application are source-available, under PolyForm Small Business 1.0.0 or PolyForm Noncommercial 1.0.0.</p></div>
+        </div>
+        <div class="meta-row">
+          <div class="meta-label">Agents</div>
+          <div><ul class="agent-list" aria-label="Supported coding-agent environments">
+            <li><span class="ag">Claude Code</span> &middot; terminal, IDE, Desktop Code tab</li>
+            <li><span class="ag ag-codex">Codex</span> &middot; CLI, app, IDE</li>
           </ul>
-          <span class="exec-cell-rule-r" style="--r-delay: 120ms;" aria-hidden="true"></span>
+          <p class="body-text body-muted meta-note">The Chat tab of Claude Desktop is not covered.</p></div>
         </div>
-      </div>
+        <div class="meta-btn-wrap"><a href="https://github.com/wnsdy95/cxthub" target="_blank" rel="noopener noreferrer" class="btn btn-black">View the source code&nbsp;&#8599;</a></div>
+      </section>
 
-      <div class="exec-row-divider" aria-hidden="true"></div>
-
-      <div class="exec-row exec-row-bottom">
-        <div class="exec-cell">
-          <h2 class="section-heading">Set up the repository</h2>
-          <ul class="spec-list">
-            <li>In your clone, run setup once with the address on your repository page.</li>
-          </ul>
-          <p class="term-cmd" style="margin-top: 20px;">$ cxt setup<br>cxthub.io/creator/repository</p>
-          <span class="exec-cell-rule-r" style="--r-delay: 180ms;" aria-hidden="true"></span>
-        </div>
-
-        <div class="exec-cell">
-          <h2 class="section-heading">Work and push</h2>
-          <ul class="spec-list">
-            <li>Work with Claude Code or Codex as usual, then commit and push. Nothing to save by hand: cxt reads what the tools already recorded, cuts each session at the commits it made and uploads it.</li>
-          </ul>
-          <span class="exec-cell-rule-r" style="--r-delay: 240ms;" aria-hidden="true"></span>
-        </div>
-
-        <div class="exec-cell">
-          <h2 class="section-heading">Review</h2>
-          <ul class="spec-list">
-            <li>Open the Sessions tab. Each commit leads to the part of the session that produced it, with a summary of what was done and what was left to do.</li>
-          </ul>
-          <span class="exec-cell-rule-r" style="--r-delay: 300ms;" aria-hidden="true"></span>
-        </div>
-      </div>
-    </section>
-
-    <!-- FEATURE MATRIX -->
-    <section id="features" class="band-features" aria-label="Features and security">
-      <div class="feature-matrix">
-        <div class="feature-cell">
-          <h2 class="section-heading">Work not pushed yet</h2>
-          <p class="body-text">
-            Your own sessions whose commits are not pushed are listed apart, and only you read them until you push.
-          </p>
-        </div>
-
-        <div class="feature-cell">
-          <h2 class="section-heading">Read the session, not just its result</h2>
-          <p class="body-text">
-            The prompts and the agent’s answers come first; the tool work stays one click away, and sub-agent requests and reports keep their own rows.
-          </p>
-        </div>
-
-        <div id="security" class="feature-cell">
-          <h2 class="section-heading">Secrets</h2>
-          <p class="body-text">
-            Known secret formats and the values you list in .cxtsecrets are masked before anything leaves your computer. The shared .cxtsecrets list is end-to-end encrypted (AES-256-GCM). Share the team’s agent settings too.
-          </p>
-        </div>
-
-        <div class="feature-cell">
-          <h2 class="section-heading">Public or private</h2>
-          <p class="body-text">
-            Choose who may read and who may write, with five roles: viewer, puller, member, maintainer, owner.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- PRICING -->
-    <section id="pricing" class="band-pricing observe-section" aria-label="Pricing">
-      <div class="pricing-left">
-        <h2 class="section-heading">Pricing</h2>
-        <p class="body-text pricing-intro">
-          Start free. Pay only for the people who write. People who only read are free, there is no limit on teammates, and there is no charge per agent or session. Public repositories are free with unlimited storage (fair use).
-        </p>
-        <div class="pricing-btn-wrap">
-          <a href="#pricing-plans" class="btn btn-black">See plans and prices</a>
-        </div>
-        <ul class="spec-list pricing-summary-list">
-          <li>Free: 1 GiB for each private repository.</li>
-          <li>Basic: $6 per seat per month, one repository, 10 GiB.</li>
-          <li>Pro: $8 per seat per month, a personal space or an organization, 10 GiB per seat.</li>
-          <li>Enterprise: $190 per 10 people per month, SSO and domain verification, no storage limit.</li>
-          <li>Annual billing is two months free. A seat is a person with write access.</li>
-        </ul>
-      </div>
-
-      <div id="pricing-plans" class="pricing-right">
-        <div class="plan-cell" style="--p-delay: 0ms;">
-          <h3 class="section-heading">Free</h3>
-          <p class="plan-price">Private repositories</p>
-          <ul class="spec-list plan-list">
-            <li>1 GiB per private repository.</li>
-          </ul>
-        </div>
-
-        <div class="plan-cell" style="--p-delay: 80ms;">
-          <h3 class="section-heading">Basic</h3>
-          <p class="plan-price">$6 per seat per month</p>
-          <ul class="spec-list plan-list">
-            <li>One repository.</li>
-            <li>10 GiB.</li>
-          </ul>
-        </div>
-
-        <div class="plan-cell" style="--p-delay: 160ms;">
-          <h3 class="section-heading">Pro</h3>
-          <p class="plan-price">$8 per seat per month</p>
-          <ul class="spec-list plan-list">
-            <li>A personal space or an organization.</li>
-            <li>10 GiB per seat.</li>
-          </ul>
-        </div>
-
-        <div class="plan-cell" style="--p-delay: 240ms;">
-          <h3 class="section-heading">Enterprise</h3>
-          <p class="plan-price">$190 per 10 people per month</p>
-          <ul class="spec-list plan-list">
-            <li>SSO and domain verification.</li>
-            <li>No storage limit.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- OPEN SOURCE & MODELS -->
-    <section class="band-meta" aria-label="Open source and compatible agents">
-      <div class="meta-row">
-        <div class="meta-label">OPEN SOURCE</div>
-        <div class="body-text">The source code is open.</div>
-      </div>
-      <div class="meta-row">
-        <div class="meta-label">AGENTS</div>
-        <div class="body-text body-muted">
-          Compatible with Claude Code (terminal, IDE, Desktop Code tab) and Codex (CLI, app, IDE). The Chat tab of Claude Desktop is not covered.
-        </div>
-      </div>
-      <div class="meta-btn-wrap">
-        <a href="https://github.com/wnsdy95/cxthub" target="_blank" rel="noopener noreferrer" class="btn btn-black">See the source</a>
-      </div>
-    </section>
-
-    <!-- FOOTER -->
     <footer class="band-footer">
-      <div class="footer-col">
-        <!-- Footer Product Mark Vector (#3) -->
-        <svg class="footer-mark" role="img" aria-label="CXTHub logo" viewBox="0 0 100 100"><use href="#cxt-logo-l" width="100" height="100"/></svg>
-      </div>
-
-      <div class="footer-col">
-        <p class="footer-copy-mono">©2026 CXTHUB</p>
-        <p class="footer-rights">All rights reserved.</p>
-      </div>
-
-      <div class="footer-col">
-        <ul class="footer-links">
-          <li><a href="#workflow">Workflow</a></li>
-          <li><a href="#features">Features</a></li>
-          <li><a href="#security">Security</a></li>
-          <li><a href="#pricing">Pricing</a></li>
-          <li><a href="https://github.com/wnsdy95/cxthub" target="_blank" rel="noopener noreferrer">Support</a></li>
-        </ul>
-      </div>
-    </footer>
+        <div class="footer-col"><svg class="footer-mark logo-l" role="img" aria-label="CXTHub logo" viewBox="0 0 100 100"><use href="#cxt-logo-l" width="100" height="100"/></svg><svg class="footer-mark logo-d" role="img" aria-label="CXTHub logo" viewBox="0 0 100 100"><use href="#cxt-logo-d" width="100" height="100"/></svg></div>
+        <div class="footer-col">
+          <p class="footer-copy-mono">CXTHub</p>
+          <p class="footer-rights">CXTHub &mdash; coding-agent sessions, kept with the commits they produced.</p>
+          <p class="footer-rights">Mock-up with sample data. The repositories and people are invented.</p>
+        </div>
+        <div class="footer-col">
+          <ul class="footer-links">
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="#">Terms of service</a></li>
+            <li><a href="#">Refund and automatic renewal policy</a></li>
+            <li><a href="https://github.com/wnsdy95/cxthub" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="#">Analytics choice</a></li>
+          </ul>
+        </div>
+      </footer>
   </main>
 
   <div class="bottom-strip" aria-hidden="true"></div>

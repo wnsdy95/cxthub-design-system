@@ -7,6 +7,11 @@ landing page shows the commit and pull request graph (see "The commit graph"). T
 directions (Core, Greenbar, Duet) in `../2026-12-directions/` are unchanged, and
 their words, sample data and states are the content of these pages too.
 
+**Swiss was chosen.** Its four pages have since been edited by hand to fit
+the product and the web UI audit; see "Swiss, chosen". The sections on the
+three directions, the logo, the graph and the app calls describe the pages as
+Juice made them. Editorial and Technical are unchanged and stay as a record.
+
 | Folder | Style | Pages |
 |---|---|---|
 | `swiss/` | Swiss typographic minimalism (type and grid only) | [landing](swiss/landing.html), [pricing](swiss/pricing.html), [billing](swiss/billing.html), [app](swiss/app.html) |
@@ -29,7 +34,7 @@ What each page is:
 
 ## Side by side
 
-Only what the pages do.
+Only what the pages do, as Juice made them.
 
 | | Swiss | Editorial | Technical |
 |---|---|---|---|
@@ -53,6 +58,9 @@ cxthub). The mark sits beside the name; the name keeps the page's own ink. No
 direction's brand color marks an agent.
 
 ## Swiss: `swiss/`
+
+As Juice made it and as first extended. For what changed once Swiss was
+chosen, see "Swiss, chosen".
 
 ### The system
 
@@ -116,6 +124,9 @@ direction's brand color marks an agent.
 
 ### Gaps
 
+These were the gaps before Swiss was chosen; all are closed now (see "Swiss,
+chosen").
+
 - Light only on all four pages; dark mode is not done yet. No theme toggle.
 - Text below WCAG AA, on the landing only (Juice's, kept 1:1): muted `#777` on
   white, 4.48:1 (4 texts); pale `#e4e4e4` on white, 1.27:1 (two labels). The
@@ -126,6 +137,237 @@ direction's brand color marks an agent.
   wordmark shares a row with two links and Security wraps; pricing keeps that
   as it is. The app's repository name ends in an ellipsis on a phone, as Juice
   set it.
+
+## Swiss, chosen
+
+The owner chose Swiss in December 2026. Its four pages were then edited by
+hand; there was no new Juice generation, and `editorial/` and `technical/` are
+unchanged, kept as a record. The owner asked for Swiss's fonts, look and layout
+to stay as they were, so only what the brief named changed:
+
+- the app took Editorial's usability (color with a job, weight, spacing,
+  readability) and a new layout (a menu that closes, a centered work area, a
+  movable divider);
+- every page was fitted to the real product: cxthub at `3f4ea2d`, read only
+  (`frontend/web/src`, `en.ts`, `docs/CLI.md`, `docs/ARCHITECTURE.md`,
+  `docs/PRICING.md`, `LICENSING.md`);
+- the web UI audit of December 20, 2026 was used as a checklist, with the
+  earlier analyses in this README.
+
+Everything below that is not in the product is marked **proposal**.
+
+### Tokens: `swiss/swiss.css`
+
+One shared file. All four pages load it after their own styles, so its tokens
+win. Every color is a `light-dark()` pair.
+
+- **Theme.** Each page follows `prefers-color-scheme` and has a toggle (Auto,
+  Light, Dark) built from three radio buttons, CSS only. `#light` or `#dark` at
+  the end of an address pins a theme. The logo is drawn twice, one drawing for
+  each theme.
+- **Neutrals.** Ten steps. Paper and ink stay `#fff` and `#000` (dark: `#000`
+  and `#fff`). Muted text is `#767676`, 4.54:1 on white (dark `#9a9a9a`). The
+  slab stays black; in dark it is `#1c1c1c`, so it still reads as a slab.
+- **Selection.** Signal yellow `#ffd500` with black text, and a pale row tint
+  `#fff4b8` (dark `#3a3100`). Swiss's one brand color, used only to mean
+  "marked".
+- **Lanes.** main in ink; then green `#00875a`, petrol `#00788f`, olive
+  `#6e7d00` (dark `#2fd48f`, `#38c8e8`, `#c2d23a`), each with a version for the
+  inverted row. Swiss red and blue were tried first and dropped: red sits next to
+  Claude's orange `#d97757`, blue next to Codex's indigo `#5e68f0`.
+- **Status.** info, ok, warn, bad; each has a text, a background and an edge
+  value.
+- **The rest.** Agent colors, a focus token (2px, ink; white in dark), a scrim,
+  the two font stacks (Arimo, Roboto Mono, unchanged), and scales for type,
+  space (4px steps), layers, durations and easings.
+- **Measured.** `swiss/contrast.json` lists the 53 pairs the pages use.
+  `node scripts/contrast.mjs` reports 106 measured (light and dark), 0 failed.
+  The lowest is Claude's orange as a mark, 3.12:1 against paper (needs 3).
+
+### What the app took from Editorial
+
+| Rule | Swiss as Juice made it | Editorial | Swiss now |
+|---|---|---|---|
+| Color: lanes | One ink for every lane | Four inks (ink, rust, olive, ochre) | main in ink; retry-queue green, retry-backoff petrol, webhook-signatures olive. Lanes keep their positions and node shapes, and every branch is named in words. |
+| Color: statuses | Ink only | Rust edges | "not on the remote" is a warn chip with a dashed edge; "only you" an info chip; "merged" stays an ink outline. On billing: Active in ok, the PayPal refusal in bad, seats short in warn. The words are always there. |
+| Color: the selected branch or pull request | A black fill, the same as the selected commit | A rust marker | A yellow fill on the item in the side list; its commits get the pale yellow row and a 3px ink edge; a line above the graph says it in words ("Marked: Branch: retry-queue"). The compare base uses the same yellow. |
+| Color: links | Ink, underlined | Ink, underlined | No change: both are ink. A link color would be a fourth hue next to the lanes and the agents. |
+| Weight | 400 for everything (700 loaded, not used) | 700 for subjects, titles and the chosen tab | 700 for commit subjects, branch names, section labels, the current tab or menu item, and the selected item. Everything else stays 400, buttons included. |
+| Spacing | Commit rows about 85px; tags 10px | Rows about 94px; roomy panels | Rows about 98px (15px top and bottom padding); tags 11px; billing's side menu items 10/12px padding at 13px. |
+| Readability | Conversation and commit details at 14px, lines of about 92 characters | 13/19px in bubbles, lines of about 61 characters | Swiss's 14px kept, line height 21 to 22px, lines capped at 68 characters. |
+| The selected commit | Inverted black row | A ruled rust row | Swiss's inverted row kept. |
+
+Hover was a tint at first; it put muted text under 4.5:1, so a hovered row now
+underlines its subject instead, and a hovered card gets a 2px edge.
+
+### Layout of the app
+
+- **Menu.** "Browse" in the top bar opens and closes the side list at every
+  width. It is a `button` with `aria-expanded` and `aria-controls`. Closed, the
+  list takes no space and the work area moves left. Below 1200px it is a drawer
+  over a scrim, closed at first, and it closes on Escape (focus goes back to the
+  button) and on a tap outside.
+- **Work area.** The graph and the open commit share at most 1440px, centered in
+  the space right of the menu; wider screens leave the rest empty. Measured at
+  1920: menu open, the work area starts at 370 and is 1440 wide; closed, it
+  starts at 240 and is 1440 wide. Checked at 1440, 1920 and 2560.
+- **Divider.** `role="separator"`, `aria-orientation="vertical"`, with
+  `aria-valuenow`, `aria-valuemin` and `aria-valuemax` (the graph's share, in
+  percent). Its hit area is 13px wide with a `col-resize` cursor. Arrow keys move
+  it in steps of 2 (10 with Shift); Home and End go to the limits; Enter or a
+  double-click resets it to 47. Each pane keeps a minimum width, so the limits
+  narrow when the menu is open.
+- **Remembered.** The menu state and the divider ratio are kept in
+  `localStorage`, inside `try`/`catch`; without storage the page still works.
+- **Without the script.** Both panes show at the default ratio and the menu is
+  open. The script is about 80 lines, inline, with no library.
+- **On a phone.** Below 960px there is no split: the panes stack. The commits fold into a bar above
+  the open commit ("Commits 12", Show), so the conversation starts on the first
+  screen.
+
+### The app against the product
+
+| App element | Real feature (cxthub) | What changed |
+|---|---|---|
+| Top bar: Browse, logo, `acme-labs / checkout-service`, Public | Browse, the logo as Home, the breadcrumb, the Public or Private badge | Juice's wordmark row became these. The owner name hides on a phone. |
+| Search field | Search lives in the Sessions view, same placeholder | Left in the top bar: **proposal**. |
+| Create new (+) and the profile menu | The same two menus | Added, with the product's items (New repository, organization, enterprise; @alex, My profile, My organizations, My enterprises, GitHub connections, Billing, Account settings, Sign out). |
+| Theme toggle | The product has no dark theme | **Proposal**, on every page (this repository requires a dark theme). |
+| Tabs: Sessions, Code repositories 1, Members 4, Settings | The same four tabs | Juice's tab names replaced. |
+| Side list: All sessions, Waiting, On Hold (only you), Worktrees, Branches, Pull requests, Archived sessions, Setup address with Copy | The same list, labelled "Worktrees and branches" | Real items and order. Branch SHAs removed; a pull request shows a state only when it is not open (merged). The line under On Hold, "Only you see these. They open to the team when you push.", is a **proposal** (the audit calls On Hold jargon). |
+| Graph header: Commits 12, GitHub read at, Refresh | The same | Kept. |
+| Graph marks: a hollow dashed node for a commit not on the remote, a dashed line where a squash merge joins, a dotted stub where history goes on | The same marks | Kept; the lanes now have colors. The product's own lane colors (one of them a purple close to Codex) are not used. |
+| Commit row | Subject, short SHA, time as MM-DD HH:MM, a branch tag on branch heads only, #N only on the commit a pull request was merged as, the session line ("Claude Code on a computer", "1 segment"; "Codex", "2 sessions via #40"; "No session", "pushed without cxt"), "Merged pull request" | Turn counts and "part 2 of 3" became segments; the day became MM-DD HH:MM; extra pull request tags removed. The author's name in the row is a **proposal**: the product shows it only on the open commit. |
+| Committed, not pushed yet | On Hold, "not on the remote" | Shown above the commits GitHub holds, as the product does. |
+| Show older commits | The same | Kept. |
+| Compare: Set as compare base, the base tag, the compare bar, Clear compare base | The same | Kept; the base is marked in yellow. |
+| Open commit: subject, SHA, author and time, branch, pull request | The same line | "Open on GitHub" removed: the product has it on pull request pages only. |
+| Fork from this commit | A disclosure with `cxt segments fork --at <sha> --branch <name>` and `cxt segments fork <tool> <id> --at <sha>` | Juice's single button became the real disclosure. |
+| Session card: "Segment 3 of 3", Summary at this commit, Worth keeping, Left to do | The same | Kept. |
+| A merge commit; a commit with no session | "This merge commit has no session of its own..."; "Write a note" | Added. |
+| What the conversation shows: Conversation only, Prompts only, Everything | The same three, in a select | A segmented control with the same label: **proposal**. |
+| The conversation beside the graph | A page of its own in the product | **Proposal**: the point of this direction. |
+| Segment divider: "Segment 3", the SHA, Show from the beginning | The same | Kept. |
+| Turns: "user", Claude or Codex; "Show the work before this answer (4 steps)" | The same; no time on a message | Juice's per-message times removed. |
+| Sub-agent: "Asked a sub-agent", "Open the sub-session" | The same | Kept; the sub-session opening in place is a **proposal**. |
+| Masked secret: `{this is deleted by security policy}` | cxt's exact text | Kept. |
+| A commit card closing each segment (subject, SHA, time) | The product has no commit card, file counts or diff | Juice's "4 files, +118 −4" and "Open the diff" removed; the card itself is a **proposal**. |
+| States (Show this page, at the end of the side list): Loading, A new repository, Could not load, No access | "Loading sessions", the empty setup steps, "The sessions could not be loaded. Nothing is lost; try again in a moment." with Retry and "What the server said", "Access denied" with "Sign in with another account" | Added; they were missing. The server message is sample text. "My repositories" on the no-access state comes from the product's 404 page. |
+
+### The other pages against the product
+
+| Page | Element | Real feature (cxthub) | What changed |
+|---|---|---|---|
+| All three | Header | Logo, "Sessions at commits", Product, Security, Pricing, Sign in, Sign up | Juice's links replaced; Pricing is marked current on the pricing page. The language switcher is left out: this repository is English only. |
+| All three | Footer | Tagline, Pricing, Terms of service, Refund and automatic renewal policy, GitHub, Analytics choice | Replaced; "All rights reserved" dropped (the product has none). The operator line is left out: a mock-up has no real operator data. |
+| Landing | Hero | "Where the code goes, the context follows." | Kept. "Sign up — create a repository, free" now sits under it, the slab's only filled button, with "See plans and prices" beside it: **proposal** for the placement (the audit asks for it). |
+| Landing | Proposition band | The eyebrow, the subtitle and the three proof lines | Juice's copy replaced. |
+| Landing | Get started (6 cells) | The product's five steps: sign up and create a repository, connect GitHub, install, `cxt setup https://cxthub.io/<creator>/<repository>`, work and push | Real order (sign up before install) and the real install commands; a sixth cell opens the Sessions tab. The short step titles are a **proposal** (en.ts has none). |
+| Landing | Features | f1 to f6, Security as f5 | Real headings and text. |
+| Landing | Graph excerpt and drawings | Illustrations with sample data | Times, segment lines and tags fitted to the product. |
+| Landing | Plans band | Free, Basic $6, Pro $8, Enterprise $190 for 10 people, the launch offer until December 31, 2026 | Juice's plans and prices replaced. |
+| Landing | Source code row | LICENSING.md: the client under Apache-2.0, the server and web app source-available | Paraphrased: **proposal** wording. |
+| Pricing | Interval switch, four plan cards, offer badges and first-period lines | Pricing.tsx: "First month free", "First year 30% off" (40% for Enterprise), "Sign up for {plan}", Unlimited teammates, the includes list, Enterprise features with "Coming" on MFA and IP policy | Juice's cards rebuilt to match. Offer badges use the neutral outline tag; yellow stays for selection. |
+| Pricing | Explainers, Compare plans, Questions and answers | The four explainers, PricingDetails.tsx, seven questions | Added from en.ts; the table scrolls inside its own region on a phone. |
+| Billing | Top bar and side menu | The app's top bar; "Personal navigation": My profile, My organizations, My enterprises, Billing, Account settings | Juice's Repositories/Settings links replaced. |
+| Billing | Space cards | "acme-labs: Pro", "Organization", status line (Active, Monthly, Launch offer), "Next payment", the seats line, the writers note, storage as used / limit, repositories, Cancel subscription; "alex: Free" with "Subscribe to Pro" | Real copy throughout. Juice's "Change plan", "Switch to annual" and the Enterprise card for an organization are removed: the product has none. |
+| Billing | Checkout | The interval switch, seats, the seats hint, the storage line, "First month $0, then $8/mo", "1 seat × $8/mo", the Launch offer badge, the PayPal region notice, the consent line, Pay with PayPal | Matched; the region notice moved to the top in the info color, as the audit asks: **proposal** for the placement. |
+| Billing | Next payment strip with the amount; "6 seats × $8/mo = $48/mo" on the card; the seat stepper's preview | The product shows no amount on a current plan | **Proposal** (the audit's main billing finding). |
+| Billing | Cancel sheet | A browser confirm with "Cancel the subscription? The current plan stays until {date}, and nothing stored is deleted." | The same sentence, in a sheet that also says what happens until then, after, and always: **proposal**. |
+| Billing | PayPal refusal | Any failure says "Something went wrong on CXTHub" | Says it was PayPal, what is unchanged, Retry and Contact us: **proposal** copy. |
+| Billing | States: Short of seats, Loading, Not available, No permission | "Approve {count} seats at PayPal", "Loading billing", the unavailable line with Retry | Real copy; the no-permission line is **proposal** copy. |
+
+### Proposals, in one list
+
+Not in the product; kept because the brief or the audit asks for them, or
+because they are the direction's point:
+
+- the conversation beside the graph, the sub-session opening in place, and the
+  commit card closing each segment;
+- the segmented control for what the conversation shows (the product uses a
+  select);
+- the search field in the top bar; the author's name in a commit row;
+- the line explaining On Hold;
+- the theme toggle on every page;
+- the app's "Show this page" switch and the server message in "Could not load";
+- the landing's step titles, the hero CTA under the headline, the licensing
+  sentence, and the graph excerpt and drawings as sample data;
+- on billing: the amount strip, the amount on the card, the seat preview, the
+  cancel sheet, the refusal copy, the no-permission line and the place of the
+  region notice.
+
+### The audit, finding by finding
+
+| Audit finding | How the Swiss system addresses it | Page |
+|---|---|---|
+| Access denied is a dead end: one line, no navigation, nothing to focus (P0) | "No access" keeps the top bar and the menu, gives a heading, the product's hint, and two actions: Sign in with another account, My repositories | app |
+| English screens declared `lang="ko"`; one tab title everywhere (P0) | `lang="en"` and a title of its own on each page | all |
+| Gray text and borders below contrast (P0) | Every text and border pair is in `contrast.json` and passes in both themes; borders are 1px ink. Measured on the pages too: 0 texts below AA in any run | all |
+| Settings controls without names; inputs without a focus ring (P0) | The settings screen is not a Swiss page. On the four pages every control has a name (axe: 0 violations) and every focus shows the 2px focus token, inputs included | all |
+| No home after sign-in (P1) | Left out: the signed-in home is not a Swiss page. The logo goes home and the profile menu lists My profile | — |
+| Billing shows no amount, no comparison, no result (P1) | The amount strip, the amount on the card and the seat preview (proposals); the price before Pay with PayPal; the cancel sheet; the refusal that names PayPal. The comparison is the pricing page's table, one link away: a personal space can only buy Pro, so an in-place comparison would offer choices it does not have | billing |
+| No primary CTA on the landing's first screen (P1) | "Sign up — create a repository, free" right under the headline, the slab's only filled button; installing comes after signing up, as in the product's steps | landing |
+| Raw server messages (P1) | "Could not load" says what happened and that nothing is lost, offers Retry, and keeps the server's words behind "What the server said". The invite screen is not a Swiss page | app, billing |
+| Jargon and repeated explanations; secondary text at 11.8px (P1) | One plain line under On Hold (proposal); no paragraph repeats; reading text is 14px. Only mono labels, tags and hashes stay at 11 to 12px, Swiss's label size | app |
+| No visual system (P2) | `swiss.css`: one file of tokens for all four pages, a dark theme, measured pairs. Each page still has its own CSS from Juice, so not every value comes from a token yet | all |
+| Landing: the value is not said; install comes first; negative copy on the first screen; unreadable screenshots; no price; no security summary | The proposition band says what it is; sign-up comes first; the Claude Desktop note moved to the Agents row; the graph excerpt is real HTML at full size, not a screenshot; a plans band with the prices; Security as a feature | landing |
+| Landing: the install box scrolls sideways at 375 without a keyboard | Commands wrap; no horizontal scroll at 375 on any page | landing |
+| Billing: every row has a black button of the same weight | One filled button per card (Subscribe to Pro); cancel is a red text button | billing |
+| Billing: the unchanged seat button is faded to 2.3:1 | The PayPal button appears only with a preview, after a change | billing |
+| Billing: cancel is one browser confirm | A sheet with the product's sentence, what happens until and after the end date, and Keep Pro | billing |
+| Billing: terms links in browser blue | Ink, underlined, like every link | billing |
+| Billing: the Korea notice only at the end, as secondary text | At the top of the checkout, in the info color | billing |
+| Billing: storage limit unclear, space or repository | The space card shows the space's meter; each repository says "Included in its space's Pro" or shows its own limit on Free | billing |
+| Billing: the account menu takes a quarter of a phone screen; the checkout runs past 1,000px | The menu is a two-row ruled grid, about 80px; the checkout is about 590px at 375 | billing |
+| Billing: the enterprise notice uses the error red | Left out: no sample space is an enterprise | — |
+| Page landmarks and headings | One `main` and one `h1` on each page | all |
+| Target size (WCAG 2.2) | axe's target-size rule passes on every page | all |
+| Material for an identity: commits cut the conversation; the graph as a line language; a third color that does not clash with the agents; the "why"; Git words as type; the redaction bar | The segment divider and the commit card; the graph in the app and on the landing, with lane colors; yellow for selection, lanes away from orange and indigo; the landing's "Carry the why" band; mono hashes and MM-DD HH:MM times; the mask in a black box | all |
+| Material for an identity: the token heatmap; Korean and English parity | Left out: the heatmap lives on the profile, not a Swiss page; this repository is English only | — |
+| Design system: tokens (neutrals, a brand color, agents, statuses with three values, AA, type, a 4px grid, layers, motion, a focus ring, a dark theme) | All in `swiss.css`. Left out on purpose: radius steps and shadows (Swiss is square and flat). Partly: four layers instead of six; the pages' breakpoints are 1199, 960 and 800, not 600, 900 and 1200 | all |
+| Design system: components | Buttons (filled, outline, text, danger), icon button, search and number inputs, radios as segmented controls, the seat stepper, command blocks with Copy, menus, the comparison table, cards and list rows, badges (visibility, plan, status, agent), four notice levels, the cancel sheet, the storage meter, breadcrumb, empty state, skeleton. Not built: select, switch, toast, avatar, a loading button | all |
+| Design system: product components | Commit graph row, turns (user, agent, sub-agent, collapsed tool steps), segment divider, session card, masked value, pricing card and table, setup steps. Not built: the token heatmap | all |
+| Design system: five states for each data area | App: loading, empty (a new repository), error, no permission; partial is the dotted stub and Show older commits. Billing: loading, not available, no permission, short of seats, PayPal refused | app, billing |
+| Design system: one save model; the type-the-name pattern; home, access-denied and 404 shells | Left out: no settings forms or deletions on these pages; only access denied is built | — |
+
+Earlier analyses in this README, same way:
+
+| Earlier finding | Now | Page |
+|---|---|---|
+| Light only; no theme toggle | Dark theme and toggle on every page | all |
+| Landing: muted `#777` at 4.48:1 (4 texts), pale `#e4e4e4` labels at 1.27:1 (2) | Muted is `#767676`, 4.54:1; the labels are bold ink | landing |
+| Disabled stepper sign at 4.48:1 | Muted token, 4.54:1 | billing |
+| Phone navigation: the wordmark shares a row and Security wraps | The wordmark and the theme toggle on one row, the links in a 2 by 2 grid below, then Sign in and Sign up | landing, pricing |
+| The app's repository name ends in an ellipsis on a phone | The owner name hides on a phone (still read aloud) and the repository name fits | app |
+| Swiss has no error or warning color; the refusal is only a 3px ink edge | Status tokens; the edge stays and now carries the status color | billing, app |
+| Sheets have no backdrop | The scrim token behind the cancel sheet and the phone drawer | billing, app |
+
+### Checks
+
+100 runs, all passing. Run with Playwright and axe-core (`wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`,
+`wcag22aa`), at 1440 and 375px, light and dark. "Texts" are the visible texts
+measured against what is drawn behind them; "overflow" is horizontal scroll.
+
+| Page | States opened | Runs | Lowest text contrast (light / dark) | Below AA | axe | Overflow |
+|---|---|---|---|---|---|---|
+| landing | the page | 4 | 4.54 / 7.46 | 0 | 0 | 0 |
+| pricing | the page | 4 | 4.54 / 7.46 | 0 | 0 | 0 |
+| billing | the page, checkout monthly and annual, cancel sheet, 7 seats, short of seats, PayPal refused, loading, not available, no permission | 40 | 4.54 / 7.15 | 0 | 0 | 0 |
+| app | the page, five open commits, Dark and Light pinned, loading, a new repository, could not load (and its details), no access | 52 | 5.37 (4.94 with Dark pinned) / 4.94 | 0 | 0 | 0 |
+
+Also checked: the theme toggle on every page; the menu at 1920 open and
+closed and after a reload; the drawer at 375 (Escape, a tap outside); the
+divider by keyboard and by pointer; each page without its script.
+
+### Still open
+
+- The landing keeps Juice's two small reveal scripts; the page works without
+  them. The app has the menu and divider script the brief allows. Pricing and
+  billing have none.
+- Each page keeps its own CSS from Juice next to `swiss.css`; moving every value
+  to a token is the next step for a real system.
+- Not built, because they are not Swiss pages: the signed-in home, 404, members,
+  settings, invites, organization and enterprise screens.
 
 ## Editorial: `editorial/`
 
@@ -481,7 +723,8 @@ Technical `gen_tylEZR3wnvIL1B0f9qY-dsYM`.
   through each page.
 - Juice's landing pages use inline JavaScript (reveals, accordions, the price
   switch, copy buttons); they keep it because they are kept 1:1. The app pages
-  and the graph excerpts have none; pricing and billing have none either.
+  and the graph excerpts have none; pricing and billing have none either. Since
+  Swiss was chosen, its app has a small script for the menu and the divider.
 - External assets: Google Fonts only. No photographs anywhere.
 - "Open source": the brief says "The source code is open." Some Juice pages say
   "open source". Only the MIT and "every repository" claims were corrected; see
@@ -491,8 +734,9 @@ Technical `gen_tylEZR3wnvIL1B0f9qY-dsYM`.
   drawn behind it with the WCAG 2.2 formula, plus axe; each sheet and state
   opened (cancel, change plan, comparison, checkout monthly and yearly, PayPal
   refused, 5, 6, 7 and 8 seats). `scripts/contrast.mjs` reads token pairs from a
-  `contrast.json` next to a stylesheet; these pages have none, because the
-  Juice pages' pairs below AA would fail the repository check.
+  `contrast.json` next to a stylesheet; Editorial and Technical have none,
+  because the Juice pages' pairs below AA would fail the repository check.
+  Swiss has one now (`swiss/contrast.json`, for `swiss/swiss.css`).
 - Juice's terms (section 2, updated December 10, 2026) assign the output to the
   customer, who may publish, distribute and license it without attribution.
 - Facts come from the brief, from Core's pages, and from cxthub's `en.ts`,
