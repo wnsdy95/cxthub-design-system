@@ -10,9 +10,7 @@
   --r-lane-2: #38c8e8;
   --r-lane-3: #c2d23a;
   --r-band: light-dark(#104a32, #235c44);       /* lane 1 once it is a broad band: 35% of the lane over the slab */
-  --r-shell: light-dark(#262626, #333333);      /* the laptop's keyboard half */
-  --r-key: light-dark(#7c7c7c, #8a8a8a);        /* key rows and trackpad on it */
-  --r-badge: #2f2f2f;                           /* the logo's disc */
+  --r-key: light-dark(#6e6e6e, #8a8a8a);        /* key rows and trackpad on the laptop's lower half */
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -29,59 +27,73 @@ body { overflow: hidden; background: var(--r-stage); color: var(--on-slab); font
    --graph-line-w is set by the page so every part keeps the system's proportions: line 2, node 9, lane 20. */
 #graph { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; --graph-bg: var(--r-stage); }
 #graph .pulse { fill: none; stroke: var(--c); }
+#graph #commits .cg-node { fill: var(--c); }      /* the dog's commits are solid, so they read on the band */
 
 /* The dog's own lane. A 2-unit line from above; a broad band, bright at the edges, once the camera is down. */
 .strip { position: absolute; background: var(--r-band); border: 0 solid var(--r-lane-1); }
 #far { transform-origin: 50% 100%; }
 .strip .skin { position: absolute; inset: 0; }
 
-/* The laptop the lane becomes: square, ink edges, like everything else in the system. */
-#far .skin { background: var(--r-stage); border: 8px solid var(--r-dog); }
-#far .glass { position: absolute; inset: 8px; background: var(--paper); overflow: hidden; }
-#far .badge { position: absolute; display: grid; place-items: center; border-radius: 50%; background: var(--r-badge); overflow: hidden; }
-#far .badge svg { width: 100%; height: 100%; color: #fff; }
-#near .skin { background: var(--r-shell) repeating-linear-gradient(to bottom, transparent 0 9%, var(--r-key) 9% 10%) 0 0 / 100% 56% no-repeat; border: 4px solid var(--r-dog); border-top-width: 0; }
-#near .skin::after { content: ""; position: absolute; left: 37%; right: 37%; top: 64%; bottom: 10%; border: 3px solid var(--r-key); }
+/* The laptop the lane becomes: square, one ink edge (--bz, set by the page so it is a fine line in the last frame). */
+#far .skin { background: var(--r-dog); }
+#far .glass { position: absolute; inset: var(--bz); background: var(--r-stage); overflow: hidden; }
+#far .badge { position: absolute; display: grid; place-items: center; border-radius: 50%; background: var(--r-dog); color: var(--r-stage); overflow: hidden; }
+#far .badge svg { width: 100%; height: 100%; }
+#near .skin { background: var(--r-stage) repeating-linear-gradient(to bottom, transparent 0 21%, var(--r-key) 21% 23%) 0 6% / 100% 60% no-repeat; border: var(--bz) solid var(--r-dog); }
+#near .skin::after { content: ""; position: absolute; left: 36%; right: 36%; top: 62%; bottom: 8%; border: var(--bz) solid var(--r-key); }
 
-.shade { position: absolute; border-radius: 50%; background: #000; filter: blur(6px); }
+.shade { position: absolute; border-radius: 50%; background: #000; }
 #runner { position: absolute; color: var(--r-dog); overflow: visible; }
 
-/* The product on the screen: a commit list with its graph at the system's real sizes, and the session
-   behind the selected commit. Laid out at a fixed size and scaled to the screen. */
-#app { position: absolute; left: 0; top: 0; transform-origin: 0 0; display: grid; grid-template-rows: 40px minmax(0, 1fr); background: var(--paper); color: var(--ink); text-align: left; font-size: 14px; line-height: 20px; }
-.a-top { display: flex; align-items: center; gap: 10px; padding: 0 12px; background: var(--slab); color: var(--on-slab); }
-.a-slot { flex: none; width: 24px; height: 24px; }                 /* the logo's place: the badge the dog became moves into it */
-.a-word { font-size: 18px; line-height: 22px; font-weight: 400; letter-spacing: -0.4px; }
-.a-repo { margin-left: 8px; font-size: 13px; color: var(--slab-soft); }
+/* The product on the screen: the Swiss app at its real size in the last frame. A top bar on the slab, the commit list
+   with its graph, and the session behind the selected commit. */
+#app { position: absolute; left: 0; top: 0; transform-origin: 0 0; display: grid; grid-template-rows: auto minmax(0, 1fr); background: var(--paper); color: var(--ink); text-align: left; font-size: 14px; line-height: 20px; }
+.a-top { padding: 0 24px; background: var(--slab); color: var(--on-slab); }
+.a-bar { display: flex; align-items: center; gap: 12px; min-height: 52px; }
+.a-slot { flex: none; width: 28px; height: 28px; }                 /* the logo's place: the badge the dog became moves into it */
+.a-word { font-size: 20px; line-height: 24px; letter-spacing: -0.5px; }
+.a-repo { margin-left: 12px; font-size: 14px; color: var(--slab-dim); }
 .a-repo b { color: var(--on-slab); }
-.a-top .b { margin-left: 2px; background: none; border-color: var(--slab-soft); color: var(--slab-soft); font-family: var(--font-mono); font-size: 11px; }
-.a-body { display: grid; grid-template-columns: 54% minmax(0, 1fr); min-height: 0; }
-.a-commits { min-width: 0; border-right: 1px solid var(--ink); overflow: hidden; }
-.a-h { display: flex; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--ink); font-family: var(--font-mono); font-size: 11px; line-height: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; }
+.a-top .b { background: none; border-color: var(--slab-dim); color: var(--slab-dim); font-family: var(--font-mono); font-size: 11px; }
+.a-user { display: flex; align-items: center; gap: 8px; margin-left: auto; font-size: 13px; }
+.a-user i { width: 20px; height: 20px; background: var(--mark); }
+.a-tabs { display: flex; gap: 24px; min-height: 36px; border-top: 1px solid var(--slab-rule); font-size: 13px; line-height: 18px; letter-spacing: -0.2px; color: var(--slab-dim); }
+.a-tabs span { position: relative; padding: 9px 0; white-space: nowrap; }
+.a-tabs code { margin-left: 4px; font-family: var(--font-mono); font-size: 11px; }
+.a-tabs .is-on { color: var(--on-slab); font-weight: 700; box-shadow: inset 0 -2px 0 var(--on-slab); }
+.a-body { display: grid; grid-template-columns: 46% minmax(0, 1fr); min-height: 0; }
+.a-commits { display: grid; grid-template-rows: auto minmax(0, 1fr); min-width: 0; min-height: 0; border-right: 1px solid var(--ink); }
+.a-h { display: flex; gap: 8px; padding: 10px 24px; border-bottom: 1px solid var(--ink); font-family: var(--font-mono); font-size: 11px; line-height: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; }
 .a-h span { font-weight: 400; }
-.a-list { list-style: none; }
-.a-row { position: relative; height: var(--graph-row-2); padding: 15px 12px 0 62px; border-bottom: 1px solid var(--pale-mark); overflow: hidden; }
-.a-row .a-rail { position: absolute; left: 0; top: 0; }
-.a-line1 { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
-.a-sub { font-size: 14px; line-height: 20px; font-weight: 700; letter-spacing: -0.25px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.a-sha { flex: none; font-family: var(--font-mono); font-size: 11px; line-height: 16px; color: var(--term-gfx); }
+.a-list { list-style: none; max-height: round(down, 100%, var(--graph-row-2)); overflow: hidden; }     /* whole rows only */
+.a-row { position: relative; height: var(--graph-row-2); padding: 15px 24px 0 74px; border-bottom: 1px solid var(--pale-mark); }
+.a-row .a-rail { position: absolute; left: 12px; top: 0; }
+.a-line1 { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.a-sub { font-size: 14px; line-height: 20px; letter-spacing: -0.25px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.a-sha { flex: none; font-family: var(--font-mono); font-size: 12px; line-height: 16px; color: var(--term-gfx); }
 .a-line2 { display: flex; align-items: center; gap: 8px; margin-top: 5px; font-size: 12px; line-height: 16px; color: var(--term-gfx); white-space: nowrap; }
-.a-line2 .ag { font-family: var(--font-mono); font-size: 11px; color: var(--term-ink); }
-/* Selected: the row inverts, and its lanes take the values the system gives them on ink. */
-.a-row.is-sel { background: var(--ink); color: var(--paper); --lane-main: var(--lane-main-on-ink); --lane-1: var(--lane-1-on-ink); --graph-bg: var(--ink); }
-.a-row.is-sel :is(.a-sha, .a-line2, .ag) { color: var(--paper); }
-.a-row.is-sel .cg-branch { border-color: var(--paper); }
-.a-read { min-width: 0; padding: 12px 14px; overflow: hidden; }
-.a-read h3 { font-size: 16px; line-height: 20px; font-weight: 700; letter-spacing: -0.3px; }
-.a-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 6px; font-size: 12px; line-height: 16px; color: var(--term-gfx); }
-.a-meta code { font-family: var(--font-mono); font-size: 11px; color: var(--ink); }
-.a-lab { margin-top: 12px; padding-top: 8px; border-top: 1px solid var(--ink); font-family: var(--font-mono); font-size: 11px; line-height: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; }
-.a-turn { margin-top: 10px; font-size: 13px; line-height: 18px; }
-.a-turn b { display: block; margin-bottom: 2px; font-family: var(--font-mono); font-size: 11px; line-height: 15px; }
-.a-cut { margin-top: 12px; padding: 8px 0; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); font-size: 13px; line-height: 18px; font-weight: 700; }
-.a-cut code { display: block; font-family: var(--font-mono); font-size: 11px; line-height: 15px; font-weight: 400; color: var(--term-gfx); }
-@media (max-width: 700px) {
+.a-line2 .ag { font-family: var(--font-mono); font-size: 12px; color: var(--term-ink); }
+.a-row.is-sel { box-shadow: inset 4px 0 0 var(--ink); }               /* selected, as the system marks it: an ink bar and bold */
+.a-row.is-sel .a-sub { font-weight: 700; }
+.a-read { min-width: 0; min-height: 0; padding: 20px 32px; overflow: hidden; }
+.a-read h3 { font-size: 22px; line-height: 26px; font-weight: 700; letter-spacing: -0.5px; }
+.a-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 8px; font-size: 13px; line-height: 18px; color: var(--term-gfx); }
+.a-meta code { font-family: var(--font-mono); font-size: 12px; color: var(--ink); }
+.a-lab { margin-top: 18px; padding-top: 10px; border-top: 2px solid var(--ink); font-family: var(--font-mono); font-size: 11px; line-height: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; }
+.a-turn { max-width: 60ch; margin-top: 14px; font-size: 14px; line-height: 21px; }
+.a-turn b { display: block; margin-bottom: 2px; font-family: var(--font-mono); font-size: 12px; line-height: 16px; }
+.a-cut { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; margin-top: 18px; padding-top: 10px; border-top: 1px solid var(--ink); font-family: var(--font-mono); font-size: 12px; line-height: 18px; }
+@media (max-width: 700px) {        /* on a phone: the top bar and whole rows of the list; selection inverts, as in the system */
+  .a-top { padding: 0 12px; }
+  .a-bar { min-height: 40px; gap: 10px; }
+  .a-slot { width: 24px; height: 24px; }
+  .a-word { font-size: 18px; line-height: 22px; }
   .a-body { grid-template-columns: minmax(0, 1fr); }
-  .a-commits { border-right: 0; }
-  .a-read, .a-h, .a-repo, .a-top .b { display: none; }
+  .a-commits { border-right: 0; grid-template-rows: minmax(0, 1fr); }
+  .a-row { padding: 15px 12px 0 62px; }
+  .a-row .a-rail { left: 0; }
+  .a-read, .a-h, .a-repo, .a-top .b, .a-user, .a-tabs { display: none; }
+  .a-row.is-sel { background: var(--ink); color: var(--paper); box-shadow: none; --lane-main: var(--lane-main-on-ink); --lane-1: var(--lane-1-on-ink); --graph-bg: var(--ink); }
+  .a-row.is-sel :is(.a-sha, .a-line2, .ag) { color: var(--paper); }
+  .a-row.is-sel .cg-branch { border-color: var(--paper); }
 }

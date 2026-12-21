@@ -34,7 +34,7 @@ Stage 1 is a storyboard and a plan. Nothing here is the finished intro.
 | `dog-front.svg` | Twelve front-view run frames: the same gallop as the turn, seen from the front, drawn from the same rounded volumes so it is the same dog as the frames before and after it. Three frames between each of the four poses, with a stronger rise and fall, higher paws and one side leading so the gallop reads from this angle. |
 | `dog-spin.svg` | The frames after the dog stops, all drawn from one set of rounded volumes with the proportions of the front-view frames, so each angle is the same dog; the output is a flat outline per frame. `dog-look-0..6`: standing, turning from facing the viewer to facing the laptop. `dog-spin-0..11`: one turn while running, one frame every 30 degrees; the owner's video shows the dog turning this way (galloping round, about a second per turn) and set the motion. Three bounds in the turn, four frames a bound: gathered on the ground, hind legs pushing off, a short stretch in the air, front paws landing; the body leans about 22 degrees into the circle and the dog heads along the circle it runs. `dog-jump-0..3`: the jump seen from behind: a bend, a deep bend, the drive off the hind legs, the stretch. |
 | `dog-sprites.svg` | Side-view poses. `dog-sit` is the logo silhouette itself, traced from `cxt-logo-light-theme.svg` (1.4 KB instead of about 700 KB). Run and leap reuse the logo's head and tail. |
-| `run.css`, `contrast.json` | What the intro adds to the Swiss system (`../2026-12-juice/swiss/swiss.css`): the fixed colors of the stage, the laptop, and the layout of the product on its screen. The token pairs are measured by `scripts/contrast.mjs` (20 measured, 0 failures). |
+| `run.css`, `contrast.json` | What the intro adds to the Swiss system (`../2026-12-juice/swiss/swiss.css`): the fixed colors of the stage, the laptop, and the layout of the product on its screen. The token pairs are measured by `scripts/contrast.mjs` (16 measured, 0 failures). |
 
 The first storyboard (`frame.html`, `stills/`, `intro.css`) was drawn in the
 Core styling before the design direction was chosen. It no longer matched
@@ -153,3 +153,43 @@ Fonts are the landing page's own and are not counted.
 4. What is the dog's name, for the description that screen readers get?
 5. Should the side-view run for scenes 4 and 5 be redrawn from the videos too,
    frame by frame, or are the logo-built poses enough?
+
+## Direction pass
+
+Three independent reviews (a director for staging and transitions, an animation
+supervisor for the dog, a motion designer for the graphic and interface craft)
+were made from frame sheets of the whole piece. What changed in `run.html`:
+
+- **Everything drawn is a function of the time alone.** Stride phase, distance
+  and the commits are worked out ahead, so the piece can be scrubbed both ways:
+  `run.html?t=8300` shows that moment as a still. This is what scroll control
+  needs in stage 2.
+- **Staging.** From above the dog sits high in the frame with room ahead of it
+  and gets ahead of the camera as it speeds up. The graph is on both sides. The
+  dog's lane is drawn only as far as the dog has run, and each landing stamps a
+  commit that pops once. From the front the dog grows as it comes toward the
+  viewer, and the other lanes step aside so nothing white touches it.
+- **The lane becomes the laptop in four beats:** the far end runs in and stops
+  at the height of a screen, the far half hinges up and settles, both halves
+  widen from the middle, and the lane's color drains to an ink outline. The dog
+  stands on the lane until the hinge has moved.
+- **The jump** bends, takes off fastest at the start and follows an arc over the
+  top edge of the screen. The screen stays dark until the dog has landed, in
+  both themes. A disc opens from the dog's middle and is the logo: nothing
+  cross-fades.
+- **The product** arrives after the logo has reached the top bar: it is wiped in
+  from the top bar down and its rows follow one by one. The camera ends with the
+  screen as the frame (84% of the width on a desktop, 92% on a phone), square to
+  the viewer, and the interface is laid out at exactly that size, so its type is
+  drawn at 1:1.
+- **Closer to the system:** the selected row is the ink bar and bold on a
+  desktop and inverts on a phone; the top bar has its tab row; the logo disc and
+  the laptop use tokens only; the contact shadow is flat.
+
+Timeline, in ms: walk 0, speed-up 1400 to 3000, camera down 3800 to 4900, toward
+the viewer to 6500, stop to 6850, lane to laptop 7150 to 9150, circle 9400 to
+10300, jump 10450 to 11430, logo to the top bar 11930 to 12380, product 12200 to
+13500, camera in 12100 to 14300, end 16000.
+
+Not done yet from the reviews: the dog's drawings themselves (leg separation,
+spine, the front-view run, a brake, a landing).

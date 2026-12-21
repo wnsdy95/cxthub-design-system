@@ -1,8 +1,45 @@
 {
-  "css": "run.css",
-  "pairs": [
-    ["r-dog", "r-stage", "ui"], ["r-dog", "r-band", "ui"], ["r-dog", "r-shell", "ui"],
-    ["r-lane-main", "r-stage", "ui"], ["r-lane-1", "r-stage", "ui"], ["r-lane-2", "r-stage", "ui"], ["r-lane-3", "r-stage", "ui"],
-    ["r-lane-1", "r-band", "ui"], ["r-key", "r-shell", "ui"], ["r-dog", "r-badge", "ui"]
+ "css": "run.css",
+ "pairs": [
+  [
+   "r-dog",
+   "r-stage",
+   "ui"
+  ],
+  [
+   "r-dog",
+   "r-band",
+   "ui"
+  ],
+  [
+   "r-lane-main",
+   "r-stage",
+   "ui"
+  ],
+  [
+   "r-lane-1",
+   "r-stage",
+   "ui"
+  ],
+  [
+   "r-lane-2",
+   "r-stage",
+   "ui"
+  ],
+  [
+   "r-lane-3",
+   "r-stage",
+   "ui"
+  ],
+  [
+   "r-lane-1",
+   "r-band",
+   "ui"
+  ],
+  [
+   "r-key",
+   "r-stage",
+   "ui"
   ]
+ ]
 }
