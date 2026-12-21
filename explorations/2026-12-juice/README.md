@@ -158,6 +158,14 @@ Everything below that is not in the product is marked **proposal**.
 
 ### Tokens: `swiss/swiss.css`
 
+Since design system v1 the values live in `tokens/tokens.css` at the top of this
+repository. `swiss.css` imports it and keeps the names below as aliases of the v1
+tokens, so the pages keep their layout but take v1's black and white: ink and
+the slab are the logo's black `#2F2F2F`, paper is `#F8F8F6`, and the other
+neutrals, the status colors, the lanes and the agent marks were derived again
+from those two ends (see the main README). The values in this section are the
+exploration's own, kept for the record.
+
 One shared file. All four pages, and the rules page `graph.html`, load it
 after their own styles, so its tokens win. Every color is a `light-dark()` pair.
 
@@ -192,7 +200,8 @@ after their own styles, so its tokens win. Every color is a `light-dark()` pair.
 - **The rest.** Agent colors, a focus token (2px, ink; white in dark), a scrim,
   the two font stacks (Arimo, Roboto Mono, unchanged), and scales for type,
   space (4px steps), layers, durations and easings.
-- **Measured.** `swiss/contrast.json` lists the 65 pairs the pages use.
+- **Measured.** `swiss/contrast.json` listed the 65 pairs the pages used; v1
+  replaced it with `tokens/contrast.json`.
   `node scripts/contrast.mjs` reports 130 measured (light and dark), 0 failed.
   The lowest is Claude's orange as a mark, 3.12:1 against paper (needs 3).
   Left out on purpose: the yellow fill of a highlighted graph node against the
@@ -849,7 +858,8 @@ Technical `gen_tylEZR3wnvIL1B0f9qY-dsYM`.
   refused, 5, 6, 7 and 8 seats). `scripts/contrast.mjs` reads token pairs from a
   `contrast.json` next to a stylesheet; Editorial and Technical have none,
   because the Juice pages' pairs below AA would fail the repository check.
-  Swiss has one now (`swiss/contrast.json`, for `swiss/swiss.css`).
+  Swiss had one (`swiss/contrast.json`); since v1 its pairs are measured from
+  `tokens/contrast.json`.
 - Juice's terms (section 2, updated December 10, 2026) assign the output to the
   customer, who may publish, distribute and license it without attribution.
 - Facts come from the brief, from Core's pages, and from cxthub's `en.ts`,

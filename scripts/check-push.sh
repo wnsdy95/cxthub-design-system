@@ -29,5 +29,8 @@ out=$(echo "$files" | xargs -r -d '\n' perl -CSD -ne '
   print "$ARGV:$.: $_" if $l =~ /[^\x00-\x7F]/; close ARGV if eof;' -- 2>/dev/null)
 if [ -n "$out" ]; then echo "FAIL non-ASCII"; echo "$out" | head -20; fail=1; fi
 
+# tokens/tokens.json is generated from tokens/tokens.css (needs Node); the two must agree.
+if ! node scripts/tokens.mjs --check; then echo "FAIL tokens.json is out of date"; fail=1; fi
+
 [ $fail -eq 0 ] && echo "check-push: clean"
 exit $fail

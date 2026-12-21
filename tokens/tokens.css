@@ -1,0 +1,225 @@
+/* CXTHub design system, v1 tokens. The single source of truth: tokens.json is generated from this file
+   (node scripts/tokens.mjs), and cxthub copies this file at a pinned commit of this repository.
+   Values come from the Swiss direction (explorations/2026-12-juice/swiss), with the owner's black and white.
+
+   THEME CONTRACT (cxthub must follow it exactly)
+   - Every color below is light-dark(light, dark). Which half applies is decided by `color-scheme` on the root.
+   - The attribute `data-theme` on <html> sets the theme:
+       data-theme="light"   always light
+       data-theme="dark"    always dark
+       no attribute, or data-theme="auto"   follows the system: prefers-color-scheme decides.
+   - The attribute wins over prefers-color-scheme. Nothing else sets the theme: no class, no media query of
+     cxthub's own. A theme toggle writes the attribute (and removes it, or writes "auto", for Auto).
+   - Browsers without light-dark() (before Chrome 123, Safari 17.5, Firefox 120) get no color from these
+     tokens; cxthub decides whether to support them.
+
+   BREAKPOINTS (custom properties cannot be used in media queries; use these numbers)
+     breakpoint-phone:   600px   @media (max-width: 600px)   one column; segment rows become chips; tables scroll inside themselves
+     breakpoint-tablet:  800px   @media (max-width: 800px)   multi-column sections (pricing cards, billing grids, landing bands) stack
+     breakpoint-narrow:  960px   @media (max-width: 960px)   the app's two panes become list and detail with a Back link
+     breakpoint-drawer:  1200px  @media (max-width: 1199px)  the side menu becomes a drawer over a scrim, closed at first
+     breakpoint-wide:    1440px  the work area stops growing (layout-max-width) and centers; not a media query
+   Screens are checked at 375px (the narrowest supported) and 1440px.
+
+   REDUCED MOTION
+   When prefers-reduced-motion is reduce, every duration is 0ms (see the block at the end): changes happen at
+   once. Code must not wait for transitionend or animationend, because they do not fire at 0ms.
+
+   NAMING
+   Every token has its group as its prefix: color, status, agent, lane, graph, font, line-height,
+   letter-spacing, space, radius, border, focus, shadow, duration, easing, z, layout. None of these collide
+   with the custom properties cxthub defines today. Renaming or removing a token is a breaking change. */
+
+:root {
+  color-scheme: light dark;
+
+  /* ---- Color: neutrals. Two ends: the logo's black #2f2f2f and a soft white #f8f8f6. Every other neutral
+     is derived from them. Ink is text, rules and filled blocks; paper is the ground. In dark they swap. ---- */
+  --color-paper:               light-dark(#f8f8f6, #2f2f2f);  /* the ground */
+  --color-ink:                 light-dark(#2f2f2f, #f8f8f6);  /* text, 1px rules, control edges, filled blocks */
+  --color-ink-soft:            light-dark(#4c4c4c, #c9c9c7);  /* secondary text: meta lines, names, times; 8:1 on paper */
+  --color-ink-muted:           light-dark(#696969, #a4a4a2);  /* quiet text: hints, footnotes; 4.5:1 on panel too */
+  --color-panel:               light-dark(#ededec, #383837);  /* a quiet panel or a hovered list item, one step off paper */
+  --color-hairline:            light-dark(#dddddc, #454544);  /* rules inside a list; decorative, never a control edge */
+  --color-on-ink-soft:         light-dark(#d4d4d2, #4c4c4c);  /* secondary text on an ink fill (the selected row) */
+  /* The slab: the dark bar a page opens with. The logo's black in light; one step up from the ground in
+     dark, so it still reads as a bar. Its text is the soft white in both themes. */
+  --color-slab:                light-dark(#2f2f2f, #3d3d3c);
+  --color-on-slab:             #f8f8f6;
+  --color-on-slab-soft:        #d0d0ce;  /* secondary text on the slab */
+  --color-on-slab-muted:       #ababa9;  /* quiet text and control edges on the slab */
+  --color-slab-rule:           light-dark(#565656, #5b5b5a);  /* rules inside the slab; decorative */
+  /* Mark: signal yellow, a fill under ink text. Selection only: the chosen branch or pull request, the
+     compare base, the current item, highlighted commits. Never text on paper, never an agent. */
+  --color-mark:                #ffd500;
+  --color-on-mark:             #2f2f2f;
+  --color-mark-tint:           light-dark(#f8edb2, #554f30);  /* a marked or highlighted row */
+  --color-focus:               light-dark(#2f2f2f, #f8f8f6);  /* the focus ring */
+  --color-focus-on-slab:       #f8f8f6;  /* the focus ring on the slab */
+  --color-scrim:              rgb(47 47 47 / 0.6);  /* behind a drawer or a sheet: the logo's black */
+
+  /* ---- Status: four levels, each a text, a background and an edge. Always with a word; never color alone. ---- */
+  --status-info-text:          light-dark(#00607a, #6fd3ee);
+  --status-info-bg:            light-dark(#ddedef, #2f4c53);
+  --status-info-edge:          light-dark(#00788f, #38c8e8);
+  --status-ok-text:            light-dark(#00704a, #5be0a5);
+  --status-ok-bg:              light-dark(#dceee4, #2f5044);
+  --status-ok-edge:            light-dark(#00875a, #2fd48f);
+  --status-warn-text:          light-dark(#7a5a00, #ffd54f);
+  --status-warn-bg:            light-dark(#f8edc5, #554c2f);
+  --status-warn-edge:          light-dark(#ab7f00, #ffd500);
+  --status-bad-text:           light-dark(#c2001b, #ff8791);
+  --status-bad-bg:             light-dark(#f6e1e1, #593438);
+  --status-bad-edge:           light-dark(#c2001b, #ff5c69);
+
+  /* ---- Agents: cxthub's colors (toolDisplay.ts: #d97757, #5e68f0), moved the least in lightness so each mark
+     keeps 3:1 on paper, on panel and on an ink fill in both themes. A 6px square before the agent's name. ---- */
+  --agent-claude:              #cd6c4c;
+  --agent-codex:               #6874fd;
+
+  /* ---- Lanes: the commit graph's branch colors, eight, given in order (main first). Each keeps at least
+     25 degrees of hue from the agents and 3:1 on paper and on the mark tint. Lines and swatches only, never
+     text. The -on-ink set is for an ink fill: the selected row, a solid branch label. ---- */
+  --lane-main:                 light-dark(#2f2f2f, #f8f8f6);
+  --lane-1:                    light-dark(#00875a, #2fd48f);
+  --lane-2:                    light-dark(#00788f, #38c8e8);
+  --lane-3:                    light-dark(#6e7d00, #c2d23a);
+  --lane-4:                    light-dark(#b5006d, #ff7fc4);
+  --lane-5:                    light-dark(#7a5524, #d2a86a);
+  --lane-6:                    light-dark(#8338b5, #cfa0f2);
+  --lane-7:                    light-dark(#6b6b6b, #9f9f9e);
+  --lane-main-on-ink:          light-dark(#f8f8f6, #2f2f2f);
+  --lane-1-on-ink:             light-dark(#2fd48f, #00875a);
+  --lane-2-on-ink:             light-dark(#38c8e8, #00788f);
+  --lane-3-on-ink:             light-dark(#c2d23a, #6e7d00);
+  --lane-4-on-ink:             light-dark(#ff7fc4, #b5006d);
+  --lane-5-on-ink:             light-dark(#d2a86a, #7a5524);
+  --lane-6-on-ink:             light-dark(#cfa0f2, #8338b5);
+  --lane-7-on-ink:             light-dark(#9f9f9e, #6b6b6b);
+
+  /* ---- Graph: how a lane, a line, a node and a label look. cxthub decides which commits join which lane and
+     what links them. Drawing rules: explorations/2026-12-juice/swiss/graph.html. ---- */
+  --graph-ground:             var(--color-paper);   /* what lanes are measured against */
+  --graph-lane-width:         20px;     /* from one lane's centre to the next; the first sits at one lane width */
+  --graph-line-width:         2px;      /* every line, solid or dotted */
+  --graph-link-dasharray:     2 3;      /* SVG stroke-dasharray: a link that is not a Git parent (rebased, cherry-picked) */
+  --graph-pending-dasharray:  2.4 2;    /* the outline of a commit not pushed yet */
+  /* Node shapes, as clip-path basic shapes over a square box of the node's size. In SVG, draw the same shape. */
+  --graph-node-commit-shape:  circle(50%);
+  --graph-node-commit-size:   9px;
+  --graph-node-merge-shape:   polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  --graph-node-merge-size:    11px;
+  --graph-node-squash-shape:  inset(0);
+  --graph-node-squash-size:   9px;
+  --graph-node-head-shape:    polygon(50% 0, 100% 86.4%, 0 86.4%);   /* the newest commit of an open branch */
+  --graph-node-head-size:     11px;
+  --graph-node-pending-shape: circle(50%);                           /* outline dashed with graph-pending-dasharray */
+  --graph-node-pending-size:  9px;
+  --graph-node-selected-grow: 2px;      /* a selected node is this much larger, any shape */
+  --graph-ring-offset:        4px;      /* from a node's edge to its focus or highlight ring */
+  --graph-ring-width:         2px;      /* the focus ring */
+  --graph-highlight-ring-width: 1px;    /* the highlight ring (ink) */
+  --graph-node-offset-y:      25px;     /* a node's centre from the top of its row: the middle of the first line */
+  --graph-row-height:         50px;     /* a one-line row */
+  --graph-row-height-two-line: 72px;    /* subject, then sha, time and sessions */
+  --graph-column-min-width:   360px;    /* the narrowest the graph column may be */
+  --graph-label-font-size:    11px;     /* branch names and relation labels, in font-mono */
+  --graph-label-line-height:  15px;
+  --graph-label-padding-x:    5px;
+  --graph-label-padding-y:    1px;
+  --graph-label-gap:          5px;
+  --graph-label-swatch-size:  7px;      /* the lane square before a branch name */
+  --graph-label-border-width: 1px;
+  --graph-label-link-border-style: dotted;   /* a relation label whose line is dotted */
+
+  /* ---- Type: Arimo for what is read, Roboto Mono for what Git or a terminal prints (shas, branch names,
+     commands, paths, counts in a transcript, section labels). Two weights. Each size has its line height. ---- */
+  --font-sans:                'Arimo', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono:                'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-weight-regular:      400;
+  --font-weight-bold:         700;
+  --font-size-11:             11px;   --line-height-11:  16px;   /* mono tags and small mono text */
+  --line-height-label:        14px;                              /* 11px uppercase mono section labels */
+  --font-size-12:             12px;   --line-height-12:  16px;   /* meta lines, badges, segmented controls */
+  --line-height-12-read:      18px;                              /* 12px mono commands and transcripts */
+  --font-size-13:             13px;   --line-height-13:  18px;   /* app controls, buttons, notes, side menu */
+  --font-size-14:             14px;   --line-height-14:  20px;   /* app rows: commit subjects, segment names */
+  --line-height-14-tight:     18px;                              /* public pages: body text, links, buttons */
+  --line-height-14-read:      22px;                              /* the conversation and other long reading */
+  --font-size-15:             15px;   --line-height-15:  21px;   /* public body text at the tablet breakpoint and below */
+  --font-size-16:             16px;   --line-height-16:  24px;
+  --font-size-18:             18px;   --line-height-18:  22px;   /* small titles, the seat count */
+  --font-size-20:             20px;   --line-height-20:  26px;   /* the commit title in the context pane */
+  --line-height-20-tight:     24px;                              /* plan and band titles on public pages */
+  --font-size-22:             22px;   --line-height-22:  26px;   /* section headings at the tablet breakpoint and below */
+  --font-size-24:             24px;   --line-height-24:  28px;   /* section headings, page titles, prices, sheet titles */
+  --font-size-40:             40px;   --line-height-40:  44px;
+  --font-size-43:             43px;   --line-height-43:  46px;   /* the display line on phones */
+  --font-size-72:             72px;   --line-height-72:  76px;   /* the display line: landing and pricing headlines, the amount due */
+  --letter-spacing-label:     0.4px;  /* uppercase mono section labels */
+  --letter-spacing-ui:        -0.2px; /* sans text at 12 to 16px in the app */
+  --letter-spacing-text:      -0.3px; /* sans text at 14 to 18px on public pages */
+  --letter-spacing-title:     -0.6px; /* sans titles at 20 to 24px */
+  --letter-spacing-display-small: -1.2px; /* the display line at 40 to 43px */
+  --letter-spacing-display:   -2px;   /* the display line at 72px */
+
+  /* ---- Space: a 4px grid in ten steps. ---- */
+  --space-1:  4px;  --space-2:  8px;  --space-3: 12px;  --space-4: 16px;  --space-5: 20px;
+  --space-6: 24px;  --space-7: 32px;  --space-8: 40px;  --space-9: 48px;  --space-10: 64px;
+
+  /* ---- Radius: Swiss is square. One radius; a round corner is a new token, not a local value. ---- */
+  --radius-none:              0px;
+
+  /* ---- Border ---- */
+  --border-width-hairline:    1px;    /* rules, control edges, badges, cards */
+  --border-width-strong:      2px;    /* a hovered card, an open card */
+  --border-width-edge:        3px;    /* the left edge of a marked commit row */
+  --border-width-bar:         4px;    /* the selected bar of a list row, a notice's left edge */
+  --border-style-pending:     dashed; /* not on the remote yet; no conversation */
+  --border-style-link:        dotted; /* a relation that is not a Git parent */
+
+  /* ---- Focus: always visible, never color alone. ---- */
+  --focus-width:              2px;
+  --focus-offset:             2px;    /* outside a control */
+  --focus-offset-inset:       -2px;   /* inside a list row or a filled control */
+
+  /* ---- Shadow: Swiss is flat. Depth is a 1px ink edge and the scrim, not a shadow. ---- */
+  --shadow-none:              none;
+  --shadow-selected:          inset 4px 0 0 var(--color-ink);   /* the selected bar of a list row */
+
+  /* ---- Motion: three durations, two easings. Motion answers an action; nothing moves on its own. ---- */
+  --duration-fast:            100ms;  /* hover, press */
+  --duration-base:            160ms;  /* open and close a menu or a disclosure */
+  --duration-slow:            240ms;  /* a drawer or a sheet */
+  --easing-out:               cubic-bezier(0.2, 0, 0, 1);
+  --easing-in-out:            cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* ---- Layers ---- */
+  --z-sticky:                 10;     /* a sticky header or bar */
+  --z-menu:                   15;     /* a menu open from a button */
+  --z-drawer:                 20;     /* the menu drawer; its scrim is one below */
+  --z-sheet:                  30;     /* a modal sheet; its scrim is one below */
+  --z-toast:                  40;
+
+  /* ---- Layout ---- */
+  --layout-max-width:         1440px; /* the app's work area (graph and context pane together) */
+  --layout-measure:           68ch;   /* the longest line of reading text */
+  --layout-top-bar-height:    52px;
+  --layout-menu-width:        260px;  /* the side menu, open */
+  --layout-drawer-width:      min(300px, 86vw);
+  --layout-pane-min-width:    400px;  /* the context pane; a wrapped segment row fits */
+  --layout-split-default:     47;     /* the graph's share of the work area, in percent, until the divider moves */
+  --layout-target-min:        24px;   /* the smallest pointer target (WCAG 2.2, 2.5.8) */
+  --layout-row-min-height:    44px;   /* a list row or a chip a finger selects */
+}
+
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast:          0ms;
+    --duration-base:          0ms;
+    --duration-slow:          0ms;
+  }
+}

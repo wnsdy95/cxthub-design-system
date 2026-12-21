@@ -43,7 +43,7 @@
     .seg label:last-of-type { border-right: none; }
     .seg input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
     .seg label:has(:checked) { background-color: var(--ink); color: var(--paper); }
-    .seg label:has(:focus-visible) { outline: 1px solid var(--ink); outline-offset: 2px; }
+    .seg label:has(:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
     .band-footer { max-width: var(--max-w); margin: 0 auto; padding: 32px var(--gutter) 42px; display: grid; grid-template-columns: 3fr 1fr 1fr; align-items: start; }
     .band-footer > div { padding-right: 32px; border-top: 1px solid var(--ink); padding-top: 32px; }
     .band-footer > div:last-child { padding-right: 0; }
@@ -104,7 +104,7 @@
     .stepper label:hover { background-color: var(--ink); color: var(--paper); }
     .stepper .off { color: var(--muted); cursor: default; }
     .stepper b { font-family: var(--font-mono); font-size: 18px; font-weight: 400; line-height: 44px; border-inline: 1px solid var(--ink); }
-    .stepper:has(:focus-visible) { outline: 1px solid var(--ink); outline-offset: 3px; }
+    .stepper:has(:focus-visible) { outline: 2px solid var(--focus); outline-offset: 3px; }
     :root:not(:has(#s5:checked)) .a5:not(.a6, .a7, .a8), :root:has(#s5:checked) :is(.a6, .a7, .a8), :root:has(#s6:checked) :is(.a7, .a8):not(.a6), :root:has(#s7:checked) :is(.a6, .a8):not(.a7), :root:has(#s8:checked) :is(.a6, .a7):not(.a8) { display: none; }
     .cap { max-width: 420px; }
     .preview { margin-top: 16px; }
@@ -171,7 +171,7 @@
     .dd > summary::-webkit-details-marker { display: none; }
     .icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; box-shadow: inset 0 0 0 1px var(--slab-dim); font-size: 18px; }
     .icon-btn:hover, .dd[open] > .icon-btn { background-color: var(--on-slab); color: var(--slab); }
-    .dd-menu { position: absolute; z-index: var(--z-sheet); top: calc(100% + 6px); right: 0; min-width: 220px; padding: 4px 0; list-style: none; background-color: var(--paper); color: var(--ink); border: 1px solid var(--ink); font-family: var(--font-sans); font-size: 13px; line-height: 18px; }
+    .dd-menu { position: absolute; z-index: var(--z-menu); top: calc(100% + 6px); right: 0; min-width: 220px; padding: 4px 0; list-style: none; background-color: var(--paper); color: var(--ink); border: 1px solid var(--ink); font-family: var(--font-sans); font-size: 13px; line-height: 18px; }
     .dd-menu a { display: block; padding: 8px 14px; }
     .dd-menu a:hover { background-color: var(--ink); color: var(--paper); }
     .dd-menu a:focus-visible { outline-color: var(--ink); outline-offset: -2px; }
