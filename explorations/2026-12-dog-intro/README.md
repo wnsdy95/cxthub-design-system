@@ -191,5 +191,26 @@ the viewer to 6500, stop to 6850, lane to laptop 7150 to 9150, circle 9400 to
 10300, jump 10450 to 11430, logo to the top bar 11930 to 12380, product 12200 to
 13500, camera in 12100 to 14300, end 16000.
 
-Not done yet from the reviews: the dog's drawings themselves (leg separation,
-spine, the front-view run, a brake, a landing).
+## The dog, redrawn
+
+The volumes the front, turn, circle and jump frames are drawn from were changed
+after the animation review:
+
+- Legs are thinner with a wider paw, the body sits higher, and gaps inside the
+  outline (between the legs, under the belly) are kept, so the legs read.
+- The spine arches when the dog gathers and lengthens when it stretches.
+- Nearer parts are drawn larger (a camera at a finite distance), so a paw that
+  reaches toward the viewer grows.
+- The front-view run lingers on its contacts, rolls and swings a little with
+  each stride, and one side leads.
+- New frames: two for the stop (front legs braced, rump down, ears thrown
+  forward), a look round in which the head goes first and the body follows
+  (eight frames), and a five-frame jump (bend, deep bend, drive, flight with the
+  front legs tucked, reach).
+- The ears hang beside the head and fly up on a landing; the tail is a plume
+  carried over the back.
+- In the circle the dog is off the ground for one frame in four.
+
+Still open: the top-view walk and sprint frames are unchanged, and the landing
+in the screen is the disc opening rather than drawn frames of the dog sitting
+down.
