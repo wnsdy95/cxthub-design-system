@@ -13,6 +13,8 @@ Stage 1 is a storyboard and a plan. Nothing here is the finished intro.
   seen from above, and its head points to the bottom of the screen.
 - **The top view borrows the real dog's outline**, with the head and ears made
   clearer. Flat white, no shading (shading was tried and dropped).
+- **The run speeds up.** It starts as the walk and becomes a flat-out sprint
+  with the legs stretched forward.
 - **The order of the shots:** top view first; the camera comes down to a front
   view; the dog spins once; it jumps into the laptop. The front-view run follows
   the motion of a stock reference clip the owner showed (a 12-frame loop: the
@@ -25,8 +27,9 @@ Stage 1 is a storyboard and a plan. Nothing here is the finished intro.
 | File | What it is |
 |---|---|
 | `run.html` | The run scene, playing by itself: no text, centred line, top view, head down. Each landing leaves a commit node. Respects reduced motion and Save-Data (`?still=1` forces the still). |
-| `run/` | Recordings of `run.html` at 1440 and 375 in both themes (`.webm`), a still of each, and `frames-strip.png`, the eight drawn frames. |
-| `dog-top.svg` | The eight top-view frames as SVG symbols: the outline of the owner's own dog, traced from video, with the head and ears redrawn. |
+| `run/` | Recordings of `run.html` at 1440 and 375 in both themes (`.webm`), a still of each, and `frames-strip.png` and `sprint-strip.png`, the walk and sprint frames. |
+| `dog-top.svg` | The eight top-view walk frames as SVG symbols: the outline of the owner's own dog, traced from video, with the head and ears redrawn. |
+| `dog-sprint.svg` | Eight top-view sprint frames: the same real body and tail, with a gallop drawn on (front legs reaching past the head, hind legs trailing, then gathered). |
 | `dog-sprites.svg` | Side-view poses. `dog-sit` is the logo silhouette itself, traced from `cxt-logo-light-theme.svg` (1.4 KB instead of about 700 KB). Run and leap reuse the logo's head and tail. |
 | `frame.html` | Key frames of the six scenes: `frame.html?s=1..6&theme=light|dark`. |
 | `stills/` | `scene{1..6}-{1440,375}-{light,dark}.png`, 24 stills. |
@@ -50,7 +53,11 @@ repository**. No frame, crop or mask from them is committed either.
 - Seen from above with short fur, the head and ears merge into the body, so a
   round head, a muzzle and two floppy ears are drawn onto each frame.
 - The eight frames loop (the first and the ninth outline nearly match).
-  `run.html` plays them at 420 ms per stride; the filmed walk is about 270 ms.
+  `run.html` starts at 440 ms per stride (the filmed walk is about 270 ms) and
+  speeds up to 250 ms, covering about twice the ground per stride. The gait
+  changes to the sprint frames at a landing, never mid-stride.
+- In the videos the dog's legs are hidden under the body when it gallops, so
+  the sprint legs are drawn, not traced.
 
 The committed frames are vector outlines only. They hold no pixels from the
 videos and no metadata.
@@ -129,7 +136,7 @@ Fonts are the landing page's own and are not counted.
    6; (b) a text hero first, then the intro below it; (c) text only after the
    intro. The brief asks that they render first and stay reachable.
 2. Does the top-view dog look right now?
-3. Is 420 ms per stride the right mood, or should it be faster?
+3. Is the speed-up right: 440 ms per stride at the start, 250 ms at full sprint?
 4. What is the dog's name, for the description that screen readers get?
 5. Should the side-view run for scenes 4 and 5 be redrawn from the videos too,
    frame by frame, or are the logo-built poses enough?
