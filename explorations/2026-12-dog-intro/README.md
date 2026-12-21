@@ -32,7 +32,7 @@ Stage 1 is a storyboard and a plan. Nothing here is the finished intro.
 | `dog-sprint.svg` | Eight top-view sprint frames: the same real body and tail, with a gallop drawn on (front legs reaching past the head and hind legs trailing straight back beside the tail; then gathered, the hind paws swung under the body and just showing at the flanks). |
 | `dog-turn.svg` | Ten in-between frames for the camera coming down: the top-view sprint outline foreshortened toward the head and blended into the front view. |
 | `dog-front.svg` | Twelve front-view run frames, drawn: the dog bounds toward the viewer with flapping ears and alternating front legs. Timing (bounce and ear lift per frame) follows a reference clip the owner supplied; nothing from that clip is traced or stored here. |
-| `dog-spin.svg` | Eleven frames of one turn while running: front, a stretched side leap, a gathered side landing, back, the same mirrored, front. The owner's video shows the dog turning this way (bounding round, about a second per turn); it set the motion. The side poses are the logo-built ones, foreshortened for the three-quarter views. A silhouette from the back is the same as from the front. |
+| `dog-spin.svg` | Twelve frames of one turn while running, one every 30 degrees, plus `dog-jump` (seen from behind, stretched). The owner's video shows the dog turning this way (bounding round, about a second per turn); it set the motion. Every heading is drawn from one set of rounded volumes with the proportions of the front-view frames, so each angle is the same dog: short legs with two joints and a paw, stretched in the air and gathered on landing. The output is a flat outline per frame. |
 | `dog-sprites.svg` | Side-view poses. `dog-sit` is the logo silhouette itself, traced from `cxt-logo-light-theme.svg` (1.4 KB instead of about 700 KB). Run and leap reuse the logo's head and tail. |
 | `frame.html` | Key frames of the six scenes: `frame.html?s=1..6&theme=light|dark`. |
 | `stills/` | `scene{1..6}-{1440,375}-{light,dark}.png`, 24 stills. |
@@ -148,7 +148,6 @@ Fonts are the landing page's own and are not counted.
 
 - The in-between frames of the camera coming down (`dog-turn.svg`) are soft: two or three of them read as a
   blob. Left as they are for now by the owner's choice; to be redrawn.
-- The three-quarter frames of the turn are the side poses squeezed, not drawn.
 - The laptop screen shows only the logo badge, not the product.
 - The reduced-motion still is the first frame (top view). It should probably be the last one, the logo.
 - `frame.html` and `stills/` still show the first storyboard and do not match `run.html`.
