@@ -2,7 +2,8 @@
 
 Three more directions for CXTHub, one per style the owner chose. Juice designed
 each landing page and each app page; the pricing and billing pages are built
-from each direction's own system, written down below. The three hand-made
+from each direction's own system, written down below. Each app page and each
+landing page shows the commit and pull request graph (see "The commit graph"). The three hand-made
 directions (Core, Greenbar, Duet) in `../2026-12-directions/` are unchanged, and
 their words, sample data and states are the content of these pages too.
 
@@ -15,12 +16,13 @@ their words, sample data and states are the content of these pages too.
 What each page is:
 
 - `landing.html`: Juice's landing page 1:1, renamed from `index.html`. The fact
-  corrections listed at the end and CXTHub's logo (see "The logo") are the only
-  changes.
-- `app.html`: a repository's conversation at a commit. One extra Juice call per
-  direction made it (see "The app pages"), with the landing page as its
-  reference. It is Juice's page 1:1, except for the changes listed under each
-  direction.
+  corrections listed at the end, CXTHub's logo (see "The logo") and a few rows
+  of the commit graph (see "The commit graph") are the only changes.
+- `app.html`: a repository's Sessions tab: the side list, the commit and pull
+  request graph, and the selected commit's conversation. One extra Juice call
+  per direction made it (see "The app pages"), with the landing page as its
+  reference. It is Juice's page with its script taken out (every state is now
+  CSS) and with the changes listed under each direction.
 - `pricing.html` (public) and `billing.html` (signed in): built by hand from the
   direction's system only, with Core's words, sample data and states. They hold
   no script; every state is CSS (`:has()`, `<details>`, `popover`).
@@ -39,7 +41,9 @@ Only what the pages do.
 | Primary action | A flat black block that inverts on hover and focus | A black rectangle | An outlined button with cyan text |
 | A commit in the conversation | A full-width black bar: subject, hash, "4 files, +118 −4", Open the diff | A rust COMMIT chip on a row ruled in rust | A cyan-washed bar with a cyan edge |
 | A masked secret | `{this is deleted by security policy}` in a black box | `{this is deleted by security policy}` in a dark chip, with "Secret value masked before upload (.cxtsecrets)" | An amber chip with a lock: "masked before upload", no value shown |
-| App layout | Two columns: 2×2 session filters and the commit list, then the open commit and its conversation as rows with square author marks | Two columns: a sidebar on the panel ground, then the conversation as chat bubbles (alex right, Claude left) | Two columns: a ledger of commits, then the conversation as transcript rows |
+| App layout | Three columns: the side list, the graph, then the open commit and its conversation as rows with square author marks | Three columns: a sidebar on the panel ground, the graph, then the conversation as chat bubbles (alex right, Claude left) | Three columns: a sidebar, the graph, then the conversation as transcript rows |
+| Graph lanes | One ink for every lane; position, hollow nodes and rounded elbows tell them apart | The landing's inks: ink, rust, olive, ochre | The landing's cyan and its status colors: green, amber, violet |
+| Graph on a phone | A bar naming the open commit; it opens the graph | A bar naming the open commit; it opens the graph | A bar naming the open commit; it opens a short list of the commits and their branches |
 | Plans shown as | A four-cell matrix ruled in black | A four-column price ledger in warm hairlines | A comparison table, plans as columns; it scrolls sideways on a phone |
 
 All three, on every page that shows them, write the agents' names out (Claude
@@ -96,29 +100,32 @@ direction's brand color marks an agent.
 ### Changes on the Swiss pages Juice made
 
 - Landing: the fact corrections from the first round stay (`$ cxt segments`,
-  AGENTS).
-- App, set to the landing's palette: `#141414` → `#111`; `#bdbdbd`, `#ccc`,
-  `#ececec` → `#e4e4e4`; the tint `#f6f6f6` → white; translucent whites on the
-  black bar → `#777` and `#333`. Fonts were already the landing's.
-- App, facts: the "/" key hint on search is removed (the web app has no such
-  shortcut); the mask shows cxt's real text, `{this is deleted by security
-  policy}`; Open on GitHub no longer leaves the mock-up; the wordmark links to
-  the landing page.
+  AGENTS). A band after the proposition band holds the commit graph excerpt
+  (see "The commit graph").
+- App, set to the landing's palette: the tint `#f6f6f6` → white; `#f3f3f3` →
+  `#e4e4e4`. Small text in `#777` (4.48:1) → `#333`, the system's figure ink;
+  `#777` stays on drawings only. Fonts were already the landing's.
+- App, facts: the mask shows cxt's real text, `{this is deleted by security
+  policy}`; Open on GitHub no longer leaves the mock-up and is gone from the
+  commit that is not pushed; the wordmark links to the landing page.
 - App, agents: orange and indigo marks beside Claude Code and Codex; Claude's
   square author mark is filled orange.
-- App, markup: the "Read on" link's accessible name is its visible text.
+- App, markup: Juice's script is gone. The graph it drew is drawn per row
+  instead, in the same ink, weights and elbows; each row is a link named by its
+  own text; unmarked rows are no longer faded, because faded text failed AA.
 
 ### Gaps
 
 - Light only on all four pages; dark mode is not done yet. No theme toggle.
-- Text below WCAG AA, on Juice's pages only: muted `#777` on white, 4.48:1 (33
-  texts on the app page, 4 on the landing); pale `#e4e4e4` on white, 1.27:1 (two
-  landing labels). Pricing and billing use only pairs that pass, except the
-  disabled stepper sign at its limit (5 or 8 seats), `#777` on white, 4.48:1;
-  WCAG does not count disabled controls.
+- Text below WCAG AA, on the landing only (Juice's, kept 1:1): muted `#777` on
+  white, 4.48:1 (4 texts); pale `#e4e4e4` on white, 1.27:1 (two labels). The
+  app page and the graph excerpt pass (lowest 5.92:1). Pricing and billing use
+  only pairs that pass, except the disabled stepper sign at its limit (5 or 8
+  seats), `#777` on white, 4.48:1; WCAG does not count disabled controls.
 - 375 px: nothing runs past the edge. On the landing's phone navigation the
   wordmark shares a row with two links and Security wraps; pricing keeps that
-  as it is.
+  as it is. The app's repository name ends in an ellipsis on a phone, as Juice
+  set it.
 
 ## Editorial: `editorial/`
 
@@ -170,29 +177,31 @@ direction's brand color marks an agent.
 
 ### Changes on the Editorial pages Juice made
 
-- Landing: the fact corrections from the first round stay.
-- App, set to the landing's palette: `#242424`, `#2b2623` → `#222`; `#3d3d3d` →
-  `#3b3838`; `#4c423c` → `#514a3b`; `#dec7c0`, `#e6c6a0` → `#d5d0c5`; `#e6dfd3` →
-  `#e2ded4`; the rust tint `#f8efec` → `#f5f2e8`. Fonts were already the
-  landing's.
-- App, facts: the "/" key hint is removed; `***MASKED***` became `{this is
-  deleted by security policy}`; Open on GitHub stays in the mock-up; the brand
-  links to the landing page.
+- Landing: the fact corrections from the first round stay. A panel after the
+  pull quote holds the commit graph excerpt (see "The commit graph").
+- App, set to the landing's palette: the rust tint `#f7ece8` → `#f5f2e8`, the
+  landing's sidebar ground. Small text in `#888` (3.2 to 3.5:1) → `#595959`, the
+  landing's muted ink. Fonts were already the landing's.
+- App, facts: the mask shows `{this is deleted by security policy}`; Open on
+  GitHub stays in the mock-up and is gone from the commit that is not pushed,
+  which no pull request lists either; the brand links to the landing page.
 - App, agents: a round orange or indigo dot beside each Claude Code, Codex and
-  Claude. The sub-agent row's edge was rust and is now Claude Code's orange; its
-  badge lost the rust, so rust marks no agent.
-- App, markup: the signed-in chip carries its name as text, not as an
-  `aria-label` on a `div`.
+  Claude; rust marks no agent.
+- App, markup: Juice's script is gone. The graph it drew is drawn per row
+  instead, so it lines up at any row height; each row is a link named by its
+  own text; the signed-in chip carries its name as text. On a phone the search
+  row now takes the full width, as Juice's own rule meant (`width: 100%` was
+  overridden by `flex: 1`), and below 480px the wordmark is hidden from view
+  (not from screen readers) so the repository name and "public" fit.
 
 ### Gaps
 
 - Light only on all four pages; dark mode is not done yet. No theme toggle.
-- Text below WCAG AA, on Juice's pages only: `#888` on paper or panel, 3.23 to
-  3.49:1 (21 texts on the app page: counts, times, "only you", the agent names
-  in the commit list; 9 on the landing); `#aaa` on the panel, 2.15 to 2.29:1
-  (the app's slash and dots); terminal comments `#595959` on `#211f1f`, 2.34:1;
-  code strings `#687a3d` on the panel, 4.37:1. Pricing and billing use only
-  pairs that pass.
+- Text below WCAG AA, on the landing only (Juice's, kept 1:1): `#888` on paper
+  or panel, 3.23 to 3.49:1 (9 texts); terminal comments `#595959` on `#211f1f`,
+  2.34:1 (4); code strings `#687a3d` on the panel, 4.37:1 (2). The app page and
+  the graph excerpt pass (lowest 6.25:1). Pricing and billing use only pairs
+  that pass.
 - 375 px, landing: the header's Sign up button and the footer's install command
   run past the right edge (the page scrolls sideways by 92px), as in the first
   round. On a phone, pricing hides Sign in and lets Sign up wrap, and the
@@ -246,29 +255,39 @@ direction's brand color marks an agent.
 
 ### Changes on the Technical pages Juice made
 
-- Landing: the fact corrections from the first round stay.
-- App: fonts and colors were already the landing's; no palette change.
-- App, facts: the "/" key hint is removed; the brand links to the landing page.
-  The mask chip shows no invented value, so it stays.
+- Landing: the fact corrections from the first round stay. The "What you get"
+  section holds the commit graph excerpt before the session reader (see "The
+  commit graph").
+- App: fonts and colors were already the landing's. Small text in `#6e7582` and
+  `#565d69` (2.9 to 4.1:1) → `#8b919c`, the landing's body grey; text on the
+  selected row's cyan wash → `#c7cbd3`; the chosen toggle → `#7cc0d8`, the
+  system's highlight cyan.
+- App, facts: the mask shows `{this is deleted by security policy}`; Open on
+  GitHub stays in the mock-up and is gone from the commit that is not pushed;
+  the brand links to the landing page.
 - App, agents: an orange or indigo ring beside each Claude Code, Codex and
-  Claude. The sub-agent card was violet, too close to Codex's indigo; it is now
-  in Claude Code's orange, link included.
+  Claude. The sub-agent card was violet, a lane color here and close to Codex's
+  indigo; it is now in Claude Code's orange and says "Claude Code sub-agent".
+- App, markup: Juice's script is gone. Its graph drawing is kept; each node now
+  says which commit it is, and the commit that is not pushed hangs from
+  b7d20f6e91 in retry-queue's green, dashed. Each row is a link named by its
+  own text. Below 480px the wordmark is hidden from view (not from screen
+  readers) so the repository name and "Public" fit.
 
 ### Gaps
 
 - Dark only on all four pages; light mode is not done yet. No theme toggle.
-- Text below WCAG AA, on Juice's pages: meta `#6e7582` on the page, 3.94 to
-  4.11:1 (31 texts on the app page, about 30 on the landing); dim `#565d69`,
-  2.87:1 (times, slashes, "No session"); cyan `#5eb4d0` on the wash, 4.04:1 (the
-  chosen toggle, the live row's tag); green `+118` 3.74:1 and red `−4` 2.49:1 on
-  the commit bar; the header's slash `#2d3340`, 1.50:1; step numbers `#8b919c`
-  on the live row, 3.00:1.
+- Text below WCAG AA, on the landing only (Juice's, kept 1:1): meta `#6e7582`
+  on the page, 3.97 to 4.11:1 (32 texts); dim `#565d69`, 2.87:1 (9); cyan
+  `#5eb4d0` on the wash, 4.04:1 (2); step numbers `#8b919c` on the live row,
+  3.00:1 (2). The app page and the graph excerpt pass (lowest 4.71:1).
+- The webhook-signatures lane is the system's violet `#a78bfa`, which sits near
+  Codex's indigo `#5E68F0`; the lane is always named in words beside it.
 - On pricing and billing the system's passing pairs are used instead: small
   grey text is `#8b919c` (6.01:1), not `#6e7582`, and the chosen toggle is
   `#7cc0d8`, the system's highlight cyan, on the wash (4.71:1), not `#5eb4d0`.
 - 375 px: the landing's setup panels run 18px past the edge, as in the first
-  round. On the app page the header's "Public" badge is cut off. The pricing
-  table scrolls sideways inside its frame, as on the landing.
+  round. The pricing table scrolls sideways inside its frame, as on the landing.
 
 ## The logo
 
@@ -304,50 +323,115 @@ How the files were prepared, without changing either drawing:
 - Each is cropped to its circle, so both fill the same box.
 - A page holds the logo once, in a hidden `<symbol>`, and places it with `<use>`.
 
+## The commit graph
+
+The graph is the core of CXTHub, so every app page is built around it and each
+landing page shows a few of its rows. How each direction draws it:
+
+- **Swiss.** One Juice call (below). Every lane is the graph ink `#222` at 1.5px
+  with hollow nodes ringed in black, so lanes are told apart by position and by
+  the branch label in words, not by color; a branch joins with a rounded elbow,
+  as in the landing's own line drawings. The squash join is dotted in `#777`;
+  the commit not pushed and the history below the window are dashed.
+- **Editorial.** One Juice call (below). Lanes take the landing's inks: main
+  `#121212`, retry-queue rust `#8c2d19`, retry-backoff olive `#687a3d` (the
+  code-string color), webhook-signatures ochre `#8a6d1b` (the keyword color).
+  2px lines, nodes ringed 2.5px on the paper, curves where a branch leaves or
+  joins; the squash join and the commit not pushed are dashed 3 on, 3 off.
+- **Technical.** One Juice call (below). Juice's own drawing is kept: lanes in
+  the landing's status colors, main cyan `#5eb4d0`, retry-queue green
+  `#3fb950`, retry-backoff amber `#d29922`, webhook-signatures violet `#a78bfa`;
+  1.75px S-curves between nodes; the squash join dashed in amber.
+
+The same in all three:
+
+- The window: twelve commits on four branches, newest first. Pull request #42
+  is open; #40 was merged by squash as 6f3a9c2e17, drawn with a dotted join to
+  d41c7b9e02, the newest commit of its branch (the join is only drawn: it is not
+  a Git parent, and the row says "merged by squash" in words); #7 was merged as
+  the merge commit e08d4a62c3. 5d6e29f0b8 has no
+  session yet. 4e19c07ab2 is not pushed: it is shown apart, above the commits
+  GitHub holds, for alex only. 0a7be1c934's parent is older than the window, and
+  its row says the history goes on below.
+- Each row gives the subject and short SHA, the author and day, the branches
+  whose newest commit it is, the pull requests that list it, the pull request
+  merged as it, and its sessions: the agent named in words beside its mark, and
+  the size in turns. 6f3a9c2e17 stands for the sessions of #40's own commits.
+- Each row is a link, reached and opened with the keyboard, and named by its
+  own text with hidden commas, in this order: SHA, subject, branches, pull
+  requests, author and day, agent and size. It begins, for example,
+  "b7d20f6e91, Skip duplicate events in the retry queue, branch retry-queue,
+  PR #42", and ends "Claude Code, 22 turns, part 2 of 3".
+- No script. Opening a commit is a link to `#c-<sha>` and `:target`; marking a
+  branch or a pull request, the compare base and the conversation modes are
+  radios; the phone folds are checkboxes. Marked rows get a bar and a fill;
+  the others are not faded.
+- On the landing pages the excerpt shows five rows (2c90e7d51a, b7d20f6e91,
+  93ab5c1f7e, 6f3a9c2e17, d41c7b9e02) with b7d20f6e91 opened to the turns that
+  produced it and the commit cutting across them. It is built from the
+  landing's own type, inks, rules and spacing, drawn as the app draws its
+  lanes, and each row leads to that commit on the app page. Everything else on
+  the landing pages is unchanged.
+
 ## The app pages
 
-None of the three landing pages has a conversation, turns, a diff or a pane
-layout, so each direction got one extra Juice call for `app.html`, with
+None of the three landing pages has a graph, a conversation, turns, a diff or a
+pane layout, so each direction got one extra Juice call for `app.html`, with
 `reference_ids` set to its landing generation. Model `juice-1`, no images, no
-`count`. Fonts came back the same as each landing's; Swiss and Editorial came
-back with a few colors of their own, set to the nearest landing color as listed
-above, and nothing else about the look changed.
+`count`. These calls replaced the first round's app calls (listed last), whose
+pages had a commit list and no graph. Fonts came back the same as each
+landing's; the few colors of their own are set to the landing's, as listed
+under each direction, and nothing else about the look changed.
 
 | Direction | App generation | Reference (landing) |
 |---|---|---|
-| Swiss | `gen_EkseCYp9gs6gwgJG-W_5X5s-` | `gen_md3xdKvWITn_-gepCRSS_Lgj` |
-| Editorial | `gen_14SUwZo1kub3eI1RPmVEflo9` | `gen_8wdL2nTDJAxSmrrnSrZxprLn` |
-| Technical | `gen_tylEZR3wnvIL1B0f9qY-dsYM` | `gen_MttcJZHjtnCz51H_Ym6DFMJ-` |
+| Swiss | `gen_NPWrloIuidgiucFN5LhHaQEN` | `gen_md3xdKvWITn_-gepCRSS_Lgj` |
+| Editorial | `gen_A3mjaAm98092ALgCVb-bdJ8q` | `gen_8wdL2nTDJAxSmrrnSrZxprLn` |
+| Technical | `gen_5K-uPwkRmI2A_Q6y26Y6UlIp` | `gen_MttcJZHjtnCz51H_Ym6DFMJ-` |
 
-Each page shows what the brief asked for: the commit cutting across the
-conversation, "Not pushed", "No session yet", "part 2 of 3 of the session",
-and on a phone the commit list and summary folded away so the conversation
-starts on the first screen. The sub-agent lines inside "Show the work" are
-Juice's sample content.
+Each page shows what the brief asked for: the side list (not pushed, worktrees,
+branches, pull requests), the graph, the selected commit's summary and
+conversation with the commit cutting across it, "Not pushed", "No session yet",
+and on a phone the side list, graph and summary folded into bars so the
+conversation starts on the first screen. The sub-agent lines inside "Show the
+work" are Juice's sample content.
 
-The brief, the same for all three, taken from Core's `app.html` with no style
-words:
+The brief, the same for all three, with no style words:
 
 ```text
-The app screen of CXTHub (cxthub.io): a repository's conversation at a commit.
+The app screen of CXTHub (cxthub.io): a repository's Sessions tab, with the commit and pull request graph in the middle. The graph is how a reader finds the conversation behind a commit.
 
 The repository is acme-labs / checkout-service, public. alex is signed in. At the top: a search field, "Search commits, branches, conversations".
 
-Sessions: All sessions 9. Not pushed: 1, only you. No session yet: 1. Archived: 2. Branch: main (also webhook-signatures and event-key). Pull request: Any (or #7 Accept signed webhooks).
+On one side, a list:
+- Not pushed, only you: 1 commit. Key retries by event id, not by delivery, 4e19c07ab2, on retry-queue, 14 turns with Claude Code.
+- Your worktrees: checkout-service on retry-queue; checkout-service-main on main.
+- Branches: main; retry-queue; webhook-signatures; retry-backoff.
+- Pull requests: #42 Skip duplicate retry events, open, retry-queue into main, 2 commits. #40 Add a retry queue for failed deliveries, merged by squash. #7 Accept signed webhooks, merged.
+Choosing a branch or a pull request in this list marks its commits in the graph.
 
-Commits on main, newest first. Each commit shows its subject, its short hash, who committed it, the day, and how many turns of conversation it took with which agent, Claude Code or Codex:
-- Not committed yet. Not pushed, only you see this.
-- Update the README with the retry flow. 2c90e7d51a. mina, Dec 18, 6 turns with Claude Code.
-- Key retries by event id, not by delivery. 4e19c07ab2. alex, Dec 17, 14 turns with Claude Code.
-- Skip duplicate events in the retry queue. b7d20f6e91. alex, Dec 17, 22 turns with Claude Code. Part 2 of 3 of one session. This is the open commit.
-- Log each retry with its event id. 93ab5c1f7e. alex, Dec 17, 5 turns with Claude Code.
-- Merge pull request #7. e08d4a62c3. Its sessions are on the commits below.
-- Add tests for signature parsing. c51f8b20d7. mina, Dec 16, 9 turns with Codex.
-- Fix signature header parsing. 81fa3c5d04. mina, Dec 16, 17 turns with Codex.
-- Refresh the setup guide. 5d6e29f0b8. jonas, Dec 15. No session, pushed without cxt.
-- Start the checkout service. 0a7be1c934. priya, Dec 14, 11 turns with Claude Code.
+In the middle, the graph: the repository's history as GitHub has it, newest commits at the top. Each branch has its own lane; merges join the lanes. Only a window of recent commits is drawn. Each row shows the commit's subject, its short SHA, its author and day, the branches whose newest commit it is, the pull requests that list it, the pull request that was merged as it, and its conversation: the agent, Claude Code or Codex, always named in words, and the size in turns, or "No session yet". Two commits can be compared: Set as compare base, then pick a second commit.
 
-The open commit: Skip duplicate events in the retry queue, b7d20f6e91, by alex on December 17, 2026 at 14:41. Claude Code, part 2 of 3 of the session. Actions: Fork from this commit, Set as compare base, Open on GitHub.
+Shown apart, above the commits GitHub holds: Not pushed, only you see this. Key retries by event id, not by delivery, 4e19c07ab2, alex, Dec 17, Claude Code, 14 turns, part 3 of 3 of the session. Its parent is b7d20f6e91.
+
+The rows, newest first:
+- Update the README with the retry flow. 2c90e7d51a. mina, Dec 18. Newest commit of main. Claude Code, 6 turns.
+- Skip duplicate events in the retry queue. b7d20f6e91. alex, Dec 17. Newest commit of retry-queue. In pull request #42. Claude Code, 22 turns, part 2 of 3 of one session. This is the selected commit.
+- Log each retry with its event id. 93ab5c1f7e. alex, Dec 17. On retry-queue, in pull request #42. Claude Code, 5 turns, part 1 of 3.
+- Add a retry queue for failed deliveries (#40). 6f3a9c2e17. priya, Dec 16. On main. Pull request #40 was merged by squash as this commit, so the pull request's own commits are not in main's history. This commit also stands for their sessions: Codex, 2 sessions, 19 turns. A dotted line joins it to d41c7b9e02, the newest commit of the pull request's branch; the dotted line is drawn, but it is not a Git parent.
+- Back off between retries. d41c7b9e02. priya, Dec 16. Newest commit of retry-backoff. In pull request #40. Codex, 8 turns.
+- Add the retry queue. a8e57c03f1. priya, Dec 16. On retry-backoff, in pull request #40. Codex, 11 turns.
+- Merge pull request #7 from webhook-signatures. e08d4a62c3. mina, Dec 16. On main. Pull request #7 was merged as this commit; it joins the webhook-signatures lane into main. Its sessions are on the commits of the branch.
+- Add tests for signature parsing. c51f8b20d7. mina, Dec 16. Newest commit of webhook-signatures. In pull request #7. Codex, 9 turns.
+- Fix signature header parsing. 81fa3c5d04. mina, Dec 16. On webhook-signatures, in pull request #7. Codex, 17 turns.
+- Refresh the setup guide. 5d6e29f0b8. jonas, Dec 15. On main. No session yet: pushed without cxt.
+- Start the checkout service. 0a7be1c934. priya, Dec 14. On main. Claude Code, 11 turns. Its parent is older than this window: the history goes on below.
+
+The lanes: main runs through 2c90e7d51a, 6f3a9c2e17, e08d4a62c3, 5d6e29f0b8 and 0a7be1c934. retry-queue leaves main at 6f3a9c2e17 and holds 93ab5c1f7e and b7d20f6e91. retry-backoff leaves main at e08d4a62c3 and holds a8e57c03f1 and d41c7b9e02. webhook-signatures leaves main at 5d6e29f0b8, holds 81fa3c5d04 and c51f8b20d7, and joins main again at e08d4a62c3.
+
+On the other side, what the selected commit holds.
+
+The open commit: Skip duplicate events in the retry queue, b7d20f6e91, by alex on December 17, 2026 at 14:41. Branch retry-queue, pull request #42. Claude Code, part 2 of 3 of the session. Actions: Fork from this commit, Set as compare base, Open on GitHub.
 
 Summary at this commit: Retries were keyed by delivery id, which changes with every retry, so one event could run twice. Handled events are now recorded for seven days and checked first.
 Worth keeping: The provider retries for three days. Event ids stay the same across retries.
@@ -364,10 +448,16 @@ It starts where the commit before cut it: Log each retry with its event id, 93ab
 - Claude, 14:40: Show the work (9 steps): Read src/jobs/nightly.ts; Write migrations/0042_handled_events.sql; Edit src/queue/retry.ts; Edit src/jobs/nightly.ts; Write src/queue/retry.test.ts; Bash npm test -- retry; Edit src/queue/retry.ts; Bash npm run lint; Bash npm test. Then: Done. The queue checks handled_events first and skips what it has seen. The nightly job removes rows older than seven days. 42 tests pass, including one that replays the same event three times.
 Here the commit cuts across the conversation, where it happened: Skip duplicate events in the retry queue, b7d20f6e91, committed at 14:41, 4 files, +118 −4. Open the diff.
 - alex, 14:52: Now key the queue itself by event id, so the delivery id no longer matters.
-Read on: part 3, Key retries by event id, not by delivery.
+Read on: part 3, Key retries by event id, not by delivery (not pushed yet).
 
-On a phone the conversation starts on the first screen; the commit list, the summary and the actions fold away above it.
+Each commit row can be reached and opened with the keyboard, and a screen reader reads it as text, for example: b7d20f6e91, Skip duplicate events in the retry queue, branch retry-queue, pull request 42, Claude Code, 22 turns.
+
+On a phone the conversation starts on the first screen. The side list, the summary and the actions fold away above it, and the graph folds into a narrow rail or a short list above it.
 ```
+
+The first round's app generations, no longer used: Swiss
+`gen_EkseCYp9gs6gwgJG-W_5X5s-`, Editorial `gen_14SUwZo1kub3eI1RPmVEflo9`,
+Technical `gen_tylEZR3wnvIL1B0f9qY-dsYM`.
 
 ## What could not be built from a system alone
 
@@ -389,9 +479,9 @@ On a phone the conversation starts on the first screen; the commit list, the sum
 
 - Focus is visible on every control of all twelve pages, checked by tabbing
   through each page.
-- Juice's landing and app pages use inline JavaScript (reveals, accordions, the
-  price switch, copy buttons, folds); they keep it because they are kept 1:1.
-  Pricing and billing have no script.
+- Juice's landing pages use inline JavaScript (reveals, accordions, the price
+  switch, copy buttons); they keep it because they are kept 1:1. The app pages
+  and the graph excerpts have none; pricing and billing have none either.
 - External assets: Google Fonts only. No photographs anywhere.
 - "Open source": the brief says "The source code is open." Some Juice pages say
   "open source". Only the MIT and "every repository" claims were corrected; see

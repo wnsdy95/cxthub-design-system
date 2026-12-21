@@ -1439,6 +1439,75 @@
         transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease !important;
       }
     }
+  
+    /* ---- Commit graph excerpt: a few rows, one commit opened to the conversation that produced it ---- */
+    .cxg { margin: 0; }
+    .cxg-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .cxg-list { list-style: none; margin: 0; padding: 0; }
+    .cxg-list > li { margin: 0; padding: 0; }
+    .cxg-list > li::before { content: none; }
+    .cxg-row, .cxg-conv, .cxg-more { position: relative; display: block; padding-left: 76px; text-decoration: none; color: inherit; }
+    .cxg-rail { position: absolute; left: 0; top: 0; bottom: 0; width: 62px; pointer-events: none; }
+    .cxg-v { position: absolute; width: var(--cxg-w); margin-left: calc(var(--cxg-w) / -2); background: var(--c); }
+    .cxg-v.dot { background: repeating-linear-gradient(to bottom, var(--c) 0 var(--cxg-dot-on), transparent var(--cxg-dot-on) var(--cxg-dot-period)); }
+    .cxg-v.dash { background: repeating-linear-gradient(to bottom, var(--c) 0 3px, transparent 3px 6px); }
+    .cxg-bend { position: absolute; left: 0; width: 62px; overflow: visible; }
+    .cxg-elbow { position: absolute; left: 0; top: 0; overflow: visible; }
+    .cxg-elbow path { fill: none; stroke: var(--c); stroke-width: var(--cxg-w); stroke-linecap: round; stroke-linejoin: round; }
+    .cxg-bend path { fill: none; stroke: var(--c); stroke-width: var(--cxg-w); vector-effect: non-scaling-stroke; }
+    .cxg-bend path.dot, .cxg-elbow path.dot { stroke-dasharray: var(--cxg-dot-dash); }
+    .cxg-node { position: absolute; left: 0; overflow: visible; }
+    .cxg-node circle { fill: var(--cxg-node-fill); stroke: var(--c); stroke-width: var(--cxg-node-w); }
+    .cxg-top { display: flex; align-items: baseline; gap: 12px; }
+    .cxg-subj { min-width: 0; }
+    .cxg-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+    .cxg-tags:empty { display: none; }
+    .cxg-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; }
+    .cxg-ag { white-space: nowrap; }
+    .cxg-ag::before { content: ""; display: inline-block; vertical-align: 1px; margin-right: 6px; }
+    .cxg-who { margin: 0; }
+    .cxg-time { margin-left: 4px; }
+    .cxg-text { margin: 0; }
+    .cxg-cut { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; margin: 0; }
+
+    .cxg-section { padding: 0 0 72px; }
+    .cxg { --cxg-l0: var(--ink); --cxg-l1: var(--rust); --cxg-l2: var(--str-paper); --cxg-w: 2px; --cxg-node-fill: var(--paper); --cxg-node-w: 2.5px;
+           max-width: 860px; margin: 0 auto; padding: 22px; background: var(--paper); border: 1px solid var(--rule-panel); }
+    .cxg-cap { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 6px; }
+    .cxg-title { font-size: 14px; font-weight: 700; color: var(--muted); }
+    .cxg-repo { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+    .cxg-row { padding-top: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--rule-inner); }
+    .cxg-row:hover { background: var(--light-btn); }
+    .cxg-row:focus-visible, .cxg-more:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+    .cxg-top { justify-content: space-between; }
+    .cxg-sha { order: 2; font-family: var(--font-mono); font-size: 12px; color: var(--muted); flex-shrink: 0; }
+    .cxg-subj { font-size: 13px; line-height: 19px; font-weight: 700; color: var(--ink); }
+    .cxg-tags { margin-top: 6px; }
+    .cxg-tag { font-size: 11px; line-height: 16px; padding: 1px 6px; border: 1px solid var(--rule-panel); background: var(--panel-bg); color: var(--muted); white-space: nowrap; }
+    .cxg-tag.cxg-br { font-family: var(--font-mono); color: var(--panel-ink); }
+    .cxg-meta { margin-top: 6px; font-size: 12px; line-height: 17px; color: var(--muted); }
+    .cxg-sess { color: var(--panel-ink); }
+    .cxg-row.is-open { background: var(--sidebar-active); }
+    .cxg-conv { padding-top: 14px; padding-bottom: 16px; border-bottom: 1px solid var(--rule-inner); }
+    .cxg-lines { display: flex; flex-direction: column; gap: 10px; }
+    .cxg-line { display: flex; flex-direction: column; gap: 4px; }
+    .cxg-user { align-items: flex-end; }
+    .cxg-agent { align-items: flex-start; }
+    .cxg-who { font-size: 11px; color: var(--muted); padding: 0 4px; }
+    .cxg-text { max-width: 88%; padding: 11px 14px; border-radius: 12px; font-size: 13px; line-height: 19.5px; }
+    .cxg-user .cxg-text { background: var(--ink); color: #ffffff; }
+    .cxg-agent .cxg-text { background: var(--bubble-bg); color: var(--panel-ink); border: 1px solid var(--rule-inner); }
+    .cxg-cut { margin-top: 4px; padding: 9px 12px; background: var(--panel-bg); border: 1px solid var(--rule-panel); border-left: 3px solid var(--ink); font-size: 12px; color: var(--ink); }
+    .cxg-cut-title { font-weight: 700; }
+    .cxg-cut-meta { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); }
+    .cxg-more { padding-top: 14px; font-size: 12px; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+    .cxg-ag::before { width: 6px; height: 6px; border-radius: 50%; background: var(--agent-claude); }
+    .cxg-ag-codex::before { background: var(--agent-codex); }
+    .cxg { --agent-claude: #D97757; --agent-codex: #5E68F0; --cxg-dot-on: 3px; --cxg-dot-period: 6px; --cxg-dot-dash: 3 3; }
+    @media (max-width: 760px) {
+      .cxg { padding: 16px 14px; }
+      .cxg-text { max-width: 100%; }
+    }
   </style>
 </head>
 <body>
@@ -1593,6 +1662,8 @@
         </div>
       </div>
     </section>
+
+    <section class="cxg-section"><div class="container"><figure class="cxg" aria-labelledby="cxg-title"><figcaption class="cxg-cap"><span class="cxg-title" id="cxg-title">Commits</span><span class="cxg-repo">acme-labs/checkout-service</span></figcaption><ol class="cxg-list"><li><a class="cxg-row" href="app.html#c-2c90e7d51a"><span class="cxg-rail" aria-hidden="true"><i class="cxg-v" style="left: 14px; top: 23px; bottom: -1px; --c: var(--cxg-l0)"></i><svg class="cxg-node" width="62" height="12" viewBox="0 0 62 12" style="top: 17px"><circle style="--c: var(--cxg-l0)" cx="14" cy="6" r="4.5"/></svg></span><span class="cxg-top"><span class="cxg-sha">2c90e7d51a</span><i class="cxg-vh">, </i><span class="cxg-subj">Update the README with the retry flow</span><i class="cxg-vh">, </i></span><span class="cxg-tags"><span class="cxg-tag cxg-br" style="--c: var(--cxg-l0)"><i class="cxg-vh">branch </i>main</span><i class="cxg-vh">, </i></span><span class="cxg-meta"><span>mina &middot; Dec 18</span><i class="cxg-vh">, </i><span class="cxg-sess"><span class="cxg-ag cxg-ag-claude">Claude Code</span>, 6 turns</span></span></a></li><li><a class="cxg-row is-open" href="app.html#c-b7d20f6e91"><span class="cxg-rail" aria-hidden="true"><i class="cxg-v" style="left: 14px; top: 0; bottom: -1px; --c: var(--cxg-l0)"></i><i class="cxg-v" style="left: 34px; top: 23px; bottom: -1px; --c: var(--cxg-l1)"></i><svg class="cxg-node" width="62" height="12" viewBox="0 0 62 12" style="top: 17px"><circle style="--c: var(--cxg-l1)" cx="34" cy="6" r="4.5"/></svg></span><span class="cxg-top"><span class="cxg-sha">b7d20f6e91</span><i class="cxg-vh">, </i><span class="cxg-subj">Skip duplicate events in the retry queue</span><i class="cxg-vh">, </i></span><span class="cxg-tags"><span class="cxg-tag cxg-br" style="--c: var(--cxg-l1)"><i class="cxg-vh">branch </i>retry-queue</span><i class="cxg-vh">, </i><span class="cxg-tag">PR #42</span><i class="cxg-vh">, </i></span><span class="cxg-meta"><span>alex &middot; Dec 17</span><i class="cxg-vh">, </i><span class="cxg-sess"><span class="cxg-ag cxg-ag-claude">Claude Code</span>, 22 turns, part 2 of 3</span></span></a><div class="cxg-conv"><span class="cxg-rail" aria-hidden="true"><i class="cxg-v" style="left: 14px; top: 0; bottom: -1px; --c: var(--cxg-l0)"></i><i class="cxg-v" style="left: 34px; top: 0; bottom: -1px; --c: var(--cxg-l1)"></i></span><div class="cxg-lines" aria-label="The conversation that produced b7d20f6e91" role="group"><div class="cxg-line cxg-user"><p class="cxg-who">alex <span class="cxg-time">14:02</span></p><p class="cxg-text">Some webhooks are charged twice. Find out why before you change anything.</p></div><div class="cxg-line cxg-agent"><p class="cxg-who"><span class="cxg-ag cxg-ag-claude">Claude</span> <span class="cxg-time">14:05</span></p><p class="cxg-text">The queue keys each job by delivery id. The provider sends a new delivery id with every retry, so a retried event looks new and runs again. The event id stays the same. Two ways to fix it: 1. Key the queue by event id. 2. Record handled events and check them before running. This also covers an event that comes back after its job has left the queue.</p></div><div class="cxg-line cxg-user"><p class="cxg-who">alex <span class="cxg-time">14:11</span></p><p class="cxg-text">Take the second. How long do we keep handled events?</p></div><div class="cxg-line cxg-agent"><p class="cxg-who"><span class="cxg-ag cxg-ag-claude">Claude</span> <span class="cxg-time">14:12</span></p><p class="cxg-text">The provider retries for three days. I would keep them for seven, so a late retry never finds an empty table.</p></div><div class="cxg-line cxg-agent"><p class="cxg-who"><span class="cxg-ag cxg-ag-claude">Claude</span> <span class="cxg-time">14:40</span></p><p class="cxg-text">Done. The queue checks handled_events first and skips what it has seen. The nightly job removes rows older than seven days. 42 tests pass, including one that replays the same event three times.</p></div><p class="cxg-cut"><span class="cxg-cut-title">Skip duplicate events in the retry queue</span><span class="cxg-cut-meta">b7d20f6e91 &middot; committed at 14:41 &middot; 4 files, +118 −4</span></p></div></div></li><li><a class="cxg-row" href="app.html#c-93ab5c1f7e"><span class="cxg-rail" aria-hidden="true"><i class="cxg-v" style="left: 14px; top: 0; bottom: -1px; --c: var(--cxg-l0)"></i><i class="cxg-v" style="left: 34px; top: 0; bottom: calc(100% - 23px); --c: var(--cxg-l1)"></i><svg class="cxg-bend" viewBox="0 0 62 100" preserveAspectRatio="none" style="top: 23px; height: calc(100% - 22px)"><path class="" style="--c: var(--cxg-l1)" d="M 34 0 C 34 76, 14 62, 14 100"/></svg><svg class="cxg-node" width="62" height="12" viewBox="0 0 62 12" style="top: 17px"><circle style="--c: var(--cxg-l1)" cx="34" cy="6" r="4.5"/></svg></span><span class="cxg-top"><span class="cxg-sha">93ab5c1f7e</span><i class="cxg-vh">, </i><span class="cxg-subj">Log each retry with its event id</span><i class="cxg-vh">, </i></span><span class="cxg-tags"><span class="cxg-tag">PR #42</span><i class="cxg-vh">, </i></span><span class="cxg-meta"><span>alex &middot; Dec 17 &middot; on retry-queue</span><i class="cxg-vh">, </i><span class="cxg-sess"><span class="cxg-ag cxg-ag-claude">Claude Code</span>, 5 turns, part 1 of 3</span></span></a></li><li><a class="cxg-row" href="app.html#c-6f3a9c2e17"><span class="cxg-rail" aria-hidden="true"><i class="cxg-v" style="left: 14px; top: 0; bottom: -1px; --c: var(--cxg-l0)"></i><svg class="cxg-bend" viewBox="0 0 62 100" preserveAspectRatio="none" style="top: 23px; height: calc(100% - 22px)"><path class="dot" style="--c: var(--cxg-l2)" d="M 14 0 C 54 0, 54 47, 54 100"/></svg><svg class="cxg-node" width="62" height="12" viewBox="0 0 62 12" style="top: 17px"><circle style="--c: var(--cxg-l0)" cx="14" cy="6" r="4.5"/></svg></span><span class="cxg-top"><span class="cxg-sha">6f3a9c2e17</span><i class="cxg-vh">, </i><span class="cxg-subj">Add a retry queue for failed deliveries (#40)</span><i class="cxg-vh">, </i></span><span class="cxg-tags"><span class="cxg-tag">PR #40 merged by squash</span><i class="cxg-vh">, </i></span><span class="cxg-meta"><span>priya &middot; Dec 16 &middot; on main</span><i class="cxg-vh">, </i><span class="cxg-sess"><span class="cxg-ag cxg-ag-codex">Codex</span>, 2 sessions, 19 turns, via #40</span></span></a></li><li><a class="cxg-row" href="app.html#c-d41c7b9e02"><span class="cxg-rail" aria-hidden="true"><i class="cxg-v" style="left: 14px; top: 0; bottom: -1px; --c: var(--cxg-l0)"></i><i class="cxg-v dot" style="left: 54px; top: 0; bottom: calc(100% - 23px); --c: var(--cxg-l2)"></i><i class="cxg-v" style="left: 54px; top: 23px; bottom: -1px; --c: var(--cxg-l2)"></i><svg class="cxg-node" width="62" height="12" viewBox="0 0 62 12" style="top: 17px"><circle style="--c: var(--cxg-l2)" cx="54" cy="6" r="4.5"/></svg></span><span class="cxg-top"><span class="cxg-sha">d41c7b9e02</span><i class="cxg-vh">, </i><span class="cxg-subj">Back off between retries</span><i class="cxg-vh">, </i></span><span class="cxg-tags"><span class="cxg-tag cxg-br" style="--c: var(--cxg-l2)"><i class="cxg-vh">branch </i>retry-backoff</span><i class="cxg-vh">, </i><span class="cxg-tag">PR #40</span><i class="cxg-vh">, </i></span><span class="cxg-meta"><span>priya &middot; Dec 16</span><i class="cxg-vh">, </i><span class="cxg-sess"><span class="cxg-ag cxg-ag-codex">Codex</span>, 8 turns</span></span></a></li></ol><a class="cxg-more" href="app.html"><span class="cxg-rail" aria-hidden="true"><i class="cxg-v dash" style="left: 14px; top: 0; bottom: 0; --c: var(--cxg-l0)"></i><i class="cxg-v dash" style="left: 54px; top: 0; bottom: 0; --c: var(--cxg-l2)"></i></span>Show older commits</a></figure></div></section>
 
     <!-- 5-Step Process -->
     <section class="steps-section" id="how-it-works">

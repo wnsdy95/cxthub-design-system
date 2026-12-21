@@ -1,12 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
+<html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>acme-labs/checkout-service &middot; b7d20f6e91 — CXTHub</title>
+  <title>acme-labs / checkout-service — Sessions &middot; CXTHub</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-page: #0e1015;
@@ -44,6 +43,7 @@
       --status-amber: #d29922;
 
       --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --row-h: 64px;
     }
 
     *, *::before, *::after {
@@ -56,8 +56,8 @@
       background-color: var(--bg-page);
       color: var(--ink-body);
       font-family: var(--font-mono);
-      font-size: 13px;
-      line-height: 20px;
+      font-size: 12.5px;
+      line-height: 19px;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
@@ -73,23 +73,44 @@
       text-decoration: none;
     }
 
-    button, input, select {
-      font-family: inherit;
-      color: inherit;
-    }
-
     button {
+      font-family: inherit;
       background: none;
       border: none;
+      color: inherit;
       cursor: pointer;
     }
 
-    .hl {
-      color: var(--cyan-hl);
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    summary:focus-visible {
+      outline: 1px solid var(--cyan);
+      outline-offset: 1px;
     }
 
-    /* Top App Header */
-    .app-header {
+    .hl { color: var(--cyan-hl); }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* App Shell */
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Top Bar */
+    .topbar {
       position: sticky;
       top: 0;
       z-index: 40;
@@ -97,17 +118,16 @@
       border-bottom: 1px solid var(--line-strong);
     }
 
-    .app-header-inner {
-      max-width: 1440px;
-      margin: 0 auto;
-      padding: 10px 20px;
-      display: grid;
-      grid-template-columns: auto minmax(220px, 420px) auto;
+    .topbar-row {
+      display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 16px;
+      padding: 10px 18px;
+      border-bottom: 1px solid var(--line-edge);
     }
 
-    .header-left {
+    .topbar-left {
       display: flex;
       align-items: center;
       gap: 12px;
@@ -119,22 +139,21 @@
       align-items: center;
       gap: 6px;
       color: var(--ink-primary);
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
       letter-spacing: 0.2px;
-      line-height: 1;
       flex-shrink: 0;
     }
 
     .brand-mark {
       width: 14px;
       height: 14px;
-      color: var(--ink-dim);
-      display: block;
+      color: var(--ink-body);
+      flex-shrink: 0;
     }
 
-    .header-sep {
-      color: var(--line-hover);
+    .crumb-sep {
+      color: var(--ink-body);
       user-select: none;
     }
 
@@ -142,7 +161,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 13px;
+      font-size: 12.5px;
       min-width: 0;
       white-space: nowrap;
       overflow: hidden;
@@ -153,95 +172,126 @@
       color: var(--ink-body);
     }
 
-    .repo-slash {
-      color: var(--ink-dim);
-    }
-
     .repo-name {
       color: var(--ink-primary);
       font-weight: 500;
     }
 
-    .visibility-badge {
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
       font-size: 10.5px;
       line-height: 14px;
-      color: var(--ink-meta);
-      border: 1px solid var(--line-strong);
-      border-radius: 2px;
       padding: 1px 6px;
+      border-radius: 2px;
+      border: 1px solid var(--line-strong);
+      color: var(--ink-body);
+      white-space: nowrap;
       flex-shrink: 0;
     }
 
-    /* Search field */
-    .search-wrap {
+    .badge-cyan {
+      color: var(--cyan-hl);
+      border-color: var(--cyan-edge);
+      background-color: rgba(27, 75, 92, 0.45);
+    }
+
+    .badge-green {
+      color: var(--status-green);
+      border-color: rgba(63, 185, 80, 0.4);
+      background-color: rgba(63, 185, 80, 0.08);
+    }
+
+    .badge-violet {
+      color: var(--status-violet);
+      border-color: rgba(167, 139, 250, 0.45);
+      background-color: rgba(167, 139, 250, 0.1);
+    }
+
+    .badge-amber {
+      color: var(--status-amber);
+      border-color: rgba(210, 153, 34, 0.42);
+      background-color: rgba(210, 153, 34, 0.08);
+    }
+
+    .topbar-search {
+      flex: 1 1 320px;
+      max-width: 440px;
       position: relative;
-      width: 100%;
+      display: flex;
+      align-items: center;
     }
 
     .search-icon {
       position: absolute;
       left: 10px;
-      top: 50%;
-      transform: translateY(-50%);
       width: 13px;
       height: 13px;
-      color: var(--ink-meta);
+      color: var(--ink-body);
       pointer-events: none;
     }
 
     .search-input {
       width: 100%;
       height: 30px;
-      padding: 0 28px 0 30px;
+      padding: 0 30px 0 30px;
       background-color: var(--bg-setup);
       border: 1px solid var(--line-strong);
       border-radius: 2px;
-      font-size: 12px;
       color: var(--ink-primary);
-      outline: none;
+      font-family: inherit;
+      font-size: 12px;
       transition: border-color 150ms ease, background-color 150ms ease;
     }
 
     .search-input::placeholder {
-      color: var(--ink-dim);
+      color: var(--ink-body);
     }
 
     .search-input:focus {
-      border-color: var(--cyan-toggle);
+      border-color: var(--cyan-rule);
       background-color: var(--bg-ledger-hover);
+      outline: none;
     }
 
-    .search-kbd {
+    .search-clear {
       position: absolute;
-      right: 8px;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 10px;
-      line-height: 14px;
-      color: var(--ink-dim);
-      border: 1px solid var(--line-rule);
-      border-radius: 2px;
-      padding: 0 4px;
-      pointer-events: none;
+      right: 6px;
+      width: 20px;
+      height: 20px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-body);
+      font-size: 12px;
     }
 
-    .header-right {
+    .search-clear.is-visible {
+      display: inline-flex;
+    }
+
+    .search-clear:hover {
+      color: var(--ink-primary);
+    }
+
+    .topbar-right {
       display: flex;
       align-items: center;
-      justify-content: flex-end;
-      gap: 14px;
+      gap: 12px;
+      flex-shrink: 0;
     }
 
-    .user-pill {
+    .user-chip {
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      font-size: 12px;
-      color: var(--ink-secondary);
-      padding: 4px 8px;
-      border: 1px solid var(--line-edge);
+      padding: 3px 9px 3px 6px;
+      border: 1px solid var(--line-strong);
       border-radius: 2px;
       background-color: var(--bg-setup);
+      font-size: 11.5px;
+      color: var(--ink-secondary);
     }
 
     .user-dot {
@@ -249,7 +299,40 @@
       height: 7px;
       border-radius: 50%;
       background-color: var(--status-green);
-      flex-shrink: 0;
+    }
+
+    /* Repo sub-tabs */
+    .repo-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 0 18px;
+      background-color: var(--bg-ledger);
+    }
+
+    .repo-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 12px;
+      font-size: 12px;
+      color: var(--ink-body);
+      border-bottom: 2px solid transparent;
+      transition: color 150ms ease;
+    }
+
+    .repo-tab:hover {
+      color: var(--ink-primary);
+    }
+
+    .repo-tab.is-active {
+      color: var(--ink-primary);
+      border-bottom-color: var(--cyan);
+    }
+
+    .tab-count {
+      font-size: 10.5px;
+      color: var(--ink-body);
     }
 
     /* Buttons */
@@ -258,10 +341,10 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 400;
       line-height: 14px;
-      padding: 6px 11px;
+      padding: 5px 10px;
       border: 1px solid var(--line-strong);
       border-radius: 2px;
       background: transparent;
@@ -278,365 +361,449 @@
 
     .btn-cyan {
       color: var(--cyan);
+      border-color: var(--cyan-edge);
     }
 
     .btn-cyan:hover {
       background-color: var(--cyan-btn-hover);
-      border-color: var(--cyan-toggle);
+      border-color: var(--cyan-rule);
       color: var(--cyan-hover);
     }
 
-    .btn svg {
-      width: 13px;
-      height: 13px;
-      flex-shrink: 0;
+    .btn-cyan.is-active {
+      background-color: var(--cyan-wash);
+      border-color: var(--cyan-toggle);
+      color: var(--cyan-hl);
     }
 
-    /* Main Workspace Grid */
+    /* Workspace 3-Pane Grid */
     .workspace {
-      max-width: 1440px;
-      margin: 0 auto;
       display: grid;
-      grid-template-columns: 390px minmax(0, 1fr);
-      min-height: calc(100vh - 51px);
+      grid-template-columns: 268px minmax(420px, 1.05fr) minmax(420px, 1.15fr);
+      flex: 1;
+      min-height: calc(100vh - 86px);
     }
 
-    /* Mobile fold triggers (hidden on desktop) */
-    .mobile-fold-bar {
-      display: none;
-    }
-
-    /* Left Pane: Sessions & Commits */
-    .ledger-pane {
+    /* Left Sidebar */
+    .sidebar {
       background-color: var(--bg-ledger);
+      border-right: 1px solid var(--line-edge);
+      padding: 16px 0 24px;
+      overflow-y: auto;
+    }
+
+    .side-section {
+      padding: 0 14px 16px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--line-rule);
+    }
+
+    .side-section:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+    }
+
+    .side-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      color: var(--ink-body);
+      margin-bottom: 10px;
+    }
+
+    .side-heading-cyan {
+      color: var(--cyan);
+    }
+
+    .side-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .side-item {
+      width: 100%;
+      text-align: left;
+      padding: 7px 9px;
+      border-radius: 2px;
+      border-left: 2px solid transparent;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      transition: background-color 140ms ease, border-left-color 140ms ease;
+    }
+
+    .side-item:hover {
+      background-color: var(--bg-ledger-hover);
+    }
+
+    .side-item:has(> input:checked) {
+      background-color: rgba(27, 75, 92, 0.55);
+      border-left-color: var(--cyan);
+    }
+
+    .side-item-unpushed {
+      background-color: rgba(167, 139, 250, 0.06);
+      border: 1px solid rgba(167, 139, 250, 0.25);
+      border-left: 2px solid var(--status-violet);
+    }
+
+    .side-item-unpushed:hover {
+      background-color: rgba(167, 139, 250, 0.12);
+    }
+
+    .side-item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .side-item-title {
+      color: var(--ink-secondary);
+      font-size: 12px;
+      line-height: 17px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .side-item-title-wrap {
+      color: var(--ink-primary);
+      font-size: 12px;
+      line-height: 17px;
+    }
+
+    .side-item-meta {
+      font-size: 11px;
+      color: var(--ink-body);
+      line-height: 15px;
+    }
+
+    .lane-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: inline-block;
+    }
+
+    .worktree-row {
+      padding: 6px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      border-left: 2px solid var(--line-strong);
+    }
+
+    /* Middle Pane: Commit & PR Graph */
+    .graph-pane {
+      background-color: var(--bg-page);
       border-right: 1px solid var(--line-edge);
       display: flex;
       flex-direction: column;
       min-width: 0;
     }
 
-    .ledger-controls {
-      padding: 14px 16px 12px;
-      border-bottom: 1px solid var(--line-rule);
+    .pane-toolbar {
       display: flex;
-      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
       gap: 10px;
-    }
-
-    .filter-tabs {
-      display: flex;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--line-rule);
+      background-color: var(--bg-ledger);
       flex-wrap: wrap;
-      gap: 6px;
     }
 
-    .filter-tab {
-      display: inline-flex;
+    .pane-title {
+      display: flex;
       align-items: center;
-      gap: 5px;
-      height: 24px;
-      padding: 0 8px;
-      font-size: 11px;
-      line-height: 14px;
-      border: 1px solid var(--line-strong);
-      border-radius: 2px;
-      color: var(--ink-body);
-      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
-    }
-
-    .filter-tab:hover:not(.is-active) {
-      background-color: var(--bg-faq-hover);
-      border-color: var(--line-hover);
-      color: var(--ink-secondary);
-    }
-
-    .filter-tab.is-active {
-      color: var(--cyan);
-      background-color: var(--cyan-wash);
-      border-color: var(--cyan-toggle);
-    }
-
-    .filter-count {
-      color: var(--ink-meta);
-      font-size: 10.5px;
-    }
-
-    .filter-tab.is-active .filter-count {
-      color: var(--cyan-hl);
-    }
-
-    .filter-note {
-      font-size: 10px;
-      color: var(--status-amber);
-    }
-
-    .selector-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
       gap: 8px;
-    }
-
-    .selector-field {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      min-width: 0;
-    }
-
-    .selector-label {
-      font-size: 10px;
-      letter-spacing: 0.4px;
-      text-transform: uppercase;
-      color: var(--ink-meta);
-    }
-
-    .select-box {
-      width: 100%;
-      height: 28px;
-      padding: 0 24px 0 8px;
-      background-color: var(--bg-setup);
-      border: 1px solid var(--line-strong);
-      border-radius: 2px;
-      font-size: 11.5px;
+      font-size: 12px;
       color: var(--ink-secondary);
-      outline: none;
-      appearance: none;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236e7582' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 7px center;
-      cursor: pointer;
-    }
-
-    .select-box:focus {
-      border-color: var(--cyan-toggle);
-    }
-
-    .commit-list-head {
-      padding: 9px 16px;
-      border-bottom: 1px solid var(--line-rule);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 11px;
-      color: var(--ink-meta);
-    }
-
-    .commit-list-branch {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .branch-name {
-      color: var(--status-green);
-    }
-
-    .commit-list {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .commit-item {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      padding: 11px 16px 11px 14px;
-      border-bottom: 1px solid var(--line-rule);
-      border-left: 2px solid transparent;
-      text-align: left;
-      transition: background-color 150ms ease, border-left-color 150ms ease;
-    }
-
-    .commit-item:hover {
-      background-color: var(--bg-ledger-hover);
-    }
-
-    .commit-item.is-active {
-      background-color: var(--bg-ledger-hover);
-      border-left-color: var(--cyan);
-    }
-
-    .commit-item.is-unpushed {
-      background-color: rgba(210, 153, 34, 0.04);
-      border-left-color: var(--status-amber);
-    }
-
-    .commit-item.is-hidden {
-      display: none;
-    }
-
-    .commit-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .commit-subject {
-      font-size: 12.5px;
-      line-height: 18px;
-      color: var(--ink-secondary);
-      font-weight: 400;
-    }
-
-    .commit-item.is-active .commit-subject {
-      color: var(--ink-primary);
       font-weight: 500;
     }
 
-    .commit-item.is-muted .commit-subject {
-      color: var(--ink-body);
-    }
-
-    .commit-meta {
-      display: flex;
+    .filter-pill {
+      display: inline-flex;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 6px 8px;
+      gap: 6px;
+      padding: 2px 8px;
       font-size: 11px;
-      line-height: 16px;
-      color: var(--ink-meta);
-    }
-
-    .commit-hash {
-      color: var(--cyan-hl);
-    }
-
-    .commit-agent {
-      color: var(--ink-body);
-    }
-
-    .commit-part-badge {
-      font-size: 10px;
-      line-height: 14px;
-      padding: 0 5px;
-      border-radius: 2px;
       color: var(--cyan-hl);
       background-color: var(--cyan-wash);
       border: 1px solid var(--cyan-edge);
-    }
-
-    .commit-local-badge {
-      font-size: 10px;
-      line-height: 14px;
-      padding: 0 5px;
       border-radius: 2px;
-      color: var(--status-amber);
-      background-color: rgba(210, 153, 34, 0.1);
-      border: 1px solid rgba(210, 153, 34, 0.35);
     }
 
-    .commit-nosession {
+    .filter-pill button {
+      color: var(--cyan-hover);
+      font-size: 12px;
+      line-height: 1;
+    }
+
+    .compare-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 16px;
+      background-color: rgba(27, 75, 92, 0.5);
+      border-bottom: 1px solid var(--cyan-edge);
+      font-size: 11.5px;
+      color: var(--cyan-hl);
+    }
+
+    body:has(input[name="cmp"]:checked:not(#cmp-none)) .compare-banner {
+      display: flex;
+    }
+
+    .graph-scroll {
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    /* Unpushed Block above GitHub history */
+    .unpushed-block {
+      margin: 12px 14px 10px;
+      background-color: var(--bg-setup);
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      border-left: 2px solid var(--status-violet);
+    }
+
+    .unpushed-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 12px;
+      border-bottom: 1px solid var(--line-rule);
+      font-size: 11px;
+      color: var(--status-violet);
+    }
+
+    .unpushed-commit-btn {
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: background-color 140ms ease;
+    }
+
+    .unpushed-commit-btn:hover {
+      background-color: var(--bg-ledger-hover);
+    }
+
+    .unpushed-commit-btn:is(body:has(#c-4e19c07ab2:target) [data-sha="4e19c07ab2"], body:has(#c-2c90e7d51a:target) [data-sha="2c90e7d51a"], body:has(#c-b7d20f6e91:target) [data-sha="b7d20f6e91"], body:has(#c-93ab5c1f7e:target) [data-sha="93ab5c1f7e"], body:has(#c-6f3a9c2e17:target) [data-sha="6f3a9c2e17"], body:has(#c-d41c7b9e02:target) [data-sha="d41c7b9e02"], body:has(#c-a8e57c03f1:target) [data-sha="a8e57c03f1"], body:has(#c-e08d4a62c3:target) [data-sha="e08d4a62c3"], body:has(#c-c51f8b20d7:target) [data-sha="c51f8b20d7"], body:has(#c-81fa3c5d04:target) [data-sha="81fa3c5d04"], body:has(#c-5d6e29f0b8:target) [data-sha="5d6e29f0b8"], body:has(#c-0a7be1c934:target) [data-sha="0a7be1c934"], body:not(:has(.tgt:target)) [data-sha="b7d20f6e91"]) {
+      background-color: var(--cyan-wash);
+    }
+
+    /* Section divider inside graph */
+    .graph-section-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 16px;
       font-size: 10.5px;
-      color: var(--ink-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--ink-body);
+      border-top: 1px solid var(--line-rule);
+      border-bottom: 1px solid var(--line-rule);
+      background-color: var(--bg-ledger);
     }
 
-    /* Right Pane: Commit Detail & Conversation */
+    /* Commit Graph Table / Canvas */
+    .graph-canvas {
+      position: relative;
+    }
+
+    .graph-svg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 78px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .commit-list {
+      position: relative;
+      z-index: 1;
+    }
+
+    .commit-row {
+      width: 100%;
+      height: var(--row-h);
+      display: flex;
+      align-items: center;
+      text-align: left;
+      padding: 0 14px 0 82px;
+      border-bottom: 1px solid var(--line-rule);
+      border-left: 2px solid transparent;
+      transition: background-color 140ms ease, border-left-color 140ms ease, opacity 140ms ease;
+      position: relative;
+    }
+
+    .commit-row:hover {
+      background-color: var(--bg-ledger-hover);
+    }
+
+    .commit-row:is(body:has(#c-4e19c07ab2:target) [data-sha="4e19c07ab2"], body:has(#c-2c90e7d51a:target) [data-sha="2c90e7d51a"], body:has(#c-b7d20f6e91:target) [data-sha="b7d20f6e91"], body:has(#c-93ab5c1f7e:target) [data-sha="93ab5c1f7e"], body:has(#c-6f3a9c2e17:target) [data-sha="6f3a9c2e17"], body:has(#c-d41c7b9e02:target) [data-sha="d41c7b9e02"], body:has(#c-a8e57c03f1:target) [data-sha="a8e57c03f1"], body:has(#c-e08d4a62c3:target) [data-sha="e08d4a62c3"], body:has(#c-c51f8b20d7:target) [data-sha="c51f8b20d7"], body:has(#c-81fa3c5d04:target) [data-sha="81fa3c5d04"], body:has(#c-5d6e29f0b8:target) [data-sha="5d6e29f0b8"], body:has(#c-0a7be1c934:target) [data-sha="0a7be1c934"], body:not(:has(.tgt:target)) [data-sha="b7d20f6e91"]) {
+      background-color: var(--cyan-wash);
+      border-left-color: var(--cyan);
+    }
+
+    .commit-row:is(body:has(#mk-br-main:checked) [data-mark~="br-main"], body:has(#mk-br-retry-queue:checked) [data-mark~="br-retry-queue"], body:has(#mk-br-webhook-signatures:checked) [data-mark~="br-webhook-signatures"], body:has(#mk-br-retry-backoff:checked) [data-mark~="br-retry-backoff"], body:has(#mk-pr-42:checked) [data-mark~="pr-42"], body:has(#mk-pr-40:checked) [data-mark~="pr-40"], body:has(#mk-pr-7:checked) [data-mark~="pr-7"]) {
+      background-color: rgba(27, 75, 92, 0.32);
+      border-left-color: var(--cyan-hl);
+    }
+
+    .commit-row:is(body:has(#mk-br-main:checked) [data-mark~="br-main"], body:has(#mk-br-retry-queue:checked) [data-mark~="br-retry-queue"], body:has(#mk-br-webhook-signatures:checked) [data-mark~="br-webhook-signatures"], body:has(#mk-br-retry-backoff:checked) [data-mark~="br-retry-backoff"], body:has(#mk-pr-42:checked) [data-mark~="pr-42"], body:has(#mk-pr-40:checked) [data-mark~="pr-40"], body:has(#mk-pr-7:checked) [data-mark~="pr-7"]):is(body:has(#c-4e19c07ab2:target) [data-sha="4e19c07ab2"], body:has(#c-2c90e7d51a:target) [data-sha="2c90e7d51a"], body:has(#c-b7d20f6e91:target) [data-sha="b7d20f6e91"], body:has(#c-93ab5c1f7e:target) [data-sha="93ab5c1f7e"], body:has(#c-6f3a9c2e17:target) [data-sha="6f3a9c2e17"], body:has(#c-d41c7b9e02:target) [data-sha="d41c7b9e02"], body:has(#c-a8e57c03f1:target) [data-sha="a8e57c03f1"], body:has(#c-e08d4a62c3:target) [data-sha="e08d4a62c3"], body:has(#c-c51f8b20d7:target) [data-sha="c51f8b20d7"], body:has(#c-81fa3c5d04:target) [data-sha="81fa3c5d04"], body:has(#c-5d6e29f0b8:target) [data-sha="5d6e29f0b8"], body:has(#c-0a7be1c934:target) [data-sha="0a7be1c934"], body:not(:has(.tgt:target)) [data-sha="b7d20f6e91"]) {
+      background-color: var(--cyan-wash);
+      border-left-color: var(--cyan);
+    }
+
+    
+
+    .commit-row:is(body:has(#cmp-4e19c07ab2:checked) [data-sha="4e19c07ab2"], body:has(#cmp-2c90e7d51a:checked) [data-sha="2c90e7d51a"], body:has(#cmp-b7d20f6e91:checked) [data-sha="b7d20f6e91"], body:has(#cmp-93ab5c1f7e:checked) [data-sha="93ab5c1f7e"], body:has(#cmp-6f3a9c2e17:checked) [data-sha="6f3a9c2e17"], body:has(#cmp-d41c7b9e02:checked) [data-sha="d41c7b9e02"], body:has(#cmp-a8e57c03f1:checked) [data-sha="a8e57c03f1"], body:has(#cmp-e08d4a62c3:checked) [data-sha="e08d4a62c3"], body:has(#cmp-c51f8b20d7:checked) [data-sha="c51f8b20d7"], body:has(#cmp-81fa3c5d04:checked) [data-sha="81fa3c5d04"], body:has(#cmp-5d6e29f0b8:checked) [data-sha="5d6e29f0b8"], body:has(#cmp-0a7be1c934:checked) [data-sha="0a7be1c934"]) {
+      box-shadow: inset 0 0 0 1px var(--status-amber);
+    }
+
+    .commit-main {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .commit-top-line {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .commit-subject {
+      color: var(--ink-primary);
+      font-size: 12.5px;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    
+
+    .commit-bottom-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: nowrap;
+      overflow: hidden;
+      font-size: 11px;
+      color: var(--ink-body);
+    }
+
+    .commit-sha {
+      color: var(--cyan-hl);
+      flex-shrink: 0;
+    }
+
+    .commit-author {
+      color: var(--ink-body);
+      flex-shrink: 0;
+    }
+
+    .commit-session {
+      margin-left: auto;
+      padding-left: 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-size: 11px;
+      color: var(--ink-secondary);
+    }
+
+    .commit-session.is-empty {
+      color: var(--ink-body);
+      font-style: italic;
+    }
+
+    .history-tail {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px 18px 82px;
+      font-size: 11px;
+      color: var(--ink-body);
+      position: relative;
+    }
+
+    /* Right Pane: Selected Commit & Conversation Reader */
     .reader-pane {
       background-color: var(--bg-reader);
       display: flex;
       flex-direction: column;
       min-width: 0;
+      overflow-y: auto;
     }
 
-    /* Commit Header + Summary wrapper (folds on mobile) */
-    .context-block {
+    .reader-header {
+      padding: 16px 20px 14px;
       border-bottom: 1px solid var(--line-rule);
+      background-color: var(--bg-ledger);
     }
 
-    .commit-header {
-      padding: 20px 28px 18px;
-      border-bottom: 1px solid var(--line-rule);
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-
-    .commit-header-main {
-      min-width: 0;
-      flex: 1 1 360px;
-    }
-
-    .commit-title-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .commit-title {
-      font-size: 18px;
-      line-height: 25px;
+    .reader-subject {
+      font-size: 16px;
+      line-height: 22px;
       font-weight: 500;
-      letter-spacing: -0.2px;
       color: var(--ink-primary);
+      margin-bottom: 6px;
     }
 
-    .commit-submeta {
-      margin-top: 6px;
+    .reader-meta-line {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 6px 12px;
-      font-size: 11.5px;
-      color: var(--ink-meta);
-    }
-
-    .commit-submeta .hash {
-      color: var(--cyan-hl);
-    }
-
-    .commit-submeta .author {
-      color: var(--ink-secondary);
-    }
-
-    .commit-submeta .agent-pill {
-      color: var(--cyan);
-      border: 1px solid var(--cyan-edge);
-      background-color: rgba(27, 75, 92, 0.4);
-      padding: 1px 6px;
-      border-radius: 2px;
-      font-size: 11px;
-    }
-
-    .commit-actions {
-      display: flex;
-      align-items: center;
       gap: 8px;
+      font-size: 11.5px;
+      color: var(--ink-body);
+      margin-bottom: 12px;
+    }
+
+    .reader-actions {
+      display: flex;
+      align-items: center;
       flex-wrap: wrap;
+      gap: 8px;
     }
 
-    /* Summary Panel */
-    .summary-panel {
-      padding: 16px 28px 18px;
+    /* Summary Box */
+    .summary-box {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--cyan-rule);
       background-color: var(--bg-setup);
-      display: grid;
-      grid-template-columns: 1.5fr 1fr 0.85fr;
-      gap: 20px;
-    }
-
-    .summary-col {
       display: flex;
       flex-direction: column;
-      gap: 5px;
-      min-width: 0;
+      gap: 10px;
     }
 
     .summary-label {
       font-size: 10.5px;
-      line-height: 15px;
-      letter-spacing: 0.4px;
       text-transform: uppercase;
+      letter-spacing: 0.4px;
       color: var(--cyan);
-    }
-
-    .summary-label.is-keep {
-      color: var(--ink-meta);
-    }
-
-    .summary-label.is-todo {
-      color: var(--status-amber);
+      margin-bottom: 3px;
     }
 
     .summary-text {
@@ -645,1197 +812,1491 @@
       color: var(--ink-secondary);
     }
 
-    .summary-text.is-muted {
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      padding-top: 8px;
+      border-top: 1px solid var(--line-rule);
+    }
+
+    .summary-sub-label {
+      font-size: 10.5px;
+      color: var(--ink-body);
+      margin-bottom: 2px;
+    }
+
+    .summary-sub-text {
+      font-size: 12px;
+      line-height: 18px;
       color: var(--ink-body);
     }
 
-    /* Conversation Section */
-    .conversation-wrap {
-      padding: 0 28px 48px;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .conversation-bar {
-      position: sticky;
-      top: 51px;
-      z-index: 20;
-      background-color: var(--bg-reader);
-      padding: 14px 0;
-      border-bottom: 1px solid var(--cyan-rule);
+    /* Conversation Header & Filter */
+    .conv-toolbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--line-rule);
+      background-color: var(--bg-reader);
+      position: sticky;
+      top: 0;
+      z-index: 10;
       flex-wrap: wrap;
     }
 
-    .conversation-bar-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .conversation-heading {
+    .conv-heading {
       font-size: 12px;
       font-weight: 500;
-      color: var(--ink-primary);
-    }
-
-    .conversation-turns {
-      font-size: 11px;
-      color: var(--ink-meta);
+      color: var(--ink-secondary);
     }
 
     .mode-switch {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
     }
 
     .mode-btn {
-      height: 26px;
-      padding: 0 10px;
-      font-size: 11.5px;
-      line-height: 14px;
-      border-radius: 2px;
+      padding: 4px 9px;
+      font-size: 11px;
       border: 1px solid var(--line-strong);
+      border-radius: 2px;
       color: var(--ink-body);
-      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
     }
 
-    .mode-btn:hover:not(.is-active) {
+    .mode-btn:hover:not(:has(> input:checked)) {
       background-color: var(--bg-faq-hover);
-      border-color: var(--line-hover);
-      color: var(--ink-secondary);
+      color: var(--ink-primary);
     }
 
-    .mode-btn.is-active {
+    .mode-btn:has(> input:checked) {
       color: var(--cyan);
       background-color: var(--cyan-wash);
       border-color: var(--cyan-toggle);
     }
 
-    /* Boundary / Cut Markers */
-    .cut-marker {
-      margin: 18px 0 6px;
-      padding: 10px 14px;
-      background-color: var(--bg-setup);
-      border: 1px solid var(--line-edge);
-      border-left: 2px solid var(--line-hover);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 11.5px;
-      color: var(--ink-meta);
-    }
-
-    .cut-marker-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .cut-marker .cut-subject {
-      color: var(--ink-secondary);
-    }
-
-    .cut-marker .cut-hash {
-      color: var(--cyan-hl);
-    }
-
-    /* Active Commit Cut across the conversation */
-    .commit-cut {
-      margin: 22px 0;
-      position: relative;
-      background-color: var(--cyan-wash);
-      border: 1px solid var(--cyan-edge);
-      border-left: 2px solid var(--cyan);
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .commit-cut-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      min-width: 0;
-    }
-
-    .commit-cut-title {
-      font-size: 12.5px;
-      font-weight: 500;
-      color: var(--ink-primary);
-    }
-
-    .commit-cut-meta {
-      font-size: 11.5px;
-      color: var(--cyan-hl);
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .diff-stat-add {
-      color: var(--status-green);
-    }
-
-    .diff-stat-del {
-      color: var(--status-red);
-    }
-
-    /* Conversation Turns */
-    .turn-list {
+    /* Conversation Stream */
+    .conv-stream {
+      padding: 16px 20px 32px;
       display: flex;
       flex-direction: column;
+      gap: 16px;
+    }
+
+    .cut-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      background-color: var(--bg-setup);
+      border: 1px dashed var(--line-strong);
+      border-radius: 2px;
+      font-size: 11.5px;
+      color: var(--ink-body);
+      text-align: left;
+      width: 100%;
+      transition: border-color 140ms ease, color 140ms ease;
+    }
+
+    .cut-link:hover {
+      border-color: var(--cyan-rule);
+      color: var(--ink-secondary);
     }
 
     .turn {
-      padding: 18px 0;
-      border-bottom: 1px solid var(--line-rule);
-      display: grid;
-      grid-template-columns: 112px minmax(0, 1fr);
-      gap: 16px;
-      align-items: start;
-    }
-
-    .turn-who {
       display: flex;
       flex-direction: column;
-      gap: 2px;
-      padding-top: 1px;
-    }
-
-    .turn-speaker {
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--ink-secondary);
-      display: inline-flex;
-      align-items: center;
       gap: 6px;
     }
 
-    .turn.is-user .turn-speaker {
-      color: var(--cyan-hl);
+    .turn-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
     }
 
-    .turn.is-subagent .turn-speaker {
-      color: var(--status-violet);
+    .turn-speaker {
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .turn-speaker.is-user {
+      color: var(--cyan-hl);
     }
 
     .turn-time {
-      font-size: 11px;
-      color: var(--ink-dim);
-    }
-
-    .turn-body {
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .turn-text {
-      font-size: 13px;
-      line-height: 21px;
       color: var(--ink-body);
     }
 
-    .turn.is-user .turn-text {
-      color: var(--ink-primary);
+    .turn-body {
+      padding-left: 12px;
+      border-left: 2px solid var(--line-rule);
+      font-size: 12.5px;
+      line-height: 20px;
+      color: var(--ink-body);
     }
 
-    .turn-text code {
-      font-size: 12px;
-      color: var(--cyan-hl);
-      background-color: var(--bg-setup);
-      border: 1px solid var(--line-edge);
-      padding: 1px 5px;
-      border-radius: 2px;
+    .turn-user .turn-body {
+      border-left-color: var(--cyan-edge);
+      color: var(--cyan-hover);
     }
 
     .secret-mask {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
+      padding: 0 6px;
       font-size: 11px;
-      line-height: 15px;
       color: var(--status-amber);
       background-color: rgba(210, 153, 34, 0.1);
       border: 1px solid rgba(210, 153, 34, 0.35);
       border-radius: 2px;
-      padding: 1px 6px;
-      vertical-align: baseline;
     }
 
-    /* Tool Work Disclosure */
-    .work-box {
-      border: 1px solid var(--line-edge);
-      background-color: var(--bg-setup);
-      border-radius: 2px;
-    }
-
+    /* Tool work expandable */
     .work-toggle {
-      width: 100%;
-      padding: 8px 12px;
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 11.5px;
-      color: var(--ink-meta);
-      transition: background-color 150ms ease, color 150ms ease;
+      gap: 7px;
+      padding: 4px 8px;
+      margin-bottom: 8px;
+      font-size: 11px;
+      color: var(--ink-body);
+      background-color: var(--bg-setup);
+      border: 1px solid var(--line-strong);
+      border-radius: 2px;
+      transition: color 140ms ease, border-color 140ms ease;
     }
 
     .work-toggle:hover {
-      background-color: var(--bg-ledger-hover);
-      color: var(--ink-secondary);
-    }
-
-    .work-toggle-left {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .work-chevron {
-      width: 12px;
-      height: 12px;
-      transition: transform 150ms ease;
-    }
-
-    .work-box.is-open .work-chevron {
-      transform: rotate(90deg);
+      color: var(--cyan-hl);
+      border-color: var(--line-hover);
     }
 
     .work-steps {
       display: none;
-      border-top: 1px solid var(--line-rule);
-      padding: 8px 12px;
       flex-direction: column;
-      gap: 6px;
-    }
-
-    .work-box.is-open .work-steps {
-      display: flex;
-    }
-
-    .work-step {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      font-size: 11.5px;
-      line-height: 17px;
+      gap: 5px;
+      margin-bottom: 10px;
+      padding: 8px 10px;
+      background-color: var(--bg-ledger);
+      border: 1px solid var(--line-edge);
+      font-size: 11px;
       color: var(--ink-body);
     }
 
-    .work-step-icon {
-      width: 13px;
-      height: 13px;
+    .work-toggle:has(> input:checked) + .work-steps, body:has(#md-everything:checked) .work-steps {
+      display: flex;
+    }
+
+    .work-step-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .work-step-verb {
       color: var(--cyan);
-      flex-shrink: 0;
-    }
-
-    .work-verb {
-      color: var(--ink-meta);
       min-width: 42px;
-    }
-
-    .work-arg {
-      color: var(--ink-secondary);
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
     }
 
     /* Sub-agent row */
     .subagent-card {
+      padding: 10px 12px;
       background-color: rgba(167, 139, 250, 0.05);
-      border: 1px solid rgba(167, 139, 250, 0.28);
-      border-left: 2px solid var(--status-violet);
+      border: 1px solid rgba(167, 139, 250, 0.3);
       border-radius: 2px;
-      padding: 12px 14px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
     }
 
     .subagent-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .subagent-prompt-wrap {
-      display: flex;
-      align-items: center;
       gap: 8px;
       flex-wrap: wrap;
-      font-size: 12.5px;
-      color: var(--ink-primary);
     }
 
     .subagent-chip {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      font-size: 10.5px;
+      font-size: 11px;
       line-height: 14px;
       color: var(--status-violet);
-      background-color: rgba(167, 139, 250, 0.12);
+      background-color: rgba(167, 139, 250, 0.1);
       border: 1px solid rgba(167, 139, 250, 0.45);
       border-radius: 2px;
-      padding: 1px 6px;
+      padding: 2px 6px;
     }
 
-    .subagent-report {
-      font-size: 12.5px;
-      line-height: 19px;
+    .subagent-transcript {
+      display: none;
+      margin-top: 6px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(167, 139, 250, 0.22);
+      font-size: 11.5px;
+      line-height: 18px;
       color: var(--ink-body);
     }
 
-    .subagent-link {
-      font-size: 11.5px;
-      color: var(--status-violet);
-      text-decoration: underline;
-      text-underline-offset: 3px;
+    .subagent-card:has(.subagent-top input:checked) .subagent-transcript, body:has(#md-everything:checked) .subagent-transcript {
+      display: block;
     }
 
-    .subagent-link:hover {
-      color: #c4b5fd;
+    /* Commit Cut across conversation */
+    .commit-cut {
+      position: relative;
+      margin: 4px 0;
+      padding: 10px 12px;
+      background-color: var(--cyan-wash);
+      border-left: 2px solid var(--cyan);
+      border-top: 1px solid var(--cyan-edge);
+      border-bottom: 1px solid var(--cyan-edge);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
     }
 
-    /* Read on footer */
-    .read-on {
-      margin-top: 18px;
-      padding: 12px 16px;
-      background-color: var(--bg-setup);
-      border: 1px solid var(--line-edge);
+    .commit-cut-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
-      transition: border-color 150ms ease, background-color 150ms ease;
     }
 
-    .read-on:hover {
-      border-color: var(--cyan-toggle);
-      background-color: var(--bg-ledger-hover);
+    .commit-cut-title {
+      color: var(--ink-primary);
+      font-size: 12px;
+      font-weight: 500;
     }
 
-    .read-on-label {
+    .commit-cut-meta {
       font-size: 11px;
-      color: var(--ink-meta);
-    }
-
-    .read-on-title {
-      font-size: 12.5px;
       color: var(--cyan-hl);
-      margin-left: 8px;
     }
 
-    .read-on-meta {
+    .diff-preview {
+      display: none;
+      margin-top: 6px;
+      padding: 8px 10px;
+      background-color: var(--bg-ledger);
+      border: 1px solid var(--line-strong);
       font-size: 11px;
-      color: var(--ink-meta);
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+      line-height: 17px;
+      color: var(--ink-body);
+      overflow-x: auto;
     }
 
-    /* View mode filtering */
-    .conversation-wrap[data-mode="prompts"] .turn.is-agent,
-    .conversation-wrap[data-mode="prompts"] .turn.is-subagent {
+    .commit-cut:has(input:checked) .diff-preview {
+      display: block;
+    }
+
+    .diff-add { color: var(--status-green); }
+    .diff-del { color: var(--status-red); }
+
+    /* Mobile fold controls (hidden on desktop) */
+    .mf, .mg-list { display: none; }
+
+    .mobile-fold {
+      border-bottom: 1px solid var(--line-rule);
+      background-color: var(--bg-ledger);
+    }
+
+    .mobile-fold summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      font-size: 12px;
+      color: var(--ink-secondary);
+      cursor: pointer;
+    }
+
+    .mobile-fold summary::-webkit-details-marker {
       display: none;
     }
 
-    /* Responsive */
-    @media (max-width: 1120px) {
+    .mobile-fold-body {
+      padding: 8px 14px 12px;
+      border-top: 1px solid var(--line-edge);
+    }
+
+    /* Responsive: Tablet & Phone */
+    @media (max-width: 1160px) {
       .workspace {
-        grid-template-columns: 330px minmax(0, 1fr);
-      }
-      .summary-panel {
-        grid-template-columns: 1fr;
-        gap: 12px;
+        grid-template-columns: 230px 1fr 1fr;
       }
     }
 
-    @media (max-width: 860px) {
-      .app-header-inner {
-        grid-template-columns: 1fr auto;
-        padding: 10px 14px;
-        gap: 8px 12px;
+    @media (max-width: 900px) {
+      .topbar-row {
+        flex-wrap: wrap;
+        padding: 8px 12px;
+        gap: 8px;
       }
-
-      .search-wrap {
-        grid-column: 1 / -1;
+      .topbar-search {
         order: 3;
+        flex: 1 1 100%;
+        max-width: none;
+      }
+      .repo-tabs {
+        padding: 0 12px;
       }
 
+      /* On phone: conversation starts on first screen; side list, graph, summary & actions fold away above it */
       .workspace {
-        grid-template-columns: 1fr;
+        display: flex;
+        flex-direction: column;
         min-height: auto;
       }
-
-      /* Mobile fold bars */
-      .mobile-fold-bar {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-        width: 100%;
+      .side-body, .graph-pane > .pane-toolbar, .graph-pane > .graph-scroll, .reader-header, .summary-box { display: none; }
+      .sidebar:has(#fold-side:checked) .side-body { display: block; }
+      .graph-pane:has(#fold-graph:checked) .mg-list { display: block; }
+      .graph-pane:has(#fold-graph:checked) > .pane-toolbar { display: flex; }
+      .reader-pane:has(#fold-sum:checked) .reader-header { display: block; }
+      .reader-pane:has(#fold-sum:checked) .summary-box { display: flex; }
+      .mf { display: block; }
+      .reader-pane {
+        overflow-y: visible;
+      }
+      .conv-toolbar {
         padding: 10px 14px;
-        background-color: var(--bg-setup);
-        border-bottom: 1px solid var(--line-rule);
-        font-size: 12px;
-        color: var(--ink-secondary);
-        text-align: left;
       }
-
-      .mobile-fold-left {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        min-width: 0;
-        overflow: hidden;
+      .conv-stream {
+        padding: 12px 14px 28px;
       }
-
-      .mobile-fold-title {
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
-
-      .mobile-fold-chevron {
-        width: 14px;
-        height: 14px;
-        color: var(--ink-meta);
-        flex-shrink: 0;
-        transition: transform 150ms ease;
-      }
-
-      .mobile-fold-bar[aria-expanded="true"] .mobile-fold-chevron {
-        transform: rotate(180deg);
-      }
-
-      .ledger-pane {
-        border-right: none;
-        border-bottom: 1px solid var(--line-edge);
-      }
-
-      .ledger-collapsible,
-      .context-collapsible {
-        display: none;
-      }
-
-      .ledger-collapsible.is-open,
-      .context-collapsible.is-open {
-        display: block;
-      }
-
-      .commit-header {
-        padding: 14px;
-      }
-
-      .summary-panel {
-        padding: 14px;
-      }
-
-      .conversation-wrap {
-        padding: 0 14px 36px;
-      }
-
-      .conversation-bar {
-        position: static;
-        padding: 12px 0;
-      }
-
-      .turn {
+      .summary-grid {
         grid-template-columns: 1fr;
-        gap: 6px;
-        padding: 14px 0;
-      }
-
-      .turn-who {
-        flex-direction: row;
-        align-items: center;
-        gap: 8px;
       }
     }
-  </style>
-<style>
+  
+    /* ---- Static states (no script): which commit is open, marks, compare, modes ---- */
+    .tgt { display: block; height: 0; scroll-margin-top: 0; }
+    .per { display: none; }
+    .per:is(body:has(#c-4e19c07ab2:target) [data-sha="4e19c07ab2"], body:has(#c-2c90e7d51a:target) [data-sha="2c90e7d51a"], body:has(#c-b7d20f6e91:target) [data-sha="b7d20f6e91"], body:has(#c-93ab5c1f7e:target) [data-sha="93ab5c1f7e"], body:has(#c-6f3a9c2e17:target) [data-sha="6f3a9c2e17"], body:has(#c-d41c7b9e02:target) [data-sha="d41c7b9e02"], body:has(#c-a8e57c03f1:target) [data-sha="a8e57c03f1"], body:has(#c-e08d4a62c3:target) [data-sha="e08d4a62c3"], body:has(#c-c51f8b20d7:target) [data-sha="c51f8b20d7"], body:has(#c-81fa3c5d04:target) [data-sha="81fa3c5d04"], body:has(#c-5d6e29f0b8:target) [data-sha="5d6e29f0b8"], body:has(#c-0a7be1c934:target) [data-sha="0a7be1c934"], body:not(:has(.tgt:target)) [data-sha="b7d20f6e91"]) { display: contents; }
+    .vh { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; opacity: 0; }
+    label:has(> input.vh) { cursor: pointer; }
+    label:has(> input.vh:focus-visible) { outline: 1px solid var(--cyan); outline-offset: 1px; }
+    .sw-on { display: none; }
+    label:has(> input:checked) .sw-on { display: inline; }
+    label:has(> input:checked) .sw-off { display: none; }
+    .fx, .cmp-b, .cmp-t, .cmp-one { display: none; }
+    body:has(#mk-br-main:checked) .fx[data-tok="br-main"] { display: inline; }
+    body:has(#mk-br-retry-queue:checked) .fx[data-tok="br-retry-queue"] { display: inline; }
+    body:has(#mk-br-webhook-signatures:checked) .fx[data-tok="br-webhook-signatures"] { display: inline; }
+    body:has(#mk-br-retry-backoff:checked) .fx[data-tok="br-retry-backoff"] { display: inline; }
+    body:has(#mk-pr-42:checked) .fx[data-tok="pr-42"] { display: inline; }
+    body:has(#mk-pr-40:checked) .fx[data-tok="pr-40"] { display: inline; }
+    body:has(#mk-pr-7:checked) .fx[data-tok="pr-7"] { display: inline; }
+    body:has(#cmp-4e19c07ab2:checked) .cmp-b[data-base="4e19c07ab2"] { display: inline; }
+    body:has(#cmp-2c90e7d51a:checked) .cmp-b[data-base="2c90e7d51a"] { display: inline; }
+    body:has(#cmp-b7d20f6e91:checked) .cmp-b[data-base="b7d20f6e91"] { display: inline; }
+    body:has(#cmp-93ab5c1f7e:checked) .cmp-b[data-base="93ab5c1f7e"] { display: inline; }
+    body:has(#cmp-6f3a9c2e17:checked) .cmp-b[data-base="6f3a9c2e17"] { display: inline; }
+    body:has(#cmp-d41c7b9e02:checked) .cmp-b[data-base="d41c7b9e02"] { display: inline; }
+    body:has(#cmp-a8e57c03f1:checked) .cmp-b[data-base="a8e57c03f1"] { display: inline; }
+    body:has(#cmp-e08d4a62c3:checked) .cmp-b[data-base="e08d4a62c3"] { display: inline; }
+    body:has(#cmp-c51f8b20d7:checked) .cmp-b[data-base="c51f8b20d7"] { display: inline; }
+    body:has(#cmp-81fa3c5d04:checked) .cmp-b[data-base="81fa3c5d04"] { display: inline; }
+    body:has(#cmp-5d6e29f0b8:checked) .cmp-b[data-base="5d6e29f0b8"] { display: inline; }
+    body:has(#cmp-0a7be1c934:checked) .cmp-b[data-base="0a7be1c934"] { display: inline; }
+    body:has(#c-4e19c07ab2:target) .cmp-t[data-t="4e19c07ab2"] { display: inline; }
+    body:has(#c-2c90e7d51a:target) .cmp-t[data-t="2c90e7d51a"] { display: inline; }
+    body:has(#c-b7d20f6e91:target) .cmp-t[data-t="b7d20f6e91"] { display: inline; }
+    body:has(#c-93ab5c1f7e:target) .cmp-t[data-t="93ab5c1f7e"] { display: inline; }
+    body:has(#c-6f3a9c2e17:target) .cmp-t[data-t="6f3a9c2e17"] { display: inline; }
+    body:has(#c-d41c7b9e02:target) .cmp-t[data-t="d41c7b9e02"] { display: inline; }
+    body:has(#c-a8e57c03f1:target) .cmp-t[data-t="a8e57c03f1"] { display: inline; }
+    body:has(#c-e08d4a62c3:target) .cmp-t[data-t="e08d4a62c3"] { display: inline; }
+    body:has(#c-c51f8b20d7:target) .cmp-t[data-t="c51f8b20d7"] { display: inline; }
+    body:has(#c-81fa3c5d04:target) .cmp-t[data-t="81fa3c5d04"] { display: inline; }
+    body:has(#c-5d6e29f0b8:target) .cmp-t[data-t="5d6e29f0b8"] { display: inline; }
+    body:has(#c-0a7be1c934:target) .cmp-t[data-t="0a7be1c934"] { display: inline; }
+    body:not(:has(.tgt:target)) .cmp-t[data-t="b7d20f6e91"] { display: inline; }
+    body:has(#cmp-4e19c07ab2:checked):has(#c-4e19c07ab2:target) .cmp-one { display: inline; }
+    body:has(#cmp-4e19c07ab2:checked):has(#c-4e19c07ab2:target) .cmp-two { display: none; }
+    body:has(#cmp-2c90e7d51a:checked):has(#c-2c90e7d51a:target) .cmp-one { display: inline; }
+    body:has(#cmp-2c90e7d51a:checked):has(#c-2c90e7d51a:target) .cmp-two { display: none; }
+    body:has(#cmp-b7d20f6e91:checked):has(#c-b7d20f6e91:target) .cmp-one { display: inline; }
+    body:has(#cmp-b7d20f6e91:checked):has(#c-b7d20f6e91:target) .cmp-two { display: none; }
+    body:has(#cmp-93ab5c1f7e:checked):has(#c-93ab5c1f7e:target) .cmp-one { display: inline; }
+    body:has(#cmp-93ab5c1f7e:checked):has(#c-93ab5c1f7e:target) .cmp-two { display: none; }
+    body:has(#cmp-6f3a9c2e17:checked):has(#c-6f3a9c2e17:target) .cmp-one { display: inline; }
+    body:has(#cmp-6f3a9c2e17:checked):has(#c-6f3a9c2e17:target) .cmp-two { display: none; }
+    body:has(#cmp-d41c7b9e02:checked):has(#c-d41c7b9e02:target) .cmp-one { display: inline; }
+    body:has(#cmp-d41c7b9e02:checked):has(#c-d41c7b9e02:target) .cmp-two { display: none; }
+    body:has(#cmp-a8e57c03f1:checked):has(#c-a8e57c03f1:target) .cmp-one { display: inline; }
+    body:has(#cmp-a8e57c03f1:checked):has(#c-a8e57c03f1:target) .cmp-two { display: none; }
+    body:has(#cmp-e08d4a62c3:checked):has(#c-e08d4a62c3:target) .cmp-one { display: inline; }
+    body:has(#cmp-e08d4a62c3:checked):has(#c-e08d4a62c3:target) .cmp-two { display: none; }
+    body:has(#cmp-c51f8b20d7:checked):has(#c-c51f8b20d7:target) .cmp-one { display: inline; }
+    body:has(#cmp-c51f8b20d7:checked):has(#c-c51f8b20d7:target) .cmp-two { display: none; }
+    body:has(#cmp-81fa3c5d04:checked):has(#c-81fa3c5d04:target) .cmp-one { display: inline; }
+    body:has(#cmp-81fa3c5d04:checked):has(#c-81fa3c5d04:target) .cmp-two { display: none; }
+    body:has(#cmp-5d6e29f0b8:checked):has(#c-5d6e29f0b8:target) .cmp-one { display: inline; }
+    body:has(#cmp-5d6e29f0b8:checked):has(#c-5d6e29f0b8:target) .cmp-two { display: none; }
+    body:has(#cmp-0a7be1c934:checked):has(#c-0a7be1c934:target) .cmp-one { display: inline; }
+    body:has(#cmp-0a7be1c934:checked):has(#c-0a7be1c934:target) .cmp-two { display: none; }
+    body:has(#cmp-b7d20f6e91:checked):not(:has(.tgt:target)) .cmp-one { display: inline; }
+    body:has(#cmp-b7d20f6e91:checked):not(:has(.tgt:target)) .cmp-two { display: none; }
+
+    a.commit-row, a.unpushed-commit-btn, a.side-item, a.cut-link, a.mg-item { color: inherit; text-decoration: none; }
+    a.commit-row:focus-visible, a.unpushed-commit-btn:focus-visible { outline: 2px solid var(--cyan-hover); outline-offset: -2px; }
+    .cut-link a.hl { text-decoration: underline; }
+    .search-input:focus-visible { outline: 1px solid var(--cyan); outline-offset: 1px; }
+    /* opening a commit keeps the reader below the sticky header */
+    .tgt { scroll-margin-top: 96px; }
+    @media (max-width: 900px) { .tgt { scroll-margin-top: 160px; } }
+    .filter-pill { display: none; }
+    body:has(input[name="mark"]:checked:not(#mk-none)) .filter-pill { display: inline-flex; }
+    .filter-pill .pill-x { color: var(--cyan-hover); font-size: 12px; line-height: 1; padding-left: 2px; }
+    body:has(#md-prompts:checked) #conv-stream :is(.turn:not(.turn-user), .subagent-card) { display: none; }
+    /* text on the open row's cyan wash takes the lighter grey; the active mode the lighter cyan (both pass AA there) */
+    .commit-row:is(body:has(#c-4e19c07ab2:target) [data-sha="4e19c07ab2"], body:has(#c-2c90e7d51a:target) [data-sha="2c90e7d51a"], body:has(#c-b7d20f6e91:target) [data-sha="b7d20f6e91"], body:has(#c-93ab5c1f7e:target) [data-sha="93ab5c1f7e"], body:has(#c-6f3a9c2e17:target) [data-sha="6f3a9c2e17"], body:has(#c-d41c7b9e02:target) [data-sha="d41c7b9e02"], body:has(#c-a8e57c03f1:target) [data-sha="a8e57c03f1"], body:has(#c-e08d4a62c3:target) [data-sha="e08d4a62c3"], body:has(#c-c51f8b20d7:target) [data-sha="c51f8b20d7"], body:has(#c-81fa3c5d04:target) [data-sha="81fa3c5d04"], body:has(#c-5d6e29f0b8:target) [data-sha="5d6e29f0b8"], body:has(#c-0a7be1c934:target) [data-sha="0a7be1c934"], body:not(:has(.tgt:target)) [data-sha="b7d20f6e91"]) :is(.commit-bottom-line, .commit-author, .badge, .commit-session) { color: var(--ink-secondary); }
+    .mode-btn:has(> input:checked), .commit-cut .btn-cyan { color: var(--cyan-hl); }
+    label.btn-cmp:has(> input:checked) { background-color: var(--cyan-wash); border-color: var(--cyan-toggle); color: var(--cyan-hl); }
+    /* graph nodes: the open commit is filled and haloed, as Juice drew it */
+    .graph-svg .gn { fill: var(--bg-page); stroke: var(--c); stroke-width: 2; }
+    .graph-svg .gn:is(body:has(#c-4e19c07ab2:target) [data-sha="4e19c07ab2"], body:has(#c-2c90e7d51a:target) [data-sha="2c90e7d51a"], body:has(#c-b7d20f6e91:target) [data-sha="b7d20f6e91"], body:has(#c-93ab5c1f7e:target) [data-sha="93ab5c1f7e"], body:has(#c-6f3a9c2e17:target) [data-sha="6f3a9c2e17"], body:has(#c-d41c7b9e02:target) [data-sha="d41c7b9e02"], body:has(#c-a8e57c03f1:target) [data-sha="a8e57c03f1"], body:has(#c-e08d4a62c3:target) [data-sha="e08d4a62c3"], body:has(#c-c51f8b20d7:target) [data-sha="c51f8b20d7"], body:has(#c-81fa3c5d04:target) [data-sha="81fa3c5d04"], body:has(#c-5d6e29f0b8:target) [data-sha="5d6e29f0b8"], body:has(#c-0a7be1c934:target) [data-sha="0a7be1c934"], body:not(:has(.tgt:target)) [data-sha="b7d20f6e91"]) { fill: var(--c); r: 5px; }
+    .graph-svg .gh { display: none; fill: var(--c); opacity: 0.22; }
+    .graph-svg .gh:is(body:has(#c-4e19c07ab2:target) [data-sha="4e19c07ab2"], body:has(#c-2c90e7d51a:target) [data-sha="2c90e7d51a"], body:has(#c-b7d20f6e91:target) [data-sha="b7d20f6e91"], body:has(#c-93ab5c1f7e:target) [data-sha="93ab5c1f7e"], body:has(#c-6f3a9c2e17:target) [data-sha="6f3a9c2e17"], body:has(#c-d41c7b9e02:target) [data-sha="d41c7b9e02"], body:has(#c-a8e57c03f1:target) [data-sha="a8e57c03f1"], body:has(#c-e08d4a62c3:target) [data-sha="e08d4a62c3"], body:has(#c-c51f8b20d7:target) [data-sha="c51f8b20d7"], body:has(#c-81fa3c5d04:target) [data-sha="81fa3c5d04"], body:has(#c-5d6e29f0b8:target) [data-sha="5d6e29f0b8"], body:has(#c-0a7be1c934:target) [data-sha="0a7be1c934"], body:not(:has(.tgt:target)) [data-sha="b7d20f6e91"]) { display: inline; }
+    /* phone: the folds sit in the panes they fold; the graph folds into a list */
+    .mf-sum { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; font-size: 12px; color: var(--ink-secondary); cursor: pointer; }
+    .mg-item { display: flex; justify-content: space-between; gap: 10px; width: 100%; padding: 6px 4px; border-bottom: 1px solid var(--line-rule); font-size: 11.5px; text-align: left; color: var(--ink-body); }
+    .mg-item:is(body:has(#c-4e19c07ab2:target) [data-sha="4e19c07ab2"], body:has(#c-2c90e7d51a:target) [data-sha="2c90e7d51a"], body:has(#c-b7d20f6e91:target) [data-sha="b7d20f6e91"], body:has(#c-93ab5c1f7e:target) [data-sha="93ab5c1f7e"], body:has(#c-6f3a9c2e17:target) [data-sha="6f3a9c2e17"], body:has(#c-d41c7b9e02:target) [data-sha="d41c7b9e02"], body:has(#c-a8e57c03f1:target) [data-sha="a8e57c03f1"], body:has(#c-e08d4a62c3:target) [data-sha="e08d4a62c3"], body:has(#c-c51f8b20d7:target) [data-sha="c51f8b20d7"], body:has(#c-81fa3c5d04:target) [data-sha="81fa3c5d04"], body:has(#c-5d6e29f0b8:target) [data-sha="5d6e29f0b8"], body:has(#c-0a7be1c934:target) [data-sha="0a7be1c934"], body:not(:has(.tgt:target)) [data-sha="b7d20f6e91"]) { color: var(--cyan-hl); }
+    .mg-item:is(body:has(#mk-br-main:checked) [data-mark~="br-main"], body:has(#mk-br-retry-queue:checked) [data-mark~="br-retry-queue"], body:has(#mk-br-webhook-signatures:checked) [data-mark~="br-webhook-signatures"], body:has(#mk-br-retry-backoff:checked) [data-mark~="br-retry-backoff"], body:has(#mk-pr-42:checked) [data-mark~="pr-42"], body:has(#mk-pr-40:checked) [data-mark~="pr-40"], body:has(#mk-pr-7:checked) [data-mark~="pr-7"]) { background-color: rgba(27, 75, 92, 0.32); box-shadow: inset 2px 0 0 var(--cyan-hl); }
+    .mg-br { flex-shrink: 0; }
+    @media (max-width: 900px) {
+      .sidebar, .graph-pane { padding: 0; border: 0; overflow: visible; }
+      .sidebar:has(#fold-side:checked) .side-body { padding: 8px 14px 12px; }
+    }
+
     /* Claude Code and Codex in the colors cxthub shows them in (frontend/web/src/toolDisplay.ts). */
     :root { --agent-claude: #D97757; --agent-codex: #5E68F0; }
     .ag::before { content: ""; display: inline-block; box-sizing: border-box; width: 8px; height: 8px; border: 2px solid var(--agent-claude); border-radius: 50%; margin-right: 6px; vertical-align: 0; }
     .ag-codex::before { border-color: var(--agent-codex); }
-    .agent-pill .ag { color: var(--ink-secondary); }
-    /* The sub-agent works for Claude Code: violet sits too near Codex's indigo. */
-    .turn.is-subagent .turn-speaker { color: var(--agent-claude); }
-    .subagent-card { background-color: rgba(217, 119, 87, 0.05); border-color: rgba(217, 119, 87, 0.28); border-left-color: var(--agent-claude); }
-    .subagent-chip { color: var(--agent-claude); background-color: rgba(217, 119, 87, 0.12); border-color: rgba(217, 119, 87, 0.45); }
-    .subagent-link { color: var(--agent-claude); }
+    .subagent-chip { color: var(--agent-claude); background-color: rgba(217, 119, 87, 0.12); border-color: rgba(217, 119, 87, 0.45); white-space: nowrap; }
+    @media (max-width: 480px) { .brand > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
+    .subagent-chip .ag::before { display: none; }
+    .subagent-card { background-color: rgba(217, 119, 87, 0.05); border-color: rgba(217, 119, 87, 0.28); }
+    .subagent-transcript { border-top-color: rgba(217, 119, 87, 0.22); }
   </style>
 </head>
 <body>
 <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false"><symbol id="cxt-logo-d" viewBox="59.33 51.8 905.58 905.58"><path fill="#f6f6f6" d="M 562.50 953.95 C533.55,957.30 495.44,957.38 468.50,954.15 C463.55,953.56 455.65,952.61 450.94,952.05 C435.11,950.15 402.55,942.69 379.50,935.67 C358.82,929.37 320.94,913.25 299.50,901.62 C269.00,885.08 234.93,860.78 211.04,838.52 C207.49,835.21 202.64,830.70 200.27,828.50 C192.82,821.58 169.12,795.51 162.84,787.34 C140.91,758.77 136.12,751.79 123.01,729.29 C115.85,717.00 103.46,692.08 97.86,678.70 C93.55,668.39 82.45,635.92 80.02,626.50 C69.27,584.87 65.28,557.29 64.30,518.00 C63.04,467.28 69.34,420.67 83.97,372.47 C97.45,328.07 119.54,283.50 148.38,242.50 C174.10,205.95 216.55,163.21 251.49,138.69 C278.40,119.81 310.48,101.81 331.84,93.60 C336.98,91.62 342.61,89.36 344.34,88.57 C346.08,87.78 352.90,85.33 359.50,83.12 C432.21,58.85 509.31,51.80 579.81,62.99 C591.97,64.92 598.27,66.04 617.00,69.62 C626.39,71.41 657.55,80.48 668.50,84.61 C672.35,86.06 679.10,88.61 683.50,90.28 C695.94,94.99 727.13,110.48 741.50,119.09 C779.90,142.09 803.44,161.00 837.50,196.17 C856.56,215.85 867.63,229.81 885.36,256.50 C898.30,275.98 902.70,283.61 913.94,306.11 C945.27,368.83 961.19,436.32 961.20,506.50 C961.21,541.60 958.60,567.10 951.39,602.50 C939.40,661.32 912.96,722.05 878.68,769.52 C864.89,788.62 860.78,793.70 844.72,811.52 C837.07,820.00 813.47,841.70 805.97,847.14 C798.53,852.54 784.69,861.00 783.30,861.00 C781.27,861.00 781.77,858.14 784.25,855.64 C795.59,844.19 813.29,816.72 825.49,791.61 C852.23,736.60 856.04,676.90 835.86,629.08 C822.55,597.54 807.21,579.36 786.63,570.71 C775.67,566.10 762.00,566.91 762.00,572.16 C762.00,573.38 763.95,576.88 766.32,579.94 C771.47,586.55 780.17,603.90 782.92,613.00 C795.98,656.27 789.63,709.31 767.24,744.00 C759.15,756.53 740.87,774.00 735.85,774.00 C733.60,774.00 733.54,772.57 735.54,766.88 C736.39,764.48 738.26,756.89 739.69,750.01 C741.95,739.16 742.30,734.98 742.34,718.50 C742.39,697.16 741.29,689.48 735.34,669.56 C725.07,635.19 706.13,604.74 678.38,577.98 C666.64,566.66 644.89,548.20 640.18,545.56 C639.26,545.05 634.01,541.34 628.51,537.33 C613.27,526.23 610.51,524.26 597.63,515.37 C571.50,497.32 557.61,480.39 553.07,461.07 C547.54,437.50 552.65,418.77 568.79,403.55 C572.13,400.40 572.27,400.05 570.47,399.43 C565.06,397.57 558.00,394.00 558.00,393.12 C558.00,391.91 559.89,391.35 566.94,390.45 C574.48,389.49 581.57,386.89 588.03,382.73 C599.75,375.17 605.06,366.69 610.68,346.58 C611.34,344.22 612.45,343.35 616.50,342.01 C621.15,340.46 621.72,339.89 624.66,333.94 C630.34,322.43 631.30,311.91 628.09,296.36 C623.56,274.44 607.69,251.96 589.00,241.02 C578.82,235.06 577.94,233.00 585.56,233.00 C593.11,233.00 591.16,230.91 575.97,222.69 C565.68,217.12 550.08,213.00 539.31,213.00 C535.35,213.00 531.88,212.61 531.58,212.13 C530.09,209.72 543.09,203.62 552.10,202.50 C557.51,201.83 560.94,200.59 559.97,199.65 C559.71,199.40 555.24,197.53 550.03,195.50 C541.34,192.12 539.51,191.77 527.53,191.27 C516.20,190.80 513.39,191.02 506.00,192.93 C496.62,195.36 483.95,201.64 477.81,206.90 L 473.83 210.30 L 465.43 209.05 C453.54,207.28 425.51,207.47 414.91,209.39 C406.09,211.00 388.49,216.69 381.78,220.11 C351.35,235.64 330.37,265.91 325.02,302.00 C324.41,306.12 323.24,310.17 322.42,311.00 C321.16,312.27 316.13,312.50 289.71,312.50 C259.57,312.50 258.36,312.57 254.43,314.68 C249.22,317.47 248.43,318.48 245.89,325.61 C243.07,333.54 242.81,359.30 245.43,371.50 C251.19,398.39 268.38,424.12 290.44,438.89 C309.57,451.69 340.18,460.85 372.86,463.54 C385.39,464.57 386.38,466.12 383.51,480.18 C380.86,493.20 377.59,502.54 370.47,517.50 C364.97,529.06 361.34,540.02 357.33,557.13 C353.92,571.68 353.48,594.46 356.36,607.80 C361.06,629.57 368.55,644.44 381.29,657.29 L 387.44 663.50 L 387.61 730.46 C387.71,767.29 387.42,798.39 386.98,799.56 C386.22,801.54 385.23,801.75 373.83,802.29 C359.70,802.97 350.37,804.75 344.02,807.99 C337.44,811.35 328.41,820.45 325.28,826.90 C322.89,831.83 322.56,833.69 322.53,842.50 C322.50,851.62 322.76,853.01 325.45,858.32 C331.27,869.81 339.87,874.60 357.20,876.03 C363.64,876.55 453.24,876.97 565.42,876.98 C673.73,876.99 762.60,877.27 762.92,877.59 C766.24,880.91 705.70,914.49 676.50,925.52 C673.20,926.76 667.35,928.98 663.50,930.43 C642.48,938.40 610.90,946.88 589.00,950.44 C583.78,951.29 571.85,952.87 562.50,953.95 ZM 492.79 852.42 C492.04,853.76 489.48,854.00 476.03,854.00 C464.23,854.00 460.06,853.68 459.74,852.75 C459.51,852.06 460.62,848.44 462.21,844.70 C468.28,830.39 477.63,789.22 480.99,762.00 C483.07,745.13 483.23,745.02 491.03,754.63 C497.68,762.82 507.89,771.70 518.46,778.46 C527.73,784.39 533.42,787.00 547.91,791.95 C558.79,795.66 561.62,797.83 558.98,800.42 C557.93,801.45 554.08,802.03 545.79,802.42 C532.58,803.05 527.96,803.90 518.37,807.51 C510.60,810.44 502.11,817.23 498.58,823.33 C494.43,830.53 491.99,840.17 492.89,845.86 C493.32,848.59 493.28,851.54 492.79,852.42 Z"/></symbol></svg>
-  <!-- Top App Bar -->
-  <header class="app-header">
-    <div class="app-header-inner">
-      <div class="header-left">
-        <a href="landing.html" class="brand" aria-label="CXTHub home">
-          <svg class="brand-mark" aria-hidden="true" viewBox="0 0 100 100"><use href="#cxt-logo-d" width="100" height="100"/></svg>
-          <span>CXTHub</span>
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="topbar-row">
+        <div class="topbar-left">
+          <a href="landing.html" class="brand" aria-label="CXTHub home">
+            <svg class="brand-mark" aria-hidden="true" viewBox="0 0 100 100"><use href="#cxt-logo-d" width="100" height="100"/></svg>
+            <span>CXTHub</span>
+          </a>
+          <span class="crumb-sep" aria-hidden="true">/</span>
+          <div class="repo-crumb">
+            <span class="repo-owner">acme-labs</span>
+            <span class="crumb-sep">/</span>
+            <span class="repo-name">checkout-service</span>
+            <span class="badge">Public</span>
+          </div>
+        </div>
+
+        <div class="topbar-search" role="search">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+          </svg>
+          <input type="search" id="search-input" class="search-input" placeholder="Search commits, branches, conversations" aria-label="Search commits, branches, conversations">
+        </div>
+
+        <div class="topbar-right">
+          <div class="user-chip"><span class="user-dot" aria-hidden="true"></span><span><i class="vh">Signed in as </i>alex</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="repo-tabs" aria-label="Repository tabs">
+        <a href="#sessions" class="repo-tab is-active" aria-current="page">
+          <span>Sessions</span>
+          <span class="tab-count">12</span>
         </a>
-        <span class="header-sep" aria-hidden="true">/</span>
-        <div class="repo-crumb">
-          <a href="#" class="repo-owner">acme-labs</a>
-          <span class="repo-slash">/</span>
-          <a href="#" class="repo-name">checkout-service</a>
-          <span class="visibility-badge">Public</span>
-        </div>
-      </div>
+        <a href="#code" class="repo-tab">Code</a>
+        <a href="#settings" class="repo-tab">Settings</a>
+      </nav>
+    </header>
 
-      <div class="search-wrap">
-        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="11" cy="11" r="7"/>
-          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
-        </svg>
-        <input type="search" id="repo-search" class="search-input" placeholder="Search commits, branches, conversations" aria-label="Search commits, branches, conversations">
-      </div>
-
-      <div class="header-right">
-        <div class="user-pill" title="Signed in as alex">
-          <span class="user-dot" aria-hidden="true"></span>
-          <span>alex</span>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <main class="workspace">
-    <!-- Left Pane: Sessions & Commits -->
-    <aside class="ledger-pane" aria-label="Sessions and commits">
-      <button type="button" class="mobile-fold-bar" id="toggle-commits" aria-expanded="false" aria-controls="ledger-collapsible">
-        <span class="mobile-fold-left">
-          <span class="branch-name">main</span>
-          <span class="commit-hash">b7d20f6e91</span>
-          <span class="mobile-fold-title">Skip duplicate events in the retry queue</span>
-        </span>
-        <svg class="mobile-fold-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-      </button>
-
-      <div class="ledger-collapsible" id="ledger-collapsible">
-        <div class="ledger-controls">
-          <div class="filter-tabs" role="tablist" aria-label="Session filters">
-            <button type="button" class="filter-tab is-active" data-filter="all" role="tab" aria-selected="true">
-              <span>All sessions</span>
-              <span class="filter-count">9</span>
-            </button>
-            <button type="button" class="filter-tab" data-filter="unpushed" role="tab" aria-selected="false">
-              <span>Not pushed</span>
-              <span class="filter-count">1</span>
-              <span class="filter-note">only you</span>
-            </button>
-            <button type="button" class="filter-tab" data-filter="none" role="tab" aria-selected="false">
-              <span>No session yet</span>
-              <span class="filter-count">1</span>
-            </button>
-            <button type="button" class="filter-tab" data-filter="archived" role="tab" aria-selected="false">
-              <span>Archived</span>
-              <span class="filter-count">2</span>
-            </button>
-          </div>
-
-          <div class="selector-row">
-            <label class="selector-field">
-              <span class="selector-label">Branch</span>
-              <select class="select-box" id="branch-select" aria-label="Branch">
-                <option value="main" selected>main</option>
-                <option value="webhook-signatures">webhook-signatures</option>
-                <option value="event-key">event-key</option>
-              </select>
-            </label>
-            <label class="selector-field">
-              <span class="selector-label">Pull request</span>
-              <select class="select-box" id="pr-select" aria-label="Pull request">
-                <option value="any" selected>Any</option>
-                <option value="pr-7">#7 Accept signed webhooks</option>
-              </select>
-            </label>
-          </div>
-        </div>
-
-        <div class="commit-list-head">
-          <span class="commit-list-branch">
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#3fb950" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg>
-            <span>Commits on</span>
-            <span class="branch-name" id="active-branch-label">main</span>
-          </span>
-          <span>Newest first</span>
-        </div>
-
-        <div class="commit-list" id="commit-list">
-          <!-- Uncommitted / Not pushed -->
-          <button type="button" class="commit-item is-unpushed" data-cat="unpushed" data-pr="any" data-search="not committed yet not pushed only you">
-            <div class="commit-top">
-              <span class="commit-subject">Not committed yet</span>
-              <span class="commit-local-badge">Not pushed &middot; only you</span>
-            </div>
-            <div class="commit-meta">
-              <span>Working session &middot; local only</span>
-            </div>
-          </button>
-
-          <!-- 2c90e7d51a -->
-          <button type="button" class="commit-item" data-cat="all" data-pr="any" data-search="update the readme with the retry flow 2c90e7d51a mina claude code">
-            <div class="commit-top">
-              <span class="commit-subject">Update the README with the retry flow</span>
-            </div>
-            <div class="commit-meta">
-              <span class="commit-hash">2c90e7d51a</span>
-              <span>mina</span>
-              <span>Dec 18</span>
-              <span class="commit-agent">6 turns &middot; <span class="ag ag-claude">Claude Code</span></span>
-            </div>
-          </button>
-
-          <!-- 4e19c07ab2 -->
-          <button type="button" class="commit-item" data-cat="all" data-pr="any" data-search="key retries by event id not by delivery 4e19c07ab2 alex claude code">
-            <div class="commit-top">
-              <span class="commit-subject">Key retries by event id, not by delivery</span>
-            </div>
-            <div class="commit-meta">
-              <span class="commit-hash">4e19c07ab2</span>
-              <span>alex</span>
-              <span>Dec 17</span>
-              <span class="commit-agent">14 turns &middot; <span class="ag ag-claude">Claude Code</span></span>
-            </div>
-          </button>
-
-          <!-- b7d20f6e91 (OPEN COMMIT) -->
-          <button type="button" class="commit-item is-active" data-cat="all" data-pr="any" data-search="skip duplicate events in the retry queue b7d20f6e91 alex claude code">
-            <div class="commit-top">
-              <span class="commit-subject">Skip duplicate events in the retry queue</span>
-              <span class="commit-part-badge">Part 2 of 3</span>
-            </div>
-            <div class="commit-meta">
-              <span class="commit-hash">b7d20f6e91</span>
-              <span>alex</span>
-              <span>Dec 17</span>
-              <span class="commit-agent">22 turns &middot; <span class="ag ag-claude">Claude Code</span></span>
-            </div>
-          </button>
-
-          <!-- 93ab5c1f7e -->
-          <button type="button" class="commit-item" data-cat="all" data-pr="any" data-search="log each retry with its event id 93ab5c1f7e alex claude code">
-            <div class="commit-top">
-              <span class="commit-subject">Log each retry with its event id</span>
-            </div>
-            <div class="commit-meta">
-              <span class="commit-hash">93ab5c1f7e</span>
-              <span>alex</span>
-              <span>Dec 17</span>
-              <span class="commit-agent">5 turns &middot; <span class="ag ag-claude">Claude Code</span></span>
-            </div>
-          </button>
-
-          <!-- e08d4a62c3 -->
-          <button type="button" class="commit-item is-muted" data-cat="all" data-pr="pr-7" data-search="merge pull request #7 e08d4a62c3">
-            <div class="commit-top">
-              <span class="commit-subject">Merge pull request #7</span>
-            </div>
-            <div class="commit-meta">
-              <span class="commit-hash">e08d4a62c3</span>
-              <span class="commit-nosession">Sessions are on the commits below</span>
-            </div>
-          </button>
-
-          <!-- c51f8b20d7 -->
-          <button type="button" class="commit-item" data-cat="all" data-pr="pr-7" data-search="add tests for signature parsing c51f8b20d7 mina codex">
-            <div class="commit-top">
-              <span class="commit-subject">Add tests for signature parsing</span>
-            </div>
-            <div class="commit-meta">
-              <span class="commit-hash">c51f8b20d7</span>
-              <span>mina</span>
-              <span>Dec 16</span>
-              <span class="commit-agent">9 turns &middot; <span class="ag ag-codex">Codex</span></span>
-            </div>
-          </button>
-
-          <!-- 81fa3c5d04 -->
-          <button type="button" class="commit-item" data-cat="all" data-pr="pr-7" data-search="fix signature header parsing 81fa3c5d04 mina codex">
-            <div class="commit-top">
-              <span class="commit-subject">Fix signature header parsing</span>
-            </div>
-            <div class="commit-meta">
-              <span class="commit-hash">81fa3c5d04</span>
-              <span>mina</span>
-              <span>Dec 16</span>
-              <span class="commit-agent">17 turns &middot; <span class="ag ag-codex">Codex</span></span>
-            </div>
-          </button>
-
-          <!-- 5d6e29f0b8 -->
-          <button type="button" class="commit-item is-muted" data-cat="none" data-pr="any" data-search="refresh the setup guide 5d6e29f0b8 jonas no session">
-            <div class="commit-top">
-              <span class="commit-subject">Refresh the setup guide</span>
-            </div>
-            <div class="commit-meta">
-              <span class="commit-hash">5d6e29f0b8</span>
-              <span>jonas</span>
-              <span>Dec 15</span>
-              <span class="commit-nosession">No session &middot; pushed without cxt</span>
-            </div>
-          </button>
-
-          <!-- 0a7be1c934 -->
-          <button type="button" class="commit-item" data-cat="all" data-pr="any" data-search="start the checkout service 0a7be1c934 priya claude code">
-            <div class="commit-top">
-              <span class="commit-subject">Start the checkout service</span>
-            </div>
-            <div class="commit-meta">
-              <span class="commit-hash">0a7be1c934</span>
-              <span>priya</span>
-              <span>Dec 14</span>
-              <span class="commit-agent">11 turns &middot; <span class="ag ag-claude">Claude Code</span></span>
-            </div>
-          </button>
-        </div>
-      </div>
-    </aside>
-
-    <!-- Right Pane: Open Commit & Conversation -->
-    <section class="reader-pane" aria-label="Commit conversation">
-      <button type="button" class="mobile-fold-bar" id="toggle-context" aria-expanded="false" aria-controls="context-collapsible">
-        <span class="mobile-fold-left">
-          <span class="hl">Summary &amp; actions</span>
-          <span class="commit-meta">Part 2 of 3 &middot; Dec 17, 14:41</span>
-        </span>
-        <svg class="mobile-fold-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-      </button>
-
-      <div class="context-block context-collapsible" id="context-collapsible">
-        <div class="commit-header">
-          <div class="commit-header-main">
-            <div class="commit-title-row">
-              <h1 class="commit-title">Skip duplicate events in the retry queue</h1>
-            </div>
-            <div class="commit-submeta">
-              <span class="hash">b7d20f6e91</span>
-              <span>by <span class="author">alex</span></span>
-              <span>December 17, 2026 at 14:41</span>
-              <span class="agent-pill"><span class="ag ag-claude">Claude Code</span> &middot; Part 2 of 3 of the session</span>
-            </div>
-          </div>
-
-          <div class="commit-actions">
-            <button type="button" class="btn btn-cyan">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><path d="M6 9v2a4 4 0 0 0 4 4h4a4 4 0 0 0 4-4V9"/><line x1="12" y1="15" x2="12" y2="15"/></svg>
-              <span>Fork from this commit</span>
-            </button>
-            <button type="button" class="btn">
-              <span>Set as compare base</span>
-            </button>
-            <a href="#github" class="btn">
-              <span>Open on GitHub</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+    <!-- Main 3-Pane Workspace -->
+    <main class="workspace">
+      <!-- Left Sidebar -->
+      <aside class="sidebar" aria-label="Repository navigation"><div class="mobile-fold mf"><label class="mf-sum"><input type="checkbox" class="vh" id="fold-side"><span><strong>Not pushed (1)</strong> &middot; Branches (4) &middot; PRs (3)</span><span class="hl" aria-hidden="true"><span class="sw-off">Expand</span><span class="sw-on">Collapse</span></span></label></div><div class="side-body">
+        <section class="side-section">
+          <h2 class="side-heading">
+            <span>Not pushed, only you</span>
+            <span class="badge badge-violet">1</span>
+          </h2>
+          <div class="side-list">
+            <a href="#c-4e19c07ab2" class="side-item side-item-unpushed" data-sha="4e19c07ab2">
+              <span class="side-item-title-wrap">Key retries by event id, not by delivery</span>
+              <span class="side-item-meta">
+                <span class="hl">4e19c07ab2</span> &middot; retry-queue
+              </span>
+              <span class="side-item-meta"><span class="ag ag-claude">Claude Code</span> &middot; 14 turns</span>
             </a>
           </div>
+        </section>
+
+        <section class="side-section">
+          <h2 class="side-heading">Your worktrees</h2>
+          <div class="side-list">
+            <div class="worktree-row">
+              <span class="side-item-title">checkout-service</span>
+              <span class="side-item-meta">on <span class="hl">retry-queue</span></span>
+            </div>
+            <div class="worktree-row">
+              <span class="side-item-title">checkout-service-main</span>
+              <span class="side-item-meta">on <span class="hl">main</span></span>
+            </div>
+          </div>
+        </section>
+
+        <section class="side-section">
+          <h2 class="side-heading">Branches</h2>
+          <div class="side-list" id="branch-list">
+            <label class="side-item"><input type="radio" class="vh" name="mark" id="mk-br-main">
+              <span class="side-item-row">
+                <span class="side-item-title"><span class="lane-dot" style="background: var(--cyan); margin-right: 7px;"></span>main</span>
+                <span class="side-item-meta">2c90e7d51a</span>
+              </span>
+            </label>
+            <label class="side-item"><input type="radio" class="vh" name="mark" id="mk-br-retry-queue">
+              <span class="side-item-row">
+                <span class="side-item-title"><span class="lane-dot" style="background: var(--status-green); margin-right: 7px;"></span>retry-queue</span>
+                <span class="side-item-meta">b7d20f6e91</span>
+              </span>
+            </label>
+            <label class="side-item"><input type="radio" class="vh" name="mark" id="mk-br-webhook-signatures">
+              <span class="side-item-row">
+                <span class="side-item-title"><span class="lane-dot" style="background: var(--status-violet); margin-right: 7px;"></span>webhook-signatures</span>
+                <span class="side-item-meta">c51f8b20d7</span>
+              </span>
+            </label>
+            <label class="side-item"><input type="radio" class="vh" name="mark" id="mk-br-retry-backoff">
+              <span class="side-item-row">
+                <span class="side-item-title"><span class="lane-dot" style="background: var(--status-amber); margin-right: 7px;"></span>retry-backoff</span>
+                <span class="side-item-meta">d41c7b9e02</span>
+              </span>
+            </label>
+          </div>
+        </section>
+
+        <section class="side-section">
+          <h2 class="side-heading">Pull requests</h2>
+          <div class="side-list" id="pr-list">
+            <label class="side-item"><input type="radio" class="vh" name="mark" id="mk-pr-42">
+              <span class="side-item-row">
+                <span class="side-item-title">#42 Skip duplicate retry events</span>
+                <span class="badge badge-green">open</span>
+              </span>
+              <span class="side-item-meta">retry-queue → main &middot; 2 commits</span>
+            </label>
+            <label class="side-item"><input type="radio" class="vh" name="mark" id="mk-pr-40">
+              <span class="side-item-row">
+                <span class="side-item-title">#40 Add a retry queue for failed deliveries</span>
+                <span class="badge badge-amber">squash</span>
+              </span>
+              <span class="side-item-meta">merged by squash</span>
+            </label>
+            <label class="side-item"><input type="radio" class="vh" name="mark" id="mk-pr-7">
+              <span class="side-item-row">
+                <span class="side-item-title">#7 Accept signed webhooks</span>
+                <span class="badge badge-violet">merged</span>
+              </span>
+              <span class="side-item-meta">webhook-signatures → main</span>
+            </label>
+          </div>
+        </section>
+      </div></aside>
+
+      <!-- Middle Pane: Commit & Pull Request Graph -->
+      <section class="graph-pane" aria-label="Commit and pull request graph"><div class="mobile-fold mf"><label class="mf-sum"><input type="checkbox" class="vh" id="fold-graph"><span>Graph: <strong class="hl"><span class="per" data-sha="4e19c07ab2">4e19c07ab2</span><span class="per" data-sha="2c90e7d51a">2c90e7d51a</span><span class="per" data-sha="b7d20f6e91">b7d20f6e91</span><span class="per" data-sha="93ab5c1f7e">93ab5c1f7e</span><span class="per" data-sha="6f3a9c2e17">6f3a9c2e17</span><span class="per" data-sha="d41c7b9e02">d41c7b9e02</span><span class="per" data-sha="a8e57c03f1">a8e57c03f1</span><span class="per" data-sha="e08d4a62c3">e08d4a62c3</span><span class="per" data-sha="c51f8b20d7">c51f8b20d7</span><span class="per" data-sha="81fa3c5d04">81fa3c5d04</span><span class="per" data-sha="5d6e29f0b8">5d6e29f0b8</span><span class="per" data-sha="0a7be1c934">0a7be1c934</span></strong> &middot; <span class="per" data-sha="4e19c07ab2">Key retries by event id, not by delivery</span><span class="per" data-sha="2c90e7d51a">Update the README with the retry flow</span><span class="per" data-sha="b7d20f6e91">Skip duplicate events in the retry queue</span><span class="per" data-sha="93ab5c1f7e">Log each retry with its event id</span><span class="per" data-sha="6f3a9c2e17">Add a retry queue for failed deliveries (#40)</span><span class="per" data-sha="d41c7b9e02">Back off between retries</span><span class="per" data-sha="a8e57c03f1">Add the retry queue</span><span class="per" data-sha="e08d4a62c3">Merge pull request #7 from webhook-signatures</span><span class="per" data-sha="c51f8b20d7">Add tests for signature parsing</span><span class="per" data-sha="81fa3c5d04">Fix signature header parsing</span><span class="per" data-sha="5d6e29f0b8">Refresh the setup guide</span><span class="per" data-sha="0a7be1c934">Start the checkout service</span></span><span class="hl" aria-hidden="true"><span class="sw-off">Switch</span><span class="sw-on">Close</span></span></label></div><div class="mobile-fold-body mg-list"><a href="#c-4e19c07ab2" class="mg-item" data-sha="4e19c07ab2" data-mark="br-retry-queue"><span>4e19c07ab2 &middot; Key retries by event id, not by delivery</span><span class="mg-br" style="color: var(--status-green)">retry-queue &middot; not pushed</span></a><a href="#c-2c90e7d51a" class="mg-item" data-sha="2c90e7d51a" data-mark="br-main"><span>2c90e7d51a &middot; Update the README with the retry flow</span><span class="mg-br" style="color: var(--cyan)">main</span></a><a href="#c-b7d20f6e91" class="mg-item" data-sha="b7d20f6e91" data-mark="br-retry-queue pr-42"><span>b7d20f6e91 &middot; Skip duplicate events in the retry queue</span><span class="mg-br" style="color: var(--status-green)">retry-queue</span></a><a href="#c-93ab5c1f7e" class="mg-item" data-sha="93ab5c1f7e" data-mark="br-retry-queue pr-42"><span>93ab5c1f7e &middot; Log each retry with its event id</span><span class="mg-br" style="color: var(--status-green)">retry-queue</span></a><a href="#c-6f3a9c2e17" class="mg-item" data-sha="6f3a9c2e17" data-mark="br-main pr-40"><span>6f3a9c2e17 &middot; Add a retry queue for failed deliveries (#40)</span><span class="mg-br" style="color: var(--cyan)">main</span></a><a href="#c-d41c7b9e02" class="mg-item" data-sha="d41c7b9e02" data-mark="br-retry-backoff pr-40"><span>d41c7b9e02 &middot; Back off between retries</span><span class="mg-br" style="color: var(--status-amber)">retry-backoff</span></a><a href="#c-a8e57c03f1" class="mg-item" data-sha="a8e57c03f1" data-mark="br-retry-backoff pr-40"><span>a8e57c03f1 &middot; Add the retry queue</span><span class="mg-br" style="color: var(--status-amber)">retry-backoff</span></a><a href="#c-e08d4a62c3" class="mg-item" data-sha="e08d4a62c3" data-mark="br-main pr-7"><span>e08d4a62c3 &middot; Merge pull request #7 from webhook-signatures</span><span class="mg-br" style="color: var(--cyan)">main</span></a><a href="#c-c51f8b20d7" class="mg-item" data-sha="c51f8b20d7" data-mark="br-webhook-signatures pr-7"><span>c51f8b20d7 &middot; Add tests for signature parsing</span><span class="mg-br" style="color: var(--status-violet)">webhook-signatures</span></a><a href="#c-81fa3c5d04" class="mg-item" data-sha="81fa3c5d04" data-mark="br-webhook-signatures pr-7"><span>81fa3c5d04 &middot; Fix signature header parsing</span><span class="mg-br" style="color: var(--status-violet)">webhook-signatures</span></a><a href="#c-5d6e29f0b8" class="mg-item" data-sha="5d6e29f0b8" data-mark="br-main"><span>5d6e29f0b8 &middot; Refresh the setup guide</span><span class="mg-br" style="color: var(--cyan)">main</span></a><a href="#c-0a7be1c934" class="mg-item" data-sha="0a7be1c934" data-mark="br-main"><span>0a7be1c934 &middot; Start the checkout service</span><span class="mg-br" style="color: var(--cyan)">main</span></a></div>
+        <div class="pane-toolbar">
+          <div class="pane-title">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="6" cy="6" r="3"></circle>
+              <circle cx="6" cy="18" r="3"></circle>
+              <circle cx="18" cy="12" r="3"></circle>
+              <line x1="6" y1="9" x2="6" y2="15"></line>
+              <path d="M18 9a6 6 0 0 0-6-6H9"></path>
+            </svg>
+            <span>Commit &amp; PR graph</span>
+          </div>
+          <div id="active-filter-slot"><span class="filter-pill"><span class="fx" data-tok="br-main">Branch: main</span><span class="fx" data-tok="br-retry-queue">Branch: retry-queue</span><span class="fx" data-tok="br-webhook-signatures">Branch: webhook-signatures</span><span class="fx" data-tok="br-retry-backoff">Branch: retry-backoff</span><span class="fx" data-tok="pr-42">Pull request #42</span><span class="fx" data-tok="pr-40">Pull request #40</span><span class="fx" data-tok="pr-7">Pull request #7</span><label class="pill-x"><input type="radio" class="vh" name="mark" id="mk-none" checked aria-label="Clear highlight"><span aria-hidden="true">&times;</span></label></span></div>
         </div>
 
-        <!-- Summary at this commit -->
-        <div class="summary-panel">
-          <div class="summary-col">
+        <div class="compare-banner" id="compare-banner"><span id="compare-banner-text"><span class="cmp-one">Compare base: <strong><span class="cmp-b" data-base="4e19c07ab2">4e19c07ab2</span><span class="cmp-b" data-base="2c90e7d51a">2c90e7d51a</span><span class="cmp-b" data-base="b7d20f6e91">b7d20f6e91</span><span class="cmp-b" data-base="93ab5c1f7e">93ab5c1f7e</span><span class="cmp-b" data-base="6f3a9c2e17">6f3a9c2e17</span><span class="cmp-b" data-base="d41c7b9e02">d41c7b9e02</span><span class="cmp-b" data-base="a8e57c03f1">a8e57c03f1</span><span class="cmp-b" data-base="e08d4a62c3">e08d4a62c3</span><span class="cmp-b" data-base="c51f8b20d7">c51f8b20d7</span><span class="cmp-b" data-base="81fa3c5d04">81fa3c5d04</span><span class="cmp-b" data-base="5d6e29f0b8">5d6e29f0b8</span><span class="cmp-b" data-base="0a7be1c934">0a7be1c934</span></strong> (<span class="cmp-b" data-base="4e19c07ab2">Key retries by event id, not by delivery</span><span class="cmp-b" data-base="2c90e7d51a">Update the README with the retry flow</span><span class="cmp-b" data-base="b7d20f6e91">Skip duplicate events in the retry queue</span><span class="cmp-b" data-base="93ab5c1f7e">Log each retry with its event id</span><span class="cmp-b" data-base="6f3a9c2e17">Add a retry queue for failed deliveries (#40)</span><span class="cmp-b" data-base="d41c7b9e02">Back off between retries</span><span class="cmp-b" data-base="a8e57c03f1">Add the retry queue</span><span class="cmp-b" data-base="e08d4a62c3">Merge pull request #7 from webhook-signatures</span><span class="cmp-b" data-base="c51f8b20d7">Add tests for signature parsing</span><span class="cmp-b" data-base="81fa3c5d04">Fix signature header parsing</span><span class="cmp-b" data-base="5d6e29f0b8">Refresh the setup guide</span><span class="cmp-b" data-base="0a7be1c934">Start the checkout service</span>) — pick a second commit in the graph</span><span class="cmp-two">Comparing <strong><span class="cmp-b" data-base="4e19c07ab2">4e19c07ab2</span><span class="cmp-b" data-base="2c90e7d51a">2c90e7d51a</span><span class="cmp-b" data-base="b7d20f6e91">b7d20f6e91</span><span class="cmp-b" data-base="93ab5c1f7e">93ab5c1f7e</span><span class="cmp-b" data-base="6f3a9c2e17">6f3a9c2e17</span><span class="cmp-b" data-base="d41c7b9e02">d41c7b9e02</span><span class="cmp-b" data-base="a8e57c03f1">a8e57c03f1</span><span class="cmp-b" data-base="e08d4a62c3">e08d4a62c3</span><span class="cmp-b" data-base="c51f8b20d7">c51f8b20d7</span><span class="cmp-b" data-base="81fa3c5d04">81fa3c5d04</span><span class="cmp-b" data-base="5d6e29f0b8">5d6e29f0b8</span><span class="cmp-b" data-base="0a7be1c934">0a7be1c934</span></strong> &harr; <strong><span class="cmp-t" data-t="4e19c07ab2">4e19c07ab2</span><span class="cmp-t" data-t="2c90e7d51a">2c90e7d51a</span><span class="cmp-t" data-t="b7d20f6e91">b7d20f6e91</span><span class="cmp-t" data-t="93ab5c1f7e">93ab5c1f7e</span><span class="cmp-t" data-t="6f3a9c2e17">6f3a9c2e17</span><span class="cmp-t" data-t="d41c7b9e02">d41c7b9e02</span><span class="cmp-t" data-t="a8e57c03f1">a8e57c03f1</span><span class="cmp-t" data-t="e08d4a62c3">e08d4a62c3</span><span class="cmp-t" data-t="c51f8b20d7">c51f8b20d7</span><span class="cmp-t" data-t="81fa3c5d04">81fa3c5d04</span><span class="cmp-t" data-t="5d6e29f0b8">5d6e29f0b8</span><span class="cmp-t" data-t="0a7be1c934">0a7be1c934</span></strong></span></span><label class="btn" id="compare-clear-btn"><input type="radio" class="vh" name="cmp" id="cmp-none" checked>Cancel compare</label>
+        </div>
+
+        <div class="graph-scroll">
+          <!-- Unpushed commit shown apart above GitHub history -->
+          <div class="unpushed-block">
+            <div class="unpushed-bar">
+              <span>Not pushed, only you see this</span>
+              <span>parent <span class="hl">b7d20f6e91</span></span>
+            </div>
+            <a class="unpushed-commit-btn" href="#c-4e19c07ab2" data-sha="4e19c07ab2" data-mark="br-retry-queue"><i class="vh">4e19c07ab2, not pushed, </i>
+              <div class="commit-top-line">
+                <span class="commit-subject">Key retries by event id, not by delivery</span><i class="vh">, </i>
+                <span class="badge badge-violet">local</span><i class="vh">, </i>
+                <span class="badge badge-green"><i class="vh">branch </i>retry-queue</span><i class="vh">, </i>
+              </div>
+              <div class="commit-bottom-line">
+                <span class="commit-sha" aria-hidden="true">4e19c07ab2</span>
+                <span class="commit-author">alex</span><i class="vh">, </i><span>Dec 17</span><i class="vh">, </i>
+                <span class="commit-session"><span class="ag ag-claude">Claude Code</span> &middot; 14 turns &middot; part 3 of 3</span>
+              </div>
+            </a>
+          </div>
+
+          <div class="graph-section-label">
+            <span>GitHub history &middot; recent window</span>
+            <span>Newest first</span>
+          </div>
+
+          <!-- Graph Canvas with SVG lanes + commit rows -->
+          <div class="graph-canvas" id="graph-canvas">
+            <svg class="graph-svg" id="graph-svg" aria-hidden="true" viewBox="0 0 78 732" height="732"><line x1="20" y1="32" x2="20" y2="672" stroke="#5eb4d0" stroke-width="1.75"></line><line x1="20" y1="672" x2="20" y2="728" stroke="#5eb4d0" stroke-width="1.75" stroke-dasharray="3 4" opacity="0.55"></line><path d="M 20 224 C 20 192, 42 192, 42 160" fill="none" stroke="#3fb950" stroke-width="1.75"></path><line x1="42" y1="160" x2="42" y2="96" stroke="#3fb950" stroke-width="1.75"></line><line x1="42" y1="96" x2="42" y2="4" stroke="#3fb950" stroke-width="1.5" stroke-dasharray="2 3" opacity="0.7"></line><path d="M 20 416 C 20 384, 64 384, 64 352" fill="none" stroke="#d29922" stroke-width="1.75"></path><line x1="64" y1="352" x2="64" y2="288" stroke="#d29922" stroke-width="1.75"></line><path d="M 20 224 C 20 256, 64 256, 64 288" fill="none" stroke="#d29922" stroke-width="1.75" stroke-dasharray="3 3"></path><path d="M 20 608 C 20 576, 42 576, 42 544" fill="none" stroke="#a78bfa" stroke-width="1.75"></path><line x1="42" y1="544" x2="42" y2="480" stroke="#a78bfa" stroke-width="1.75"></line><path d="M 42 480 C 42 448, 20 448, 20 416" fill="none" stroke="#a78bfa" stroke-width="1.75"></path><circle class="gh" data-sha="2c90e7d51a" cx="20" cy="32" r="9" style="--c: #5eb4d0"></circle><circle class="gn" data-sha="2c90e7d51a" data-mark="br-main" cx="20" cy="32" r="4" style="--c: #5eb4d0"></circle><circle class="gh" data-sha="b7d20f6e91" cx="42" cy="96" r="9" style="--c: #3fb950"></circle><circle class="gn" data-sha="b7d20f6e91" data-mark="br-retry-queue pr-42" cx="42" cy="96" r="4" style="--c: #3fb950"></circle><circle class="gh" data-sha="93ab5c1f7e" cx="42" cy="160" r="9" style="--c: #3fb950"></circle><circle class="gn" data-sha="93ab5c1f7e" data-mark="br-retry-queue pr-42" cx="42" cy="160" r="4" style="--c: #3fb950"></circle><circle class="gh" data-sha="6f3a9c2e17" cx="20" cy="224" r="9" style="--c: #5eb4d0"></circle><circle class="gn" data-sha="6f3a9c2e17" data-mark="br-main pr-40" cx="20" cy="224" r="4" style="--c: #5eb4d0"></circle><circle class="gh" data-sha="d41c7b9e02" cx="64" cy="288" r="9" style="--c: #d29922"></circle><circle class="gn" data-sha="d41c7b9e02" data-mark="br-retry-backoff pr-40" cx="64" cy="288" r="4" style="--c: #d29922"></circle><circle class="gh" data-sha="a8e57c03f1" cx="64" cy="352" r="9" style="--c: #d29922"></circle><circle class="gn" data-sha="a8e57c03f1" data-mark="br-retry-backoff pr-40" cx="64" cy="352" r="4" style="--c: #d29922"></circle><circle class="gh" data-sha="e08d4a62c3" cx="20" cy="416" r="9" style="--c: #5eb4d0"></circle><circle class="gn" data-sha="e08d4a62c3" data-mark="br-main pr-7" cx="20" cy="416" r="4" style="--c: #5eb4d0"></circle><circle class="gh" data-sha="c51f8b20d7" cx="42" cy="480" r="9" style="--c: #a78bfa"></circle><circle class="gn" data-sha="c51f8b20d7" data-mark="br-webhook-signatures pr-7" cx="42" cy="480" r="4" style="--c: #a78bfa"></circle><circle class="gh" data-sha="81fa3c5d04" cx="42" cy="544" r="9" style="--c: #a78bfa"></circle><circle class="gn" data-sha="81fa3c5d04" data-mark="br-webhook-signatures pr-7" cx="42" cy="544" r="4" style="--c: #a78bfa"></circle><circle class="gh" data-sha="5d6e29f0b8" cx="20" cy="608" r="9" style="--c: #5eb4d0"></circle><circle class="gn" data-sha="5d6e29f0b8" data-mark="br-main" cx="20" cy="608" r="4" style="--c: #5eb4d0"></circle><circle class="gh" data-sha="0a7be1c934" cx="20" cy="672" r="9" style="--c: #5eb4d0"></circle><circle class="gn" data-sha="0a7be1c934" data-mark="br-main" cx="20" cy="672" r="4" style="--c: #5eb4d0"></circle></svg>
+            <div class="commit-list" id="commit-list">
+            <a class="commit-row" href="#c-2c90e7d51a" data-sha="2c90e7d51a" data-mark="br-main">
+              <div class="commit-main"><i class="vh">2c90e7d51a, </i>
+                <div class="commit-top-line">
+                  <span class="commit-subject">Update the README with the retry flow</span><i class="vh">, </i>
+                  <span class="badge badge-cyan"><i class="vh">branch </i>main</span><i class="vh">, </i>
+                </div>
+                <div class="commit-bottom-line">
+                  <span class="commit-sha" aria-hidden="true">2c90e7d51a</span>
+                  <span class="commit-author">mina</span><i class="vh">, </i><span>Dec 18</span><i class="vh">, </i>
+                  <span class="commit-session "><span class="ag ag-claude">Claude Code</span>, 6 turns</span>
+                </div>
+              </div>
+            </a>
+          
+            <a class="commit-row" href="#c-b7d20f6e91" data-sha="b7d20f6e91" data-mark="br-retry-queue pr-42">
+              <div class="commit-main"><i class="vh">b7d20f6e91, </i>
+                <div class="commit-top-line">
+                  <span class="commit-subject">Skip duplicate events in the retry queue</span><i class="vh">, </i>
+                  <span class="badge badge-green"><i class="vh">branch </i>retry-queue</span><i class="vh">, </i><span class="badge">PR #42</span><i class="vh">, </i>
+                </div>
+                <div class="commit-bottom-line">
+                  <span class="commit-sha" aria-hidden="true">b7d20f6e91</span>
+                  <span class="commit-author">alex</span><i class="vh">, </i><span>Dec 17</span><i class="vh">, </i>
+                  <span class="commit-session "><span class="ag ag-claude">Claude Code</span>, 22 turns &middot; part 2 of 3</span>
+                </div>
+              </div>
+            </a>
+          
+            <a class="commit-row" href="#c-93ab5c1f7e" data-sha="93ab5c1f7e" data-mark="br-retry-queue pr-42">
+              <div class="commit-main"><i class="vh">93ab5c1f7e, </i>
+                <div class="commit-top-line">
+                  <span class="commit-subject">Log each retry with its event id</span><i class="vh">, </i>
+                  <span class="badge">PR #42</span><i class="vh">, </i><span class="badge">on retry-queue</span><i class="vh">, </i>
+                </div>
+                <div class="commit-bottom-line">
+                  <span class="commit-sha" aria-hidden="true">93ab5c1f7e</span>
+                  <span class="commit-author">alex</span><i class="vh">, </i><span>Dec 17</span><i class="vh">, </i>
+                  <span class="commit-session "><span class="ag ag-claude">Claude Code</span>, 5 turns &middot; part 1 of 3</span>
+                </div>
+              </div>
+            </a>
+          
+            <a class="commit-row" href="#c-6f3a9c2e17" data-sha="6f3a9c2e17" data-mark="br-main pr-40">
+              <div class="commit-main"><i class="vh">6f3a9c2e17, </i>
+                <div class="commit-top-line">
+                  <span class="commit-subject">Add a retry queue for failed deliveries (#40)</span><i class="vh">, </i>
+                  <span class="badge badge-amber">PR #40 squash</span><i class="vh">, </i><span class="badge">on main</span><i class="vh">, </i>
+                </div>
+                <div class="commit-bottom-line">
+                  <span class="commit-sha" aria-hidden="true">6f3a9c2e17</span>
+                  <span class="commit-author">priya</span><i class="vh">, </i><span>Dec 16</span><i class="vh">, </i>
+                  <span class="commit-session "><span class="ag ag-codex">Codex</span>, 2 sessions, 19 turns</span>
+                </div>
+              </div>
+            </a>
+          
+            <a class="commit-row" href="#c-d41c7b9e02" data-sha="d41c7b9e02" data-mark="br-retry-backoff pr-40">
+              <div class="commit-main"><i class="vh">d41c7b9e02, </i>
+                <div class="commit-top-line">
+                  <span class="commit-subject">Back off between retries</span><i class="vh">, </i>
+                  <span class="badge badge-amber"><i class="vh">branch </i>retry-backoff</span><i class="vh">, </i><span class="badge">PR #40</span><i class="vh">, </i>
+                </div>
+                <div class="commit-bottom-line">
+                  <span class="commit-sha" aria-hidden="true">d41c7b9e02</span>
+                  <span class="commit-author">priya</span><i class="vh">, </i><span>Dec 16</span><i class="vh">, </i>
+                  <span class="commit-session "><span class="ag ag-codex">Codex</span>, 8 turns</span>
+                </div>
+              </div>
+            </a>
+          
+            <a class="commit-row" href="#c-a8e57c03f1" data-sha="a8e57c03f1" data-mark="br-retry-backoff pr-40">
+              <div class="commit-main"><i class="vh">a8e57c03f1, </i>
+                <div class="commit-top-line">
+                  <span class="commit-subject">Add the retry queue</span><i class="vh">, </i>
+                  <span class="badge">PR #40</span><i class="vh">, </i><span class="badge">on retry-backoff</span><i class="vh">, </i>
+                </div>
+                <div class="commit-bottom-line">
+                  <span class="commit-sha" aria-hidden="true">a8e57c03f1</span>
+                  <span class="commit-author">priya</span><i class="vh">, </i><span>Dec 16</span><i class="vh">, </i>
+                  <span class="commit-session "><span class="ag ag-codex">Codex</span>, 11 turns</span>
+                </div>
+              </div>
+            </a>
+          
+            <a class="commit-row" href="#c-e08d4a62c3" data-sha="e08d4a62c3" data-mark="br-main pr-7">
+              <div class="commit-main"><i class="vh">e08d4a62c3, </i>
+                <div class="commit-top-line">
+                  <span class="commit-subject">Merge pull request #7 from webhook-signatures</span><i class="vh">, </i>
+                  <span class="badge badge-violet">Merged PR #7</span><i class="vh">, </i><span class="badge">on main</span><i class="vh">, </i>
+                </div>
+                <div class="commit-bottom-line">
+                  <span class="commit-sha" aria-hidden="true">e08d4a62c3</span>
+                  <span class="commit-author">mina</span><i class="vh">, </i><span>Dec 16</span><i class="vh">, </i>
+                  <span class="commit-session ">Sessions on branch commits</span>
+                </div>
+              </div>
+            </a>
+          
+            <a class="commit-row" href="#c-c51f8b20d7" data-sha="c51f8b20d7" data-mark="br-webhook-signatures pr-7">
+              <div class="commit-main"><i class="vh">c51f8b20d7, </i>
+                <div class="commit-top-line">
+                  <span class="commit-subject">Add tests for signature parsing</span><i class="vh">, </i>
+                  <span class="badge badge-violet"><i class="vh">branch </i>webhook-signatures</span><i class="vh">, </i><span class="badge">PR #7</span><i class="vh">, </i>
+                </div>
+                <div class="commit-bottom-line">
+                  <span class="commit-sha" aria-hidden="true">c51f8b20d7</span>
+                  <span class="commit-author">mina</span><i class="vh">, </i><span>Dec 16</span><i class="vh">, </i>
+                  <span class="commit-session "><span class="ag ag-codex">Codex</span>, 9 turns</span>
+                </div>
+              </div>
+            </a>
+          
+            <a class="commit-row" href="#c-81fa3c5d04" data-sha="81fa3c5d04" data-mark="br-webhook-signatures pr-7">
+              <div class="commit-main"><i class="vh">81fa3c5d04, </i>
+                <div class="commit-top-line">
+                  <span class="commit-subject">Fix signature header parsing</span><i class="vh">, </i>
+                  <span class="badge">PR #7</span><i class="vh">, </i><span class="badge">on webhook-signatures</span><i class="vh">, </i>
+                </div>
+                <div class="commit-bottom-line">
+                  <span class="commit-sha" aria-hidden="true">81fa3c5d04</span>
+                  <span class="commit-author">mina</span><i class="vh">, </i><span>Dec 16</span><i class="vh">, </i>
+                  <span class="commit-session "><span class="ag ag-codex">Codex</span>, 17 turns</span>
+                </div>
+              </div>
+            </a>
+          
+            <a class="commit-row" href="#c-5d6e29f0b8" data-sha="5d6e29f0b8" data-mark="br-main">
+              <div class="commit-main"><i class="vh">5d6e29f0b8, </i>
+                <div class="commit-top-line">
+                  <span class="commit-subject">Refresh the setup guide</span><i class="vh">, </i><span class="badge">on main</span><i class="vh">, </i>
+                  
+                </div>
+                <div class="commit-bottom-line">
+                  <span class="commit-sha" aria-hidden="true">5d6e29f0b8</span>
+                  <span class="commit-author">jonas</span><i class="vh">, </i><span>Dec 15</span><i class="vh">, </i>
+                  <span class="commit-session is-empty">No session yet</span>
+                </div>
+              </div>
+            </a>
+          
+            <a class="commit-row" href="#c-0a7be1c934" data-sha="0a7be1c934" data-mark="br-main">
+              <div class="commit-main"><i class="vh">0a7be1c934, </i>
+                <div class="commit-top-line">
+                  <span class="commit-subject">Start the checkout service</span><i class="vh">, </i><span class="badge">on main</span><i class="vh">, </i>
+                  
+                </div>
+                <div class="commit-bottom-line">
+                  <span class="commit-sha" aria-hidden="true">0a7be1c934</span>
+                  <span class="commit-author">priya</span><i class="vh">, </i><span>Dec 14</span><i class="vh">, </i>
+                  <span class="commit-session "><span class="ag ag-claude">Claude Code</span>, 11 turns</span>
+                </div>
+              </div>
+            </a>
+          </div>
+          </div>
+
+          <div class="history-tail">
+            <span>Parent of 0a7be1c934 is older than this window &middot; history continues below</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Pane: Selected Commit & Conversation -->
+      <section class="reader-pane" aria-label="Selected commit and session conversation"><span class="tgt" id="c-4e19c07ab2"></span><span class="tgt" id="c-2c90e7d51a"></span><span class="tgt" id="c-b7d20f6e91"></span><span class="tgt" id="c-93ab5c1f7e"></span><span class="tgt" id="c-6f3a9c2e17"></span><span class="tgt" id="c-d41c7b9e02"></span><span class="tgt" id="c-a8e57c03f1"></span><span class="tgt" id="c-e08d4a62c3"></span><span class="tgt" id="c-c51f8b20d7"></span><span class="tgt" id="c-81fa3c5d04"></span><span class="tgt" id="c-5d6e29f0b8"></span><span class="tgt" id="c-0a7be1c934"></span><div class="mobile-fold mf"><label class="mf-sum"><input type="checkbox" class="vh" id="fold-sum"><span>Summary &amp; actions &middot; <span class="per" data-sha="4e19c07ab2"><span class="ag ag-claude">Claude Code</span>, 14 turns &middot; part 3 of 3</span><span class="per" data-sha="2c90e7d51a"><span class="ag ag-claude">Claude Code</span>, 6 turns</span><span class="per" data-sha="b7d20f6e91"><span class="ag ag-claude">Claude Code</span>, 22 turns &middot; part 2 of 3</span><span class="per" data-sha="93ab5c1f7e"><span class="ag ag-claude">Claude Code</span>, 5 turns &middot; part 1 of 3</span><span class="per" data-sha="6f3a9c2e17"><span class="ag ag-codex">Codex</span>, 2 sessions, 19 turns</span><span class="per" data-sha="d41c7b9e02"><span class="ag ag-codex">Codex</span>, 8 turns</span><span class="per" data-sha="a8e57c03f1"><span class="ag ag-codex">Codex</span>, 11 turns</span><span class="per" data-sha="e08d4a62c3">Sessions on branch commits</span><span class="per" data-sha="c51f8b20d7"><span class="ag ag-codex">Codex</span>, 9 turns</span><span class="per" data-sha="81fa3c5d04"><span class="ag ag-codex">Codex</span>, 17 turns</span><span class="per" data-sha="5d6e29f0b8">No session yet</span><span class="per" data-sha="0a7be1c934"><span class="ag ag-claude">Claude Code</span>, 11 turns</span></span><span class="hl" aria-hidden="true"><span class="sw-off">Show</span><span class="sw-on">Hide</span></span></label></div>
+        <div class="reader-header" id="reader-header"><div class="per" data-sha="4e19c07ab2">
+          <h1 class="reader-subject">Key retries by event id, not by delivery</h1>
+          <div class="reader-meta-line">
+            <span class="hl">4e19c07ab2</span>
+            <span>by <strong style="color: var(--ink-secondary); font-weight: 500;">alex</strong> on December 17, 2026 at 15:18 (not pushed yet)</span>
+          </div>
+          <div class="reader-meta-line">
+            <span class="badge badge-green">branch retry-queue</span>
+            
+            <span class="badge"><span class="ag ag-claude">Claude Code</span> &middot; part 3 of 3 of the session (not pushed yet)</span>
+          </div>
+          <div class="reader-actions">
+            <button type="button" class="btn btn-cyan">Fork from this commit</button>
+            <label class="btn btn-cmp"><input type="radio" class="vh" name="cmp" id="cmp-4e19c07ab2"><span class="sw-off">Set as compare base</span><span class="sw-on">Compare base set</span></label>
+          </div>
+        </div><div class="per" data-sha="2c90e7d51a">
+          <h1 class="reader-subject">Update the README with the retry flow</h1>
+          <div class="reader-meta-line">
+            <span class="hl">2c90e7d51a</span>
+            <span>by <strong style="color: var(--ink-secondary); font-weight: 500;">mina</strong> on December 18, 2026 at 09:14</span>
+          </div>
+          <div class="reader-meta-line">
+            <span class="badge badge-cyan">branch main</span>
+            
+            <span class="badge"><span class="ag ag-claude">Claude Code</span></span>
+          </div>
+          <div class="reader-actions">
+            <button type="button" class="btn btn-cyan">Fork from this commit</button>
+            <label class="btn btn-cmp"><input type="radio" class="vh" name="cmp" id="cmp-2c90e7d51a"><span class="sw-off">Set as compare base</span><span class="sw-on">Compare base set</span></label>
+            <a href="#" class="btn">Open on GitHub</a>
+          </div>
+        </div><div class="per" data-sha="b7d20f6e91">
+          <h1 class="reader-subject">Skip duplicate events in the retry queue</h1>
+          <div class="reader-meta-line">
+            <span class="hl">b7d20f6e91</span>
+            <span>by <strong style="color: var(--ink-secondary); font-weight: 500;">alex</strong> on December 17, 2026 at 14:41</span>
+          </div>
+          <div class="reader-meta-line">
+            <span class="badge badge-green">branch retry-queue</span>
+            <span class="badge">pull request #42</span>
+            <span class="badge"><span class="ag ag-claude">Claude Code</span> &middot; part 2 of 3 of the session</span>
+          </div>
+          <div class="reader-actions">
+            <button type="button" class="btn btn-cyan">Fork from this commit</button>
+            <label class="btn btn-cmp"><input type="radio" class="vh" name="cmp" id="cmp-b7d20f6e91"><span class="sw-off">Set as compare base</span><span class="sw-on">Compare base set</span></label>
+            <a href="#" class="btn">Open on GitHub</a>
+          </div>
+        </div><div class="per" data-sha="93ab5c1f7e">
+          <h1 class="reader-subject">Log each retry with its event id</h1>
+          <div class="reader-meta-line">
+            <span class="hl">93ab5c1f7e</span>
+            <span>by <strong style="color: var(--ink-secondary); font-weight: 500;">alex</strong> on December 17, 2026 at 13:58</span>
+          </div>
+          <div class="reader-meta-line">
+            <span class="badge badge-green">branch retry-queue</span>
+            <span class="badge">pull request #42</span>
+            <span class="badge"><span class="ag ag-claude">Claude Code</span> &middot; part 1 of 3 of the session</span>
+          </div>
+          <div class="reader-actions">
+            <button type="button" class="btn btn-cyan">Fork from this commit</button>
+            <label class="btn btn-cmp"><input type="radio" class="vh" name="cmp" id="cmp-93ab5c1f7e"><span class="sw-off">Set as compare base</span><span class="sw-on">Compare base set</span></label>
+            <a href="#" class="btn">Open on GitHub</a>
+          </div>
+        </div><div class="per" data-sha="6f3a9c2e17">
+          <h1 class="reader-subject">Add a retry queue for failed deliveries (#40)</h1>
+          <div class="reader-meta-line">
+            <span class="hl">6f3a9c2e17</span>
+            <span>by <strong style="color: var(--ink-secondary); font-weight: 500;">priya</strong> on December 16, 2026 at 17:22</span>
+          </div>
+          <div class="reader-meta-line">
+            <span class="badge badge-cyan">branch main</span>
+            <span class="badge badge-amber">pull request #40, merged by squash</span>
+            <span class="badge"><span class="ag ag-codex">Codex</span></span>
+          </div>
+          <div class="reader-actions">
+            <button type="button" class="btn btn-cyan">Fork from this commit</button>
+            <label class="btn btn-cmp"><input type="radio" class="vh" name="cmp" id="cmp-6f3a9c2e17"><span class="sw-off">Set as compare base</span><span class="sw-on">Compare base set</span></label>
+            <a href="#" class="btn">Open on GitHub</a>
+          </div>
+        </div><div class="per" data-sha="d41c7b9e02">
+          <h1 class="reader-subject">Back off between retries</h1>
+          <div class="reader-meta-line">
+            <span class="hl">d41c7b9e02</span>
+            <span>by <strong style="color: var(--ink-secondary); font-weight: 500;">priya</strong> on December 16, 2026 at 16:40</span>
+          </div>
+          <div class="reader-meta-line">
+            <span class="badge badge-amber">branch retry-backoff</span>
+            <span class="badge">pull request #40</span>
+            <span class="badge"><span class="ag ag-codex">Codex</span></span>
+          </div>
+          <div class="reader-actions">
+            <button type="button" class="btn btn-cyan">Fork from this commit</button>
+            <label class="btn btn-cmp"><input type="radio" class="vh" name="cmp" id="cmp-d41c7b9e02"><span class="sw-off">Set as compare base</span><span class="sw-on">Compare base set</span></label>
+            <a href="#" class="btn">Open on GitHub</a>
+          </div>
+        </div><div class="per" data-sha="a8e57c03f1">
+          <h1 class="reader-subject">Add the retry queue</h1>
+          <div class="reader-meta-line">
+            <span class="hl">a8e57c03f1</span>
+            <span>by <strong style="color: var(--ink-secondary); font-weight: 500;">priya</strong> on December 16, 2026 at 15:05</span>
+          </div>
+          <div class="reader-meta-line">
+            <span class="badge badge-amber">branch retry-backoff</span>
+            <span class="badge">pull request #40</span>
+            <span class="badge"><span class="ag ag-codex">Codex</span></span>
+          </div>
+          <div class="reader-actions">
+            <button type="button" class="btn btn-cyan">Fork from this commit</button>
+            <label class="btn btn-cmp"><input type="radio" class="vh" name="cmp" id="cmp-a8e57c03f1"><span class="sw-off">Set as compare base</span><span class="sw-on">Compare base set</span></label>
+            <a href="#" class="btn">Open on GitHub</a>
+          </div>
+        </div><div class="per" data-sha="e08d4a62c3">
+          <h1 class="reader-subject">Merge pull request #7 from webhook-signatures</h1>
+          <div class="reader-meta-line">
+            <span class="hl">e08d4a62c3</span>
+            <span>by <strong style="color: var(--ink-secondary); font-weight: 500;">mina</strong> on December 16, 2026 at 11:30</span>
+          </div>
+          <div class="reader-meta-line">
+            <span class="badge badge-cyan">branch main</span>
+            <span class="badge badge-violet">pull request #7, merged</span>
+            <span class="badge">Sessions on branch commits</span>
+          </div>
+          <div class="reader-actions">
+            <button type="button" class="btn btn-cyan">Fork from this commit</button>
+            <label class="btn btn-cmp"><input type="radio" class="vh" name="cmp" id="cmp-e08d4a62c3"><span class="sw-off">Set as compare base</span><span class="sw-on">Compare base set</span></label>
+            <a href="#" class="btn">Open on GitHub</a>
+          </div>
+        </div><div class="per" data-sha="c51f8b20d7">
+          <h1 class="reader-subject">Add tests for signature parsing</h1>
+          <div class="reader-meta-line">
+            <span class="hl">c51f8b20d7</span>
+            <span>by <strong style="color: var(--ink-secondary); font-weight: 500;">mina</strong> on December 16, 2026 at 11:12</span>
+          </div>
+          <div class="reader-meta-line">
+            <span class="badge badge-violet">branch webhook-signatures</span>
+            <span class="badge">pull request #7</span>
+            <span class="badge"><span class="ag ag-codex">Codex</span></span>
+          </div>
+          <div class="reader-actions">
+            <button type="button" class="btn btn-cyan">Fork from this commit</button>
+            <label class="btn btn-cmp"><input type="radio" class="vh" name="cmp" id="cmp-c51f8b20d7"><span class="sw-off">Set as compare base</span><span class="sw-on">Compare base set</span></label>
+            <a href="#" class="btn">Open on GitHub</a>
+          </div>
+        </div><div class="per" data-sha="81fa3c5d04">
+          <h1 class="reader-subject">Fix signature header parsing</h1>
+          <div class="reader-meta-line">
+            <span class="hl">81fa3c5d04</span>
+            <span>by <strong style="color: var(--ink-secondary); font-weight: 500;">mina</strong> on December 16, 2026 at 10:28</span>
+          </div>
+          <div class="reader-meta-line">
+            <span class="badge badge-violet">branch webhook-signatures</span>
+            <span class="badge">pull request #7</span>
+            <span class="badge"><span class="ag ag-codex">Codex</span></span>
+          </div>
+          <div class="reader-actions">
+            <button type="button" class="btn btn-cyan">Fork from this commit</button>
+            <label class="btn btn-cmp"><input type="radio" class="vh" name="cmp" id="cmp-81fa3c5d04"><span class="sw-off">Set as compare base</span><span class="sw-on">Compare base set</span></label>
+            <a href="#" class="btn">Open on GitHub</a>
+          </div>
+        </div><div class="per" data-sha="5d6e29f0b8">
+          <h1 class="reader-subject">Refresh the setup guide</h1>
+          <div class="reader-meta-line">
+            <span class="hl">5d6e29f0b8</span>
+            <span>by <strong style="color: var(--ink-secondary); font-weight: 500;">jonas</strong> on December 15, 2026 at 16:04</span>
+          </div>
+          <div class="reader-meta-line">
+            <span class="badge badge-cyan">branch main</span>
+            
+            <span class="badge">No session yet</span>
+          </div>
+          <div class="reader-actions">
+            <button type="button" class="btn btn-cyan">Fork from this commit</button>
+            <label class="btn btn-cmp"><input type="radio" class="vh" name="cmp" id="cmp-5d6e29f0b8"><span class="sw-off">Set as compare base</span><span class="sw-on">Compare base set</span></label>
+            <a href="#" class="btn">Open on GitHub</a>
+          </div>
+        </div><div class="per" data-sha="0a7be1c934">
+          <h1 class="reader-subject">Start the checkout service</h1>
+          <div class="reader-meta-line">
+            <span class="hl">0a7be1c934</span>
+            <span>by <strong style="color: var(--ink-secondary); font-weight: 500;">priya</strong> on December 14, 2026 at 09:45</span>
+          </div>
+          <div class="reader-meta-line">
+            <span class="badge badge-cyan">branch main</span>
+            
+            <span class="badge"><span class="ag ag-claude">Claude Code</span></span>
+          </div>
+          <div class="reader-actions">
+            <button type="button" class="btn btn-cyan">Fork from this commit</button>
+            <label class="btn btn-cmp"><input type="radio" class="vh" name="cmp" id="cmp-0a7be1c934"><span class="sw-off">Set as compare base</span><span class="sw-on">Compare base set</span></label>
+            <a href="#" class="btn">Open on GitHub</a>
+          </div>
+        </div></div>
+
+        <div class="summary-box" id="summary-box"><div class="per" data-sha="4e19c07ab2">
+          <div>
+            <div class="summary-label">Summary at this commit</div>
+            <p class="summary-text">Switched the retry queue deduplication key from delivery_id to event_id so duplicate deliveries are collapsed at enqueue time.</p>
+          </div>
+          <div class="summary-grid">
+            <div>
+              <div class="summary-sub-label">Worth keeping</div>
+              <p class="summary-sub-text">Only you see this commit and session until you push retry-queue.</p>
+            </div>
+            <div>
+              <div class="summary-sub-label">Left to do</div>
+              <p class="summary-sub-text">Push retry-queue to update PR #42.</p>
+            </div>
+          </div>
+        </div><div class="per" data-sha="2c90e7d51a">
+          <div>
+            <div class="summary-label">Summary at this commit</div>
+            <p class="summary-text">Documented the webhook retry queue, backoff intervals, and handled_events table in README.md.</p>
+          </div>
+          <div class="summary-grid">
+            <div>
+              <div class="summary-sub-label">Worth keeping</div>
+              <p class="summary-sub-text">Includes the sequence diagram for failed delivery retries.</p>
+            </div>
+            <div>
+              <div class="summary-sub-label">Left to do</div>
+              <p class="summary-sub-text">None.</p>
+            </div>
+          </div>
+        </div><div class="per" data-sha="b7d20f6e91">
+          <div>
             <div class="summary-label">Summary at this commit</div>
             <p class="summary-text">Retries were keyed by delivery id, which changes with every retry, so one event could run twice. Handled events are now recorded for seven days and checked first.</p>
           </div>
-          <div class="summary-col">
-            <div class="summary-label is-keep">Worth keeping</div>
-            <p class="summary-text is-muted">The provider retries for three days. Event ids stay the same across retries.</p>
+          <div class="summary-grid">
+            <div>
+              <div class="summary-sub-label">Worth keeping</div>
+              <p class="summary-sub-text">The provider retries for three days. Event ids stay the same across retries.</p>
+            </div>
+            <div>
+              <div class="summary-sub-label">Left to do</div>
+              <p class="summary-sub-text">Key the queue itself by event id.</p>
+            </div>
           </div>
-          <div class="summary-col">
-            <div class="summary-label is-todo">Left to do</div>
-            <p class="summary-text is-muted">Key the queue itself by event id.</p>
+        </div><div class="per" data-sha="93ab5c1f7e">
+          <div>
+            <div class="summary-label">Summary at this commit</div>
+            <p class="summary-text">Added structured logging of event_id alongside delivery_id on every retry attempt to confirm duplicate charges.</p>
+          </div>
+          <div class="summary-grid">
+            <div>
+              <div class="summary-sub-label">Worth keeping</div>
+              <p class="summary-sub-text">Logs showed identical event_id values arriving with distinct delivery_id headers.</p>
+            </div>
+            <div>
+              <div class="summary-sub-label">Left to do</div>
+              <p class="summary-sub-text">Prevent duplicate execution in the retry queue.</p>
+            </div>
+          </div>
+        </div><div class="per" data-sha="6f3a9c2e17">
+          <div>
+            <div class="summary-label">Summary at this commit</div>
+            <p class="summary-text">Squash merge of PR #40. Introduces the persistent retry queue and exponential backoff for failed webhook deliveries.</p>
+          </div>
+          <div class="summary-grid">
+            <div>
+              <div class="summary-sub-label">Worth keeping</div>
+              <p class="summary-sub-text">Stands for the two Codex sessions from retry-backoff (d41c7b9e02 and a8e57c03f1).</p>
+            </div>
+            <div>
+              <div class="summary-sub-label">Left to do</div>
+              <p class="summary-sub-text">Monitor duplicate delivery behavior in production.</p>
+            </div>
+          </div>
+        </div><div class="per" data-sha="d41c7b9e02">
+          <div>
+            <div class="summary-label">Summary at this commit</div>
+            <p class="summary-text">Added exponential backoff with jitter between failed webhook delivery retries, capped at 6 hours.</p>
+          </div>
+          <div class="summary-grid">
+            <div>
+              <div class="summary-sub-label">Worth keeping</div>
+              <p class="summary-sub-text">Jitter avoids thundering-herd retries after downstream outages.</p>
+            </div>
+            <div>
+              <div class="summary-sub-label">Left to do</div>
+              <p class="summary-sub-text">Squash and merge PR #40.</p>
+            </div>
+          </div>
+        </div><div class="per" data-sha="a8e57c03f1">
+          <div>
+            <div class="summary-label">Summary at this commit</div>
+            <p class="summary-text">Created the retry queue worker and table to store failed webhook deliveries for later replay.</p>
+          </div>
+          <div class="summary-grid">
+            <div>
+              <div class="summary-sub-label">Worth keeping</div>
+              <p class="summary-sub-text">Jobs are currently keyed by delivery id from the incoming header.</p>
+            </div>
+            <div>
+              <div class="summary-sub-label">Left to do</div>
+              <p class="summary-sub-text">Add backoff scheduling between attempts.</p>
+            </div>
+          </div>
+        </div><div class="per" data-sha="e08d4a62c3">
+          <div>
+            <div class="summary-label">Summary at this commit</div>
+            <p class="summary-text">Merge commit joining webhook-signatures into main. Its sessions are recorded on c51f8b20d7 and 81fa3c5d04.</p>
+          </div>
+          <div class="summary-grid">
+            <div>
+              <div class="summary-sub-label">Worth keeping</div>
+              <p class="summary-sub-text">All webhook requests now require valid HMAC signatures.</p>
+            </div>
+            <div>
+              <div class="summary-sub-label">Left to do</div>
+              <p class="summary-sub-text">None.</p>
+            </div>
+          </div>
+        </div><div class="per" data-sha="c51f8b20d7">
+          <div>
+            <div class="summary-label">Summary at this commit</div>
+            <p class="summary-text">Added unit tests covering timestamp tolerance, multiple signature versions, and malformed headers.</p>
+          </div>
+          <div class="summary-grid">
+            <div>
+              <div class="summary-sub-label">Worth keeping</div>
+              <p class="summary-sub-text">Rejects signatures older than 5 minutes to prevent replay attacks.</p>
+            </div>
+            <div>
+              <div class="summary-sub-label">Left to do</div>
+              <p class="summary-sub-text">Merge PR #7.</p>
+            </div>
+          </div>
+        </div><div class="per" data-sha="81fa3c5d04">
+          <div>
+            <div class="summary-label">Summary at this commit</div>
+            <p class="summary-text">Fixed comma-separated signature header parsing when providers rotate signing keys.</p>
+          </div>
+          <div class="summary-grid">
+            <div>
+              <div class="summary-sub-label">Worth keeping</div>
+              <p class="summary-sub-text">Uses constant-time comparison for every candidate signature.</p>
+            </div>
+            <div>
+              <div class="summary-sub-label">Left to do</div>
+              <p class="summary-sub-text">Add comprehensive test coverage.</p>
+            </div>
+          </div>
+        </div><div class="per" data-sha="5d6e29f0b8">
+          <div>
+            <div class="summary-label">Summary at this commit</div>
+            <p class="summary-text">No session yet: pushed without cxt.</p>
+          </div>
+          <div class="summary-grid">
+            <div>
+              <div class="summary-sub-label">Worth keeping</div>
+              <p class="summary-sub-text">—</p>
+            </div>
+            <div>
+              <div class="summary-sub-label">Left to do</div>
+              <p class="summary-sub-text">—</p>
+            </div>
+          </div>
+        </div><div class="per" data-sha="0a7be1c934">
+          <div>
+            <div class="summary-label">Summary at this commit</div>
+            <p class="summary-text">Initial HTTP server, webhook endpoint skeleton, and database connection pool for checkout-service.</p>
+          </div>
+          <div class="summary-grid">
+            <div>
+              <div class="summary-sub-label">Worth keeping</div>
+              <p class="summary-sub-text">Parent commit is older than the current graph window.</p>
+            </div>
+            <div>
+              <div class="summary-sub-label">Left to do</div>
+              <p class="summary-sub-text">Add webhook signature verification.</p>
+            </div>
+          </div>
+        </div></div>
+
+        <div class="conv-toolbar">
+          <span class="conv-heading">Conversation</span>
+          <div class="mode-switch" role="radiogroup" aria-label="Conversation view filter">
+            <label class="mode-btn"><input type="radio" class="vh" name="mode" id="md-conversation" checked>Conversation only</label>
+            <label class="mode-btn"><input type="radio" class="vh" name="mode" id="md-prompts">Prompts only</label>
+            <label class="mode-btn"><input type="radio" class="vh" name="mode" id="md-everything">Everything</label>
           </div>
         </div>
-      </div>
 
-      <!-- Conversation -->
-      <div class="conversation-wrap" id="conversation-wrap" data-mode="conversation">
-        <div class="conversation-bar">
-          <div class="conversation-bar-left">
-            <span class="conversation-heading">Conversation</span>
-            <span class="conversation-turns">22 turns &middot; Part 2 of 3</span>
-          </div>
-          <div class="mode-switch" role="group" aria-label="Conversation detail level">
-            <button type="button" class="mode-btn is-active" data-mode="conversation">Conversation only</button>
-            <button type="button" class="mode-btn" data-mode="prompts">Prompts only</button>
-            <button type="button" class="mode-btn" data-mode="everything">Everything</button>
-          </div>
-        </div>
+        <div class="conv-stream" id="conv-stream"><div class="per" data-sha="4e19c07ab2">
+            <div class="turn turn-user">
+              <div class="turn-head">
+                <span class="turn-speaker is-user">alex</span>
+                <span class="turn-time">Dec 17</span>
+              </div>
+              <div class="turn-body">Now key the queue itself by event id, so the delivery id no longer matters.</div>
+            </div>
+            <div class="turn">
+              <div class="turn-head">
+                <span class="turn-speaker"><span class="ag ag-claude">Claude Code</span></span>
+                <span class="turn-time">Claude Code, 14 turns &middot; part 3 of 3</span>
+              </div>
+              <div class="turn-body">Switched the retry queue deduplication key from delivery_id to event_id so duplicate deliveries are collapsed at enqueue time.</div>
+            </div>
+          </div><div class="per" data-sha="2c90e7d51a">
+            <div class="turn turn-user">
+              <div class="turn-head">
+                <span class="turn-speaker is-user">mina</span>
+                <span class="turn-time">Dec 18</span>
+              </div>
+              <div class="turn-body">Update the README so a new engineer can follow the webhook retry flow end to end.</div>
+            </div>
+            <div class="turn">
+              <div class="turn-head">
+                <span class="turn-speaker"><span class="ag ag-claude">Claude Code</span></span>
+                <span class="turn-time">Claude Code, 6 turns</span>
+              </div>
+              <div class="turn-body">Documented the webhook retry queue, backoff intervals, and handled_events table in README.md.</div>
+            </div>
+          </div><div class="per" data-sha="b7d20f6e91">
+          <a class="cut-link" href="#c-93ab5c1f7e">
+            <span>Starts where the commit before cut it: <strong class="hl">93ab5c1f7e</strong> &middot; Log each retry with its event id &middot; Dec 17 at 13:58</span>
+            <span>Part 1 <span aria-hidden="true">→</span></span></a>
 
-        <!-- Previous commit cut -->
-        <div class="cut-marker">
-          <div class="cut-marker-left">
-            <span>Starts after commit</span>
-            <span class="cut-hash">93ab5c1f7e</span>
-            <span class="cut-subject">Log each retry with its event id</span>
-          </div>
-          <span>December 17 at 13:58 &middot; Part 1</span>
-        </div>
-
-        <div class="turn-list">
-          <!-- alex 14:02 -->
-          <article class="turn is-user">
-            <div class="turn-who">
-              <span class="turn-speaker">alex</span>
+          <div class="turn turn-user">
+            <div class="turn-head">
+              <span class="turn-speaker is-user">alex</span>
               <span class="turn-time">14:02</span>
             </div>
             <div class="turn-body">
-              <p class="turn-text">
-                Some webhooks are charged twice. Find out why before you change anything. To replay one, use <code>WEBHOOK_SECRET=</code><span class="secret-mask" title="Masked locally before upload">
-                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-                  masked before upload
-                </span>
-              </p>
+              Some webhooks are charged twice. Find out why before you change anything. To replay one, use <code>WEBHOOK_SECRET={this is deleted by security policy}</code>
             </div>
-          </article>
+          </div>
 
-          <!-- Claude 14:05 -->
-          <article class="turn is-agent">
-            <div class="turn-who">
-              <span class="turn-speaker ag ag-claude">Claude</span>
+          
+          <div class="turn">
+            <div class="turn-head">
+              <span class="turn-speaker"><span class="ag ag-claude">Claude</span></span>
               <span class="turn-time">14:05</span>
             </div>
             <div class="turn-body">
-              <div class="work-box">
-                <button type="button" class="work-toggle" aria-expanded="false">
-                  <span class="work-toggle-left">
-                    <svg class="work-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
-                    <span>Show the work (4 steps)</span>
-                  </span>
-                  <span>Read, Grep, Bash</span>
-                </button>
-                <div class="work-steps">
-                  <div class="work-step">
-                    <svg class="work-step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-                    <span class="work-verb">Read</span>
-                    <span class="work-arg">src/queue/retry.ts</span>
-                  </div>
-                  <div class="work-step">
-                    <svg class="work-step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                    <span class="work-verb">Grep</span>
-                    <span class="work-arg">deliveryId</span>
-                  </div>
-                  <div class="work-step">
-                    <svg class="work-step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-                    <span class="work-verb">Read</span>
-                    <span class="work-arg">src/webhooks/handler.ts</span>
-                  </div>
-                  <div class="work-step">
-                    <svg class="work-step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
-                    <span class="work-verb">Bash</span>
-                    <span class="work-arg">npm test -- retry</span>
-                  </div>
-                </div>
+              <label class="work-toggle"><input type="checkbox" class="vh"><span>Show the work (4 steps)</span></label>
+              <div class="work-steps ">
+                <div class="work-step-row"><span class="work-step-verb">Read</span><span>src/queue/retry.ts</span></div>
+                <div class="work-step-row"><span class="work-step-verb">Grep</span><span>deliveryId</span></div>
+                <div class="work-step-row"><span class="work-step-verb">Read</span><span>src/webhooks/handler.ts</span></div>
+                <div class="work-step-row"><span class="work-step-verb">Bash</span><span>npm test -- retry</span></div>
               </div>
-              <p class="turn-text">
-                The queue keys each job by delivery id. The provider sends a new delivery id with every retry, so a retried event looks new and runs again. The event id stays the same. Two ways to fix it: 1. Key the queue by event id. 2. Record handled events and check them before running. This also covers an event that comes back after its job has left the queue.
-              </p>
+              <p>The queue keys each job by delivery id. The provider sends a new delivery id with every retry, so a retried event looks new and runs again. The event id stays the same. Two ways to fix it: 1. Key the queue by event id. 2. Record handled events and check them before running. This also covers an event that comes back after its job has left the queue.</p>
             </div>
-          </article>
+          </div>
+          
 
-          <!-- alex 14:11 -->
-          <article class="turn is-user">
-            <div class="turn-who">
-              <span class="turn-speaker">alex</span>
+          <div class="turn turn-user">
+            <div class="turn-head">
+              <span class="turn-speaker is-user">alex</span>
               <span class="turn-time">14:11</span>
             </div>
             <div class="turn-body">
-              <p class="turn-text">Take the second. How long do we keep handled events?</p>
+              Take the second. How long do we keep handled events?
             </div>
-          </article>
+          </div>
 
-          <!-- Claude 14:12 -->
-          <article class="turn is-agent">
-            <div class="turn-who">
-              <span class="turn-speaker ag ag-claude">Claude</span>
+          
+          <div class="turn">
+            <div class="turn-head">
+              <span class="turn-speaker"><span class="ag ag-claude">Claude</span></span>
               <span class="turn-time">14:12</span>
             </div>
             <div class="turn-body">
-              <p class="turn-text">The provider retries for three days. I would keep them for seven, so a late retry never finds an empty table.</p>
+              The provider retries for three days. I would keep them for seven, so a late retry never finds an empty table.
             </div>
-          </article>
+          </div>
+          
 
-          <!-- alex 14:13 -->
-          <article class="turn is-user">
-            <div class="turn-who">
-              <span class="turn-speaker">alex</span>
+          <div class="turn turn-user">
+            <div class="turn-head">
+              <span class="turn-speaker is-user">alex</span>
               <span class="turn-time">14:13</span>
             </div>
             <div class="turn-body">
-              <p class="turn-text">Seven is fine. Write the reason down in the code, someone will ask.</p>
+              Seven is fine. Write the reason down in the code, someone will ask.
             </div>
-          </article>
+          </div>
 
-          <!-- Sub-agent 14:26 -->
-          <article class="turn is-subagent">
-            <div class="turn-who">
-              <span class="turn-speaker">Sub-agent</span>
-              <span class="turn-time">14:26</span>
-            </div>
-            <div class="turn-body">
-              <div class="subagent-card">
-                <div class="subagent-top">
-                  <div class="subagent-prompt-wrap">
-                    <span class="subagent-chip">
-                      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>
-                      Sub-agent
-                    </span>
-                    <span>Claude asked a sub-agent: Check the migration for locks.</span>
-                  </div>
-                  <a href="#subagent-conversation" class="subagent-link">Open its conversation</a>
-                </div>
-                <p class="subagent-report">Report: the migration only creates a new table. It takes no lock on <code>orders</code>.</p>
+          
+          <div class="subagent-card">
+            <div class="subagent-top">
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <span class="subagent-chip"><span class="ag ag-claude">Claude Code sub-agent</span></span>
+                <span class="turn-time">14:26</span>
+                <span style="color: var(--ink-secondary); font-size: 12px;">Check the migration for locks</span>
               </div>
+              <label class="btn"><input type="checkbox" class="vh">Open its conversation</label>
             </div>
-          </article>
+            <div style="font-size: 12px; color: var(--ink-body);">
+              <strong style="color: var(--ink-secondary); font-weight: 500;">Report:</strong> the migration only creates a new table. It takes no lock on <code>orders</code>.
+            </div>
+            <div class="subagent-transcript ">
+              <p><span class="hl">Claude → Sub-agent:</span> Inspect <code>migrations/0042_handled_events.sql</code> and verify it acquires no table lock on <code>orders</code> or <code>webhooks</code>.</p>
+              <p style="margin-top: 6px;"><span style="color: var(--agent-claude);">Claude Code sub-agent:</span> Checked DDL statements. Only <code>CREATE TABLE handled_events (...)</code> and an index on <code>handled_events(expires_at)</code>. Zero foreign keys or locks on <code>orders</code>.</p>
+            </div>
+          </div>
 
-          <!-- Claude 14:40 -->
-          <article class="turn is-agent">
-            <div class="turn-who">
-              <span class="turn-speaker ag ag-claude">Claude</span>
+          <div class="turn">
+            <div class="turn-head">
+              <span class="turn-speaker"><span class="ag ag-claude">Claude</span></span>
               <span class="turn-time">14:40</span>
             </div>
             <div class="turn-body">
-              <div class="work-box">
-                <button type="button" class="work-toggle" aria-expanded="false">
-                  <span class="work-toggle-left">
-                    <svg class="work-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
-                    <span>Show the work (9 steps)</span>
-                  </span>
-                  <span>Read, Write, Edit, Bash</span>
-                </button>
-                <div class="work-steps">
-                  <div class="work-step">
-                    <svg class="work-step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-                    <span class="work-verb">Read</span>
-                    <span class="work-arg">src/jobs/nightly.ts</span>
-                  </div>
-                  <div class="work-step">
-                    <svg class="work-step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
-                    <span class="work-verb">Write</span>
-                    <span class="work-arg">migrations/0042_handled_events.sql</span>
-                  </div>
-                  <div class="work-step">
-                    <svg class="work-step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
-                    <span class="work-verb">Edit</span>
-                    <span class="work-arg">src/queue/retry.ts</span>
-                  </div>
-                  <div class="work-step">
-                    <svg class="work-step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
-                    <span class="work-verb">Edit</span>
-                    <span class="work-arg">src/jobs/nightly.ts</span>
-                  </div>
-                  <div class="work-step">
-                    <svg class="work-step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
-                    <span class="work-verb">Write</span>
-                    <span class="work-arg">src/queue/retry.test.ts</span>
-                  </div>
-                  <div class="work-step">
-                    <svg class="work-step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
-                    <span class="work-verb">Bash</span>
-                    <span class="work-arg">npm test -- retry</span>
-                  </div>
-                  <div class="work-step">
-                    <svg class="work-step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
-                    <span class="work-verb">Edit</span>
-                    <span class="work-arg">src/queue/retry.ts</span>
-                  </div>
-                  <div class="work-step">
-                    <svg class="work-step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
-                    <span class="work-verb">Bash</span>
-                    <span class="work-arg">npm run lint</span>
-                  </div>
-                  <div class="work-step">
-                    <svg class="work-step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
-                    <span class="work-verb">Bash</span>
-                    <span class="work-arg">npm test</span>
-                  </div>
-                </div>
+              <label class="work-toggle"><input type="checkbox" class="vh"><span>Show the work (9 steps)</span></label>
+              <div class="work-steps ">
+                <div class="work-step-row"><span class="work-step-verb">Read</span><span>src/jobs/nightly.ts</span></div>
+                <div class="work-step-row"><span class="work-step-verb">Write</span><span>migrations/0042_handled_events.sql</span></div>
+                <div class="work-step-row"><span class="work-step-verb">Edit</span><span>src/queue/retry.ts</span></div>
+                <div class="work-step-row"><span class="work-step-verb">Edit</span><span>src/jobs/nightly.ts</span></div>
+                <div class="work-step-row"><span class="work-step-verb">Write</span><span>src/queue/retry.test.ts</span></div>
+                <div class="work-step-row"><span class="work-step-verb">Bash</span><span>npm test -- retry</span></div>
+                <div class="work-step-row"><span class="work-step-verb">Edit</span><span>src/queue/retry.ts</span></div>
+                <div class="work-step-row"><span class="work-step-verb">Bash</span><span>npm run lint</span></div>
+                <div class="work-step-row"><span class="work-step-verb">Bash</span><span>npm test</span></div>
               </div>
-              <p class="turn-text">
-                Done. The queue checks <code>handled_events</code> first and skips what it has seen. The nightly job removes rows older than seven days. 42 tests pass, including one that replays the same event three times.
-              </p>
+              <p>Done. The queue checks <code>handled_events</code> first and skips what it has seen. The nightly job removes rows older than seven days. 42 tests pass, including one that replays the same event three times.</p>
             </div>
-          </article>
+          </div>
+          
 
-          <!-- Commit Cut across the conversation -->
-          <div class="commit-cut" role="region" aria-label="Commit point in conversation">
-            <div class="commit-cut-left">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5eb4d0" stroke-width="2" aria-hidden="true">
-                <circle cx="12" cy="12" r="4"/>
-                <line x1="2" y1="12" x2="8" y2="12"/>
-                <line x1="16" y1="12" x2="22" y2="12"/>
-              </svg>
-              <span class="commit-cut-title">Skip duplicate events in the retry queue</span>
-              <span class="commit-cut-meta">
-                <span>b7d20f6e91</span>
-                <span>committed at 14:41</span>
-                <span>4 files</span>
-                <span><span class="diff-stat-add">+118</span> <span class="diff-stat-del">&minus;4</span></span>
-              </span>
+          <!-- Commit cut line -->
+          <div class="commit-cut">
+            <div class="commit-cut-row">
+              <div>
+                <div class="commit-cut-title">Skip duplicate events in the retry queue</div>
+                <div class="commit-cut-meta">b7d20f6e91 &middot; committed at 14:41 &middot; 4 files, +118 −4</div>
+              </div>
+              <label class="btn btn-cyan"><input type="checkbox" class="vh"><span class="sw-off">Open the diff</span><span class="sw-on">Hide diff</span></label>
             </div>
-            <a href="#diff" class="btn btn-cyan">Open the diff</a>
+            <div class="diff-preview">
+              <div><strong>migrations/0042_handled_events.sql</strong></div>
+              <div class="diff-add">+ CREATE TABLE handled_events (event_id TEXT PRIMARY KEY, handled_at TIMESTAMPTZ NOT NULL);</div>
+              <div style="margin-top: 6px;"><strong>src/queue/retry.ts</strong></div>
+              <div class="diff-add">+ // Provider retries for 3 days; keep handled events for 7 days so late retries never re-run.</div>
+              <div class="diff-add">+ if (await handledEvents.has(job.eventId)) return { skipped: true };</div>
+              <div class="diff-del">- await processWebhook(job.payload);</div>
+              <div class="diff-add">+ await processWebhook(job.payload);</div>
+              <div class="diff-add">+ await handledEvents.record(job.eventId);</div>
+            </div>
           </div>
 
-          <!-- alex 14:52 -->
-          <article class="turn is-user">
-            <div class="turn-who">
-              <span class="turn-speaker">alex</span>
+          <div class="turn turn-user">
+            <div class="turn-head">
+              <span class="turn-speaker is-user">alex</span>
               <span class="turn-time">14:52</span>
             </div>
             <div class="turn-body">
-              <p class="turn-text">Now key the queue itself by event id, so the delivery id no longer matters.</p>
+              Now key the queue itself by event id, so the delivery id no longer matters.
             </div>
-          </article>
-        </div>
-
-        <!-- Read on: part 3 -->
-        <a href="#part-3" class="read-on">
-          <div>
-            <span class="read-on-label">Read on: part 3</span>
-            <span class="read-on-title">Key retries by event id, not by delivery</span>
           </div>
-          <span class="read-on-meta">
-            <span class="commit-hash">4e19c07ab2</span>
-            <span>&rarr;</span>
-          </span>
-        </a>
-      </div>
-    </section>
-  </main>
 
-  <script>
-    (function () {
-      // Mobile collapsible panels
-      function wireFold(btnId, panelId) {
-        var btn = document.getElementById(btnId);
-        var panel = document.getElementById(panelId);
-        if (!btn || !panel) return;
-        btn.addEventListener('click', function () {
-          var open = panel.classList.toggle('is-open');
-          btn.setAttribute('aria-expanded', String(open));
-        });
-      }
-      wireFold('toggle-commits', 'ledger-collapsible');
-      wireFold('toggle-context', 'context-collapsible');
+          <a class="cut-link" href="#c-4e19c07ab2">
+            <span>Read on: part 3, <strong class="hl">Key retries by event id, not by delivery</strong> (not pushed yet)</span>
+            <span>Part 3 <span aria-hidden="true">→</span></span></a>
+        </div><div class="per" data-sha="93ab5c1f7e">
+            <div class="turn turn-user">
+              <div class="turn-head">
+                <span class="turn-speaker is-user">alex</span>
+                <span class="turn-time">Dec 17</span>
+              </div>
+              <div class="turn-body">Add event_id to the retry worker logs so we can trace duplicate webhook deliveries.</div>
+            </div>
+            <div class="turn">
+              <div class="turn-head">
+                <span class="turn-speaker"><span class="ag ag-claude">Claude Code</span></span>
+                <span class="turn-time">Claude Code, 5 turns &middot; part 1 of 3</span>
+              </div>
+              <div class="turn-body">Added structured logging of event_id alongside delivery_id on every retry attempt to confirm duplicate charges.</div>
+            </div>
+          </div><div class="per" data-sha="6f3a9c2e17"><div class="cut-link" style="border-style: solid;"><span><span class="ag ag-codex">Codex</span>, 2 sessions, 19 turns: the sessions of pull request #40&rsquo;s own commits, <a href="#c-d41c7b9e02" class="hl">d41c7b9e02</a> and <a href="#c-a8e57c03f1" class="hl">a8e57c03f1</a>.</span></div></div><div class="per" data-sha="d41c7b9e02">
+            <div class="turn turn-user">
+              <div class="turn-head">
+                <span class="turn-speaker is-user">priya</span>
+                <span class="turn-time">Dec 16</span>
+              </div>
+              <div class="turn-body">Add exponential backoff with jitter to the retry queue scheduler.</div>
+            </div>
+            <div class="turn">
+              <div class="turn-head">
+                <span class="turn-speaker"><span class="ag ag-codex">Codex</span></span>
+                <span class="turn-time">Codex, 8 turns</span>
+              </div>
+              <div class="turn-body">Added exponential backoff with jitter between failed webhook delivery retries, capped at 6 hours.</div>
+            </div>
+          </div><div class="per" data-sha="a8e57c03f1">
+            <div class="turn turn-user">
+              <div class="turn-head">
+                <span class="turn-speaker is-user">priya</span>
+                <span class="turn-time">Dec 16</span>
+              </div>
+              <div class="turn-body">Build a persistent retry queue for failed webhook deliveries.</div>
+            </div>
+            <div class="turn">
+              <div class="turn-head">
+                <span class="turn-speaker"><span class="ag ag-codex">Codex</span></span>
+                <span class="turn-time">Codex, 11 turns</span>
+              </div>
+              <div class="turn-body">Created the retry queue worker and table to store failed webhook deliveries for later replay.</div>
+            </div>
+          </div><div class="per" data-sha="e08d4a62c3"><div class="cut-link" style="border-style: solid;"><span>No session of its own. Its sessions are on the commits of the branch: <a href="#c-c51f8b20d7" class="hl">c51f8b20d7</a> and <a href="#c-81fa3c5d04" class="hl">81fa3c5d04</a>.</span></div></div><div class="per" data-sha="c51f8b20d7">
+            <div class="turn turn-user">
+              <div class="turn-head">
+                <span class="turn-speaker is-user">mina</span>
+                <span class="turn-time">Dec 16</span>
+              </div>
+              <div class="turn-body">Write unit tests for webhook signature header parsing and replay window checks.</div>
+            </div>
+            <div class="turn">
+              <div class="turn-head">
+                <span class="turn-speaker"><span class="ag ag-codex">Codex</span></span>
+                <span class="turn-time">Codex, 9 turns</span>
+              </div>
+              <div class="turn-body">Added unit tests covering timestamp tolerance, multiple signature versions, and malformed headers.</div>
+            </div>
+          </div><div class="per" data-sha="81fa3c5d04">
+            <div class="turn turn-user">
+              <div class="turn-head">
+                <span class="turn-speaker is-user">mina</span>
+                <span class="turn-time">Dec 16</span>
+              </div>
+              <div class="turn-body">Signature verification fails when the header contains multiple v1 signatures.</div>
+            </div>
+            <div class="turn">
+              <div class="turn-head">
+                <span class="turn-speaker"><span class="ag ag-codex">Codex</span></span>
+                <span class="turn-time">Codex, 17 turns</span>
+              </div>
+              <div class="turn-body">Fixed comma-separated signature header parsing when providers rotate signing keys.</div>
+            </div>
+          </div><div class="per" data-sha="5d6e29f0b8">
+            <div class="cut-link" style="border-style: solid;">
+              <span>No session recorded for <strong>5d6e29f0b8</strong> — pushed without cxt.</span>
+            </div>
+          </div><div class="per" data-sha="0a7be1c934">
+            <div class="turn turn-user">
+              <div class="turn-head">
+                <span class="turn-speaker is-user">priya</span>
+                <span class="turn-time">Dec 14</span>
+              </div>
+              <div class="turn-body">Scaffold the checkout-service TypeScript project with an incoming webhook route.</div>
+            </div>
+            <div class="turn">
+              <div class="turn-head">
+                <span class="turn-speaker"><span class="ag ag-claude">Claude Code</span></span>
+                <span class="turn-time">Claude Code, 11 turns</span>
+              </div>
+              <div class="turn-body">Initial HTTP server, webhook endpoint skeleton, and database connection pool for checkout-service.</div>
+            </div>
+          </div></div>
+      </section>
+    </main>
+  </div>
 
-      // Work disclosure toggles
-      document.querySelectorAll('.work-toggle').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var box = btn.closest('.work-box');
-          var open = box.classList.toggle('is-open');
-          btn.setAttribute('aria-expanded', String(open));
-        });
-      });
+  
 
-      // Conversation view mode switch
-      var convWrap = document.getElementById('conversation-wrap');
-      document.querySelectorAll('.mode-btn').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var mode = btn.getAttribute('data-mode');
-          document.querySelectorAll('.mode-btn').forEach(function (b) {
-            b.classList.toggle('is-active', b === btn);
-          });
-          convWrap.setAttribute('data-mode', mode);
-          document.querySelectorAll('.work-box').forEach(function (box) {
-            var expand = mode === 'everything';
-            box.classList.toggle('is-open', expand);
-            var t = box.querySelector('.work-toggle');
-            if (t) t.setAttribute('aria-expanded', String(expand));
-          });
-        });
-      });
-
-      // Commit list filtering (tabs, PR, search)
-      var activeFilter = 'all';
-      var activePr = 'any';
-      var searchTerm = '';
-
-      function applyCommitFilter() {
-        document.querySelectorAll('#commit-list .commit-item').forEach(function (item) {
-          var cat = item.getAttribute('data-cat');
-          var pr = item.getAttribute('data-pr');
-          var hay = item.getAttribute('data-search') || '';
-
-          var matchTab =
-            activeFilter === 'all' ||
-            (activeFilter === 'unpushed' && cat === 'unpushed') ||
-            (activeFilter === 'none' && cat === 'none') ||
-            (activeFilter === 'archived' && cat === 'archived');
-
-          var matchPr = activePr === 'any' || pr === activePr;
-          var matchSearch = !searchTerm || hay.indexOf(searchTerm) !== -1;
-
-          item.classList.toggle('is-hidden', !(matchTab && matchPr && matchSearch));
-        });
-      }
-
-      document.querySelectorAll('.filter-tab').forEach(function (tab) {
-        tab.addEventListener('click', function () {
-          activeFilter = tab.getAttribute('data-filter');
-          document.querySelectorAll('.filter-tab').forEach(function (t) {
-            var on = t === tab;
-            t.classList.toggle('is-active', on);
-            t.setAttribute('aria-selected', String(on));
-          });
-          applyCommitFilter();
-        });
-      });
-
-      var prSelect = document.getElementById('pr-select');
-      if (prSelect) {
-        prSelect.addEventListener('change', function () {
-          activePr = prSelect.value;
-          applyCommitFilter();
-        });
-      }
-
-      var branchSelect = document.getElementById('branch-select');
-      var branchLabel = document.getElementById('active-branch-label');
-      if (branchSelect && branchLabel) {
-        branchSelect.addEventListener('change', function () {
-          branchLabel.textContent = branchSelect.value;
-        });
-      }
-
-      var searchInput = document.getElementById('repo-search');
-      if (searchInput) {
-        searchInput.addEventListener('input', function () {
-          searchTerm = searchInput.value.trim().toLowerCase();
-          applyCommitFilter();
-        });
-        document.addEventListener('keydown', function (e) {
-          if (e.key === '/' && document.activeElement !== searchInput && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) {
-            e.preventDefault();
-            searchInput.focus();
-          }
-        });
-      }
-    })();
-  </script>
-</body>
-</html>
+</body></html>
