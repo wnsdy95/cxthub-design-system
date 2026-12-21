@@ -15,8 +15,12 @@
   #far { transform-origin: 50% 100%; }
   .strip .skin { position: absolute; inset: 0; }
   #far .skin { background: var(--i-bezel); border: 6px solid var(--i-shell); border-bottom-width: 0; border-radius: 22px 22px 0 0; display: grid; place-items: center; }
-  #far .glass { position: absolute; inset: 14px; border-radius: 8px; background: light-dark(var(--i-plane), var(--i-face)); }
-  #far .badge { position: relative; width: auto; height: 56%; aspect-ratio: 1; }
+  #far .glass { position: absolute; inset: 14px; border-radius: 8px; background: light-dark(var(--i-plane), var(--i-face)); overflow: hidden; }
+  #far .badge { position: absolute; }
+  /* The product, laid out at a fixed size and scaled to the screen. The logo's place in the header is kept
+     free: the badge the dog became moves into it. */
+  #app { inset: auto; left: 0; top: 0; transform-origin: 0 0; background: var(--i-face); text-align: left; }
+  #app .slot { visibility: hidden; }
   #near .skin { background: var(--i-shell); border-radius: 0 0 26px 26px; }
   #near .skin::after { content: ""; position: absolute; left: 36%; right: 36%; top: 58%; bottom: 12%; border-radius: 8px; border: 2px solid var(--i-lane); }
   .plane .node { position: absolute; left: -13px; margin-top: -13px; width: 26px; height: 26px; border-radius: 50%; background: var(--i-brand); border: 4px solid var(--i-ground); }
@@ -32,7 +36,8 @@
      tilts back to a horizon and, in perspective, becomes a broad band under the dog. The dog stops and looks round. The
      line bends 90 degrees behind it, shortens and takes the shape of a laptop: the standing part is the
      screen, the part on the ground the keyboard. The dog gallops once round a small circle, leaning into it, jumps into
-     the screen and lands as the logo: it bends, drives off its hind legs and slows as it flies. Each landing of the run leaves a commit node.
+     the screen and lands as the logo: it bends, drives off its hind legs and slows as it flies. The badge then
+     moves into the header of the product, which opens on the screen while the camera closes in. Each landing of the run leaves a commit node.
      Frames: walk (traced from the owner's dog, head and ears redrawn), sprint (same body, legs drawn),
      turn (in-betweens), front (drawn), spin (twelve headings drawn from one set of volumes; four frames a bound, leaning into the circle).
      This page plays by itself for review; in the intro, scroll drives it. -->
@@ -43,13 +48,31 @@
 <div class="field" id="field" aria-hidden="true">
   <div class="ground" id="ground"><div class="plane" id="plane">
     <div class="strip" id="near"><div class="skin"></div></div>
-    <div class="strip" id="far"><div class="skin"><div class="glass" id="glass"></div>
-      <span class="badge" id="badge"><svg viewBox="-48 -37 720 720"><use href="#dog-sit"/></svg></span></div></div>
+    <div class="strip" id="far"><div class="skin"><div class="glass" id="glass"><div class="app" id="app">
+          <header><span class="slot"></span><b>CXTHub</b><span class="repo">acme-labs/checkout</span></header>
+          <main>
+            <ol class="commits">
+              <li class="on" style="--c:var(--i-claude)"><i></i><span><span class="subj">Key retries by event id, not by delivery</span><small>4e19c07ab2 &middot; 14 turns &middot; <span class="by-claude">Claude Code</span></small></span></li>
+              <li style="--c:var(--i-claude)"><i></i><span><span class="subj">Skip duplicate events in the retry queue</span><small>b7d20f6e91 &middot; 22 turns &middot; <span class="by-claude">Claude Code</span></small></span></li>
+              <li style="--c:var(--i-codex)"><i></i><span><span class="subj">Fix signature header parsing</span><small>81fa3c5d04 &middot; 17 turns &middot; <span class="by-codex">Codex</span></small></span></li>
+              <li style="--c:var(--i-claude)"><i></i><span><span class="subj">Start the checkout service</span><small>0a7be1c934 &middot; 11 turns &middot; <span class="by-claude">Claude Code</span></small></span></li>
+            </ol>
+            <div class="read">
+              <h2>Key retries by event id, not by delivery</h2>
+              <p class="meta">4e19c07ab2 &middot; part 2 of 3 of the session &middot; <span class="by-claude">Claude Code</span></p>
+              <div class="turn"><b>alex</b>Now key the queue itself by event id, so the delivery id no longer matters.</div>
+              <div class="turn agent"><b>Claude Code</b>The queue keys each job by delivery id. The provider sends a new delivery id with every retry, so a retried event looks new and runs again. The event id stays the same.</div>
+              <div class="turn"><b>alex</b>Seven is fine. Write the reason down in the code, someone will ask.</div>
+              <p class="cut">4e19c07ab2</p>
+            </div>
+          </main>
+        </div>
+        <span class="badge" id="badge"><svg viewBox="-48 -37 720 720"><use href="#dog-sit"/></svg></span></div></div></div>
   </div></div>
   <div class="shade" id="shade"></div>
   <svg id="runner" viewBox="0 0 512 512"><g><use id="pose" href="#dog-top-0"/></g></svg>
 </div>
-<p class="sr-only">A small white dog, seen from above, walks down a line and speeds up into a sprint. The camera comes down in front of it and it runs toward the viewer along the line, now a broad band. It stops and looks round as the line bends upright behind it and becomes a laptop. The dog gallops round in a circle, crouches, jumps into the screen and becomes the CXTHub logo. Each time it lands during the run, a commit appears on the line behind it.</p>
+<p class="sr-only">A small white dog, seen from above, walks down a line and speeds up into a sprint. The camera comes down in front of it and it runs toward the viewer along the line, now a broad band. It stops and looks round as the line bends upright behind it and becomes a laptop. The dog gallops round in a circle, crouches, jumps into the screen and becomes the CXTHub logo. The logo settles into the corner of the product as it opens on the screen: a list of commits, and the coding session behind one of them. Each time it lands during the run, a commit appears on the line behind it.</p>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <path id="dog-logo" d="M526 818C505 818 496 817 494 816C487 812 484 795 489 786C495 777 503 772 519 770C525 769 524 767 514 762C509 759 500 754 494 750C483 743 481 742 479 744C479 745 477 754 474 764C467 793 466 795 462 803C455 816 454 816 435 816C426 816 406 816 391 817L362 817L358 813L354 809L354 803C355 799 356 795 357 792C360 784 372 775 384 772C391 770 392 768 393 751C394 743 394 721 394 703L394 671L387 659C372 635 369 620 369 588C368 558 371 548 387 506C391 495 394 485 394 484C393 481 392 481 381 478C345 470 317 452 306 430C299 418 299 416 299 387L299 361L302 358C307 352 319 350 331 354C338 355 345 355 354 352C359 351 362 348 362 343C362 342 363 337 365 333C375 299 401 276 437 267C446 265 474 264 484 266C490 267 490 267 495 264C503 258 509 257 521 257C536 256 542 259 549 271C551 273 553 275 556 276C573 282 584 291 584 300C584 303 585 304 591 310C602 320 606 327 606 338C606 345 605 347 603 351C600 355 600 358 599 368C598 381 597 385 590 393C587 396 584 401 583 403C579 410 567 420 557 423C552 424 551 425 550 432C548 438 543 449 540 453C535 459 535 459 538 467C551 498 565 516 597 538C654 581 671 602 688 651C691 662 696 694 697 719C698 734 698 734 707 726C719 715 730 694 732 678C735 652 730 629 716 607C708 594 707 589 712 583C723 569 747 586 764 619C774 638 776 646 775 678C775 705 774 715 771 723C770 724 769 727 768 730C767 732 764 740 761 747L755 761L745 769C725 787 699 805 677 816L671 819L613 819C582 819 542 818 526 818Z"/>
 <filter id="dog-outline" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="8" result="fat"/><feFlood/><feComposite in2="fat" operator="in" result="line"/><feMerge><feMergeNode in="line"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
@@ -154,13 +177,13 @@ document.getElementById('theme').onclick = () => {
 };
 // Review timeline, in ms. Strides are ms per stride.
 const WALK = 440, SPRINT = 250, FRONT = 380;
-const T = { ramp: [1200, 4400], turn: [5400, 6200], back: [7800, 9300], spin: [9500, 10600], jump: [10750, 12050], end: 13900 };
+const T = { ramp: [1200, 4400], turn: [5400, 6200], back: [7800, 9300], spin: [9500, 10600], jump: [10750, 12050], app: [12300, 13300], zoom: [12500, 14100], end: 16600 };
 const HOP = [0, .3, 1, .3];   // how far off the ground each of the four frames of a bound is
 const BEND = .3;                // the share of the jump spent bending before take-off
 const PITCH = 76, FOLD = 78, P = 900, TURN_FRAMES = 10, SPIN_FRAMES = 12, RAD = Math.PI / 180;
 const $ = (id) => document.getElementById(id);
 const floor = $('ground'), plane = $('plane'), runner = $('runner'), pose = $('pose'), shade = $('shade'),
-  near = $('near'), far = $('far'), glass = $('glass'), badge = $('badge');
+  near = $('near'), far = $('far'), glass = $('glass'), badge = $('badge'), app = $('app');
 const ease = (x) => x * x * (3 - 2 * x), unit = (t, [a, b]) => Math.min(1, Math.max(0, (t - a) / (b - a))), mix = (a, b, k) => a + (b - a) * k;
 let W, H, size, L;
 function layout() {
@@ -170,14 +193,15 @@ function layout() {
   let lo = 0, hi = 5000;                                   // distance along the line from the dog to the hinge
   for (let i = 0; i < 40; i++) { const d = (lo + hi) / 2; (po + (foot - d * c - po) * P / (P + d * s) > hinge ? (lo = d) : (hi = d)); }
   const d = lo, k = P / (P + d * s);
-  L = { foot, po, d, w: lw / k, h: lw * .62 / k, kb: lw * .4 / k };
+  L = { foot, po, d, lw, hinge, w: lw / k, h: lw * .62 / k, kb: lw * .4 / k };
 }
 function node() {
   const n = document.createElement('div'); n.className = 'node'; n.y = 0; n.born = performance.now(); plane.append(n); return n;
 }
 // u: 0 from above, 1 from the front. b: 0..1, the camera pulls back while the line becomes the laptop.
 // sp: the turn round the circle, 0..1. j: the jump into the screen, 0..1.
-function draw(href, u, air, b = 0, sp = 0, j = 0) {
+// p: the product opens on the screen and the badge moves to its header, 0..1. z: the camera closes in, 0..1.
+function draw(href, u, air, b = 0, sp = 0, j = 0, p = 0, z = 0) {
   pose.setAttribute('href', href);
   const be = ease(b), cx = W / 2, footY = mix(mix(H * .5 + size * .3, H * .7, u), L.foot, be);
   floor.style.perspective = P + 'px'; floor.style.perspectiveOrigin = cx + 'px ' + mix(footY - H * .32, L.po, be) + 'px';
@@ -188,6 +212,7 @@ function draw(href, u, air, b = 0, sp = 0, j = 0) {
   near.style.cssText = 'left:' + -w / 2 + 'px;width:' + w + 'px;top:' + -L.d + 'px;height:' + nl + 'px';
   far.style.cssText = 'left:' + -w / 2 + 'px;width:' + w + 'px;top:' + (-L.d - fl) + 'px;height:' + fl + 'px;transform:rotateX(' + -FOLD * fold + 'deg)';
   near.firstElementChild.style.opacity = far.firstElementChild.style.opacity = skin;
+  if (skin === 1) near.style.background = far.style.background = 'none';      // nothing of the line shows round the corners
   // The dog.
   // The turn: the dog starts facing the laptop and heads along the circle it runs, away first, round to the right and back.
   const th = 2 * Math.PI * sp, away = Math.sin(th), hop = sp > 0 && sp < 1 ? HOP[Math.round(sp * SPIN_FRAMES) % 4] : 0;
@@ -200,7 +225,15 @@ function draw(href, u, air, b = 0, sp = 0, j = 0) {
   runner.style.cssText = 'left:' + (x - s / 2) + 'px;top:' + top + 'px;width:' + s + 'px;height:' + s + 'px;opacity:' + (1 - unit(f, [.86, 1]));
   const rx = s * mix(.17, .3, u) * (1 - .12 * hop), ry = s * mix(.3, .05, u), sy = mix(H * .5 + size * (.02 + .07 * air), ground, u);
   shade.style.cssText = 'left:' + (x - rx + s * .05 * air * (1 - u)) + 'px;top:' + (sy - ry) + 'px;width:' + 2 * rx + 'px;height:' + 2 * ry + 'px;opacity:' + (.45 - .2 * air) * (1 - unit(f, [0, .25]));
-  const k = unit(f, [.84, 1]); badge.style.opacity = k; badge.style.transform = 'scale(' + (.8 + .2 * ease(k) + .06 * Math.sin(Math.PI * k)) + ')';
+  // The screen: the badge lands in the middle, then shrinks into the logo's place in the product's header.
+  const small = W < 700, aw = small ? 300 : 720, gw = glass.clientWidth, gh = glass.clientHeight, ak = gw / aw, pe = ease(p);
+  const big = gh * .56, slot = (small ? 20 : 26) * ak, bs = mix(big, slot, pe), k = unit(f, [.84, 1]);
+  badge.style.cssText = 'width:' + bs + 'px;height:' + bs + 'px;left:' + mix((gw - big) / 2, 12 * ak, pe) + 'px;top:' + mix((gh - big) / 2, ((small ? 34 : 44) * ak - slot) / 2, pe) +
+    'px;opacity:' + k + ';transform:scale(' + (.8 + .2 * ease(k) + .06 * Math.sin(Math.PI * k)) + ')';
+  app.style.cssText = 'width:' + aw + 'px;height:' + gh / ak + 'px;transform:scale(' + ak + ');opacity:' + pe;
+  // The camera closes in on the screen until it nearly fills the view.
+  const ze = ease(z), sh = L.lw * .62, zoom = mix(1, Math.min(W * .94 / L.lw, H * .78 / sh), ze);
+  floor.style.transformOrigin = cx + 'px ' + (L.hinge - sh / 2) + 'px'; floor.style.transform = 'translateY(' + (H * .5 - L.hinge + sh / 2) * ze + 'px) scale(' + zoom + ')';
   for (const n of plane.querySelectorAll('.node')) {
     const age = Math.min(1, (performance.now() - n.born) / 700);
     n.style.top = n.y + 'px'; n.style.transform = 'scale(' + mix(1, 2.4, u) + ')'; n.style.opacity = 1 - unit(b, [.3, .6]);
@@ -210,8 +243,7 @@ function draw(href, u, air, b = 0, sp = 0, j = 0) {
 layout(); addEventListener('resize', layout);
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData) || q.get('still');
 if (still) {   // one frame, nothing moves
-  for (let i = 1; i < 5; i++) { const n = node(); n.y = -i * size * .95; n.born = -1e9; }
-  draw('#dog-top-0', 0, 0);
+  draw('#dog-stand', 1, 0, 1, 0, 1, 1, 1);      // the end: the logo in the product's header
 } else {
   let t0 = performance.now(), last = t0, phase = 0, sprint = false;
   (function tick(now) {
@@ -229,7 +261,7 @@ if (still) {   // one frame, nothing moves
       : v >= 1 ? '#dog-front-' + Math.floor(p * 12) % 12
       : v > 0 ? '#dog-turn-' + Math.min(TURN_FRAMES - 1, Math.floor(v * TURN_FRAMES))
       : (sprint ? '#dog-sprint-' : '#dog-top-') + Math.floor(p * 8) % 8;
-    draw(href, u, air, b, sp, j); requestAnimationFrame(tick);
+    draw(href, u, air, b, sp, j, unit(t, T.app), unit(t, T.zoom)); requestAnimationFrame(tick);
   })(t0);
 }
 </script>
