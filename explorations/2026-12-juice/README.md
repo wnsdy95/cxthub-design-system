@@ -14,7 +14,7 @@ Juice made them. Editorial and Technical are unchanged and stay as a record.
 
 | Folder | Style | Pages |
 |---|---|---|
-| `swiss/` | Swiss typographic minimalism (type and grid only) | [landing](swiss/landing.html), [pricing](swiss/pricing.html), [billing](swiss/billing.html), [app](swiss/app.html) |
+| `swiss/` | Swiss typographic minimalism (type and grid only) | [landing](swiss/landing.html), [pricing](swiss/pricing.html), [billing](swiss/billing.html), [app](swiss/app.html), and the rules page [graph](swiss/graph.html) |
 | `editorial/` | Editorial design (magazine, newspaper) | [landing](editorial/landing.html), [pricing](editorial/pricing.html), [billing](editorial/billing.html), [app](editorial/app.html) |
 | `technical/` | Technical drawing style (grid lines, annotations, monospace type) | [landing](technical/landing.html), [pricing](technical/pricing.html), [billing](technical/billing.html), [app](technical/app.html) |
 
@@ -158,8 +158,8 @@ Everything below that is not in the product is marked **proposal**.
 
 ### Tokens: `swiss/swiss.css`
 
-One shared file. All four pages load it after their own styles, so its tokens
-win. Every color is a `light-dark()` pair.
+One shared file. All four pages, and the rules page `graph.html`, load it
+after their own styles, so its tokens win. Every color is a `light-dark()` pair.
 
 - **Theme.** Each page follows `prefers-color-scheme` and has a toggle (Auto,
   Light, Dark) built from three radio buttons, CSS only. Inside a viewer that
@@ -173,18 +173,32 @@ win. Every color is a `light-dark()` pair.
 - **Selection.** Signal yellow `#ffd500` with black text, and a pale row tint
   `#fff4b8` (dark `#3a3100`). Swiss's one brand color, used only to mean
   "marked".
-- **Lanes.** main in ink; then green `#00875a`, petrol `#00788f`, olive
-  `#6e7d00` (dark `#2fd48f`, `#38c8e8`, `#c2d23a`), each with a version for the
-  inverted row. Swiss red and blue were tried first and dropped: red sits next to
-  Claude's orange `#d97757`, blue next to Codex's indigo `#5e68f0`.
+- **Lanes.** Eight, given in order: main in ink; then green `#00875a`, petrol
+  `#00788f`, olive `#6e7d00`, magenta `#b5006d`, brown `#7a5524`, violet
+  `#8338b5`, gray `#6e6e6e` (dark `#2fd48f`, `#38c8e8`, `#c2d23a`, `#ff7fc4`,
+  `#d2a86a`, `#cfa0f2`, `#a6a6a6`), each with a version for the inverted row.
+  Each is at least 25 degrees of hue from the agents' marks and at least 4.55:1
+  against the graph's ground. Swiss red and blue were tried first and dropped:
+  red sits next to Claude's orange `#d97757`, blue next to Codex's indigo
+  `#5e68f0`.
+- **Graph.** Line width, the two dash patterns, node sizes, lane width, row
+  heights and the graph column's minimum width, as `--graph-*` tokens, with the
+  `.cg-*` classes that draw them. The rules and one specimen sheet are in
+  `swiss/graph.html`; see "The commit graph: tokens and rules".
+- **Segment switcher.** The `.segsw-*` component: the row, its states and its
+  phone form. See "Segments at a commit".
 - **Status.** info, ok, warn, bad; each has a text, a background and an edge
   value.
 - **The rest.** Agent colors, a focus token (2px, ink; white in dark), a scrim,
   the two font stacks (Arimo, Roboto Mono, unchanged), and scales for type,
   space (4px steps), layers, durations and easings.
-- **Measured.** `swiss/contrast.json` lists the 53 pairs the pages use.
-  `node scripts/contrast.mjs` reports 106 measured (light and dark), 0 failed.
+- **Measured.** `swiss/contrast.json` lists the 65 pairs the pages use.
+  `node scripts/contrast.mjs` reports 130 measured (light and dark), 0 failed.
   The lowest is Claude's orange as a mark, 3.12:1 against paper (needs 3).
+  Left out on purpose: the yellow fill of a highlighted graph node against the
+  pale row, 1.28:1. The node keeps its lane edge (at least 4.09:1 on that row),
+  gets a 1px ink ring, and the row says "same segment", so the fill only adds to
+  what is already there.
 
 ### What the app took from Editorial
 
@@ -223,9 +237,11 @@ underlines its subject instead, and a hovered card gets a 2px edge.
   `localStorage`, inside `try`/`catch`; without storage the page still works.
 - **Without the script.** Both panes show at the default ratio and the menu is
   open. The script is about 80 lines, inline, with no library.
-- **On a phone.** Below 960px there is no split: the panes stack. The commits fold into a bar above
-  the open commit ("Commits 12", Show), so the conversation starts on the first
-  screen.
+- **On a phone.** Below 960px there is no split. The page shows the commits;
+  tapping one opens it full screen with "← Back to commits" at the top. The
+  address keeps the commit, so the browser's Back works too. (Before, the
+  commits folded into a bar above the open commit; the segments brief replaced
+  that.)
 
 ### The app against the product
 
@@ -238,23 +254,109 @@ underlines its subject instead, and a hovered card gets a 2px edge.
 | Tabs: Sessions, Code repositories 1, Members 4, Settings | The same four tabs | Juice's tab names replaced. |
 | Side list: All sessions, Waiting, On Hold (only you), Worktrees, Branches, Pull requests, Archived sessions, Setup address with Copy | The same list, labelled "Worktrees and branches" | Real items and order. Branch SHAs removed; a pull request shows a state only when it is not open (merged). The line under On Hold, "Only you see these. They open to the team when you push.", is a **proposal** (the audit calls On Hold jargon). |
 | Graph header: Commits 12, GitHub read at, Refresh | The same | Kept. |
-| Graph marks: a hollow dashed node for a commit not on the remote, a dashed line where a squash merge joins, a dotted stub where history goes on | The same marks | Kept; the lanes now have colors. The product's own lane colors (one of them a purple close to Codex) are not used. |
+| Graph marks: a node shape for each kind (circle; a diamond for a merge commit; a square squash mark; a triangle for the newest commit of an open branch; a dashed circle for a commit not pushed yet), solid lines, a "Squash-merged #40" chip | A hollow dashed node for a commit not on the remote, a dashed line where a squash merge joins, a dotted stub where history goes on | The squash join and the stub are now solid: a squash merge is drawn as a merge, and dotted is kept for links that are not a Git parent. Shapes, chip and lanes come from the graph tokens. The product's own lane colors (one of them a purple close to Codex) are not used. cxthub decides the merge behavior itself; nothing is folded. |
 | Commit row | Subject, short SHA, time as MM-DD HH:MM, a branch tag on branch heads only, #N only on the commit a pull request was merged as, the session line ("Claude Code on a computer", "1 segment"; "Codex", "2 sessions via #40"; "No session", "pushed without cxt"), "Merged pull request" | Turn counts and "part 2 of 3" became segments; the day became MM-DD HH:MM; extra pull request tags removed. The author's name in the row is a **proposal**: the product shows it only on the open commit. |
 | Committed, not pushed yet | On Hold, "not on the remote" | Shown above the commits GitHub holds, as the product does. |
 | Show older commits | The same | Kept. |
 | Compare: Set as compare base, the base tag, the compare bar, Clear compare base | The same | Kept; the base is marked in yellow. |
 | Open commit: subject, SHA, author and time, branch, pull request | The same line | "Open on GitHub" removed: the product has it on pull request pages only. |
 | Fork from this commit | A disclosure with `cxt segments fork --at <sha> --branch <name>` and `cxt segments fork <tool> <id> --at <sha>` | Juice's single button became the real disclosure. |
-| Session card: "Segment 3 of 3", Summary at this commit, Worth keeping, Left to do | The same | Kept. |
-| A merge commit; a commit with no session | "This merge commit has no session of its own..."; "Write a note" | Added. |
+| Segments at this commit (N): one row per segment with the provider mark, the session title, the computer ("alex's computer 2"), "Segment 2 of 3", "copy of 5b0e1d7a93", the commands, the start and end times, and badges (the member it belongs to, sub-session, no conversation) | The segment cards of the open commit: the same fields, with the rule as the title of "Segment {no} of {total}" | The cards became rows of a switcher in the context pane: **proposal** for the form; every field is kept. The draft's "Claude Code on a computer · Segment 2 of 3" line moved into the row. |
+| The selected segment: Session (its id, a link), started, records · commands · segments · sub-sessions, Why it ends here, Commits sharing this segment, Sub-sessions spawned in this segment, ◆ Summary at this commit (Worth keeping, Left to do) | The same lines on each card; the summary is a closed `details` | Kept, for the selected segment. "Why it ends here" is also written out: a hover title alone fails keyboard and touch. The summary is open for one segment and closed for several, so the conversation starts on the first screen. |
+| Hovering or focusing a row highlights the commits that segment also covers: the pale row, a filled node with an ink ring, "same segment" | "Commits sharing this segment" as links | **Proposal**. |
+| A merge commit: "This merge commit has no session of its own...", Merged pull request #40 and its title, the merged commits with "1 segment" and their marks | mergeSessionsBelow, the pull request, the merged commits | Kept; each merged commit opens that commit and moves the graph's selection to it. The row says "2 sessions via #40". |
+| A commit with no session: "No session", "pushed without cxt" and its one-line reason; Manual notes with "Write a note" | noContext, OriginNote, noteHint, Write a note | Kept; the note form opens in place: **proposal**. |
+| Notes about the commit: a note card (mina, 12-18 09:12) | Manual notes | Kept, under the conversation. |
 | What the conversation shows: Conversation only, Prompts only, Everything | The same three, in a select | A segmented control with the same label: **proposal**. |
 | The conversation beside the graph | A page of its own in the product | **Proposal**: the point of this direction. |
 | Segment divider: "Segment 3", the SHA, Show from the beginning | The same | Kept. |
 | Turns: "user", Claude or Codex; "Show the work before this answer (4 steps)" | The same; no time on a message | Juice's per-message times removed. |
 | Sub-agent: "Asked a sub-agent", "Open the sub-session" | The same | Kept; the sub-session opening in place is a **proposal**. |
+| Edge of a segment: "Segment 2 · Show from the beginning"; at the end, the next segment, or "Segment 3 · not pushed yet, so not shown" | The same links | Kept. |
 | Masked secret: `{this is deleted by security policy}` | cxt's exact text | Kept. |
 | A commit card closing each segment (subject, SHA, time) | The product has no commit card, file counts or diff | Juice's "4 files, +118 −4" and "Open the diff" removed; the card itself is a **proposal**. |
-| States (Show this page, at the end of the side list): Loading, A new repository, Could not load, No access | "Loading sessions", the empty setup steps, "The sessions could not be loaded. Nothing is lost; try again in a moment." with Retry and "What the server said", "Access denied" with "Sign in with another account" | Added; they were missing. The server message is sample text. "My repositories" on the no-access state comes from the product's 404 page. |
+| States (Show this page, at the end of the side list): Loading, A new repository, Could not load, No access; and for the open commit's segments: Segments loading, Segments could not load (with Retry), Segments not open to you | "Loading sessions", the empty setup steps, "The sessions could not be loaded. Nothing is lost; try again in a moment." with Retry and "What the server said", "Access denied" with "Sign in with another account" | Added; they were missing. The server message is sample text. "My repositories" on the no-access state comes from the product's 404 page. |
+
+### Segments at a commit
+
+A commit can have no segment, one, or several, and the draft had lost the list.
+The context pane now holds it, as a switcher. From the top:
+
+1. **The commit:** subject, sha, author and time, branch and pull request tags,
+   the not-pushed state; Fork from this commit, Set as compare base, the compare
+   bar.
+2. **Segments at this commit (N):** one compact row per segment.
+3. **The selected segment's details** (see the table above).
+4. **The conversation:** Conversation only / Prompts only / Everything, and
+   "Segment 2 · Show from the beginning".
+5. **Notes about the commit.**
+
+How the switcher behaves:
+
+- **One segment:** the same row as a plain header, no tab chrome.
+- **Several:** the first is selected, in the product's order. Selected is a 4px
+  ink bar, a bold title and `aria-selected`; hover underlines the title; focus is
+  the 2px focus ring. None of them is color alone.
+- **Keyboard:** a `tablist` with a roving tabindex: one tab stop; the arrow keys
+  move (and wrap); Home and End; Enter or Space selects, and the focus stays on
+  the row.
+- **Address:** each row is a link to `#c-<sha>-s<n>`, so the address keeps the
+  segment, Back works, and it works without the script.
+- **Graph:** hovering or focusing a row highlights the other commits that
+  segment covers. The graph rows keep "N segments" and the provider marks.
+- **More than four:** four rows and "Show N more", beside the title; it shows
+  the rest and moves the focus to the first of them. With six segments the
+  conversation's first line is at 841px at 1440×900.
+- **Narrow pane:** a row is one line when it fits and wraps to two when it does
+  not; nothing is cut. The pane's minimum width is 400px, which a wrapped row
+  fits; the graph's is 360px.
+- **Phone:** the panes stack as list and detail; the rows become chips in one
+  strip that scrolls sideways inside itself, and the selected chip is scrolled
+  into view. The page never scrolls sideways.
+
+| State | What the pane shows | In the sample |
+|---|---|---|
+| One segment | The row as a header, the details, the summary open | 2c90e7d51a, 4e19c07ab2 (not pushed yet) |
+| Several | "Segments at this commit (3)", the first selected | b7d20f6e91 (two Claude Code, one Codex); 93ab5c1f7e (one Claude Code, one Codex) |
+| A copy | "copy of 5b0e1d7a93" in the row and the details | b7d20f6e91, the second row |
+| More than four | Four rows and "Show 2 more" | 0a7be1c934 (six) |
+| Sub-sessions | The sub-session badge; "Sub-sessions spawned in this segment" | b7d20f6e91, 0a7be1c934 |
+| No content | "no conversation" in the row; the details say why | 0a7be1c934, the fourth row |
+| Merge commit | Where the sessions are, the merged pull request and its commits with their segment counts | 6f3a9c2e17 ("2 sessions via #40"), e08d4a62c3 (#7) |
+| No session | "No session", the origin and its reason, the note form | 5d6e29f0b8 |
+| Loading, could not load, not open to you | A skeleton; the product's error line with Retry; "No access" | Show this page |
+
+What the design system decides and what cxthub decides: the design system gives
+the row, its states, the keyboard pattern and the narrow and phone forms.
+cxthub decides which segment is selected first, what the address keeps, and
+which commits are highlighted; the mock-up only shows one way.
+
+Wording kept from the product where the brief paraphrased it: "Commits sharing
+this segment" (the brief: "Also covers"), "no conversation" ("no content"),
+"alex's computer 2" ("alex · computer 2").
+
+Considered and not chosen:
+
+- **Rows under the commit in the graph.** It makes the graph tall, and the
+  column is narrow once the divider moves left.
+- **The commit overview first, then the conversation.** The product's flow; it
+  costs an extra click and a Back step every time.
+
+### The commit graph: tokens and rules
+
+`swiss/graph.html` is the rules page: what the design system decides and what
+cxthub decides, one specimen sheet in light and dark (the eight lanes with their
+measured contrast; the lines; the five node shapes, each default, selected,
+focused and highlighted; branch and relation labels; the sizes), the rules, the
+token table, and the same for the segment switcher (row states, one segment,
+narrow and phone forms, the keyboard table). It is not an app screen.
+
+The rules: never color alone, and every relation the graph draws is written in
+the row too ("Squash-merged #40", "Rebased as e4f5a6b", "cherry-picked", a branch
+name); the drawing is `aria-hidden`; solid is a Git parent or a merge, a squash
+merge included, and dotted (2 3) is a link that is not a Git parent; a node's
+shape says what it is and its fill says its state; past eight lanes, cxthub
+reuses them from lane 1.
 
 ### The other pages against the product
 
@@ -286,6 +388,9 @@ because they are the direction's point:
 
 - the conversation beside the graph, the sub-session opening in place, and the
   commit card closing each segment;
+- the segment switcher in the context pane (rows, not cards), the graph
+  highlight from a row, "Why it ends here" written out, the note form opening in
+  place, and on a phone the list and detail with chips;
 - the segmented control for what the conversation shows (the product uses a
   select);
 - the search field in the top bar; the author's name in a commit row;
@@ -346,7 +451,9 @@ Earlier analyses in this README, same way:
 
 ### Checks
 
-100 runs, all passing. Run with Playwright and axe-core (`wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`,
+144 runs, all passing. After the segments work, landing, pricing and billing
+were run again on the page itself (their other states were last run on the
+previous commit; `swiss.css` only gained tokens and classes they do not use). Run with Playwright and axe-core (`wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`,
 `wcag22aa`), at 1440 and 375px, light and dark. "Texts" are the visible texts
 measured against what is drawn behind them; "overflow" is horizontal scroll.
 
@@ -355,9 +462,13 @@ measured against what is drawn behind them; "overflow" is horizontal scroll.
 | landing | the page | 4 | 4.54 / 7.46 | 0 | 0 | 0 |
 | pricing | the page | 4 | 4.54 / 7.46 | 0 | 0 | 0 |
 | billing | the page, checkout monthly and annual, cancel sheet, 7 seats, short of seats, PayPal refused, loading, not available, no permission | 40 | 4.54 / 7.15 | 0 | 0 | 0 |
-| app | the page, five open commits, Dark and Light pinned, loading, a new repository, could not load (and its details), no access | 52 | 5.37 (4.94 with Dark pinned) / 4.94 | 0 | 0 | 0 |
+| app | the page; seven open commits (one segment, three, six and the sixth selected, a merge, no session, not pushed yet); a row focused; Show 2 more; Dark and Light pinned; loading, a new repository, could not load (and its details), no access; the three segment states; the note form, every summary and every Fork open | 92 | 5.37 (4.94 with Dark pinned) / 4.94 | 0 | 0 | 0 |
+| graph (rules page) | the page | 4 | 12.29 / 9.98 | 0 | 0 | 0 |
 
-Also checked: the theme toggle on every page; the menu at 1920 open and
+Also checked: the theme toggle on every page (the app and the rules page:
+36 combinations of system theme, viewer theme and toggle, 0 wrong); the
+switcher by keyboard (arrows, Home, End, Enter, Space, Show 2 more) and without
+the script (the right row selected for every address); the menu at 1920 open and
 closed and after a reload; the drawer at 375 (Escape, a tap outside); the
 divider by keyboard and by pointer; each page without its script.
 

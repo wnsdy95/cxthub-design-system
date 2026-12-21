@@ -53,6 +53,18 @@
     ["ink", "ok-bg", "text"],
     ["ink", "warn-bg", "text"],
     ["ink", "bad-bg", "text"],
-    ["term-gfx", "bad-bg", "text"]
+    ["term-gfx", "bad-bg", "text"],
+    ["lane-4", "paper", "ui"],
+    ["lane-4", "mark-tint", "ui"],
+    ["lane-4-on-ink", "ink", "ui"],
+    ["lane-5", "paper", "ui"],
+    ["lane-5", "mark-tint", "ui"],
+    ["lane-5-on-ink", "ink", "ui"],
+    ["lane-6", "paper", "ui"],
+    ["lane-6", "mark-tint", "ui"],
+    ["lane-6-on-ink", "ink", "ui"],
+    ["lane-7", "paper", "ui"],
+    ["lane-7", "mark-tint", "ui"],
+    ["lane-7-on-ink", "ink", "ui"]
   ]
 }
