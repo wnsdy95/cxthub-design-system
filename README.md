@@ -47,3 +47,5 @@ working here. Every push must pass `scripts/check-push.sh`.
 ## License
 
 This repository is MIT-licensed. See [`LICENSE`](LICENSE).
+
+The CXTHub name, the logo and the dog drawings are not covered by it: see [`TRADEMARKS.md`](TRADEMARKS.md).
