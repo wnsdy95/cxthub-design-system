@@ -177,7 +177,7 @@ were made from frame sheets of the whole piece. What changed in `run.html`:
   viewer; it is drawn in to where the laptop will stand, and that bend is what
   becomes the laptop.
 - **The lane becomes the laptop in four beats:** the far end runs in and stops
-  at the height of a screen, the far half hinges up and settles, both halves
+  at the height of a screen, both halves
   widen from the middle, and the lane's color drains to an ink outline. The dog
   stands on the lane until the hinge has moved.
 - **The jump** bends, takes off fastest at the start and follows an arc over the

@@ -250,9 +250,9 @@ function draw(t) {
   // The dog's lane is drawn as far as the dog has run: the system's line from above, a broad band with bright edges once
   // the camera is down. As the camera comes down the graph bends 90 degrees: beyond the hinge it stays upright, coming
   // down the screen, and on this side it lies on the ground and comes toward the viewer. That bend is the laptop:
-  // the far end runs in and stops at the height of a screen, the hinge rocks, both halves widen from the middle,
+  // the far end runs in and stops at the height of a screen, both halves widen from the middle,
   // and the lane's color drains to ink.
-  const m = unit(b, [0, .35]), fold = u * (1 + .07 * Math.sin(Math.PI * unit(b, [.3, .7]))), wide = inout(unit(b, [.42, .9])), skin = unit(b, [.75, 1]);
+  const m = unit(b, [0, .35]), fold = u, wide = inout(unit(b, [.42, .9])), skin = unit(b, [.75, 1]);
   const w = mix(mix(2 * G, size * .9, ease(unit(v, [0, .5]))), L.w, wide), lead = size * .14 * u, edge = skin === 1 ? 0 : Math.min(w / 2, 2 * G);
   // The bend is far behind the dog while it runs, so a long stretch of ground comes toward the viewer; it is drawn in to
   // where the laptop will stand as the far end runs in. What lies beyond it is drawn again on a wall that stands up there.
@@ -260,7 +260,7 @@ function draw(t) {
   graph.style.clipPath = 'inset(' + -hd + 'px -4000px -4000px -4000px)'; wall.style.top = -hd - 9000 + 'px'; lift.setAttribute('transform', 'translate(0 ' + hd + ')');
   const nl = mix(hd + lead, L.kb, inout(unit(b, [.5, .95]))), fl = mix(4000, L.h, b > 0 ? back(m) : 0);
   const box = 'left:' + -w / 2 + 'px;width:' + w + 'px;border-width:0 ' + edge + 'px;' + (skin === 1 ? 'background:none;' : '');   // nothing of the lane shows round the laptop's corners
-  near.style.cssText = box + 'top:' + (-hd - 3) + 'px;height:' + (nl + 3) + 'px';      // a little under the upright part, so no seam shows at the bend
+  near.style.cssText = box + 'top:' + -hd + 'px;height:' + nl + 'px';
   const stand = 'rotateX(' + -mix(FOLD, PITCH, ze) * fold + 'deg)';
   far.style.cssText = box + 'top:' + (-hd - fl) + 'px;height:' + fl + 'px;transform:' + stand; wall.style.transform = stand;
   near.firstElementChild.style.opacity = far.firstElementChild.style.opacity = skin;
