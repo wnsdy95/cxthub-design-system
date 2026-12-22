@@ -1,63 +1,7 @@
-/* CXTHub, Swiss direction: the reference screens for design system v1 (landing, pricing, billing, app,
-   and the graph rules page). Every value comes from tokens/tokens.css, imported below; this file only gives
-   the pages their old names for those tokens, then the Swiss theme toggle and the shared pieces.
-   New work uses the v1 names in tokens/tokens.css, never the names in this file. */
+/* CXTHub, Swiss direction: the reference screens for the design system. Every value is a semantic or
+   component token from tokens/tokens.css, imported below; this file holds the theme toggle and the pieces
+   several pages share. */
 @import url("../../../tokens/tokens.css");
-
-:root {
-  /* Swiss name: v1 token. Lanes, agents, fonts and layers already have their v1 names. */
-  --paper: var(--color-paper);
-  --ink: var(--color-ink);
-  --term-ink: var(--color-ink);
-  --graph-ink: var(--color-ink);
-  --term-gfx: var(--color-ink-soft);
-  --muted: var(--color-ink-muted);
-  --term-lbl: var(--color-ink-muted);
-  --tint: var(--color-panel);
-  --surface-tint: var(--color-paper);
-  --pale-mark: var(--color-hairline);
-  --on-ink-soft: var(--color-on-ink-soft);
-  --slab: var(--color-slab);
-  --on-slab: var(--color-on-slab);
-  --slab-soft: var(--color-on-slab-soft);
-  --slab-dim: var(--color-on-slab-muted);
-  --slab-rule: var(--color-slab-rule);
-  --mark: var(--color-mark);
-  --on-mark: var(--color-on-mark);
-  --mark-tint: var(--color-mark-tint);
-  --focus: var(--color-focus);
-  --scrim: var(--color-scrim);
-  --info: var(--status-info-text);
-  --ok: var(--status-ok-text);
-  --warn: var(--status-warn-text);
-  --bad: var(--status-bad-text);
-  --info-bg: var(--status-info-bg);
-  --info-edge: var(--status-info-edge);
-  --ok-bg: var(--status-ok-bg);
-  --ok-edge: var(--status-ok-edge);
-  --warn-bg: var(--status-warn-bg);
-  --warn-edge: var(--status-warn-edge);
-  --bad-bg: var(--status-bad-bg);
-  --bad-edge: var(--status-bad-edge);
-  --graph-bg: var(--graph-ground);
-  --graph-lane-w: var(--graph-lane-width);
-  --graph-line-w: var(--graph-line-width);
-  --graph-link-dash: var(--graph-link-dasharray);
-  --graph-pending-dash: var(--graph-pending-dasharray);
-  --graph-node: var(--graph-node-commit-size);
-  --graph-ring: var(--graph-ring-offset);
-  --graph-node-y: var(--graph-node-offset-y);
-  --graph-row-1: var(--graph-row-height);
-  --graph-row-2: var(--graph-row-height-two-line);
-  --graph-col-min: var(--graph-column-min-width);
-  --measure: var(--layout-measure);
-  --dur-1: var(--duration-fast);
-  --dur-2: var(--duration-base);
-  --dur-3: var(--duration-slow);
-  --ease-out: var(--easing-out);
-  --ease-in-out: var(--easing-in-out);
-  --graph-node-sel: calc(var(--graph-node-commit-size) + var(--graph-node-selected-grow));
-}
 
 /* ---- Theme: Auto follows the viewer that shows the page (claude.ai sets data-theme on the root), else the system.
    Light and Dark pin it. #light and #dark in the address pin it too. The id rules below outrank data-theme. ---- */
@@ -66,91 +10,96 @@
 :root:has(#dark:target):has(#t-auto:checked), :root:has(#t-dark:checked) { color-scheme: dark; }
 :root:has(#light:target):has(#t-auto:checked), :root:has(#t-light:checked) { color-scheme: light; }
 
-.theme { display: inline-flex; margin: 0; padding: 0; border: 1px solid var(--slab-soft); min-inline-size: 0; }
-.theme legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.theme label { position: relative; padding: 4px 8px; font-family: var(--font-mono); font-size: 12px; line-height: 16px; color: var(--on-slab); cursor: pointer; }
+.theme { display: inline-flex; margin: 0; padding: 0; border: var(--border-width-hairline) solid var(--color-on-slab-soft); min-inline-size: 0; }
+.theme legend { position: absolute; width: var(--border-width-hairline); height: var(--border-width-hairline); overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.theme label { position: relative; padding: var(--space-1) var(--space-2); font-family: var(--font-mono); font-size: var(--font-size-12); line-height: var(--line-height-12); color: var(--color-on-slab); cursor: pointer; }
 .theme input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.theme label:has(:checked) { background: var(--on-slab); color: var(--slab); font-weight: 700; }
-.theme label:has(:focus-visible) { outline: 2px solid var(--mark); outline-offset: -2px; }
+.theme label:has(:checked) { background: var(--color-on-slab); color: var(--color-slab); font-weight: var(--font-weight-bold); }
+.theme label:has(:focus-visible) { outline: var(--focus-width) solid var(--color-mark); outline-offset: var(--focus-offset-inset); }
 
 /* ---- Shared pieces ---- */
-.vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.ag::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 6px; vertical-align: 1px; background-color: var(--agent-claude); }
+.vh { position: absolute !important; width: var(--border-width-hairline); height: var(--border-width-hairline); overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ag::before { content: ""; display: inline-block; width: var(--size-mark-small); height: var(--size-mark-small); margin-right: var(--space-2); vertical-align: var(--space-hair); background-color: var(--agent-claude); }
 .ag-codex::before { background-color: var(--agent-codex); }
 
 /* Badges: visibility, role, plan, status, agent. Square, mono only where Git prints it. */
-.b { display: inline-flex; align-items: center; gap: 4px; padding: 1px 6px; border: 1px solid var(--ink); font-family: var(--font-sans); font-size: 12px; line-height: 16px; color: var(--ink); background: var(--paper); white-space: nowrap; }
-.b-mark { background: var(--mark); color: var(--on-mark); border-color: var(--on-mark); font-weight: 700; }
-.b-info { color: var(--info); background: var(--info-bg); border-color: var(--info-edge); }
-.b-ok { color: var(--ok); background: var(--ok-bg); border-color: var(--ok-edge); }
-.b-warn { color: var(--warn); background: var(--warn-bg); border-color: var(--warn-edge); }
-.b-bad { color: var(--bad); background: var(--bad-bg); border-color: var(--bad-edge); }
-.b-dash { border-style: dashed; }
+.b { display: inline-flex; align-items: center; gap: var(--space-1); padding: var(--badge-padding-y) var(--badge-padding-x); border: var(--border-width-hairline) solid var(--color-ink); font-family: var(--font-sans); font-size: var(--font-size-12); line-height: var(--line-height-12); color: var(--color-ink); background: var(--color-paper); white-space: nowrap; }
+.b-mark { background: var(--color-mark); color: var(--color-on-mark); border-color: var(--color-on-mark); font-weight: var(--font-weight-bold); }
+.b-info { color: var(--status-info-text); background: var(--status-info-bg); border-color: var(--status-info-edge); }
+.b-ok { color: var(--status-ok-text); background: var(--status-ok-bg); border-color: var(--status-ok-edge); }
+.b-warn { color: var(--status-warn-text); background: var(--status-warn-bg); border-color: var(--status-warn-edge); }
+.b-bad { color: var(--status-bad-text); background: var(--status-bad-bg); border-color: var(--status-bad-edge); }
+.b-dash { border-style: var(--border-style-pending); }
 
-/* ---- Commit graph: lines, nodes and labels (see graph.html). Lines and nodes are SVG. ---- */
-.cg-line { fill: none; stroke: var(--c, var(--lane-main)); stroke-width: var(--graph-line-w); stroke-linecap: round; stroke-linejoin: round; }
-.cg-link { stroke-dasharray: var(--graph-link-dash); stroke-linecap: butt; }
-.cg-node { fill: var(--graph-bg); stroke: var(--c, var(--lane-main)); stroke-width: var(--graph-line-w); }
-.cg-pending { stroke-dasharray: var(--graph-pending-dash); }
-.cg-ring { fill: none; stroke: none; stroke-width: 2px; }
-/* Selected: the node fills with its lane and grows; it sits on the inverted (ink) row, so its edge is paper. */
-.cg-sel .cg-node { fill: var(--c, var(--lane-main)); stroke: var(--paper); }
-/* Focused: a 2px ring in the focus colour, 4px out. Highlighted (same segment as the row pointed at): a mark fill and a 1px ink ring. */
-.cg-focus .cg-ring { stroke: var(--focus); }
-.cg-hl .cg-node { fill: var(--mark); }
-.cg-hl .cg-ring { stroke: var(--ink); stroke-width: 1px; }
+/* ---- Commit graph: lines, nodes and labels (see graph.html). Lines and nodes are SVG; the numbers in the
+   markup are the tokens' values, because SVG geometry cannot read a custom property everywhere. ---- */
+.cg-line { fill: none; stroke: var(--c, var(--lane-main)); stroke-width: var(--graph-line-width); stroke-linecap: round; stroke-linejoin: round; }
+.cg-link { stroke-dasharray: var(--graph-link-dasharray); stroke-linecap: butt; }
+.cg-cut { stroke-dasharray: var(--graph-cut-dasharray); stroke-linecap: butt; }
+/* A commit is a dot. A merge, squash and rebase merges included, is a ring around a dot. */
+.cg-node, .cg-dot, .cg-squash { fill: var(--c, var(--lane-main)); stroke: none; }
+.cg-merge { fill: var(--graph-ground); stroke: var(--c, var(--lane-main)); stroke-width: var(--graph-node-merge-ring-width); }
+.cg-pending { fill: var(--graph-ground); stroke: var(--c, var(--lane-main)); stroke-width: var(--graph-line-width); stroke-dasharray: var(--graph-pending-dasharray); }
+.cg-ring { fill: none; stroke: none; stroke-width: var(--graph-ring-width); }
+/* Selected: the row is an ink fill, so the ground of a hollow node is ink. The node grows a little. */
+.cg-sel :is(.cg-node, .cg-merge, .cg-pending) { transform: scale(1.2); transform-box: fill-box; transform-origin: center; }
+.cg-sel :is(.cg-merge, .cg-pending) { fill: var(--color-ink); }
+/* Focused: a ring in the focus color. Highlighted (same segment as the row pointed at): a thin ink ring. */
+.cg-focus .cg-ring { stroke: var(--color-focus); }
+.cg-hl .cg-ring { stroke: var(--color-ink); stroke-width: var(--graph-highlight-ring-width); }
+.cg-hl :is(.cg-merge, .cg-pending) { fill: var(--color-mark-tint); }
 /* Labels: a branch name, and the relation a line stands for, written out. A dotted relation has a dotted edge. */
-.cg-branch { display: inline-flex; align-items: center; gap: 5px; padding: 1px 5px; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); font-family: var(--font-mono); font-size: 11px; line-height: 15px; font-weight: 700; white-space: nowrap; }
-.cg-branch::before { content: ""; width: 7px; height: 7px; background: var(--c, var(--lane-main)); }
-.cg-branch.cg-head { background: var(--ink); color: var(--paper); --lane-main: var(--lane-main-on-ink); --lane-1: var(--lane-1-on-ink); --lane-2: var(--lane-2-on-ink); --lane-3: var(--lane-3-on-ink); --lane-4: var(--lane-4-on-ink); --lane-5: var(--lane-5-on-ink); --lane-6: var(--lane-6-on-ink); --lane-7: var(--lane-7-on-ink); }
-.cg-rel { display: inline-flex; align-items: center; padding: 1px 5px; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); font-family: var(--font-mono); font-size: 11px; line-height: 15px; white-space: nowrap; }
-.cg-rel.cg-rel-link { border-style: dotted; }
+.cg-branch { display: inline-flex; align-items: center; gap: var(--graph-label-gap); padding: var(--graph-label-padding-y) var(--graph-label-padding-x); border: var(--graph-label-border-width) solid var(--color-ink); background: var(--color-paper); color: var(--color-ink); font-family: var(--font-mono); font-size: var(--graph-label-font-size); line-height: var(--line-height-label); font-weight: var(--font-weight-bold); white-space: nowrap; }
+.cg-branch::before { content: ""; width: var(--graph-label-swatch-size); height: var(--graph-label-swatch-size); background: var(--c, var(--lane-main)); }
+.cg-branch.cg-head { background: var(--color-ink); color: var(--color-paper); --lane-main: var(--lane-main-on-ink); --lane-1: var(--lane-1-on-ink); --lane-2: var(--lane-2-on-ink); --lane-3: var(--lane-3-on-ink); --lane-4: var(--lane-4-on-ink); --lane-5: var(--lane-5-on-ink); --lane-6: var(--lane-6-on-ink); --lane-7: var(--lane-7-on-ink); }
+.cg-rel { display: inline-flex; align-items: center; padding: var(--graph-label-padding-y) var(--graph-label-padding-x); border: var(--graph-label-border-width) solid var(--color-ink); background: var(--color-paper); color: var(--color-ink); font-family: var(--font-mono); font-size: var(--graph-label-font-size); line-height: var(--line-height-label); white-space: nowrap; }
+.cg-rel.cg-rel-link { border-style: var(--graph-label-link-border-style); }
 
 /* ---- Segment switcher (see graph.html). The rows are tabs; the details below are the tab panel. ---- */
-.segsw-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
-.segsw-title { font-family: var(--font-mono); font-size: 11px; line-height: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: var(--ink); }
-.segsw-title .n { font-weight: 400; }
-.segsw-list { display: grid; margin-top: 10px; border-top: 1px solid var(--pale-mark); }
-.segsw-row { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; min-height: 44px; padding: 8px 12px 8px 16px;
-  border-bottom: 1px solid var(--pale-mark); color: var(--ink); text-decoration: none; cursor: pointer; }
-.segsw-head { flex: 1 1 auto; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
-.segsw-mark { flex: none; font-family: var(--font-mono); font-size: 11px; line-height: 16px; }
-.segsw-name { min-width: 0; font-size: 14px; line-height: 20px; letter-spacing: -0.2px; overflow-wrap: anywhere; }
-.segsw-who { font-size: 12px; line-height: 16px; color: var(--term-gfx); }
-.segsw-meta { flex: 0 1 auto; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; font-size: 12px; line-height: 16px; color: var(--term-gfx); }
-.segsw-meta .b { font-size: 11px; line-height: 14px; }
-.segsw-no { color: var(--ink); }
-.segsw-row:hover .segsw-name, .segsw-row.is-hover .segsw-name { text-decoration: underline; text-underline-offset: 3px; }
-.segsw-row:focus-visible, .segsw-row.is-focus { outline: 2px solid var(--focus); outline-offset: -2px; }
+.segsw-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-3); }
+.segsw-title { font-family: var(--font-mono); font-size: var(--font-size-11); line-height: var(--line-height-label); font-weight: var(--font-weight-bold); letter-spacing: var(--letter-spacing-label); text-transform: uppercase; color: var(--color-ink); }
+.segsw-title .n { font-weight: var(--font-weight-regular); }
+.segsw-list { display: grid; margin-top: var(--space-3); border-top: var(--border-width-hairline) solid var(--color-hairline); }
+.segsw-row { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-4); min-height: var(--layout-row-min-height); padding: var(--space-2) var(--space-3) var(--space-2) var(--space-4);
+  border-bottom: var(--border-width-hairline) solid var(--color-hairline); color: var(--color-ink); text-decoration: none; cursor: pointer; }
+.segsw-head { flex: 1 1 auto; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-half) var(--space-3); }
+.segsw-mark { flex: none; font-family: var(--font-mono); font-size: var(--font-size-11); line-height: var(--line-height-11); }
+.segsw-name { min-width: 0; font-size: var(--font-size-14); line-height: var(--line-height-14); letter-spacing: var(--letter-spacing-ui); overflow-wrap: anywhere; }
+.segsw-who { font-size: var(--font-size-12); line-height: var(--line-height-12); color: var(--color-ink-soft); }
+.segsw-meta { flex: 0 1 auto; display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-half) var(--space-2); font-size: var(--font-size-12); line-height: var(--line-height-12); color: var(--color-ink-soft); }
+.segsw-meta .b { font-size: var(--font-size-11); line-height: var(--line-height-label); }
+.segsw-no { color: var(--color-ink); }
+.segsw-row:hover .segsw-name, .segsw-row.is-hover .segsw-name { text-decoration: underline; text-underline-offset: var(--font-underline-offset); }
+.segsw-row:focus-visible, .segsw-row.is-focus { outline: var(--focus-width) solid var(--color-focus); outline-offset: var(--focus-offset-inset); }
 /* Selected: a 4px bar, bold, aria-selected. Never colour alone. */
-.segsw-row:is([aria-selected="true"], .is-sel) { box-shadow: inset 4px 0 0 var(--ink); }
-.segsw-row:is([aria-selected="true"], .is-sel) .segsw-name { font-weight: 700; }
+.segsw-row:is([aria-selected="true"], .is-sel) { box-shadow: inset var(--border-width-bar) 0 0 var(--color-ink); }
+.segsw-row:is([aria-selected="true"], .is-sel) .segsw-name { font-weight: var(--font-weight-bold); }
 /* One segment: the same row as a plain header, without the tab chrome. */
 .segsw-solo { padding: 0; border: 0; min-height: 0; cursor: auto; }
 .segsw-more { flex: none; }
 /* Phone: the rows become chips in one line that scrolls inside itself, never the page. */
 @media (max-width: 600px) {
-  .segsw-list { display: flex; gap: 8px; margin-top: 10px; padding: 2px 2px 6px; border-top: 0; overflow-x: auto; scroll-snap-type: x proximity; overscroll-behavior-x: contain; }
-  .segsw-row:not(.segsw-solo) { flex: 0 0 auto; flex-direction: column; flex-wrap: nowrap; gap: 2px; max-width: 15em; min-height: 44px; padding: 6px 10px; border: 1px solid var(--ink); scroll-snap-align: start; }
+  .segsw-list { display: flex; gap: var(--space-2); margin-top: var(--space-3); padding: var(--space-half) var(--space-half) var(--space-1); border-top: 0; overflow-x: auto; scroll-snap-type: x proximity; overscroll-behavior-x: contain; }
+  .segsw-row:not(.segsw-solo) { flex: 0 0 auto; flex-direction: column; flex-wrap: nowrap; gap: var(--space-half); max-width: var(--layout-name-max-width); min-height: var(--layout-row-min-height); padding: var(--space-1) var(--space-3); border: var(--border-width-hairline) solid var(--color-ink); scroll-snap-align: start; }
   .segsw-row:not(.segsw-solo) .segsw-head { flex: none; flex-wrap: nowrap; width: 100%; }
   .segsw-row:not(.segsw-solo) .segsw-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; overflow-wrap: normal; }
   .segsw-row:not(.segsw-solo) :is(.segsw-who, .segsw-meta > :not(.segsw-no)) { display: none; }
-  .segsw-row:is([aria-selected="true"], .is-sel):not(.segsw-solo) { background: var(--ink); color: var(--paper); box-shadow: none; }
-  .segsw-row:is([aria-selected="true"], .is-sel):not(.segsw-solo) :is(.segsw-no, .segsw-meta) { color: var(--paper); }
-  .segsw-row:is([aria-selected="true"], .is-sel):not(.segsw-solo):focus-visible { outline-offset: 2px; }
+  .segsw-row:is([aria-selected="true"], .is-sel):not(.segsw-solo) { background: var(--color-ink); color: var(--color-paper); box-shadow: none; }
+  .segsw-row:is([aria-selected="true"], .is-sel):not(.segsw-solo) :is(.segsw-no, .segsw-meta) { color: var(--color-paper); }
+  .segsw-row:is([aria-selected="true"], .is-sel):not(.segsw-solo):focus-visible { outline-offset: var(--focus-offset); }
 }
 
 /* Notices: four levels, each with a word, never color alone. */
-.note { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; padding: 12px 16px; border: 1px solid var(--ink); border-left-width: 4px; background: var(--paper); color: var(--ink); font-size: 14px; line-height: 20px; }
-.note > b:first-child { font-weight: 700; }
-.note-info { border-color: var(--info-edge); background: var(--info-bg); }
-.note-info > b:first-child { color: var(--info); }
-.note-ok { border-color: var(--ok-edge); background: var(--ok-bg); }
-.note-ok > b:first-child { color: var(--ok); }
-.note-warn { border-color: var(--warn-edge); background: var(--warn-bg); }
-.note-warn > b:first-child { color: var(--warn); }
-.note-bad { border-color: var(--bad-edge); background: var(--bad-bg); }
-.note-bad > b:first-child { color: var(--bad); }
+.note { display: grid; grid-template-columns: auto 1fr; gap: var(--space-1) var(--space-3); padding: var(--space-3) var(--space-4); border: var(--border-width-hairline) solid var(--color-ink); border-left-width: var(--border-width-bar); background: var(--color-paper); color: var(--color-ink); font-size: var(--font-size-14); line-height: var(--line-height-14); }
+.note > b:first-child { font-weight: var(--font-weight-bold); }
+.note-info { border-color: var(--status-info-edge); background: var(--status-info-bg); }
+.note-info > b:first-child { color: var(--status-info-text); }
+.note-ok { border-color: var(--status-ok-edge); background: var(--status-ok-bg); }
+.note-ok > b:first-child { color: var(--status-ok-text); }
+.note-warn { border-color: var(--status-warn-edge); background: var(--status-warn-bg); }
+.note-warn > b:first-child { color: var(--status-warn-text); }
+.note-bad { border-color: var(--status-bad-edge); background: var(--status-bad-bg); }
+.note-bad > b:first-child { color: var(--status-bad-text); }
 
 /* The logo is drawn twice: .logo-l for paper in the light theme, .logo-d for the dark theme.
    Dark shows when it is pinned, named in the address, set by the viewer, or the system's with no viewer theme. */

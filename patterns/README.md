@@ -1,6 +1,6 @@
 # Patterns
 
-The reference screens for v1 are the Swiss pages. They show the components of
+The reference screens for v2 are the Swiss pages. They show the components of
 [`components/SPEC.md`](../components/SPEC.md) together, in both themes, at 1440px
 and 375px:
 
@@ -10,12 +10,22 @@ and 375px:
 | Pricing | [`pricing.html`](../explorations/2026-12-juice/swiss/pricing.html) | plan cards, the monthly or yearly control, the comparison table |
 | Billing | [`billing.html`](../explorations/2026-12-juice/swiss/billing.html) | app top bar, summary, seat stepper, storage meter, notices, the cancel sheet, page states |
 | App | [`app.html`](../explorations/2026-12-juice/swiss/app.html) | top bar, side menu and drawer, commit cards and graph, the context pane, segment switcher, conversation, the divider, page states |
+| Session views | [`views.html`](../explorations/2026-12-juice/swiss/views.html) | all sessions, on hold, waiting, archived, search; a commit's extra parts; branch, worktree and pull request |
+| Session | [`session.html`](../explorations/2026-12-juice/swiss/session.html) | a whole session, every part of a conversation, Markdown, calls between agents |
+| Repository | [`repository.html`](../explorations/2026-12-juice/swiss/repository.html) | settings and form controls, members and invites, details, the switcher and the bar's menus, creating, a visitor's view |
+| Account | [`account.html`](../explorations/2026-12-juice/swiss/account.html) | account settings, upload tokens, photo upload, notification delivery, GitHub connections, toast |
+| Profile | [`profile.html`](../explorations/2026-12-juice/swiss/profile.html) | the activity heatmap, avatars, the invitation inbox, repository cards |
+| Organization | [`organization.html`](../explorations/2026-12-juice/swiss/organization.html) | people, teams, policies, audit log, storage; enterprise and identity; invitations; setting-change requests |
+| Entry | [`entry.html`](../explorations/2026-12-juice/swiss/entry.html) | the sign-in card, device approval, MCP consent, an invitation, the analytics choice |
+| Legal | [`legal.html`](../explorations/2026-12-juice/swiss/legal.html) | long documents |
+| Not found | [`notfound.html`](../explorations/2026-12-juice/swiss/notfound.html) | 404, the app error, private or missing |
 | Graph rules | [`graph.html`](../explorations/2026-12-juice/swiss/graph.html) | the commit graph and the segment switcher: rules and specimen sheets |
 
-They live under `explorations/` because that is where Swiss was chosen; they load
-`tokens/tokens.css` through `swiss/swiss.css`, which only maps their older names
-to the v1 tokens. Treat them as pictures of the spec: when a page and
-`SPEC.md` disagree, `SPEC.md` wins and the page is fixed.
+Which page shows which cxthub screen is in
+[`components/COVERAGE.md`](../components/COVERAGE.md).
 
-Patterns of their own (a settings form, a members list) come here when a later
-version specifies them; see the list at the end of `SPEC.md`.
+They live under `explorations/` because that is where Swiss was chosen; they load
+`tokens/tokens.css` through `swiss/swiss.css`, and the newer ones share
+`swiss/components.css`. A page uses semantic and component tokens only, checked by
+`scripts/layers.mjs`. Treat the pages as pictures of the spec: when a page and
+`SPEC.md` disagree, `SPEC.md` wins and the page is fixed.

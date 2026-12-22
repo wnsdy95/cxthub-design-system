@@ -1,9 +1,18 @@
-/* CXTHub design system, v1 tokens. The single source of truth: tokens.json is generated from this file
+/* CXTHub design system, v2 tokens. The single source of truth: tokens.json is generated from this file
    (node scripts/tokens.mjs), and cxthub copies this file at a pinned commit of this repository.
    Values come from the Swiss direction (explorations/2026-12-juice/swiss), with the owner's black and white.
 
+   THREE LAYERS
+     1. Primitives   --ref-*          the only raw values. Named by scale, never by job.
+     2. Semantic     --color-*, --space-*, --font-*, ...   what a value is for. Each points at a primitive.
+                                      The theme switches here, with light-dark(), and only here.
+     3. Component    --button-*, --field-*, ...   a component's own knob. Each points at a semantic token.
+   A page, a component and cxthub use layers 2 and 3, never --ref-*. scripts/layers.mjs checks this file, the
+   reference pages and components/SPEC.md. To pick a token for a new element: an existing semantic token first;
+   then a new component token that points at one; a new primitive only when nothing fits, with a short reason.
+
    THEME CONTRACT (cxthub must follow it exactly)
-   - Every color below is light-dark(light, dark). Which half applies is decided by `color-scheme` on the root.
+   - Every color token is light-dark(light, dark). Which half applies is decided by `color-scheme` on the root.
    - The attribute `data-theme` on <html> sets the theme:
        data-theme="light"   always light
        data-theme="dark"    always dark
@@ -13,7 +22,7 @@
    - Browsers without light-dark() (before Chrome 123, Safari 17.5, Firefox 120) get no color from these
      tokens; cxthub decides whether to support them.
 
-   BREAKPOINTS (custom properties cannot be used in media queries; use these numbers)
+   BREAKPOINTS (custom properties cannot be used in media queries; use these numbers and no others)
      breakpoint-phone:   600px   @media (max-width: 600px)   one column; segment rows become chips; tables scroll inside themselves
      breakpoint-tablet:  800px   @media (max-width: 800px)   multi-column sections (pricing cards, billing grids, landing bands) stack
      breakpoint-narrow:  960px   @media (max-width: 960px)   the app's two panes become list and detail with a Back link
@@ -26,191 +35,415 @@
    once. Code must not wait for transitionend or animationend, because they do not fire at 0ms.
 
    NAMING
-   Every token has its group as its prefix: color, status, agent, lane, graph, font, line-height,
-   letter-spacing, space, radius, border, focus, shadow, duration, easing, z, layout. None of these collide
-   with the custom properties cxthub defines today. Renaming or removing a token is a breaking change. */
+   Every token has its group as its prefix. None of these collide with the custom properties cxthub defines
+   today. Renaming or removing a semantic or component token is a breaking change; a primitive may change
+   freely, because nothing outside this file names one. */
 
 :root {
   color-scheme: light dark;
 
-  /* ---- Color: neutrals. Two ends: the logo's black #2f2f2f and a soft white #f8f8f6. Every other neutral
-     is derived from them. Ink is text, rules and filled blocks; paper is the ground. In dark they swap. ---- */
-  --color-paper:               light-dark(#f8f8f6, #2f2f2f);  /* the ground */
-  --color-ink:                 light-dark(#2f2f2f, #f8f8f6);  /* text, 1px rules, control edges, filled blocks */
-  --color-ink-soft:            light-dark(#4c4c4c, #c9c9c7);  /* secondary text: meta lines, names, times; 8:1 on paper */
-  --color-ink-muted:           light-dark(#696969, #a4a4a2);  /* quiet text: hints, footnotes; 4.5:1 on panel too */
-  --color-panel:               light-dark(#ededec, #383837);  /* a quiet panel or a hovered list item, one step off paper */
-  --color-hairline:            light-dark(#dddddc, #454544);  /* rules inside a list; decorative, never a control edge */
-  --color-on-ink-soft:         light-dark(#d4d4d2, #4c4c4c);  /* secondary text on an ink fill (the selected row) */
+  /* ====================================================================================================
+     1. PRIMITIVES. Raw values, named by scale. Used only by layer 2.
+     ==================================================================================================== */
+
+  /* ---- Neutral: ten steps between the soft white and the logo's black; the rest are mixed from the two ---- */
+  --ref-neutral-0:               #f8f8f6;
+  --ref-neutral-100:             #ededec;
+  --ref-neutral-200:             #dddddc;
+  --ref-neutral-300:             #cececc;
+  --ref-neutral-400:             #a5a5a3;
+  --ref-neutral-500:             #696969;
+  --ref-neutral-600:             #585858;
+  --ref-neutral-700:             #494948;
+  --ref-neutral-800:             #393938;
+  --ref-neutral-900:             #2f2f2f;
+  --ref-neutral-900-a60:         rgb(47 47 47 / 0.6);  /* step 900 at 60 percent */
+
+  /* ---- Hues: 100 is a tint for a light ground, 900 a tint for a dark one; between them, light to dark ---- */
+  --ref-yellow-100:              #f8edc5;
+  --ref-yellow-200:              #f8edb2;
+  --ref-yellow-300:              #ffd54f;
+  --ref-yellow-400:              #ffd500;
+  --ref-yellow-600:              #ab7f00;
+  --ref-yellow-700:              #7a5a00;
+  --ref-yellow-900:              #554e2f;
+  --ref-cyan-100:                #ddedef;
+  --ref-cyan-300:                #6fd3ee;
+  --ref-cyan-400:                #38c8e8;
+  --ref-cyan-600:                #00788f;
+  --ref-cyan-700:                #00607a;
+  --ref-cyan-900:                #2f4c53;
+  --ref-green-100:               #dceee4;
+  --ref-green-300:               #5be0a5;
+  --ref-green-400:               #2fd48f;
+  --ref-green-600:               #00875a;
+  --ref-green-700:               #00704a;
+  --ref-green-900:               #2f5044;
+  --ref-red-100:                 #f6e1e1;
+  --ref-red-300:                 #ff8791;
+  --ref-red-400:                 #ff5c69;
+  --ref-red-600:                 #c2001b;
+  --ref-red-900:                 #593438;
+  --ref-olive-400:               #c2d23a;
+  --ref-olive-600:               #6e7d00;
+  --ref-magenta-400:             #ff7fc4;
+  --ref-magenta-600:             #b5006d;
+  --ref-brown-400:               #d2a86a;
+  --ref-brown-600:               #7a5524;
+  --ref-violet-400:              #cfa0f2;
+  --ref-violet-600:              #8338b5;
+  --ref-orange-500:              #cd6c4c;
+  --ref-indigo-500:              #6874fd;
+
+  /* ---- Size: one scale for type, space, controls, lines and widths. The name is the number of px ---- */
+  --ref-size-0: 0px;          --ref-size-1: 1px;          --ref-size-2: 2px;          --ref-size-3: 3px;          --ref-size-4: 4px;
+  --ref-size-5: 5px;          --ref-size-6: 6px;          --ref-size-7: 7px;          --ref-size-8: 8px;          --ref-size-9: 9px;
+  --ref-size-11: 11px;        --ref-size-12: 12px;        --ref-size-13: 13px;        --ref-size-14: 14px;        --ref-size-15: 15px;
+  --ref-size-16: 16px;        --ref-size-18: 18px;        --ref-size-20: 20px;        --ref-size-21: 21px;        --ref-size-22: 22px;
+  --ref-size-24: 24px;        --ref-size-25: 25px;        --ref-size-26: 26px;        --ref-size-28: 28px;        --ref-size-30: 30px;
+  --ref-size-32: 32px;        --ref-size-36: 36px;        --ref-size-40: 40px;        --ref-size-43: 43px;        --ref-size-44: 44px;
+  --ref-size-46: 46px;        --ref-size-48: 48px;        --ref-size-50: 50px;        --ref-size-52: 52px;        --ref-size-64: 64px;
+  --ref-size-72: 72px;        --ref-size-76: 76px;        --ref-size-96: 96px;        --ref-size-240: 240px;      --ref-size-260: 260px;
+  --ref-size-300: 300px;      --ref-size-320: 320px;      --ref-size-360: 360px;      --ref-size-400: 400px;      --ref-size-560: 560px;
+  --ref-size-720: 720px;      --ref-size-1240: 1240px;    --ref-size-1440: 1440px;    --ref-size-1680: 1680px;
+  --ref-chars-15:                15em;
+  --ref-chars-68:                68ch;
+  --ref-share-47:                47;  /* percent, as a number */
+  --ref-share-50:                50%;
+  --ref-share-86:                86vw;
+
+  /* ---- Tracking: letter spacing in tenths of a px ---- */
+  --ref-tracking-plus-4:         0.4px;
+  --ref-tracking-minus-2:        -0.2px;
+  --ref-tracking-minus-3:        -0.3px;
+  --ref-tracking-minus-6:        -0.6px;
+  --ref-tracking-minus-12:       -1.2px;
+  --ref-tracking-minus-20:       -2px;
+
+  /* ---- Typefaces and weights ---- */
+  --ref-typeface-arimo:          'Arimo', 'Helvetica Neue', Arial, sans-serif;
+  --ref-typeface-roboto-mono:    'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --ref-weight-400:              400;
+  --ref-weight-700:              700;
+
+  /* ---- Time and curves ---- */
+  --ref-time-0:                  0ms;
+  --ref-time-80:                 80ms;
+  --ref-time-100:                100ms;
+  --ref-time-160:                160ms;
+  --ref-time-240:                240ms;
+  --ref-time-600:                600ms;
+  --ref-curve-1:                 cubic-bezier(0.2, 0, 0, 1);
+  --ref-curve-2:                 cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* ---- Order, line styles, dashes and shapes ---- */
+  --ref-order-10:                10;
+  --ref-order-15:                15;
+  --ref-order-20:                20;
+  --ref-order-30:                30;
+  --ref-order-40:                40;
+  --ref-line-dashed:             dashed;
+  --ref-line-dotted:             dotted;
+  --ref-dash-1:                  2 3;  /* SVG stroke-dasharray */
+  --ref-dash-2:                  4 3;
+  --ref-dash-3:                  2.4 2;
+  --ref-shape-circle:            circle(50%);  /* clip-path basic shapes over a square box */
+  --ref-shape-diamond:           polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+
+  /* ====================================================================================================
+     2. SEMANTIC TOKENS. What a value is for. Every v1 name is here. Theme switching happens here only.
+     ==================================================================================================== */
+
+  /* ---- Color: neutrals. Ink is text, rules and filled blocks; paper is the ground. In dark they swap ---- */
+  --color-paper:                 light-dark(var(--ref-neutral-0), var(--ref-neutral-900));  /* the ground */
+  --color-ink:                   light-dark(var(--ref-neutral-900), var(--ref-neutral-0));  /* text, 1px rules, control edges, filled blocks */
+  --color-ink-soft:              light-dark(var(--ref-neutral-700), var(--ref-neutral-300));  /* secondary text: meta lines, names, times; 8:1 on paper */
+  --color-ink-muted:             light-dark(var(--ref-neutral-500), var(--ref-neutral-400));  /* quiet text: hints, footnotes; 4.5:1 on panel too */
+  --color-panel:                 light-dark(var(--ref-neutral-100), var(--ref-neutral-800));  /* a quiet panel or a hovered list item, one step off paper */
+  --color-hairline:              light-dark(var(--ref-neutral-200), var(--ref-neutral-700));  /* rules inside a list; decorative, never a control edge */
+  --color-on-ink-soft:           light-dark(var(--ref-neutral-300), var(--ref-neutral-700));  /* secondary text on an ink fill (the selected row) */
   /* The slab: the dark bar a page opens with. The logo's black in light; one step up from the ground in
      dark, so it still reads as a bar. Its text is the soft white in both themes. */
-  --color-slab:                light-dark(#2f2f2f, #3d3d3c);
-  --color-on-slab:             #f8f8f6;
-  --color-on-slab-soft:        #d0d0ce;  /* secondary text on the slab */
-  --color-on-slab-muted:       #ababa9;  /* quiet text and control edges on the slab */
-  --color-slab-rule:           light-dark(#565656, #5b5b5a);  /* rules inside the slab; decorative */
+  --color-slab:                  light-dark(var(--ref-neutral-900), var(--ref-neutral-800));
+  --color-on-slab:               var(--ref-neutral-0);
+  --color-on-slab-soft:          var(--ref-neutral-300);  /* secondary text on the slab */
+  --color-on-slab-muted:         var(--ref-neutral-400);  /* quiet text and control edges on the slab */
+  --color-slab-rule:             var(--ref-neutral-600);  /* rules inside the slab; decorative */
   /* Mark: signal yellow, a fill under ink text. Selection only: the chosen branch or pull request, the
      compare base, the current item, highlighted commits. Never text on paper, never an agent. */
-  --color-mark:                #ffd500;
-  --color-on-mark:             #2f2f2f;
-  --color-mark-tint:           light-dark(#f8edb2, #554f30);  /* a marked or highlighted row */
-  --color-focus:               light-dark(#2f2f2f, #f8f8f6);  /* the focus ring */
-  --color-focus-on-slab:       #f8f8f6;  /* the focus ring on the slab */
-  --color-scrim:              rgb(47 47 47 / 0.6);  /* behind a drawer or a sheet: the logo's black */
+  --color-mark:                  var(--ref-yellow-400);
+  --color-on-mark:               var(--ref-neutral-900);
+  --color-mark-tint:             light-dark(var(--ref-yellow-200), var(--ref-yellow-900));  /* a marked or highlighted row */
+  --color-focus:                 light-dark(var(--ref-neutral-900), var(--ref-neutral-0));  /* the focus ring */
+  --color-focus-on-slab:         var(--ref-neutral-0);  /* the focus ring on the slab */
+  --color-scrim:                 var(--ref-neutral-900-a60);  /* behind a drawer or a sheet */
 
-  /* ---- Status: four levels, each a text, a background and an edge. Always with a word; never color alone. ---- */
-  --status-info-text:          light-dark(#00607a, #6fd3ee);
-  --status-info-bg:            light-dark(#ddedef, #2f4c53);
-  --status-info-edge:          light-dark(#00788f, #38c8e8);
-  --status-ok-text:            light-dark(#00704a, #5be0a5);
-  --status-ok-bg:              light-dark(#dceee4, #2f5044);
-  --status-ok-edge:            light-dark(#00875a, #2fd48f);
-  --status-warn-text:          light-dark(#7a5a00, #ffd54f);
-  --status-warn-bg:            light-dark(#f8edc5, #554c2f);
-  --status-warn-edge:          light-dark(#ab7f00, #ffd500);
-  --status-bad-text:           light-dark(#c2001b, #ff8791);
-  --status-bad-bg:             light-dark(#f6e1e1, #593438);
-  --status-bad-edge:           light-dark(#c2001b, #ff5c69);
+  /* ---- Status: four levels, each a text, a background and an edge. Always with a word; never color alone ---- */
+  --status-info-text:            light-dark(var(--ref-cyan-700), var(--ref-cyan-300));
+  --status-info-bg:              light-dark(var(--ref-cyan-100), var(--ref-cyan-900));
+  --status-info-edge:            light-dark(var(--ref-cyan-600), var(--ref-cyan-400));
+  --status-ok-text:              light-dark(var(--ref-green-700), var(--ref-green-300));
+  --status-ok-bg:                light-dark(var(--ref-green-100), var(--ref-green-900));
+  --status-ok-edge:              light-dark(var(--ref-green-600), var(--ref-green-400));
+  --status-warn-text:            light-dark(var(--ref-yellow-700), var(--ref-yellow-300));
+  --status-warn-bg:              light-dark(var(--ref-yellow-100), var(--ref-yellow-900));
+  --status-warn-edge:            light-dark(var(--ref-yellow-600), var(--ref-yellow-400));
+  --status-bad-text:             light-dark(var(--ref-red-600), var(--ref-red-300));
+  --status-bad-bg:               light-dark(var(--ref-red-100), var(--ref-red-900));
+  --status-bad-edge:             light-dark(var(--ref-red-600), var(--ref-red-400));
 
-  /* ---- Agents: cxthub's colors (toolDisplay.ts: #d97757, #5e68f0), moved the least in lightness so each mark
-     keeps 3:1 on paper, on panel and on an ink fill in both themes. A 6px square before the agent's name. ---- */
-  --agent-claude:              #cd6c4c;
-  --agent-codex:               #6874fd;
+  /* ---- Agents: cxthub's colors (toolDisplay.ts), moved the least in lightness so each mark keeps 3:1 on paper,
+     on panel and on an ink fill in both themes. A small square before the agent's name ---- */
+  --agent-claude:                var(--ref-orange-500);
+  --agent-codex:                 var(--ref-indigo-500);
 
-  /* ---- Lanes: the commit graph's branch colors, eight, given in order (main first). Each keeps at least
-     25 degrees of hue from the agents and 3:1 on paper and on the mark tint. Lines and swatches only, never
-     text. The -on-ink set is for an ink fill: the selected row, a solid branch label. ---- */
-  --lane-main:                 light-dark(#2f2f2f, #f8f8f6);
-  --lane-1:                    light-dark(#00875a, #2fd48f);
-  --lane-2:                    light-dark(#00788f, #38c8e8);
-  --lane-3:                    light-dark(#6e7d00, #c2d23a);
-  --lane-4:                    light-dark(#b5006d, #ff7fc4);
-  --lane-5:                    light-dark(#7a5524, #d2a86a);
-  --lane-6:                    light-dark(#8338b5, #cfa0f2);
-  --lane-7:                    light-dark(#6b6b6b, #9f9f9e);
-  --lane-main-on-ink:          light-dark(#f8f8f6, #2f2f2f);
-  --lane-1-on-ink:             light-dark(#2fd48f, #00875a);
-  --lane-2-on-ink:             light-dark(#38c8e8, #00788f);
-  --lane-3-on-ink:             light-dark(#c2d23a, #6e7d00);
-  --lane-4-on-ink:             light-dark(#ff7fc4, #b5006d);
-  --lane-5-on-ink:             light-dark(#d2a86a, #7a5524);
-  --lane-6-on-ink:             light-dark(#cfa0f2, #8338b5);
-  --lane-7-on-ink:             light-dark(#9f9f9e, #6b6b6b);
+  /* ---- Heat: activity per day, five levels from none to most. Level 0 is an empty cell with a hairline edge.
+     Levels are told apart by lightness; the value itself is always in words (the cell's name, the tip, the totals) ---- */
+  --heat-0:                      light-dark(var(--ref-neutral-0), var(--ref-neutral-900));
+  --heat-1:                      light-dark(var(--ref-neutral-300), var(--ref-neutral-600));
+  --heat-2:                      light-dark(var(--ref-neutral-400), var(--ref-neutral-500));
+  --heat-3:                      light-dark(var(--ref-neutral-500), var(--ref-neutral-400));
+  --heat-4:                      light-dark(var(--ref-neutral-900), var(--ref-neutral-0));
 
-  /* ---- Graph: how a lane, a line, a node and a label look. cxthub decides which commits join which lane and
-     what links them. Drawing rules: explorations/2026-12-juice/swiss/graph.html. ---- */
-  --graph-ground:             var(--color-paper);   /* what lanes are measured against */
-  --graph-lane-width:         20px;     /* from one lane's centre to the next; the first sits at one lane width */
-  --graph-line-width:         2px;      /* every line, solid or dotted */
-  --graph-link-dasharray:     2 3;      /* SVG stroke-dasharray: a link that is not a Git parent (rebased, cherry-picked) */
-  --graph-pending-dasharray:  2.4 2;    /* the outline of a commit not pushed yet */
-  /* Node shapes, as clip-path basic shapes over a square box of the node's size. In SVG, draw the same shape. */
-  --graph-node-commit-shape:  circle(50%);
-  --graph-node-commit-size:   9px;
-  --graph-node-merge-shape:   polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
-  --graph-node-merge-size:    11px;
-  --graph-node-squash-shape:  inset(0);
-  --graph-node-squash-size:   9px;
-  --graph-node-head-shape:    polygon(50% 0, 100% 86.4%, 0 86.4%);   /* the newest commit of an open branch */
-  --graph-node-head-size:     11px;
-  --graph-node-pending-shape: circle(50%);                           /* outline dashed with graph-pending-dasharray */
-  --graph-node-pending-size:  9px;
-  --graph-node-selected-grow: 2px;      /* a selected node is this much larger, any shape */
-  --graph-ring-offset:        4px;      /* from a node's edge to its focus or highlight ring */
-  --graph-ring-width:         2px;      /* the focus ring */
-  --graph-highlight-ring-width: 1px;    /* the highlight ring (ink) */
-  --graph-node-offset-y:      25px;     /* a node's centre from the top of its row: the middle of the first line */
-  --graph-row-height:         50px;     /* a one-line row */
-  --graph-row-height-two-line: 72px;    /* subject, then sha, time and sessions */
-  --graph-column-min-width:   360px;    /* the narrowest the graph column may be */
-  --graph-label-font-size:    11px;     /* branch names and relation labels, in font-mono */
-  --graph-label-line-height:  15px;
-  --graph-label-padding-x:    5px;
-  --graph-label-padding-y:    1px;
-  --graph-label-gap:          5px;
-  --graph-label-swatch-size:  7px;      /* the lane square before a branch name */
-  --graph-label-border-width: 1px;
-  --graph-label-link-border-style: dotted;   /* a relation label whose line is dotted */
+  /* ---- Lanes: the commit graph's branch colors, eight, given in order (main first). Each keeps at least 25
+     degrees of hue from the agents and 3:1 on paper and on the mark tint. Lines and swatches only, never text.
+     The -on-ink set is for an ink fill: the selected row, a solid branch label ---- */
+  --lane-main:                   light-dark(var(--ref-neutral-900), var(--ref-neutral-0));
+  --lane-1:                      light-dark(var(--ref-green-600), var(--ref-green-400));
+  --lane-2:                      light-dark(var(--ref-cyan-600), var(--ref-cyan-400));
+  --lane-3:                      light-dark(var(--ref-olive-600), var(--ref-olive-400));
+  --lane-4:                      light-dark(var(--ref-magenta-600), var(--ref-magenta-400));
+  --lane-5:                      light-dark(var(--ref-brown-600), var(--ref-brown-400));
+  --lane-6:                      light-dark(var(--ref-violet-600), var(--ref-violet-400));
+  --lane-7:                      light-dark(var(--ref-neutral-500), var(--ref-neutral-400));
+  --lane-main-on-ink:            light-dark(var(--ref-neutral-0), var(--ref-neutral-900));
+  --lane-1-on-ink:               light-dark(var(--ref-green-400), var(--ref-green-600));
+  --lane-2-on-ink:               light-dark(var(--ref-cyan-400), var(--ref-cyan-600));
+  --lane-3-on-ink:               light-dark(var(--ref-olive-400), var(--ref-olive-600));
+  --lane-4-on-ink:               light-dark(var(--ref-magenta-400), var(--ref-magenta-600));
+  --lane-5-on-ink:               light-dark(var(--ref-brown-400), var(--ref-brown-600));
+  --lane-6-on-ink:               light-dark(var(--ref-violet-400), var(--ref-violet-600));
+  --lane-7-on-ink:               light-dark(var(--ref-neutral-400), var(--ref-neutral-500));
+
+  /* ---- Graph: how a lane, a line, a node and a label look, matching what cxthub draws. cxthub decides which
+     commits join which lane and what links them. Drawing rules: explorations/2026-12-juice/swiss/graph.html ---- */
+  --graph-ground:                var(--color-paper);  /* what lanes are measured against */
+  --graph-lane-width:            var(--ref-size-20);  /* from one lane's centre to the next; the first sits at one lane width */
+  --graph-line-width:            var(--ref-size-2);  /* every line, solid or dotted */
+  --graph-link-dasharray:        var(--ref-dash-2);  /* a line that is no Git parent: to an earlier version, or to a cherry-pick source */
+  --graph-cut-dasharray:         var(--ref-dash-1);  /* a lane that goes on below the last commit shown */
+  --graph-pending-dasharray:     var(--ref-dash-3);  /* the outline of a commit the remote lacks */
+  --graph-node-commit-shape:     var(--ref-shape-circle);  /* a dot, filled with its lane */
+  --graph-node-commit-size:      var(--ref-size-9);
+  --graph-node-merge-shape:      var(--ref-shape-circle);  /* a ring around a dot: lines merge here */
+  --graph-node-merge-size:       var(--ref-size-13);  /* across the ring */
+  --graph-node-merge-ring-width: var(--ref-size-2);
+  --graph-node-merge-dot-size:   var(--ref-size-5);  /* the dot inside the ring */
+  --graph-node-squash-shape:     var(--graph-node-merge-shape);  /* merged by squash or rebase: the merge node, with the squash mark */
+  --graph-node-squash-size:      var(--graph-node-merge-size);
+  --graph-squash-mark-shape:     var(--ref-shape-diamond);  /* a small mark at the upper right of the node */
+  --graph-squash-mark-size:      var(--ref-size-5);
+  --graph-squash-mark-offset:    var(--ref-size-7);  /* right of and above the node's centre */
+  --graph-node-head-shape:       var(--graph-node-commit-shape);  /* the newest commit of a branch is a plain commit; its label says it is the head */
+  --graph-node-head-size:        var(--graph-node-commit-size);
+  --graph-node-pending-shape:    var(--ref-shape-circle);  /* hollow, outline dashed with graph-pending-dasharray */
+  --graph-node-pending-size:     var(--ref-size-9);
+  --graph-node-selected-grow:    var(--ref-size-2);  /* a selected node is this much larger */
+  --graph-ring-offset:           var(--ref-size-4);  /* from a node's edge to its focus or highlight ring */
+  --graph-ring-width:            var(--ref-size-2);  /* the focus ring */
+  --graph-highlight-ring-width:  var(--ref-size-1);  /* the highlight ring (ink) */
+  --graph-node-offset-y:         var(--ref-size-25);  /* a node's centre from the top of its row: the middle of the first line */
+  --graph-row-height:            var(--ref-size-50);  /* a one-line row */
+  --graph-row-height-two-line:   var(--ref-size-72);  /* subject, then sha, time and sessions */
+  --graph-relation-line-height:  var(--ref-size-18);  /* added to a row that says what a rebase or a cherry-pick made of it */
+  --graph-column-min-width:      var(--ref-size-360);  /* the narrowest the graph column may be */
+  --graph-label-font-size:       var(--font-size-11);  /* branch names and relation labels, in font-mono */
+  --graph-label-line-height:     var(--ref-size-15);
+  --graph-label-padding-x:       var(--ref-size-5);
+  --graph-label-padding-y:       var(--ref-size-1);
+  --graph-label-gap:             var(--ref-size-5);
+  --graph-label-swatch-size:     var(--ref-size-7);  /* the lane square before a branch name */
+  --graph-label-border-width:    var(--border-width-hairline);
+  --graph-label-link-border-style: var(--border-style-link);  /* a relation label whose line is dotted */
 
   /* ---- Type: Arimo for what is read, Roboto Mono for what Git or a terminal prints (shas, branch names,
-     commands, paths, counts in a transcript, section labels). Two weights. Each size has its line height. ---- */
-  --font-sans:                'Arimo', 'Helvetica Neue', Arial, sans-serif;
-  --font-mono:                'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --font-weight-regular:      400;
-  --font-weight-bold:         700;
-  --font-size-11:             11px;   --line-height-11:  16px;   /* mono tags and small mono text */
-  --line-height-label:        14px;                              /* 11px uppercase mono section labels */
-  --font-size-12:             12px;   --line-height-12:  16px;   /* meta lines, badges, segmented controls */
-  --line-height-12-read:      18px;                              /* 12px mono commands and transcripts */
-  --font-size-13:             13px;   --line-height-13:  18px;   /* app controls, buttons, notes, side menu */
-  --font-size-14:             14px;   --line-height-14:  20px;   /* app rows: commit subjects, segment names */
-  --line-height-14-tight:     18px;                              /* public pages: body text, links, buttons */
-  --line-height-14-read:      22px;                              /* the conversation and other long reading */
-  --font-size-15:             15px;   --line-height-15:  21px;   /* public body text at the tablet breakpoint and below */
-  --font-size-16:             16px;   --line-height-16:  24px;
-  --font-size-18:             18px;   --line-height-18:  22px;   /* small titles, the seat count */
-  --font-size-20:             20px;   --line-height-20:  26px;   /* the commit title in the context pane */
-  --line-height-20-tight:     24px;                              /* plan and band titles on public pages */
-  --font-size-22:             22px;   --line-height-22:  26px;   /* section headings at the tablet breakpoint and below */
-  --font-size-24:             24px;   --line-height-24:  28px;   /* section headings, page titles, prices, sheet titles */
-  --font-size-40:             40px;   --line-height-40:  44px;
-  --font-size-43:             43px;   --line-height-43:  46px;   /* the display line on phones */
-  --font-size-72:             72px;   --line-height-72:  76px;   /* the display line: landing and pricing headlines, the amount due */
-  --letter-spacing-label:     0.4px;  /* uppercase mono section labels */
-  --letter-spacing-ui:        -0.2px; /* sans text at 12 to 16px in the app */
-  --letter-spacing-text:      -0.3px; /* sans text at 14 to 18px on public pages */
-  --letter-spacing-title:     -0.6px; /* sans titles at 20 to 24px */
-  --letter-spacing-display-small: -1.2px; /* the display line at 40 to 43px */
-  --letter-spacing-display:   -2px;   /* the display line at 72px */
+     commands, paths, counts in a transcript, section labels). Two weights. Each size has its line height ---- */
+  --font-sans:                   var(--ref-typeface-arimo);
+  --font-mono:                   var(--ref-typeface-roboto-mono);
+  --font-weight-regular:         var(--ref-weight-400);
+  --font-weight-bold:            var(--ref-weight-700);
+  --font-size-11:                var(--ref-size-11);  /* mono tags and small mono text */
+  --line-height-11:              var(--ref-size-16);
+  --line-height-label:           var(--ref-size-14);  /* uppercase mono section labels */
+  --font-size-12:                var(--ref-size-12);  /* meta lines, badges, segmented controls */
+  --line-height-12:              var(--ref-size-16);
+  --line-height-12-read:         var(--ref-size-18);  /* mono commands and transcripts */
+  --font-size-13:                var(--ref-size-13);  /* app controls, buttons, notes, side menu */
+  --line-height-13:              var(--ref-size-18);
+  --font-size-14:                var(--ref-size-14);  /* app rows: commit subjects, segment names */
+  --line-height-14:              var(--ref-size-20);
+  --line-height-14-tight:        var(--ref-size-18);  /* public pages: body text, links, buttons */
+  --line-height-14-read:         var(--ref-size-22);  /* the conversation and other long reading */
+  --font-size-15:                var(--ref-size-15);  /* public body text at the tablet breakpoint and below */
+  --line-height-15:              var(--ref-size-21);
+  --font-size-16:                var(--ref-size-16);  /* the first line of a long document */
+  --line-height-16:              var(--ref-size-24);
+  --font-size-18:                var(--ref-size-18);  /* small titles, the seat count */
+  --line-height-18:              var(--ref-size-22);
+  --font-size-20:                var(--ref-size-20);  /* the commit title in the context pane */
+  --line-height-20:              var(--ref-size-26);
+  --line-height-20-tight:        var(--ref-size-24);  /* plan and band titles on public pages */
+  --font-size-22:                var(--ref-size-22);  /* section headings at the tablet breakpoint and below */
+  --line-height-22:              var(--ref-size-26);
+  --font-size-24:                var(--ref-size-24);  /* section headings, page titles, prices, sheet titles */
+  --line-height-24:              var(--ref-size-28);
+  --font-size-40:                var(--ref-size-40);  /* a device code */
+  --line-height-40:              var(--ref-size-44);
+  --font-size-43:                var(--ref-size-43);  /* the display line on phones */
+  --line-height-43:              var(--ref-size-46);
+  --font-size-72:                var(--ref-size-72);  /* the display line: landing and pricing headlines, the amount due */
+  --line-height-72:              var(--ref-size-76);
+  --letter-spacing-label:        var(--ref-tracking-plus-4);  /* uppercase mono section labels */
+  --letter-spacing-ui:           var(--ref-tracking-minus-2);  /* sans text in the app */
+  --letter-spacing-text:         var(--ref-tracking-minus-3);  /* sans text on public pages */
+  --letter-spacing-title:        var(--ref-tracking-minus-6);  /* sans titles */
+  --letter-spacing-display-small: var(--ref-tracking-minus-12);  /* the display line on phones */
+  --letter-spacing-display:      var(--ref-tracking-minus-20);  /* the display line */
+  --font-underline-offset:       var(--ref-size-3);  /* from the text to its underline */
 
-  /* ---- Space: a 4px grid in ten steps. ---- */
-  --space-1:  4px;  --space-2:  8px;  --space-3: 12px;  --space-4: 16px;  --space-5: 20px;
-  --space-6: 24px;  --space-7: 32px;  --space-8: 40px;  --space-9: 48px;  --space-10: 64px;
+  /* ---- Space: a 4px grid, and two optical steps below it ---- */
+  --space-hair:                  var(--ref-size-1);  /* an optical nudge, a badge's top and bottom */
+  --space-half:                  var(--ref-size-2);
+  --space-1:                     var(--ref-size-4);
+  --space-2:                     var(--ref-size-8);
+  --space-3:                     var(--ref-size-12);
+  --space-4:                     var(--ref-size-16);
+  --space-5:                     var(--ref-size-20);
+  --space-6:                     var(--ref-size-24);
+  --space-7:                     var(--ref-size-32);
+  --space-8:                     var(--ref-size-40);
+  --space-9:                     var(--ref-size-48);
+  --space-10:                    var(--ref-size-64);
+  --space-11:                    var(--ref-size-96);
 
-  /* ---- Radius: Swiss is square. One radius; a round corner is a new token, not a local value. ---- */
-  --radius-none:              0px;
+  /* ---- Size: controls, marks and icons ---- */
+  --size-mark-small:             var(--ref-size-6);  /* an agent's square, a list bullet */
+  --size-mark:                   var(--ref-size-8);  /* a person's square */
+  --size-icon-small:             var(--ref-size-12);  /* a chevron, a check */
+  --size-icon:                   var(--ref-size-16);  /* an icon beside a word */
+  --size-icon-large:             var(--ref-size-20);  /* an icon alone, a small avatar */
+  --size-control-small:          var(--ref-size-26);  /* a small button */
+  --size-control:                var(--ref-size-30);  /* a button in the app */
+  --size-control-large:          var(--ref-size-36);  /* a field, a button on a public page */
+  --size-media:                  var(--ref-size-64);  /* a large avatar on a phone */
+  --size-media-large:            var(--ref-size-96);  /* a large avatar, the footer mark */
+
+  /* ---- Radius: Swiss is square. The one round thing is a radio button ---- */
+  --radius-none:                 var(--ref-size-0);
+  --radius-round:                var(--ref-share-50);
 
   /* ---- Border ---- */
-  --border-width-hairline:    1px;    /* rules, control edges, badges, cards */
-  --border-width-strong:      2px;    /* a hovered card, an open card */
-  --border-width-edge:        3px;    /* the left edge of a marked commit row */
-  --border-width-bar:         4px;    /* the selected bar of a list row, a notice's left edge */
-  --border-style-pending:     dashed; /* not on the remote yet; no conversation */
-  --border-style-link:        dotted; /* a relation that is not a Git parent */
+  --border-width-hairline:       var(--ref-size-1);  /* rules, control edges, badges, cards */
+  --border-width-strong:         var(--ref-size-2);  /* a hovered card, an open card, the current tab */
+  --border-width-edge:           var(--ref-size-3);  /* the left edge of a marked commit row */
+  --border-width-bar:            var(--ref-size-4);  /* the selected bar of a list row, a notice's left edge */
+  --border-style-pending:        var(--ref-line-dashed);  /* not on the remote yet; no conversation */
+  --border-style-link:           var(--ref-line-dotted);  /* a relation that is not a Git parent */
 
-  /* ---- Focus: always visible, never color alone. ---- */
-  --focus-width:              2px;
-  --focus-offset:             2px;    /* outside a control */
-  --focus-offset-inset:       -2px;   /* inside a list row or a filled control */
+  /* ---- Focus: always visible, never color alone ---- */
+  --focus-width:                 var(--ref-size-2);
+  --focus-offset:                var(--ref-size-2);  /* outside a control */
+  --focus-offset-inset:          calc(var(--focus-width) * -1);  /* inside a list row or a filled control */
 
-  /* ---- Shadow: Swiss is flat. Depth is a 1px ink edge and the scrim, not a shadow. ---- */
-  --shadow-none:              none;
-  --shadow-selected:          inset 4px 0 0 var(--color-ink);   /* the selected bar of a list row */
+  /* ---- Shadow: Swiss is flat. Depth is an ink edge and the scrim, not a shadow ---- */
+  --shadow-none:                 none;
+  --shadow-selected:             inset var(--border-width-bar) 0 0 var(--color-ink);  /* the selected bar of a list row */
 
-  /* ---- Motion: three durations, two easings. Motion answers an action; nothing moves on its own. ---- */
-  --duration-fast:            100ms;  /* hover, press */
-  --duration-base:            160ms;  /* open and close a menu or a disclosure */
-  --duration-slow:            240ms;  /* a drawer or a sheet */
-  --easing-out:               cubic-bezier(0.2, 0, 0, 1);
-  --easing-in-out:            cubic-bezier(0.4, 0, 0.2, 1);
+  /* ---- Motion: three durations for an action, two easings. Nothing moves on its own, except one reveal ---- */
+  --duration-fast:               var(--ref-time-100);  /* hover, press */
+  --duration-base:               var(--ref-time-160);  /* open and close a menu or a disclosure */
+  --duration-slow:               var(--ref-time-240);  /* a drawer or a sheet */
+  --duration-reveal:             var(--ref-time-600);  /* the landing page's one drawing-in, once */
+  --duration-stagger:            var(--ref-time-80);  /* between the parts of that reveal */
+  --easing-out:                  var(--ref-curve-1);
+  --easing-in-out:               var(--ref-curve-2);
 
-  /* ---- Layers ---- */
-  --z-sticky:                 10;     /* a sticky header or bar */
-  --z-menu:                   15;     /* a menu open from a button */
-  --z-drawer:                 20;     /* the menu drawer; its scrim is one below */
-  --z-sheet:                  30;     /* a modal sheet; its scrim is one below */
-  --z-toast:                  40;
+  /* ---- Order on top of the page ---- */
+  --z-sticky:                    var(--ref-order-10);  /* a sticky header or bar */
+  --z-menu:                      var(--ref-order-15);  /* a menu open from a button */
+  --z-drawer:                    var(--ref-order-20);  /* the menu drawer; its scrim is one below */
+  --z-sheet:                     var(--ref-order-30);  /* a modal sheet; its scrim is one below */
+  --z-toast:                     var(--ref-order-40);
 
   /* ---- Layout ---- */
-  --layout-max-width:         1440px; /* the app's work area (graph and context pane together) */
-  --layout-measure:           68ch;   /* the longest line of reading text */
-  --layout-top-bar-height:    52px;
-  --layout-menu-width:        260px;  /* the side menu, open */
-  --layout-drawer-width:      min(300px, 86vw);
-  --layout-pane-min-width:    400px;  /* the context pane; a wrapped segment row fits */
-  --layout-split-default:     47;     /* the graph's share of the work area, in percent, until the divider moves */
-  --layout-target-min:        24px;   /* the smallest pointer target (WCAG 2.2, 2.5.8) */
-  --layout-row-min-height:    44px;   /* a list row or a chip a finger selects */
+  --layout-max-width:            var(--ref-size-1440);  /* the app's work area (graph and context pane together) */
+  --layout-max-width-public:     var(--ref-size-1680);  /* a public page */
+  --layout-measure:              var(--ref-chars-68);  /* the longest line of reading text */
+  --layout-name-max-width:       var(--ref-chars-15);  /* a name cut with an ellipsis in a chip */
+  --layout-top-bar-height:       var(--ref-size-52);
+  --layout-menu-width:           var(--ref-size-260);  /* the side menu, open */
+  --layout-drawer-width:         min(var(--ref-size-300), var(--ref-share-86));
+  --layout-pane-min-width:       var(--ref-size-400);  /* the context pane; a wrapped segment row fits */
+  --layout-split-default:        var(--ref-share-47);  /* the graph's share of the work area, in percent, until the divider moves */
+  --layout-target-min:           var(--ref-size-24);  /* the smallest pointer target (WCAG 2.2, 2.5.8) */
+  --layout-row-min-height:       var(--ref-size-44);  /* a list row or a chip a finger selects */
+  --layout-width-1:              var(--ref-size-240);  /* a narrow column: a search field, a label column */
+  --layout-width-2:              var(--ref-size-320);  /* a short text, a small card */
+  --layout-width-3:              var(--ref-size-400);  /* a sign-in card, a side column */
+  --layout-width-4:              var(--ref-size-560);  /* a form, a sheet */
+  --layout-width-5:              var(--ref-size-720);  /* a wide table before it scrolls, a command block */
+  --layout-width-6:              var(--ref-size-1240);  /* the display line */
+
+  /* ====================================================================================================
+     3. COMPONENT TOKENS. A component's own knob, always pointing at a semantic token.
+     ==================================================================================================== */
+
+  /* ---- Buttons ---- */
+  --button-height-small:         var(--size-control-small);
+  --button-height:               var(--size-control);
+  --button-height-large:         var(--size-control-large);  /* page states, public pages */
+  --button-padding-x-small:      var(--space-2);
+  --button-padding-x:            var(--space-3);
+  --button-padding-x-large:      var(--space-4);
+
+  /* ---- Fields, checks and switches ---- */
+  --field-height:                var(--size-control-large);
+  --field-padding-x:             var(--space-3);
+  --check-size:                  var(--size-icon);  /* a checkbox or a radio button */
+  --switch-width:                var(--space-8);
+  --switch-height:               var(--size-icon-large);
+  --switch-thumb-size:           var(--size-icon-small);
+
+  /* ---- Badges, menus and cards ---- */
+  --badge-padding-x:             var(--space-2);
+  --badge-padding-y:             var(--space-hair);
+  --menu-min-width:              var(--layout-width-1);
+  --card-padding:                var(--space-4);
+  --card-padding-large:          var(--space-7);  /* a plan card, a public card */
+
+  /* ---- Tables ---- */
+  --table-cell-padding-x:        var(--space-4);
+  --table-cell-padding-y:        var(--space-3);
+
+  /* ---- Avatars ---- */
+  --avatar-size:                 var(--size-icon-large);  /* beside a name */
+  --avatar-size-medium:          var(--size-control-large);  /* in a list */
+  --avatar-size-large:           var(--size-media-large);  /* on a profile and in its form */
+
+  /* ---- Heatmap ---- */
+  --heatmap-cell-size:           var(--size-icon-small);  /* one day */
+  --heatmap-cell-gap:            var(--space-half);
+
+  /* ---- Sheets, sign-in cards and toasts ---- */
+  --sheet-width:                 var(--layout-width-4);
+  --sheet-padding:               var(--space-7);
+  --entry-card-width:            var(--layout-width-3);  /* sign in, approve a device, allow an agent */
+  --toast-width:                 var(--layout-width-3);
+
+  /* ---- Divider, stepper and meter ---- */
+  --divider-grab-width:          var(--space-3);
+  --stepper-height:              var(--layout-row-min-height);
+  --meter-height:                var(--size-icon);
 }
 
 :root[data-theme="light"] { color-scheme: light; }
@@ -218,8 +451,10 @@
 
 @media (prefers-reduced-motion: reduce) {
   :root {
-    --duration-fast:          0ms;
-    --duration-base:          0ms;
-    --duration-slow:          0ms;
+    --duration-fast:         var(--ref-time-0);
+    --duration-base:         var(--ref-time-0);
+    --duration-slow:         var(--ref-time-0);
+    --duration-reveal:       var(--ref-time-0);
+    --duration-stagger:      var(--ref-time-0);
   }
 }

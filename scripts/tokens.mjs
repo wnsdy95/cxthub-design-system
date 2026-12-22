@@ -4,95 +4,96 @@
 //   node scripts/tokens.mjs           write tokens/tokens.json
 //   node scripts/tokens.mjs --check   exit 1 when tokens/tokens.json differs from what tokens.css gives
 //
-// Every custom property in the first :root block becomes a token, grouped by its prefix. A color written
-// as light-dark(a, b) gives { "light": a, "dark": b }; a color in both themes gives the same pair. A value
-// redefined under prefers-reduced-motion is kept as "reducedMotion". The breakpoints listed in the header
-// comment ("breakpoint-<name>: <px>") become the "breakpoint" group.
+// The JSON keeps the three layers and the references, in the shape of the W3C design tokens draft:
+//   "color-panel": { "$type": "color", "$value": "{primitive.neutral.ref-neutral-100}",
+//                    "$extensions": { "cxthub": { "dark": "{primitive.neutral.ref-neutral-800}",
+//                                                 "resolved": { "light": "#ededec", "dark": "#393938" } } } }
+// "$value" is the light theme's; "dark" is there only when the dark theme's differs. "resolved" is what a
+// browser ends up with. A value redefined under prefers-reduced-motion is kept as "reducedMotion". A value
+// that is more than one reference (a calc, a shadow) keeps its CSS, with the references in braces.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { PRIMITIVE, block, breakpoints, declarations, readTokens, resolve, stripComments } from './token-css.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const cssPath = join(root, 'tokens', 'tokens.css');
 const jsonPath = join(root, 'tokens', 'tokens.json');
 
-// Longest prefix first, so "line-height" is not read as another group.
-const GROUPS = [
+// Semantic groups by prefix, longest first.
+const SEMANTIC = [
   ['letter-spacing', 'type'], ['line-height', 'type'], ['font', 'type'],
-  ['color', 'color'], ['status', 'status'], ['agent', 'agent'], ['lane', 'lane'], ['graph', 'graph'],
-  ['space', 'space'], ['radius', 'radius'], ['border', 'border'], ['focus', 'focus'], ['shadow', 'shadow'],
+  ['color', 'color'], ['status', 'status'], ['agent', 'agent'], ['heat', 'heat'], ['lane', 'lane'], ['graph', 'graph'],
+  ['space', 'space'], ['size', 'size'], ['radius', 'radius'], ['border', 'border'], ['focus', 'focus'], ['shadow', 'shadow'],
   ['duration', 'motion'], ['easing', 'motion'], ['z', 'z-index'], ['layout', 'layout'],
 ];
+const COMPONENT = ['entry-card', 'button', 'field', 'check', 'switch', 'badge', 'menu', 'card', 'table', 'avatar', 'heatmap',
+  'sheet', 'toast', 'divider', 'stepper', 'meter'];
 
-function stripComments(css) {
-  return css.replace(/\/\*[\s\S]*?\*\//g, '');
-}
-
-/** The declarations of the first block whose selector is exactly `selector`. */
-function block(css, selector) {
-  const at = css.indexOf(selector + ' {');
-  if (at < 0) return null;
-  let depth = 0;
-  for (let i = css.indexOf('{', at); i < css.length; i += 1) {
-    if (css[i] === '{') depth += 1;
-    if (css[i] === '}' && --depth === 0) return css.slice(css.indexOf('{', at) + 1, i);
+function groupOf(layer, name) {
+  if (layer === 'primitive') {
+    if (!name.startsWith(PRIMITIVE)) throw new Error(`--${name} is in the primitive layer but does not start with --${PRIMITIVE}`);
+    return name.slice(PRIMITIVE.length).split('-')[0];
   }
-  throw new Error(`unclosed block: ${selector}`);
+  const table = layer === 'semantic' ? SEMANTIC : COMPONENT.map((prefix) => [prefix, prefix]);
+  for (const [prefix, group] of table) if (name === prefix || name.startsWith(prefix + '-')) return group;
+  throw new Error(`--${name} has no known ${layer} group prefix`);
 }
 
-function declarations(body) {
-  const out = new Map();
-  for (const match of body.matchAll(/--([a-z0-9-]+)\s*:\s*([^;]+);/g)) {
-    const [, name, value] = match;
-    if (out.has(name)) throw new Error(`--${name} is defined twice`);
-    out.set(name, value.trim().replace(/\s+/g, ' '));
-  }
-  return out;
-}
-
-function groupOf(name) {
-  for (const [prefix, group] of GROUPS) if (name === prefix || name.startsWith(prefix + '-')) return group;
-  throw new Error(`--${name} has no known group prefix`);
-}
-
-const HEX = /^#[0-9a-f]{6}$/i;
-function describe(value) {
-  const pair = value.match(/^light-dark\(\s*(#[0-9a-f]{6})\s*,\s*(#[0-9a-f]{6})\s*\)$/i);
-  if (pair) return { light: pair[1].toLowerCase(), dark: pair[2].toLowerCase() };
-  if (HEX.test(value)) return { light: value.toLowerCase(), dark: value.toLowerCase() };
-  const ref = value.match(/^var\(--([a-z0-9-]+)\)$/);
-  if (ref) return { ref: ref[1] };
-  return { value };
+function typeOf(name, value) {
+  if (/^(#|rgb)/.test(value)) return 'color';
+  if (/^\d+(\.\d+)?ms$/.test(value)) return 'duration';
+  if (/^cubic-bezier/.test(value)) return 'cubicBezier';
+  if (/^-?\d+(\.\d+)?px$/.test(value)) return 'dimension';
+  if (/font-(sans|mono)$|typeface/.test(name)) return 'fontFamily';
+  if (/weight/.test(name) && /^\d+$/.test(value)) return 'fontWeight';
+  if (/^\d+(\.\d+)?$/.test(value)) return 'number';
+  return undefined;
 }
 
 export function build(cssText) {
-  const header = cssText.slice(0, cssText.indexOf('*/'));
+  const { layers, all } = readTokens(cssText);
   const css = stripComments(cssText);
-  const rootBody = block(css, ':root');
-  if (!rootBody) throw new Error('tokens.css has no :root block');
-  const tokens = declarations(rootBody);
   const reduced = declarations(block(css.slice(css.indexOf('prefers-reduced-motion')), ':root') ?? '');
+  for (const name of reduced.keys()) if (!all.has(name)) throw new Error(`reduced motion sets --${name}, which is not a token`);
 
-  const groups = {};
-  for (const [name, value] of tokens) {
-    const entry = describe(value);
-    if (entry.ref && !tokens.has(entry.ref)) throw new Error(`--${name} refers to --${entry.ref}, which is not a token`);
-    if (reduced.has(name)) entry.reducedMotion = reduced.get(name);
-    (groups[groupOf(name)] ??= {})[name] = entry;
-  }
-  for (const name of reduced.keys()) if (!tokens.has(name)) throw new Error(`reduced motion sets --${name}, which is not a token`);
+  const path = new Map();
+  for (const [layer, tokens] of Object.entries(layers)) for (const name of tokens.keys()) path.set(name, `${layer}.${groupOf(layer, name)}.${name}`);
+  const alias = (value) => value.replace(/var\(--([\w-]+)\)/g, (_, ref) => {
+    if (!path.has(ref)) throw new Error(`a token refers to --${ref}, which is not a token`);
+    return `{${path.get(ref)}}`;
+  });
 
-  const breakpoint = {};
-  for (const [, name, px, query] of header.matchAll(/^\s*breakpoint-([a-z]+):\s*(\d+px)\s*(@media \([^)]*\))?/gm)) {
-    breakpoint[name] = query ? { value: px, query: query.slice('@media '.length) } : { value: px };
+  const out = {};
+  for (const [layer, tokens] of Object.entries(layers)) {
+    out[layer] = {};
+    for (const [name, value] of tokens) {
+      const pair = value.match(/^light-dark\((var\(--[\w-]+\)), (var\(--[\w-]+\))\)$/);
+      const light = resolve(all, name, 'light');
+      const dark = resolve(all, name, 'dark');
+      const entry = {};
+      const type = typeOf(name, light);
+      if (type) entry.$type = type;
+      entry.$value = alias(pair ? pair[1] : value);
+      const extra = {};
+      if (pair && pair[1] !== pair[2]) extra.dark = alias(pair[2]);
+      if (layer !== 'primitive') extra.resolved = light === dark ? light : { light, dark };
+      if (reduced.has(name)) extra.reducedMotion = alias(reduced.get(name));
+      if (Object.keys(extra).length) entry.$extensions = { cxthub: extra };
+      (out[layer][groupOf(layer, name)] ??= {})[name] = entry;
+    }
   }
-  if (Object.keys(breakpoint).length === 0) throw new Error('tokens.css lists no breakpoints');
 
   const themes = [...css.matchAll(/:root\[data-theme="(\w+)"\]\s*\{\s*color-scheme:\s*(\w+)/g)].map(([, t, s]) => [t, s]);
   return {
     name: 'cxthub-design-system',
-    version: 1,
+    version: 2,
     generated: 'Generated from tokens/tokens.css by scripts/tokens.mjs. Do not edit by hand.',
+    layers: {
+      primitive: 'Raw values, named by scale. Used only by the semantic layer.',
+      semantic: 'What a value is for. The theme switches here. Use these first.',
+      component: "A component's own knob, pointing at a semantic token.",
+    },
     theme: {
       attribute: 'data-theme',
       on: 'html',
@@ -100,8 +101,8 @@ export function build(cssText) {
       default: 'auto',
       precedence: 'The attribute wins over prefers-color-scheme.',
     },
-    breakpoint,
-    tokens: groups,
+    breakpoint: breakpoints(cssText),
+    ...out,
   };
 }
 
@@ -116,6 +117,9 @@ if (process.argv.includes('--check')) {
   console.log('tokens: tokens.json matches tokens.css');
 } else {
   writeFileSync(jsonPath, text);
-  const groups = JSON.parse(text).tokens;
-  console.log('tokens: wrote tokens/tokens.json:', Object.entries(groups).map(([g, t]) => `${g} ${Object.keys(t).length}`).join(', '));
+  const json = JSON.parse(text);
+  for (const layer of ['primitive', 'semantic', 'component']) {
+    const groups = Object.entries(json[layer]).map(([g, t]) => [g, Object.keys(t).length]);
+    console.log(`tokens: ${layer} ${groups.reduce((n, [, c]) => n + c, 0)} (${groups.map(([g, c]) => `${g} ${c}`).join(', ')})`);
+  }
 }

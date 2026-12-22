@@ -8,10 +8,12 @@
 // A contrast.json sits next to a stylesheet and lists the pairs that stylesheet uses:
 //   { "css": "core.css", "pairs": [["ink", "ground", "text"], ["edge", "face", "ui"]] }
 // "text" needs 4.5:1 (1.4.3), "large" needs 3:1 (24px, or 18.66px bold), and "ui" needs 3:1
-// (1.4.11: control borders, focus rings, parts of a figure). Each pair is measured in light and in dark.
+// (1.4.11: control borders, focus rings, parts of a figure). Each pair is measured in light and in dark, on the
+// value the token's references lead to.
 import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { readTokens, resolve } from './token-css.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const NEEDS = { text: 4.5, large: 3, ui: 3 };
@@ -28,14 +30,25 @@ function listFiles(dir) {
   });
 }
 
-/** Reads `--name: #hex` and `--name: light-dark(#hex, #hex)`. Anything else is not a color token. */
-function readTokens(css) {
+/**
+ * Color tokens of a stylesheet, resolved per theme. tokens.css follows its references through the layers; an
+ * older stylesheet holds `--name: #hex` or `--name: light-dark(#hex, #hex)`. Anything else is not a color token.
+ */
+function colorTokens(css) {
+  const layered = css.includes('1. PRIMITIVES');
+  const all = layered ? readTokens(css).all : new Map();
+  if (!layered) {
+    const hex = '#[0-9a-fA-F]{6}';
+    const pattern = new RegExp(`--([\\w-]+):\\s*(light-dark\\(\\s*${hex}\\s*,\\s*${hex}\\s*\\)|${hex})\\s*;`, 'g');
+    for (const [, name, value] of css.matchAll(pattern)) {
+      if (all.has(name)) throw new Error(`--${name} is defined twice`);
+      all.set(name, value);
+    }
+  }
   const tokens = new Map();
-  const hex = '#[0-9a-fA-F]{6}';
-  const pattern = new RegExp(`--([\\w-]+):\\s*(?:light-dark\\(\\s*(${hex})\\s*,\\s*(${hex})\\s*\\)|(${hex}))\\s*;`, 'g');
-  for (const [, name, light, dark, both] of css.matchAll(pattern)) {
-    if (tokens.has(name)) throw new Error(`--${name} is defined twice`);
-    tokens.set(name, { light: light ?? both, dark: dark ?? both });
+  for (const name of all.keys()) {
+    const [light, dark] = ['light', 'dark'].map((theme) => resolve(all, name, theme));
+    if ([light, dark].every((value) => /^#[0-9a-fA-F]{6}$/.test(value))) tokens.set(name, { light, dark });
   }
   return tokens;
 }
@@ -63,7 +76,7 @@ let failures = 0;
 let measured = 0;
 for (const file of files) {
   const { css, pairs } = JSON.parse(readFileSync(file, 'utf8'));
-  const tokens = readTokens(readFileSync(join(dirname(file), css), 'utf8'));
+  const tokens = colorTokens(readFileSync(join(dirname(file), css), 'utf8'));
   console.log(relative(root, join(dirname(file), css)));
   for (const [front, back, kind] of pairs) {
     const need = NEEDS[kind];

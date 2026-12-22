@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repository &middot; Swiss &middot; CXTHub design system</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="components.css">
+</head>
+<body>
+<i id="light" hidden></i><i id="dark" hidden></i>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="cxt-logo" viewBox="59.33 51.8 905.58 905.58"><path fill="currentColor" d="M 562.50 953.95 C533.55,957.30 495.44,957.38 468.50,954.15 C463.55,953.56 455.65,952.61 450.94,952.05 C435.11,950.15 402.55,942.69 379.50,935.67 C358.82,929.37 320.94,913.25 299.50,901.62 C269.00,885.08 234.93,860.78 211.04,838.52 C207.49,835.21 202.64,830.70 200.27,828.50 C192.82,821.58 169.12,795.51 162.84,787.34 C140.91,758.77 136.12,751.79 123.01,729.29 C115.85,717.00 103.46,692.08 97.86,678.70 C93.55,668.39 82.45,635.92 80.02,626.50 C69.27,584.87 65.28,557.29 64.30,518.00 C63.04,467.28 69.34,420.67 83.97,372.47 C97.45,328.07 119.54,283.50 148.38,242.50 C174.10,205.95 216.55,163.21 251.49,138.69 C278.40,119.81 310.48,101.81 331.84,93.60 C336.98,91.62 342.61,89.36 344.34,88.57 C346.08,87.78 352.90,85.33 359.50,83.12 C432.21,58.85 509.31,51.80 579.81,62.99 C591.97,64.92 598.27,66.04 617.00,69.62 C626.39,71.41 657.55,80.48 668.50,84.61 C672.35,86.06 679.10,88.61 683.50,90.28 C695.94,94.99 727.13,110.48 741.50,119.09 C779.90,142.09 803.44,161.00 837.50,196.17 C856.56,215.85 867.63,229.81 885.36,256.50 C898.30,275.98 902.70,283.61 913.94,306.11 C945.27,368.83 961.19,436.32 961.20,506.50 C961.21,541.60 958.60,567.10 951.39,602.50 C939.40,661.32 912.96,722.05 878.68,769.52 C864.89,788.62 860.78,793.70 844.72,811.52 C837.07,820.00 813.47,841.70 805.97,847.14 C798.53,852.54 784.69,861.00 783.30,861.00 C781.27,861.00 781.77,858.14 784.25,855.64 C795.59,844.19 813.29,816.72 825.49,791.61 C852.23,736.60 856.04,676.90 835.86,629.08 C822.55,597.54 807.21,579.36 786.63,570.71 C775.67,566.10 762.00,566.91 762.00,572.16 C762.00,573.38 763.95,576.88 766.32,579.94 C771.47,586.55 780.17,603.90 782.92,613.00 C795.98,656.27 789.63,709.31 767.24,744.00 C759.15,756.53 740.87,774.00 735.85,774.00 C733.60,774.00 733.54,772.57 735.54,766.88 C736.39,764.48 738.26,756.89 739.69,750.01 C741.95,739.16 742.30,734.98 742.34,718.50 C742.39,697.16 741.29,689.48 735.34,669.56 C725.07,635.19 706.13,604.74 678.38,577.98 C666.64,566.66 644.89,548.20 640.18,545.56 C639.26,545.05 634.01,541.34 628.51,537.33 C613.27,526.23 610.51,524.26 597.63,515.37 C571.50,497.32 557.61,480.39 553.07,461.07 C547.54,437.50 552.65,418.77 568.79,403.55 C572.13,400.40 572.27,400.05 570.47,399.43 C565.06,397.57 558.00,394.00 558.00,393.12 C558.00,391.91 559.89,391.35 566.94,390.45 C574.48,389.49 581.57,386.89 588.03,382.73 C599.75,375.17 605.06,366.69 610.68,346.58 C611.34,344.22 612.45,343.35 616.50,342.01 C621.15,340.46 621.72,339.89 624.66,333.94 C630.34,322.43 631.30,311.91 628.09,296.36 C623.56,274.44 607.69,251.96 589.00,241.02 C578.82,235.06 577.94,233.00 585.56,233.00 C593.11,233.00 591.16,230.91 575.97,222.69 C565.68,217.12 550.08,213.00 539.31,213.00 C535.35,213.00 531.88,212.61 531.58,212.13 C530.09,209.72 543.09,203.62 552.10,202.50 C557.51,201.83 560.94,200.59 559.97,199.65 C559.71,199.40 555.24,197.53 550.03,195.50 C541.34,192.12 539.51,191.77 527.53,191.27 C516.20,190.80 513.39,191.02 506.00,192.93 C496.62,195.36 483.95,201.64 477.81,206.90 L 473.83 210.30 L 465.43 209.05 C453.54,207.28 425.51,207.47 414.91,209.39 C406.09,211.00 388.49,216.69 381.78,220.11 C351.35,235.64 330.37,265.91 325.02,302.00 C324.41,306.12 323.24,310.17 322.42,311.00 C321.16,312.27 316.13,312.50 289.71,312.50 C259.57,312.50 258.36,312.57 254.43,314.68 C249.22,317.47 248.43,318.48 245.89,325.61 C243.07,333.54 242.81,359.30 245.43,371.50 C251.19,398.39 268.38,424.12 290.44,438.89 C309.57,451.69 340.18,460.85 372.86,463.54 C385.39,464.57 386.38,466.12 383.51,480.18 C380.86,493.20 377.59,502.54 370.47,517.50 C364.97,529.06 361.34,540.02 357.33,557.13 C353.92,571.68 353.48,594.46 356.36,607.80 C361.06,629.57 368.55,644.44 381.29,657.29 L 387.44 663.50 L 387.61 730.46 C387.71,767.29 387.42,798.39 386.98,799.56 C386.22,801.54 385.23,801.75 373.83,802.29 C359.70,802.97 350.37,804.75 344.02,807.99 C337.44,811.35 328.41,820.45 325.28,826.90 C322.89,831.83 322.56,833.69 322.53,842.50 C322.50,851.62 322.76,853.01 325.45,858.32 C331.27,869.81 339.87,874.60 357.20,876.03 C363.64,876.55 453.24,876.97 565.42,876.98 C673.73,876.99 762.60,877.27 762.92,877.59 C766.24,880.91 705.70,914.49 676.50,925.52 C673.20,926.76 667.35,928.98 663.50,930.43 C642.48,938.40 610.90,946.88 589.00,950.44 C583.78,951.29 571.85,952.87 562.50,953.95 ZM 492.79 852.42 C492.04,853.76 489.48,854.00 476.03,854.00 C464.23,854.00 460.06,853.68 459.74,852.75 C459.51,852.06 460.62,848.44 462.21,844.70 C468.28,830.39 477.63,789.22 480.99,762.00 C483.07,745.13 483.23,745.02 491.03,754.63 C497.68,762.82 507.89,771.70 518.46,778.46 C527.73,784.39 533.42,787.00 547.91,791.95 C558.79,795.66 561.62,797.83 558.98,800.42 C557.93,801.45 554.08,802.03 545.79,802.42 C532.58,803.05 527.96,803.90 518.37,807.51 C510.60,810.44 502.11,817.23 498.58,823.33 C494.43,830.53 491.99,840.17 492.89,845.86 C493.32,848.59 493.28,851.54 492.79,852.42 Z"/></symbol></svg>
+<header class="bar">
+<div class="bar-row"><a class="bar-logo" href="landing.html"><svg aria-hidden="true"><use href="#cxt-logo"/></svg><span>CXTHub</span></a>
+<nav aria-label="Breadcrumb">
+<ol class="crumb">
+<li class="crumb-owner"><a href="organization.html">acme-labs</a><span aria-hidden="true">/</span></li>
+<li><button type="button" class="crumb-btn" aria-haspopup="dialog" aria-expanded="false">checkout-service<svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg><span class="vh">, Switch repository</span></button></li></ol></nav><fieldset class="theme"><legend>Theme</legend><label><input type="radio" name="theme" id="t-auto" checked>Auto</label><label><input type="radio" name="theme" id="t-light">Light</label><label><input type="radio" name="theme" id="t-dark">Dark</label></fieldset><a class="bar-user" href="profile.html"><span class="av" aria-hidden="true">A</span>alex<span class="vh">, profile</span></a></div>
+<nav aria-label="Repository">
+<div class="tabs"><a href="app.html">Sessions</a><a href="#connections">Code repositories <span class="count">1</span></a><a href="#members">Members <span class="count">4</span></a><a href="#settings" aria-current="page">Settings</a></div></nav></header>
+<main class="wrap page-main" id="settings">
+<h1>Repository settings</h1>
+<div style="margin-top: var(--space-6)">
+<section class="sec sec-2" aria-labelledby="sec-1">
+<header>
+<h2 id="sec-1">Visibility</h2></header>
+<div class="form">
+<p class="soft read">Who can open this repository and read its sessions.</p><fieldset class="choices"><legend class="vh">Visibility</legend><label class="check"><input type="radio" name="vis" checked><b>Private</b><span class="hint">Only members can open it.</span></label><label class="check"><input type="radio" name="vis"><b>Public</b><span class="hint">Anyone, signed in or not, can read the pushed parts of its sessions on the web. Free, with unlimited storage (fair use).</span></label></fieldset>
+<p class="meta read">Making it private brings back its plan's storage limit: on Free, 1 GiB. Past it nothing is deleted and everything stays readable, but new uploads are refused.</p>
+<div class="field"><label for="nm">Default non-member role</label><span class="sel"><select class="input" id="nm"><option selected>viewer — web view only</option><option>puller — view + pull</option></select><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></span></div>
+<div class="switch-row"><span id="sw-gh">Sync with GitHub repo visibility</span><button type="button" class="switch" role="switch" aria-checked="false" aria-labelledby="sw-gh"><span aria-hidden="true">Off</span><i aria-hidden="true"></i></button><span class="hint">Public <b>only when all</b> connected GitHub repos are public (unreachable or non-GitHub remotes count as private).</span></div>
+<div class="savebar is-dirty"><span role="status">Unsaved changes</span><button type="button" class="btn btn-1">Save</button></div></div></section>
+<section class="sec sec-2" aria-labelledby="sec-2">
+<header>
+<h2 id="sec-2">Permissions</h2></header>
+<div class="form">
+<p class="soft read">Per-action scope (enforced on web &amp; CLI). On the role ladder, writing team assets needs maintainer+; this policy can narrow it to Owner only. Adjust per-user via role changes in the Members tab.</p>
+<div class="field"><label for="tp">Team settings (.claude/.agents/.codex) upload</label><span class="sel"><select class="input" id="tp"><option selected>maintainer+ (default)</option><option>Owner only</option></select><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></span></div>
+<div class="field"><label for="wh">Notification webhook</label><input class="input" id="wh" placeholder="https://hooks.example.com/&hellip;" type="url" aria-describedby="wh-h">
+<p class="hint" id="wh-h">Leave it empty to send no notifications.</p></div>
+<div class="field"><label for="rt">Keep replaced session reports</label><input class="input" id="rt" value="400" inputmode="numeric" aria-invalid="true" aria-describedby="rt-e">
+<p class="err" id="rt-e">Enter a whole number of days from 1 to 365, or leave it empty to keep them with no time limit.</p></div>
+<div class="savebar is-dirty"><span role="status">Unsaved changes</span><button type="button" class="btn btn-1">Save</button></div></div></section>
+<section class="sec sec-2" aria-labelledby="sec-3">
+<header>
+<h2 id="sec-3">Storage</h2></header>
+<div class="stack wide">
+<p>21.4 GiB of 60 GiB used <span class="soft">&middot; Pro plan</span></p>
+<div class="meter" role="meter" aria-label="Storage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="36" aria-valuetext="21.4 GiB of 60 GiB"><i style="width: 36%"></i></div>
+<p class="meta read">This limit is shared by all repositories in this repository's space, and the amount above is what they hold together. This repository holds 6.2 GiB of it.</p>
+<h3>Usage changes &middot; latest 50</h3>
+<div class="tbl-box" role="region" tabindex="0" aria-label="Usage changes &middot; latest 50">
+<table class="tbl"><caption class="vh">Usage changes &middot; latest 50</caption><thead>
+<tr><th scope="col">Time</th><th scope="col">Reason</th><th scope="col" class="num">Bytes</th></tr></thead><tbody>
+<tr><td class="mono">12-18 10:20</td><td>Storage changed</td><td class="num">+14.2 MiB</td></tr>
+<tr><td class="mono">12-17 14:41</td><td>Storage changed</td><td class="num">+3.1 MiB</td></tr>
+<tr><td class="mono">12-16 02:00</td><td>Reconciliation adjustment</td><td class="num">&minus;0.4 MiB</td></tr>
+<tr><td class="mono">12-01 00:00</td><td>Plan policy changed</td><td class="num">0 B</td></tr></tbody></table></div></div></section>
+<section class="sec sec-2" aria-labelledby="sec-4">
+<header>
+<h2 id="sec-4">Role capabilities</h2></header>
+<div class="stack wide">
+<div class="tbl-box" role="region" tabindex="0" aria-label="Repository capabilities by role">
+<table class="tbl"><caption class="vh">Repository capabilities by role</caption><thead>
+<tr><th scope="col">Capability</th><th scope="col">viewer</th><th scope="col">puller</th><th scope="col">member</th><th scope="col">maintainer</th><th scope="col">owner</th></tr></thead><tbody>
+<tr><th scope="row">Read sessions on the web</th><td><svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 6 3 3 5-6"/></svg><span class="vh">viewer: Read sessions on the web allowed</span></td><td><svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 6 3 3 5-6"/></svg><span class="vh">puller: Read sessions on the web allowed</span></td><td><svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 6 3 3 5-6"/></svg><span class="vh">member: Read sessions on the web allowed</span></td><td><svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 6 3 3 5-6"/></svg><span class="vh">maintainer: Read sessions on the web allowed</span></td><td><svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 6 3 3 5-6"/></svg><span class="vh">owner: Read sessions on the web allowed</span></td></tr>
+<tr><th scope="row">Download team settings and secrets</th><td><span class="no" aria-hidden="true">&minus;</span><span class="vh">viewer: Download team settings and secrets not allowed</span></td><td><svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 6 3 3 5-6"/></svg><span class="vh">puller: Download team settings and secrets allowed</span></td><td><svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 6 3 3 5-6"/></svg><span class="vh">member: Download team settings and secrets allowed</span></td><td><svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 6 3 3 5-6"/></svg><span class="vh">maintainer: Download team settings and secrets allowed</span></td><td><svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 6 3 3 5-6"/></svg><span class="vh">owner: Download team settings and secrets allowed</span></td></tr>
+<tr><th scope="row">Upload sessions</th><td><span class="no" aria-hidden="true">&minus;</span><span class="vh">viewer: Upload sessions not allowed</span></td><td><span class="no" aria-hidden="true">&minus;</span><span class="vh">puller: Upload sessions not allowed</span></td><td><svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 6 3 3 5-6"/></svg><span class="vh">member: Upload sessions allowed</span></td><td><svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 6 3 3 5-6"/></svg><span class="vh">maintainer: Upload sessions allowed</span></td><td><svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 6 3 3 5-6"/></svg><span class="vh">owner: Upload sessions allowed</span></td></tr>
+<tr><th scope="row">Manage secrets &middot; team settings</th><td><span class="no" aria-hidden="true">&minus;</span><span class="vh">viewer: Manage secrets &middot; team settings not allowed</span></td><td><span class="no" aria-hidden="true">&minus;</span><span class="vh">puller: Manage secrets &middot; team settings not allowed</span></td><td><span class="no" aria-hidden="true">&minus;</span><span class="vh">member: Manage secrets &middot; team settings not allowed</span></td><td><svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 6 3 3 5-6"/></svg><span class="vh">maintainer: Manage secrets &middot; team settings allowed</span></td><td><svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 6 3 3 5-6"/></svg><span class="vh">owner: Manage secrets &middot; team settings allowed</span></td></tr>
+<tr><th scope="row">Administer repository</th><td><span class="no" aria-hidden="true">&minus;</span><span class="vh">viewer: Administer repository not allowed</span></td><td><span class="no" aria-hidden="true">&minus;</span><span class="vh">puller: Administer repository not allowed</span></td><td><span class="no" aria-hidden="true">&minus;</span><span class="vh">member: Administer repository not allowed</span></td><td><span class="no" aria-hidden="true">&minus;</span><span class="vh">maintainer: Administer repository not allowed</span></td><td><svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 6 3 3 5-6"/></svg><span class="vh">owner: Administer repository allowed</span></td></tr></tbody></table></div>
+<p class="meta">Cumulative from lower to higher access. Every role includes the capabilities to its left. Policies in Repository Settings can narrow maintainer team-asset writes to Owner only, but can never grant access below the baseline role.</p></div></section>
+<section class="sec sec-2" aria-labelledby="sec-5">
+<header>
+<h2 id="sec-5">Danger zone</h2>
+<p class="meta">Each of these applies at once, without Save.</p></header>
+<ul class="rows">
+<li>
+<div>
+<p class="name">Change URL (slug)</p>
+<p class="meta read">The address changes from <code>/acme-labs/checkout-service</code>. The old address keeps leading here until another repository takes it over.</p></div>
+<div class="acts"><button type="button" class="btn">Change</button></div></li>
+<li>
+<div>
+<p class="name">Change the primary owner</p>
+<p class="meta read">The organization stays this repository&rsquo;s creator, and its address does not change.</p></div>
+<div class="acts"><button type="button" class="btn">Change primary owner</button></div></li>
+<li>
+<div>
+<p class="name">Request a repository transfer</p>
+<p class="meta read">Ask another creator to take this repository. Nothing moves until they accept.</p></div>
+<div class="acts"><button type="button" class="btn">Send transfer request</button></div></li>
+<li>
+<div>
+<p class="name">Archive (read-only)</p>
+<p class="meta read">Archiving makes the repository read-only.</p></div>
+<div class="acts"><button type="button" class="btn">Archive</button></div></li>
+<li>
+<div>
+<p class="name">Delete this repository</p>
+<p class="meta read">Its sessions, notes, members and settings are deleted. This cannot be undone.</p></div>
+<div class="acts"><button type="button" class="btn">Delete permanently</button></div></li></ul></section></div>
+<section class="part" aria-labelledby="part-6">
+<header class="part-head">
+<h2 id="part-6">Controls in a form</h2>
+<p class="soft read">Every state a settings form uses.</p></header>
+<div class="specs">
+<div class="spec">
+<p class="cap">Save bar: nothing to save, changed, saving, refused</p>
+<div class="stack wide">
+<div class="savebar"><span role="status">Saved</span><button type="button" class="btn btn-1" disabled>Save</button></div>
+<div class="savebar is-dirty"><span role="status">Unsaved changes</span><button type="button" class="btn btn-1">Save</button></div>
+<div class="savebar is-dirty"><span role="status">Unsaved changes</span><button type="button" class="btn btn-1" aria-busy="true">Saving&hellip;</button></div>
+<div class="note note-bad" role="alert"><b>Error</b>
+<div>
+<p>The settings could not be saved. Try again.</p></div></div></div></div>
+<div class="spec">
+<p class="cap">Switch: off, on, focused, unavailable, failed</p>
+<div class="switch-row"><span id="s1">Off</span><button type="button" class="switch" role="switch" aria-checked="false" aria-labelledby="s1"><span aria-hidden="true">Off</span><i aria-hidden="true"></i></button><span class="hint">A hint says what it does.</span></div>
+<div class="switch-row"><span id="s2">On</span><button type="button" class="switch" role="switch" aria-checked="true" aria-labelledby="s2"><span aria-hidden="true">On</span><i aria-hidden="true"></i></button><span class="hint">A hint says what it does.</span></div>
+<div class="switch-row"><span id="s3">Focused</span><button type="button" class="switch is-focus" role="switch" aria-checked="true" aria-labelledby="s3"><span aria-hidden="true">On</span><i aria-hidden="true"></i></button><span class="hint">Tab reaches it; Space changes it.</span></div>
+<div class="switch-row"><span id="s4">Unavailable</span><button type="button" class="switch" role="switch" aria-checked="false" aria-labelledby="s4" disabled><span aria-hidden="true">Off</span><i aria-hidden="true"></i></button><span class="hint">The hint says why.</span></div>
+<div class="switch-row"><span id="s5">Failed</span><button type="button" class="switch" role="switch" aria-checked="false" aria-labelledby="s5"><span aria-hidden="true">Off</span><i aria-hidden="true"></i></button><span class="hint">Goes back to what it was.</span><span class="err">Could not change this setting. Try again.</span></div></div>
+<div class="spec">
+<p class="cap">Checkbox: off, on, unavailable</p>
+<div class="stack stack-s"><label class="check"><input type="checkbox"><span>Allow public repositories</span></label><label class="check"><input type="checkbox" checked><span>Allow organization emergency access</span><span class="hint">Read-only, time-limited, and audited.</span></label><label class="check"><input type="checkbox" disabled><span>Allow public repositories</span><span class="hint">GitHub sync is on — manual setting is locked</span></label></div></div>
+<div class="spec">
+<p class="cap">Radio cards locked by GitHub sync</p><fieldset class="choices"><legend class="vh">Visibility</legend><label class="check"><input type="radio" name="vis2" disabled><b>Private</b><span class="hint">Only members can open it.</span></label><label class="check"><input type="radio" name="vis2" checked disabled><b>Public</b><span class="hint">Anyone, signed in or not, can read the pushed parts of its sessions on the web. Free, with unlimited storage (fair use).</span></label></fieldset>
+<p class="meta">GitHub sync sets the visibility, so the choice above is locked. last sync 12-18 10:20</p></div>
+<div class="spec">
+<p class="cap">Select: usual, focused, unavailable</p>
+<div class="stack wide"><span class="sel"><select class="input" aria-label="Usual"><option selected>maintainer+ (default)</option><option>Owner only</option></select><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></span><span class="sel"><select class="input is-focus" aria-label="Focused"><option selected>Owner only</option></select><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></span><span class="sel"><select class="input" aria-label="Unavailable" disabled><option selected>Owner only</option></select><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></span></div></div>
+<div class="spec">
+<p class="cap">Text field: usual, focused, read only, unavailable</p>
+<div class="form">
+<div class="field"><label for="f1">Display name</label><input class="input" id="f1" value="alex" aria-describedby="f1-h">
+<p class="hint" id="f1-h">The name shown in the UI.</p></div>
+<div class="field"><label for="f2">Username (used in your address)</label><input class="input is-focus" id="f2" value="alex"></div>
+<div class="field"><label for="f3">Setup address</label><input class="input" id="f3" value="https://cxthub.io/acme-labs/checkout-service" readonly></div>
+<div class="field"><label for="f4">Website</label><input class="input" id="f4" value="example.com" disabled></div></div></div>
+<div class="spec">
+<p class="cap">Delete, after the person asks for it</p>
+<div class="box wide">
+<h3>Delete this repository</h3>
+<p class="small">Its sessions, notes, members and settings are deleted. This cannot be undone.</p>
+<p class="small">Paid plans are cancelled at once, and the rest of the paid period is not refunded.</p>
+<div class="field"><label for="dl">Type "checkout-service" to confirm</label><input class="input" id="dl" autocomplete="off"></div>
+<div class="row"><button type="button" class="btn" disabled>Delete permanently</button><button type="button" class="btn btn-1">Cancel</button></div></div></div>
+<div class="spec">
+<p class="cap">Storage: at the limit</p>
+<div class="stack wide">
+<div class="meter" role="meter" aria-label="Storage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-valuetext="60 GiB of 60 GiB"><i style="width: 100%"></i></div>
+<div class="note note-warn" role="status"><b>Full</b>
+<div>
+<p>This repository is at its limit and takes no new uploads. Nothing stored is deleted, and everything stays readable.</p><a class="btn btn-s" href="pricing.html">See plans and prices</a></div></div></div></div>
+<div class="spec">
+<p class="cap">Storage: loading, could not load, not measured</p>
+<div class="stack wide">
+<p role="status">Loading storage&hellip;</p>
+<div class="sk" aria-hidden="true"><i></i><i></i></div>
+<div class="note note-bad" role="alert"><b>Error</b>
+<div>
+<p>Storage could not be loaded.</p><button type="button" class="btn btn-s">Try again</button></div></div>
+<p class="soft">Not measured yet. The limit applies once the server has measured it.</p></div></div></div></section>
+<div id="members">
+<section class="part" aria-labelledby="part-7">
+<header class="part-head">
+<h2 id="part-7">Members <span class="count">4</span></h2>
+<p class="soft read">The Members tab: people and their role, then invite links.</p></header>
+<div class="specs specs-wide">
+<div class="spec">
+<p class="cap">People</p>
+<ul class="rows">
+<li>
+<div class="row"><span class="av av-m" aria-hidden="true">A</span><span><span class="name">alex</span></span></div>
+<div class="acts"><span class="meta">owner &middot; primary</span></div></li>
+<li>
+<div class="row"><span class="av av-m" aria-hidden="true">M</span><span><span class="name">mina</span></span></div>
+<div class="acts"><span class="sel sel-s"><select class="input" aria-label="Change role, mina"><option>viewer</option><option>puller</option><option>member</option><option selected>maintainer</option><option>owner</option></select><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></span><button type="button" class="btn btn-s">Remove<span class="vh"> mina</span></button></div></li>
+<li>
+<div class="row"><span class="av av-m" aria-hidden="true">P</span><span><span class="name">priya</span> <span class="meta">through the team payments</span></span></div>
+<div class="acts"><span class="sel sel-s"><select class="input" aria-label="Change role, priya"><option>viewer</option><option>puller</option><option selected>member</option><option>maintainer</option><option>owner</option></select><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></span><button type="button" class="btn btn-s">Remove<span class="vh"> priya</span></button></div></li>
+<li>
+<div class="row"><span class="av av-m" aria-hidden="true">J</span><span><span class="name">jonas</span></span></div>
+<div class="acts"><span class="sel sel-s"><select class="input" aria-label="Change role, jonas"><option selected>viewer</option><option>puller</option><option>member</option><option>maintainer</option><option>owner</option></select><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></span><button type="button" class="btn btn-s">Remove<span class="vh"> jonas</span></button></div></li></ul></div>
+<div class="spec">
+<p class="cap">Invites</p>
+<div class="stack wide">
+<div class="row"><span class="sel sel-s"><select class="input" aria-label="Invite role"><option>viewer</option><option>puller</option><option selected>member</option><option>maintainer</option></select><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></span><span class="sel sel-s"><select class="input" aria-label="Invite expiry"><option selected>Expires in 7d</option><option>Expires in 30d</option><option>Never expires</option></select><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></span></div>
+<div class="field"><label for="inve">Invite email restriction</label><input class="input" id="inve" aria-describedby="inve-h">
+<p class="hint" id="inve-h">Blank: anyone with the link.</p></div>
+<p><button type="button" class="btn btn-1">Create invite link</button></p>
+<div class="cmd"><code>https://cxthub.io/invite/7Kq2-link-shown-once</code><button type="button" class="btn btn-s">Copy<span class="vh"> the invite link</span></button></div>
+<ul class="rows">
+<li>
+<div>
+<p class="name">Anyone with the link</p>
+<p class="meta">member &middot; Expires in 5d</p></div>
+<div class="acts"><span class="b b-info">pending</span><button type="button" class="btn btn-s">Copy link</button><button type="button" class="btn btn-s">Revoke</button></div></li>
+<li>
+<div>
+<p class="name">mina</p>
+<p class="meta">maintainer</p></div>
+<div class="acts"><span class="b b-ok">accepted</span></div></li>
+<li>
+<div>
+<p class="name">Anyone with the link</p>
+<p class="meta">viewer</p></div>
+<div class="acts"><span class="b">expired</span></div></li></ul>
+<p class="meta">Links are reusable until revoked (joining is idempotent). Set an email to restrict acceptance to that account.</p></div></div>
+<div class="spec">
+<p class="cap">No invites</p>
+<div class="empty">
+<p class="soft">No pending invites — pick a role above and create a link.</p></div></div></div></section></div>
+<div id="connections">
+<section class="part" aria-labelledby="part-8">
+<header class="part-head">
+<h2 id="part-8">Code repositories and details</h2>
+<p class="soft read">Clones of the code repository connected with cxt setup. Their sessions appear in the Sessions tab.</p></header>
+<div class="specs">
+<div class="spec">
+<p class="cap">Connected</p>
+<ul class="rows">
+<li>
+<div>
+<p class="name mono">github.com/acme-labs/checkout-service</p>
+<p class="meta">2 worktrees &middot; last upload 12-18 10:20</p></div>
+<div class="acts"><a class="btn btn-s" href="#connections">Open code repository</a></div></li></ul></div>
+<div class="spec">
+<p class="cap">Nothing connected yet</p>
+<div class="empty">
+<p><b>No code repository is connected yet. Connect once from your clone of it:</b></p>
+<div class="cmd"><code>cxt setup https://cxthub.io/acme-labs/checkout-service</code><button type="button" class="btn btn-s">Copy<span class="vh"> the command</span></button></div>
+<p class="soft">This one command sets up cxt, the Git hooks, the login and the agent hooks.</p></div></div>
+<div class="spec">
+<p class="cap">About</p>
+<div class="stack wide">
+<div class="row row-end">
+<h3>About</h3><button type="button" class="btn btn-s">Edit</button></div>
+<p>Payments, webhooks and retries.</p>
+<p><a href="#">example.com</a></p>
+<p class="row"><span class="tag">payments</span><span class="tag">webhooks</span></p></div></div>
+<div class="spec">
+<p class="cap">Team defaults</p>
+<div class="stack wide">
+<h3>Team defaults</h3>
+<p class="small">Shared <code>.claude/</code>, <code>.agents/</code> and <code>.codex/</code> folders. Teammates apply them with <code>cxt settings pull</code>.</p>
+<ul class="rows">
+<li>
+<div>
+<p class="mono">.claude/</p>
+<p class="meta">14 files &middot; by mina</p></div>
+<div class="acts"><button type="button" class="btn btn-s">Download</button><label class="btn btn-s file">Replace&hellip;<input type="file" aria-label="Replace&hellip; .claude"></label></div></li>
+<li>
+<div>
+<p class="mono">.agents/</p>
+<p class="meta">Not set</p></div>
+<div class="acts"><label class="btn btn-s file">Pick folder&hellip;<input type="file" aria-label="Pick folder&hellip; .agents"></label></div></li></ul></div></div>
+<div class="spec">
+<p class="cap">Secrets</p>
+<div class="stack wide">
+<div class="row">
+<h3>.cxtsecrets</h3><span class="b b-ok">End-to-end encrypted</span></div>
+<p class="small">Values masked before a conversation is uploaded. <b>One value per line</b> (the value, not the key name).</p>
+<div class="field"><label for="sv">Secret values</label><textarea class="input" id="sv" rows="3" aria-describedby="sv-h"></textarea>
+<p class="hint" id="sv-h">The team passphrase is never sent to the server — share it with teammates over a separate channel.</p></div>
+<div class="field"><label for="ps">Team passphrase</label><input class="input" id="ps" type="password" autocomplete="off" aria-describedby="ps-e" aria-invalid="true">
+<p class="err" id="ps-e">Enter the team passphrase (never sent to the server)</p></div>
+<div class="row"><button type="button" class="btn btn-1">Encrypt &amp; save</button><button type="button" class="btn">Save locally</button></div></div></div></div></section></div>
+<section class="part" aria-labelledby="part-9">
+<header class="part-head">
+<h2 id="part-9">Repository switcher and the top bar&rsquo;s menus</h2>
+<p class="soft read">The switcher opens from the repository&rsquo;s name. Focus stays in the search field; Up and Down move the marked row.</p></header>
+<div class="specs">
+<div class="spec">
+<p class="cap">Open: the current one has a check, the marked one is filled</p>
+<div class="menu" role="dialog" aria-label="Switch repository">
+<div class="menu-find"><input class="input" role="combobox" aria-expanded="true" aria-controls="lb-1" aria-label="Search repositories" placeholder="Search repositories" value="" aria-activedescendant="o-ledger-core"></div>
+<div role="listbox" id="lb-1" aria-label="Repositories">
+<div role="option" id="o-checkout-service" aria-selected="true"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2.5h9v11h-9zM6 2.5v11"/></svg><span><b>checkout-service</b> <span class="meta">acme-labs</span></span><svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 6 3 3 5-6"/></svg></div>
+<div role="option" id="o-ledger-core" aria-selected="false" class="is-active"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 7.5h9v6h-9zM5.5 7.5V5a2.5 2.5 0 0 1 5 0v2.5"/></svg><span><b>ledger-core</b> <span class="meta">acme-labs</span></span></div>
+<div role="option" id="o-notes" aria-selected="false"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 7.5h9v6h-9zM5.5 7.5V5a2.5 2.5 0 0 1 5 0v2.5"/></svg><span><b>notes</b> <span class="meta">alex</span></span></div></div></div></div>
+<div class="spec">
+<p class="cap">Nothing matches</p>
+<div class="menu" role="dialog" aria-label="Switch repository">
+<div class="menu-find"><input class="input" role="combobox" aria-expanded="true" aria-controls="lb-2" aria-label="Search repositories" placeholder="Search repositories" value="billing-old"></div>
+<div role="listbox" id="lb-2" aria-label="Repositories"></div>
+<p class="soft" role="status" style="padding: var(--space-3)">No matching repository</p></div></div>
+<div class="spec">
+<p class="cap">Create new</p>
+<nav class="menu" aria-label="Create new"><a href="#">New repository</a><a href="#" class="is-active">New organization</a><a href="#">New enterprise</a></nav></div>
+<div class="spec">
+<p class="cap">Profile menu</p>
+<nav class="menu" aria-label="Personal navigation">
+<p class="meta" style="padding: var(--space-2) var(--space-3)">@alex</p><a href="profile.html">My profile</a><a href="organization.html">My organizations</a><a href="organization.html">My enterprises</a><a href="account.html">GitHub connections</a><a href="billing.html">Billing</a><a href="account.html">Account settings</a>
+<div class="rule"></div><a href="entry.html">Sign out</a></nav></div></div></section>
+<section class="part" aria-labelledby="part-10">
+<header class="part-head">
+<h2 id="part-10">New repository</h2>
+<p class="soft read">Its own page: one column, no side menu.</p></header>
+<div class="specs">
+<div class="spec">
+<p class="cap">Usual</p>
+<p class="soft">Create the repository here, then run cxt setup in the clone of your Git repository, and connect it to its GitHub repository. Sessions appear under a commit once it is pushed to GitHub.</p>
+<div class="form">
+<div class="field"><label for="c1o">Creator</label><span class="sel"><select class="input" id="c1o"><option>@alex (you)</option><option selected>Acme Labs &middot; acme-labs</option></select><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></span></div>
+<div class="field"><label for="c1n">Repository name</label><input class="input" id="c1n" value="checkout-service" aria-describedby="c1n-h">
+<p class="hint" id="c1n-h">Start with a letter, end alphanumeric — middle allows letters, digits, -, _</p></div>
+<p class="small read">New repositories are private: only their members can open them. You can make one public in its Settings.</p>
+<div class="row"><button type="button" class="btn btn-1 btn-l">Create</button><button type="button" class="btn btn-l">Cancel</button></div></div></div>
+<div class="spec">
+<p class="cap">The old address of another repository</p>
+<div class="form">
+<div class="field"><label for="c2o">Creator</label><span class="sel"><select class="input" id="c2o"><option>@alex (you)</option><option selected>Acme Labs &middot; acme-labs</option></select><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></span></div>
+<div class="field"><label for="c2n">Repository name</label><input class="input" id="c2n" value="checkout-service" aria-describedby="c2n-h">
+<p class="hint" id="c2n-h">Start with a letter, end alphanumeric — middle allows letters, digits, -, _</p></div>
+<div class="note note-warn" role="note"><b>Address</b>
+<div>
+<p><code>acme-labs/checkout-service</code> is the old address of a repository that moved.</p><button type="button" class="btn btn-s">Take the address over and create</button></div></div>
+<div class="row"><button type="button" class="btn btn-1 btn-l">Create</button><button type="button" class="btn btn-l">Cancel</button></div></div></div>
+<div class="spec">
+<p class="cap">Not allowed here</p>
+<div class="form">
+<div class="field"><label for="c3o">Creator</label><span class="sel"><select class="input" id="c3o"><option>@alex (you)</option><option selected>Acme Labs &middot; acme-labs</option></select><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></span></div>
+<div class="field"><label for="c3n">Repository name</label><input class="input" id="c3n" value="checkout-service" aria-describedby="c3n-h">
+<p class="hint" id="c3n-h">Start with a letter, end alphanumeric — middle allows letters, digits, -, _</p></div>
+<div class="note" role="note"><b>No access</b>
+<div>
+<p>In Acme Labs, only admins and owners can create repositories. Ask one of them, or choose another creator.</p></div></div>
+<div class="row"><button type="button" class="btn btn-1 btn-l" disabled>Create</button><button type="button" class="btn btn-l">Cancel</button></div></div></div></div></section>
+<section class="part" aria-labelledby="part-11">
+<header class="part-head">
+<h2 id="part-11">As a visitor sees a public repository</h2>
+<p class="soft read">The app&rsquo;s own screen, read-only: a badge, Sign in in place of the menus, and no Settings tab.</p></header>
+<div class="stack stack-l wide">
+<div class="spec">
+<p class="cap">The bar</p>
+<div class="bar">
+<div class="bar-row"><span class="bar-logo"><svg aria-hidden="true"><use href="#cxt-logo"/></svg><span>CXTHub</span></span><span class="crumb"><span class="crumb-owner">acme-labs /</span><b>checkout-service</b></span><span class="b">Public view</span><a class="bar-user" style="margin-left: auto" href="entry.html">Sign in</a></div></div></div>
+<div class="specs">
+<div class="spec">
+<p class="cap">No sessions yet</p>
+<div class="empty">
+<p><b>No sessions are uploaded for this repository yet.</b></p></div></div>
+<div class="spec">
+<p class="cap">Private, or not there</p>
+<div class="stack">
+<h3 class="h2">This repository is unavailable or private.</h3>
+<p class="soft">Check the address. If the repository is private, ask an owner to add you, or sign in with an account that has access.</p><button type="button" class="btn btn-1">Sign in with another account</button></div></div>
+<div class="spec">
+<p class="cap">Archived</p>
+<div class="note" role="note"><b>Archived</b>
+<div>
+<p>Archived — all writes (push, settings, secrets) are blocked; view only.</p></div></div></div></div></div></section></main>
+<footer class="foot">
+<div class="foot-in">
+<p class="soft">CXTHub design system, Swiss. A mock-up: the names and data are invented.</p>
+<nav aria-label="Reference pages">
+<ul>
+<li><a href="landing.html">Landing</a></li>
+<li><a href="pricing.html">Pricing</a></li>
+<li><a href="billing.html">Billing</a></li>
+<li><a href="app.html">App</a></li>
+<li><a href="views.html">Session views</a></li>
+<li><a href="session.html">Session</a></li>
+<li><a href="repository.html" aria-current="page">Repository</a></li>
+<li><a href="profile.html">Profile</a></li>
+<li><a href="account.html">Account</a></li>
+<li><a href="organization.html">Organization and enterprise</a></li>
+<li><a href="entry.html">Sign in and approve</a></li>
+<li><a href="legal.html">Terms and refund</a></li>
+<li><a href="notfound.html">Not found and failures</a></li>
+<li><a href="graph.html">Graph rules</a></li></ul></nav></div></footer>
+</body>
+</html>

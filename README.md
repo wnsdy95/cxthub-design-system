@@ -9,8 +9,25 @@ This repository decides how that product looks and feels.
 
 ## Status
 
-**v1: tokens and component spec.** cxthub copies `tokens/tokens.css` and
-`components/SPEC.md` at a pinned commit.
+**v2: every screen covered, tokens in three layers.** cxthub copies
+`tokens/tokens.css` and `components/SPEC.md` at a pinned commit.
+[`components/COVERAGE.md`](components/COVERAGE.md) maps every cxthub screen to the
+page that shows it.
+
+What changed since v1 (`188e75c`):
+
+- **Coverage.** The spec has a section for each of the 25 elements v1 left out, and
+  for session lists and forms. Nine new reference pages draw them.
+- **Layers.** Tokens are primitives, semantic tokens and component tokens. Every v1
+  name still works.
+- **Merged values.** Near-duplicate neutrals now share one step: soft and muted
+  text, panel, hairline, the dark slab, the mark tint, the warning ground and lane 7
+  moved by an amount that is hard or impossible to see.
+- **Commit graph.** It matches cxthub at `cc6c1f1`: merged work is a ring around a
+  dot, a squash or rebase merge adds a small mark, and the dashed line joins earlier
+  versions and picked commits.
+- **Checks.** `scripts/layers.mjs` keeps raw values and primitives out of the pages
+  and the spec, and keeps the coverage table whole.
 
 The values come from the Swiss direction, chosen from the explorations under
 [`explorations/`](explorations/); the reference screens are its pages (see
@@ -20,25 +37,27 @@ The values come from the Swiss direction, chosen from the explorations under
 
 ```
 tokens/
-  tokens.css          # the single source of truth: color, status, agent, lane, graph, type,
-                      # space, radius, border, focus, shadow, motion, z-index, layout;
-                      # light and dark; the theme contract, breakpoints and reduced motion
-                      # in its header comment
-  tokens.json         # the same values for tools, generated from tokens.css
+  tokens.css          # the single source of truth, in three layers: primitives (the only raw
+                      # values), semantic tokens (light and dark), component tokens; the
+                      # theme contract, breakpoints and reduced motion in its header comment
+  tokens.json         # the same layers and references for tools, generated from tokens.css
   contrast.json       # every text and UI pair tokens.css is used for, checked in both themes
 components/
   SPEC.md             # every component: anatomy, states, tokens, keyboard and screen reader,
-                      # breakpoints; and what cxthub renders that it does not cover yet
+                      # breakpoints; how to choose a token; the index of all tokens
+  COVERAGE.md         # every cxthub screen: its reference page and its spec sections
 patterns/             # points to the reference screens
 explorations/         # dated explorations; kept for the record, never imported
 scripts/
   check-push.sh       # the checks every push must pass (see CLAUDE.md)
   contrast.mjs        # WCAG 2.2 contrast of every pair in a contrast.json
+  layers.mjs          # raw values only in the primitives, no primitive in a page or the spec,
+                      # no empty cell in COVERAGE.md
+  token-css.mjs       # reads tokens.css for the other scripts
   tokens.mjs          # writes tokens.json from tokens.css; --check compares them
 ```
 
-A static reference page per component (`components/*.html`) is planned; until
-then the Swiss pages show every component in place.
+The Swiss pages show every component in place, with its states.
 
 ## Black and white
 
@@ -64,15 +83,20 @@ colors moved slightly from cxthub's `toolDisplay.ts`: Claude `#d97757` to
 
 ## Changing the system
 
+- **To change a value**, change the primitive it comes from, or point the semantic
+  token at another primitive. Every screen follows.
+- **For a new element**, take a semantic token whose job fits; then, if it needs its
+  own knob, a component token that points at a semantic one; a new primitive only
+  when nothing fits, with a short reason beside it. See section 1 of `SPEC.md`.
 - Adding a token or a component is fine.
 - Renaming or removing a token or a component breaks cxthub. The commit message
   then starts with `Breaking:` and names what changed, for example
   `Breaking: rename --color-ink-soft to --color-ink-secondary`.
 - Changing a value is not breaking, but it changes cxthub's screens at its next
   pin: say what changed and why in the commit message.
-- After any change to `tokens/tokens.css`, run `node scripts/tokens.mjs` and
-  `node scripts/contrast.mjs`; `scripts/check-push.sh` fails when `tokens.json`
-  is out of date.
+- After any change to `tokens/tokens.css`, run `node scripts/tokens.mjs`.
+  `scripts/check-push.sh` fails when `tokens.json` is out of date, when a raw value
+  or a primitive is used outside its layer, or when a color pair fails.
 
 ## How cxthub uses it
 
