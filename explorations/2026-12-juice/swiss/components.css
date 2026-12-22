@@ -42,6 +42,7 @@ h3, .h3 { font-size: var(--font-size-14); line-height: var(--line-height-14); fo
 .bar .theme { margin-left: auto; }
 .bar-user { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--layout-target-min); font-size: var(--font-size-13); text-decoration: none; }
 .bar-user:hover { text-decoration: underline; }
+.bar-end { display: inline-flex; align-items: center; gap: var(--space-4); margin-left: auto; }
 .crumb { display: flex; align-items: center; gap: var(--space-2); min-width: 0; }
 .crumb li { display: flex; align-items: center; gap: var(--space-2); }
 .crumb a { text-decoration: none; }
@@ -156,7 +157,7 @@ textarea.input { min-height: calc(var(--field-height) * 2); padding: var(--space
 
 .seg, .tip { justify-self: start; }
 .seg { display: inline-flex; flex-wrap: wrap; border: var(--border-width-hairline) solid var(--color-ink); min-inline-size: 0; }
-.seg label { position: relative; padding: var(--space-1) var(--space-3); font-size: var(--font-size-12); line-height: var(--line-height-12); cursor: pointer; }
+.seg label { position: relative; display: inline-flex; align-items: center; min-height: var(--size-control-small); padding: var(--space-1) var(--space-3); font-size: var(--font-size-12); line-height: var(--line-height-12); cursor: pointer; }
 .seg label + label { border-left: var(--border-width-hairline) solid var(--color-ink); }
 .seg label:hover { text-decoration: underline; }
 .seg input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
@@ -269,6 +270,8 @@ a.card:hover .name { text-decoration: underline; }
 .code { padding: var(--space-3); background: var(--color-panel); font-family: var(--font-mono); font-size: var(--font-size-40); line-height: var(--line-height-40); letter-spacing: 0; text-align: center; overflow-wrap: anywhere; }
 .consent { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-3) var(--space-6); align-items: end; width: 100%; padding: var(--space-5) var(--space-6); border: solid var(--color-ink); border-width: var(--border-width-strong) 0 0; background: var(--color-paper); }
 .consent > div:first-child { display: grid; gap: var(--space-2); max-width: var(--layout-width-5); }
+/* One row at every width, and every button as wide as the widest, so no answer is smaller than the other. */
+.consent-acts { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: var(--space-3); justify-self: start; }
 .toast { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-4); width: 100%; max-width: var(--toast-width); padding: var(--space-3) var(--space-4); background: var(--color-ink); color: var(--color-paper); font-size: var(--font-size-13); line-height: var(--line-height-13); }
 .toast button { flex: none; min-height: var(--layout-target-min); padding: 0 var(--space-2); border: var(--border-width-hairline) solid var(--color-paper); background: transparent; color: inherit; font-size: var(--font-size-12); cursor: pointer; }
 .toast button:hover { background: var(--color-paper); color: var(--color-ink); }
@@ -384,6 +387,9 @@ summary { cursor: pointer; }
   .panes > * + * { border-left: 0; border-top: var(--border-width-hairline) solid var(--color-ink); }
   .crumb-owner { display: none; }
   .tabs { gap: var(--space-5); }
+  .bar-end { gap: var(--space-3); }
+  .bar-row:has(.bar-end) .bar-logo span { position: absolute; width: var(--border-width-hairline); height: var(--border-width-hairline); overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .seg label { padding: var(--space-1) var(--space-2); }
 }
 @media (max-width: 800px) {
   .spec-2 { grid-column: auto; }
@@ -398,6 +404,7 @@ summary { cursor: pointer; }
 @media (max-width: 600px) {
   .wrap, .bar-row, .tabs { padding-left: var(--space-4); padding-right: var(--space-4); }
   .foot-in { padding: var(--space-5) var(--space-4); }
+  .bar-row:has(.bar-end) > .b { position: absolute; width: var(--border-width-hairline); height: var(--border-width-hairline); padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .entry { padding: var(--space-5) var(--space-4); }
   .stage { padding: var(--space-6) var(--space-4); margin: 0 calc(var(--space-4) * -1); }
   .panes > * { padding: var(--space-4); }

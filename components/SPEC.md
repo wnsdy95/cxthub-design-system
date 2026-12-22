@@ -1,4 +1,4 @@
-# CXTHub component spec, v2
+# CXTHub component spec, v2.1
 
 This is the contract for every component the reference screens use. cxthub
 copies this file and `tokens/tokens.css` at a pinned commit of this
@@ -230,6 +230,25 @@ something arrives, `--easing-in-out` when it moves within the page. Under
 `transitionend`. On the landing page only, a figure may draw itself once as it
 comes into view: `--duration-reveal`, its parts `--duration-stagger` apart.
 
+### Drawings on the public pages
+
+A drawing shows what the product does, with the product's own things: a commit, the
+parts of the sessions behind it, the graph. It never shows the app's navigation
+(Repositories, Settings, Sign out), which tells a newcomer nothing.
+
+Reference: `landing.html` (`.fig-*`), the drawing over "$ git push". A pushed commit
+in the look of a chosen commit row (`--color-ink` ground, `--color-paper` title,
+`--color-on-ink-soft` sha and branch), and a line from its dot to two cards with a
+hairline ink edge. Each card is a part of a session: the agent's mark and name, who
+asked, the question in `--color-ink`, the answer in `--color-ink-soft`. The words are
+plain enough to follow without knowing the product, and all names are invented.
+
+- Inline SVG with `role="img"` and one `aria-label` that tells the same story. The
+  drawing holds nothing to press.
+- Its type is the app's: `--font-size-14` for what was said, `--font-size-12` for the
+  rest. At 800px and below the drawing shrinks with its column, so the same words are
+  set in `--font-size-16` and `--font-size-14`.
+
 ### Icons and the logo
 
 Icons are inline SVG in `currentColor`, `aria-hidden="true"`, next to a word
@@ -298,6 +317,12 @@ Reference: `app.html`, `billing.html` (`.top-bar`, `.repo-tabs`).
 6. create menu: a + icon button (section 9);
 7. account menu: a `--size-mark` `--color-on-slab` square and the person's name.
 
+*Nobody signed in* (a public repository, a public profile): two things take the place
+of 6 and 7, in this order after the theme toggle: the language switcher (section 50),
+then Sign in, a link in the menu button's look, `--button-padding-x` at its sides. Sign
+in is last, where the account menu is for everyone else. The badge says "Public".
+Reference: `app.html`, "Not signed in" under Show this page.
+
 Under it, on the same slab over a `--color-slab-rule` line, the repository
 tabs (section 11).
 
@@ -308,19 +333,25 @@ while the menu is open (`aria-expanded="true"`). Focus as on the slab.
 
 **Tokens.** `--color-slab`, `--color-on-slab`, `--color-on-slab-soft`,
 `--color-on-slab-muted`, `--color-slab-rule`, `--color-focus-on-slab`,
-`--color-mark`, `--layout-top-bar-height`, `--layout-max-width`,
-`--font-size-13`, `--line-height-13`, `--font-size-11`, `--font-mono`.
+`--color-mark`, `--layout-top-bar-height`, `--layout-max-width`, `--size-control`,
+`--button-padding-x`, `--font-size-13`, `--line-height-13`, `--font-size-11`, `--font-mono`.
 
 **Keyboard and screen reader.** `<header>` with the menu button first.
 The menu button has `aria-expanded` and `aria-controls` pointing at the side
 menu. The search field sits in `role="search"`. The account menu's summary
-reads the name, then visually hidden ", Profile menu".
+reads the name, then visually hidden ", Profile menu". Tab goes through the bar in
+the order it is drawn: theme, language, Sign in.
 
-**Breakpoints.** At 1199px and below the menu button opens a drawer (section
-4). At 960px and below the words Browse, CXTHub and the owner are visually
-hidden (still read), the account menu shrinks to its square in a `--button-height` box,
+**Breakpoints.** When the bar is short of room, the search field gives way first, down
+to `--layout-width-1`; only then are the owner and the repository name cut with an
+ellipsis. At 1199px and below the menu button opens a drawer (section 4), and the
+language switcher shrinks to a globe. At 960px and below the words Browse, CXTHub and
+the owner are visually hidden (still read), the account menu shrinks to its square in a
+`--button-height` box,
 the theme toggle moves to the right end of the search row, and the search
-field takes its own row under the bar.
+field takes its own row under the bar. The first row is then the menu button, the
+logo, the repository, and the two menus, or the globe and Sign in. At 600px and below
+the visibility badge is visually hidden (still read), so the name fits.
 
 ---
 
@@ -403,7 +434,8 @@ ordered list; the current part has `aria-current="page"`. The slash is
 `aria-hidden`.
 
 **Breakpoints.** At 960px and below the owner and slash are visually hidden;
-the repository name stays.
+the repository name stays. At 600px and below the visibility badge is visually
+hidden too.
 
 ---
 
@@ -647,13 +679,18 @@ one ink, bold, with a bar along its bottom. The row wraps; it does not scroll.
 
 ## 12. Segmented control
 
-Reference: `app.html` (`.seg-group`: Conversation only, Prompts only,
-Everything), `pricing.html` and `billing.html` (`.seg`: monthly or yearly
+Reference: `app.html` (`.seg-group`) and `session.html` (`.seg`): Conversation only,
+Prompts only, Everything; `pricing.html` and `billing.html` (`.seg`: monthly or yearly
 prices, the page-state switch).
 
 **Anatomy.** A fieldset with a hairline ink edge holding two to five radios
 drawn as joined buttons with hairline ink rules between them. A legend names the choice
-(visually hidden when a heading beside it already does).
+(visually hidden when a heading beside it already does). In the app each button is at
+least `--size-control-small` tall.
+
+Use it, not a select, when there are two to five short choices that fit in one row at
+375px: every choice is in view and one press away. A select is for longer lists, for
+values in a form, and for the language (section 50).
 
 **States.** Default paper ground, ink text. Chosen: ink fill, paper text,
 bold. Hover: underline. Focus: ring outside, `--focus-offset`. The control
@@ -661,7 +698,7 @@ changes what the region shows at once; it never submits.
 
 **Tokens.** `--color-ink`, `--color-paper`, `--color-focus`,
 `--border-width-hairline`, `--font-size-12`, `--line-height-12`,
-`--letter-spacing-ui`.
+`--letter-spacing-ui`, `--size-control-small`, `--space-1`, `--space-2`, `--space-3`.
 
 **Keyboard and screen reader.** A radio group (as section 10).
 
@@ -919,8 +956,14 @@ Reference: `app.html` (`.conv`, `.turn`, `.work-disclosure`,
 `.subagent-card`, `.commit-cut`, `.masked-secret`); the whole session page is
 `session.html`.
 
-**Anatomy.** Under a sticky toolbar (the label SESSION and the segmented
-control Conversation only, Prompts only, Everything):
+**What the conversation shows** is one setting with one control, wherever a
+conversation is read: the segmented control (section 12) with Conversation only, Prompts
+only and Everything, in that order, at the right end of the conversation's head. On a
+commit the head is the sticky toolbar with the label SESSION; on the whole session's
+page it is the heading Conversation over a hairline ink rule. Both start on
+Conversation only. Opening the whole session from a commit keeps the choice.
+
+**Anatomy.** Under that toolbar:
 
 - **Segment edge**: a dashed box at the top, "Segment 2 &middot; Show from
   the beginning", sha on the right.
@@ -958,8 +1001,9 @@ control Conversation only, Prompts only, Everything):
 - The masked value is read as its words.
 - The commit cut is a note, so it is announced as a boundary.
 
-**Breakpoints.** The toolbar wraps: when the pane is narrow, the segmented
-control drops under its label.
+**Breakpoints.** The head wraps in both places: when it is narrow, the segmented
+control drops under its label or heading, at the left. At 375px its three choices fit
+in one row.
 
 ---
 
@@ -1586,26 +1630,34 @@ the app that asks, and the note says it is not verified.
 Reference: `entry.html` (Analytics choice) (`.consent`).
 
 **Anatomy.** A band across the page, the last thing in it: a strong ink line on top,
-a heading, what is collected in plain words, and two buttons of the *same* weight,
-Decline and Accept. Neither is primary. It sticks to the bottom of the window
+a heading, what is collected in plain words, and two large buttons (section 6) in one
+row. **Accept** is the primary button and comes first. **Decline** is the secondary
+button right after it. Both are as wide as the wider of the two, `--space-3` apart, and
+each answers in one press. Decline is never hidden, never a plain link and never
+smaller. The band sticks to the bottom of the window
 (`position: sticky`) but keeps its own room in the page, so the end of the page is
 never behind it, and the page's `scroll-padding-bottom` is its height, so a focused
 control is never hidden under it.
 
 **States.** First visit; opened again from the footer's "Analytics choice" (says
-what is chosen now, and adds Close); the browser asks not to be tracked (says that
-nothing is stored and nothing is sent; only Close). Nothing is stored until one is
-chosen.
+what is chosen now, and adds Close, a secondary button after the two, the same size);
+the browser asks not to be tracked (says that nothing is stored and nothing is sent;
+only Close, a secondary button). Nothing is stored until one is chosen.
 
 **Tokens.** `--color-paper`, `--color-ink`, `--color-ink-soft`,
-`--border-width-strong`, `--layout-width-5`, `--space-5`, `--space-6`,
+`--border-width-strong`, `--layout-width-5`, `--button-height-large`,
+`--button-padding-x-large`, `--space-3`, `--space-5`, `--space-6`,
 `--z-sticky`. Menus, the drawer, sheets and toasts are above it.
 
 **Keyboard and screen reader.** A `<section>` labelled by its heading, last in
-the page; it does not trap focus or block the page. Opened from the footer, its
+the page; it does not trap focus or block the page. Tab reaches Accept, then Decline.
+On a first visit nothing in it takes focus by itself, so a stray Enter accepts
+nothing. Opened from the footer, its
 heading takes focus, and closing gives it back to the link.
 
-**Breakpoints.** At 800px and below the buttons go under the text.
+**Breakpoints.** At 800px and below the row of buttons goes under the text, at the
+left, in the same order: Accept, then Decline to its right, then Close if it is there.
+They never stack, at 375px either.
 
 ---
 
@@ -1812,8 +1864,8 @@ outline stays whole. A code block or table that scrolls can take focus.
 Reference: `session.html` (`.work`, `.call`, `.diff`, `.divide`, `.box`,
 `.fold-btn`); the frame is section 19.
 
-**Anatomy.** *What the conversation shows* is a small select at its head: Conversation only,
-Prompts only, Everything. In the two short modes, what is left out is one *fold
+**Anatomy.** *What the conversation shows* is the segmented control of section 19, at
+the right end of the heading Conversation. In the two short modes, what is left out is one *fold
 button* in its place: a chevron and "Show the work before this answer (4 steps)"
 or "Show this turn (9 events)", in mono.
 
@@ -2125,22 +2177,52 @@ announced only near the end.
 
 ## 50. Language switcher
 
-Reference: `account.html` (Preferences), `entry.html`.
+Reference: `app.html` ("Not signed in" under Show this page) and `repository.html`
+(`.lang`, on the bar); `account.html` (Preferences); `entry.html`.
+
+**Where it stands.** Each page has it once:
+
+| Page | Place |
+|---|---|
+| the app bar with nobody signed in: a public repository, a public profile | in the bar, between the theme toggle and Sign in |
+| a public page: landing, pricing, legal, not found | in the footer |
+| an entry card, which is also what a visitor gets for a repository that is private or not there | at the card's top right |
+| signed in | in the account settings only; the bar holds the two menus instead |
+
+It is in the bar because a public repository has no footer in view: its panes fill the
+window. A visitor who cannot read the page must find it without scrolling.
 
 **Anatomy.** A select (section 9) labelled "Language". Every language is written in
 its own language, never translated and never a flag. This repository holds English
 only, so the reference shows the second choice as "Korean"; cxthub shows its own
 name for it, with `lang` set on the option.
 
-**States.** As a select. Choosing changes the words at once and stays on the page;
+*On the bar* it is still the native select, in the menu button's look: `--size-control`
+tall, a hairline `--color-on-slab-muted` edge, `--color-slab` ground, the chosen
+language in `--color-on-slab` and a chevron `--space-3` from the right. The open list is
+the platform's own, `--color-ink` on `--color-paper`.
+
+**States.** As a select. On the bar, hover inverts it (`--color-on-slab` ground,
+`--color-slab` word and chevron) and the focus ring is the slab's
+(`--color-focus-on-slab`). Choosing changes the words at once and stays on the page;
 signed in, it is saved to the account.
 
-**Tokens.** As a select.
+**Tokens.** As a select. On the bar: `--color-slab`, `--color-on-slab`,
+`--color-on-slab-muted`, `--color-focus-on-slab`, `--color-paper`, `--color-ink`,
+`--size-control`, `--size-icon`, `--size-icon-small`, `--space-3`, `--space-7`,
+`--font-size-13`, `--line-height-13`, `--border-width-hairline`.
 
-**Keyboard and screen reader.** Native. The page's `lang` changes with it.
+**Keyboard and screen reader.** Native, with `aria-label="Language"` on the bar: read
+as "Language, English". The globe and the chevron are `aria-hidden`. The page's `lang`
+changes with it.
 
-**Breakpoints.** None. In an entry card and in the public footer it is as wide as its
-longest choice; in the settings it is a field.
+**Breakpoints.** On the bar, at 1199px and below, the word gives way to a globe, an
+inline SVG `--size-icon` wide in a `--size-control` square, as the menu button gives up
+its word at 960px. The select fills that square, so the press, the open list and what is
+read stay the same. At 375px it stays in the bar's first row, just left of Sign in, and
+the theme toggle is in the row below, at the end of the search field. In an entry card
+and in the public footer it is as wide as its longest choice; in the settings it is a
+field.
 
 ---
 
@@ -2195,8 +2277,10 @@ Settings), content.
 - A storage note over the tabs when the space is near or at its limit.
 
 *A visitor's view* of a public repository is the same screen, read only: the
-badge "Public view" in the bar, Sign in in place of the menus, no Settings or
-Members, sessions as far as they are pushed. Private or not there: one title, one
+badge "Public" in the bar, the language switcher and Sign in in place of the menus
+(section 3), only the Sessions tab, a side menu without On Hold, Worktrees and the setup
+address, sessions as far as they are pushed. Someone signed in who is not a member keeps
+their menus, and the badge says "Public view". Private or not there: one title, one
 sentence, "Sign in with another account".
 
 *Settings.* Sections with the name at the left and the form at the right:
@@ -2372,7 +2456,7 @@ The design system does not decide these:
 - **Selection and addresses**: which segment is selected first, what the
   address keeps, what is highlighted.
 - **Where preferences are remembered** (theme, menu open or closed, divider
-  position).
+  position, what a conversation shows, the language of someone not signed in).
 - **Font loading**: Arimo and Roboto Mono are named first in the stacks;
   self-hosting them, subsetting, and `font-display` are cxthub's. Text that
   falls outside their character sets (Hangul in session titles, for

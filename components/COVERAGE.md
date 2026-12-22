@@ -32,7 +32,7 @@ notices, page states) apply to every row and are not repeated.
 | `device` | Approve a CLI sign-in | [entry.html](../explorations/2026-12-juice/swiss/entry.html) | 33, 34 | the entry card |
 | `mcpConsent` | Approve an MCP connection | [entry.html](../explorations/2026-12-juice/swiss/entry.html) | 33, 35 | the entry card |
 | `repositoryCreate` | New repository | [repository.html](../explorations/2026-12-juice/swiss/repository.html) | 9, 52, 56 | one column of a form |
-| `repository`, tab Sessions | The commit list with the open commit | [app.html](../explorations/2026-12-juice/swiss/app.html), rules in [graph.html](../explorations/2026-12-juice/swiss/graph.html) | 3, 4, 5, 13, 15, 16, 17, 18, 19, 23, 24, 29, 32 | its own (the app) |
+| `repository`, tab Sessions | The commit list with the open commit | [app.html](../explorations/2026-12-juice/swiss/app.html), rules in [graph.html](../explorations/2026-12-juice/swiss/graph.html) | 3, 4, 5, 12, 13, 15, 16, 17, 18, 19, 23, 24, 29, 32, 50 | its own (the app) |
 | `repository`, tab Code repositories | Connected clones, repository details | [repository.html#connections](../explorations/2026-12-juice/swiss/repository.html#connections) | 3, 11, 22, 38, 52 | the app's bar and tabs over one column |
 | `repository`, tab Members | People, roles, invite links | [repository.html#members](../explorations/2026-12-juice/swiss/repository.html#members) | 3, 9, 11, 31, 49, 52 | the same |
 | `repository`, tab Settings | Settings, storage, danger zone | [repository.html#settings](../explorations/2026-12-juice/swiss/repository.html#settings) | 3, 11, 37, 38, 40, 41, 46, 52, 56 | the same |
@@ -54,13 +54,14 @@ notices, page states) apply to every row and are not repeated.
 | `branch` | A branch and its commits | [views.html#branch](../explorations/2026-12-juice/swiss/views.html#branch) | 14, 17, 55 | `commit`: the same pane, a list of commits |
 | `worktree` | A worktree and its uncommitted sessions | [views.html#worktree](../explorations/2026-12-juice/swiss/views.html#worktree) | 14, 55 | `branch`, with sessions in place of commits |
 | `pull` | A pull request and its commits | [views.html#pull](../explorations/2026-12-juice/swiss/views.html#pull) | 14, 17, 55 | `branch`, with a state badge |
-| `session` | A whole session | [session.html](../explorations/2026-12-juice/swiss/session.html) | 16, 18, 19, 20, 42, 43 | its own (conversation and segments) |
+| `session` | A whole session | [session.html](../explorations/2026-12-juice/swiss/session.html) | 12, 16, 18, 19, 20, 42, 43 | its own (conversation and segments) |
 
 ## Parts that are not a route
 
 | Part | Where cxthub shows it | Reference page | SPEC section |
 |---|---|---|---|
 | Sign-in card | in place of a page that needs an account | [entry.html](../explorations/2026-12-juice/swiss/entry.html) | 33 |
+| Language switcher | the app's bar when nobody is signed in, the public footer, an entry card, the account settings | [app.html](../explorations/2026-12-juice/swiss/app.html) (Not signed in), [entry.html](../explorations/2026-12-juice/swiss/entry.html), [account.html](../explorations/2026-12-juice/swiss/account.html) | 3, 50 |
 | Analytics consent banner | over the public pages and the app | [entry.html](../explorations/2026-12-juice/swiss/entry.html) | 36 |
 | Repository switcher, create menu, account menu | the app's bar | [repository.html](../explorations/2026-12-juice/swiss/repository.html) | 9, 32 |
 | Toast | the app | [account.html](../explorations/2026-12-juice/swiss/account.html) | 54 |

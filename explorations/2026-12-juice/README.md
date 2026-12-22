@@ -156,6 +156,17 @@ to stay as they were, so only what the brief named changed:
 
 Everything below that is not in the product is marked **proposal**.
 
+### Since design system v2.1
+
+- **Landing.** The drawing over "$ git push" was the app's menu (Repositories, Settings,
+  Sign out). It is now a pushed commit with the two parts of sessions behind it, one
+  from Claude Code and one from Codex. The hero did not change.
+- **Session page.** The segmented control of the app replaces the select.
+- **App.** "Show this page" gained "Not signed in": the language and Sign in stand where
+  the menus are. The bar lets the search field give way before the repository's name,
+  and hides the visibility badge at 600px and below, as cxthub's bar does.
+- **Entry.** In the analytics banner Accept is the primary button and comes first.
+
 ### Since design system v2
 
 - **Nine more pages** cover the cxthub screens the first five did not: see

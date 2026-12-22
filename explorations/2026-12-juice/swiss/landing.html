@@ -83,17 +83,26 @@
     .graphic-box svg { display: block; width: 100%; height: auto; }
    
     /* SVG Draw Animations */
-    .anim-ready .term-bar { transform: scaleX(0); transform-origin: left center; transition: transform var(--duration-reveal) var(--easing-in-out); }
-    .anim-ready .in-view .term-bar { transform: scaleX(1); }
-    .anim-ready .term-dots { opacity: 0; transition: opacity var(--duration-slow) var(--easing-out) calc(var(--duration-stagger) * 5); }
-    .anim-ready .in-view .term-dots { opacity: 1; }
-    .anim-ready .term-menu { opacity: 0; transition: opacity var(--duration-slow) var(--easing-out) calc(var(--duration-stagger) * 6); }
-    .anim-ready .in-view .term-menu { opacity: 1; }
+    .anim-ready .fig-commit { transform: scaleX(0); transform-origin: left center; transition: transform var(--duration-reveal) var(--easing-in-out); }
+    .anim-ready .in-view .fig-commit { transform: scaleX(1); }
+    .anim-ready .fig-in { opacity: 0; transition: opacity var(--duration-slow) var(--easing-out) var(--fig-delay, 0s); }
+    .anim-ready .in-view .fig-in { opacity: 1; }
+    /* A commit and the parts of the sessions behind it: the app's chosen row, and under it a card for each part. */
+    .fig-commit { fill: var(--color-ink); }
+    .fig-node { fill: var(--color-paper); }
+    .fig-stem { fill: none; stroke: var(--color-paper); stroke-width: 1.2; }
+    .fig-edge { fill: var(--color-paper); stroke: var(--color-ink); stroke-width: 1.2; }
+    .fig-agent { fill: var(--agent-claude); }
+    .fig-codex { fill: var(--agent-codex); }
+    .graphic-box text { fill: currentColor; color: var(--color-ink); }
+    .fig-text { font-family: var(--font-sans); font-size: var(--font-size-14); letter-spacing: var(--letter-spacing-ui); }
+    .fig-mono { font-family: var(--font-mono); font-size: var(--font-size-12); }
+    .graphic-box .fig-soft { color: var(--color-ink-soft); font-family: var(--font-sans); letter-spacing: var(--letter-spacing-ui); }
+    .fig-soft:not(.fig-text) { font-size: var(--font-size-12); }
+    .graphic-box .fig-title { color: var(--color-paper); font-weight: var(--font-weight-bold); }
+    .graphic-box .fig-sha { color: var(--color-on-ink-soft); }
     .graph-path { fill: none; stroke: var(--color-ink); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
     .graph-node { fill: var(--color-paper); stroke: var(--color-ink); stroke-width: 1.5; }
-    .gfx { fill: var(--color-ink-soft); }
-    .gfx-line { stroke: var(--color-ink-soft); }
-    .gfx-label { fill: var(--color-ink-muted); }
     .anim-ready .graph-path { stroke-dasharray: var(--len, 600); stroke-dashoffset: var(--len, 600); transition: stroke-dashoffset var(--duration-reveal) var(--easing-out) var(--delay, 0s); }
     .anim-ready .in-view .graph-path { stroke-dashoffset: 0; }
     .anim-ready .graph-node { opacity: 0; transition: opacity var(--duration-slow) var(--easing-out) var(--node-delay, 0s); }
@@ -235,6 +244,9 @@
     .band-prop, .band-problem, .band-pricing, .band-footer { grid-template-columns: 1fr; min-height: auto; gap: var(--space-6); }
     .prop-col, .problem-col, .pricing-left, .footer-col { padding-right: 0; }
     .graphic-box { max-width: var(--layout-width-2); }
+    /* The drawing shrinks with the column, so its words are set larger to stay readable. */
+    .fig-text { font-size: var(--font-size-16); }
+    .fig-mono, .fig-soft:not(.fig-text) { font-size: var(--font-size-14); }
     .exec-row-top, .exec-row-bottom { grid-template-columns: 1fr; }
     .exec-cell { padding: var(--space-6) 0; min-height: auto; border-bottom: var(--border-width-hairline) solid var(--color-ink); }
     .exec-cell-rule-r, .exec-row-divider { display: none; }
@@ -368,16 +380,31 @@
         </div>
         <div class="prop-col">
           <div class="graphic-box">
-          <svg viewBox="0 0 400 340" role="img" aria-label="The CXTHub menu: Repositories, Settings and Sign out">
-            <rect class="term-bar gfx" x="0" y="16" width="400" height="6" />
-            <line class="term-dots gfx-line" x1="0" y1="37" x2="400" y2="37" stroke-width="2" stroke-dasharray="2 6" />
-            <g class="term-menu">
-              <rect x="0" y="64" width="16" height="16" class="gfx" />
-              <text x="28" y="76" font-family="'Roboto Mono', monospace" font-size="10" class="gfx-label">REPOSITORIES</text>
-              <circle cx="152" cy="72" r="7.5" fill="none" class="gfx-line" stroke-width="1.2" stroke-dasharray="3 2.5" />
-              <text x="172" y="76" font-family="'Roboto Mono', monospace" font-size="10" class="gfx-label">SETTINGS</text>
-              <rect x="328" y="69" width="6" height="6" class="gfx" />
-              <text x="346" y="76" font-family="'Roboto Mono', monospace" font-size="10" class="gfx-label">SIGN OUT</text>
+          <svg viewBox="0 0 400 340" role="img" aria-label="A pushed commit, Send each receipt only once, and under it the two parts of sessions that made it. alex asked Claude Code why some people get two receipts: the mail job runs again after a timeout. mina asked Codex for a test with two jobs at once: added, and only one receipt goes out.">
+            <rect class="fig-commit" x="0" y="16" width="400" height="64" />
+            <g class="fig-in" style="--fig-delay: calc(var(--duration-stagger) * 3);">
+              <path class="fig-stem" d="M 24 43 L 24 80" />
+              <circle class="fig-node" cx="24" cy="43" r="5.5" />
+              <text class="fig-text fig-title" x="48" y="44">Send each receipt only once</text>
+              <text class="fig-mono fig-sha" x="48" y="65">d3a91f0c2b &middot; main</text>
+            </g>
+            <path class="graph-path" style="--len: 90; --delay: calc(var(--duration-stagger) * 5);" d="M 24 80 L 24 126 Q 24 142 40 142 L 48 142" />
+            <path class="graph-path" style="--len: 200; --delay: calc(var(--duration-stagger) * 6);" d="M 24 126 L 24 238 Q 24 254 40 254 L 48 254" />
+            <g class="fig-in" style="--fig-delay: calc(var(--duration-stagger) * 9);">
+              <rect class="fig-edge" x="48.6" y="96" width="350.8" height="92" />
+              <rect class="fig-agent" x="64" y="116" width="7" height="7" />
+              <text class="fig-mono" x="80" y="124">Claude Code</text>
+              <text class="fig-soft" x="384" y="124" text-anchor="end">alex</text>
+              <text class="fig-text" x="64" y="149">Why do some people get two receipts?</text>
+              <text class="fig-text fig-soft" x="64" y="171">The mail job runs again after a timeout.</text>
+            </g>
+            <g class="fig-in" style="--fig-delay: calc(var(--duration-stagger) * 12);">
+              <rect class="fig-edge" x="48.6" y="208" width="350.8" height="92" />
+              <rect class="fig-agent fig-codex" x="64" y="228" width="7" height="7" />
+              <text class="fig-mono" x="80" y="236">Codex</text>
+              <text class="fig-soft" x="384" y="236" text-anchor="end">mina</text>
+              <text class="fig-text" x="64" y="261">Add a test with two jobs at once.</text>
+              <text class="fig-text fig-soft" x="64" y="283">Added. Only one receipt goes out.</text>
             </g>
           </svg>
         </div>

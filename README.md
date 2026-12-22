@@ -14,7 +14,19 @@ This repository decides how that product looks and feels.
 [`components/COVERAGE.md`](components/COVERAGE.md) maps every cxthub screen to the
 page that shows it.
 
-What changed since v1 (`188e75c`):
+**v2.1** settles four things cxthub found while applying v2 (`9d38e5f`). No token was
+added, renamed or changed.
+
+- **Analytics consent banner.** Accept is the primary button and comes first; Decline
+  is outlined, beside it at every width and the same size. This was the owner's decision.
+- **What a conversation shows.** One control in both places, on a commit and on the
+  whole session: the segmented control.
+- **Language switcher.** The app's bar has it when nobody is signed in, between the
+  theme toggle and Sign in; at 1199px and below it is a globe.
+- **Landing page.** The drawing of the app's menu is now a commit with the parts of the
+  sessions behind it, and the spec says what a drawing on a public page shows.
+
+What v2 changed since v1 (`188e75c`):
 
 - **Coverage.** The spec has a section for each of the 25 elements v1 left out, and
   for session lists and forms. Nine new reference pages draw them.
