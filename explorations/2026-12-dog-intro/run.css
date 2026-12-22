@@ -19,7 +19,8 @@
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { color-scheme: light dark; }
-body { background: var(--r-stage); color: var(--color-ink); font-family: var(--font-sans); font-size: var(--font-size-14); line-height: var(--line-height-14); -webkit-font-smoothing: antialiased; }
+/* Until Arimo is there, a face with the same widths stands in for it, so that no word moves when it comes. */
+body { background: var(--r-stage); color: var(--color-ink); font-family: Arimo, Arial, "Liberation Sans", Helvetica, var(--font-sans); font-size: var(--font-size-14); line-height: var(--line-height-14); -webkit-font-smoothing: antialiased; }
 a { color: inherit; text-decoration: none; }
 a:focus-visible, button:focus-visible, .cmd:focus-visible { outline: var(--focus-width) solid var(--color-focus); outline-offset: var(--focus-offset-inset); }
 
@@ -41,7 +42,7 @@ a:focus-visible, button:focus-visible, .cmd:focus-visible { outline: var(--focus
 
 /* The headline lies on the ground, across the lane. The dog runs over it. Like the dog, it is white where it is over
    the lane: the same words again, cut to the lane's two edges. */
-.title { position: relative; z-index: 1; padding: 0 var(--space-7); font-size: min(10.4vw, 16.4svh); line-height: .94; font-weight: var(--font-weight-regular); letter-spacing: var(--letter-spacing-display); text-align: center; }
+.title { position: relative; z-index: 1; padding: 0 var(--space-7); font-size: min(10.4vw, 16.4svh); line-height: .94; font-weight: var(--font-weight-regular); letter-spacing: -.045em; text-align: center; white-space: nowrap; }
 .title span { display: block; }
 .title-over { position: absolute; inset: 0 var(--space-7); color: var(--r-dog); clip-path: inset(-10% calc(50% - var(--road) / 2)); }
 .on-phone { display: none; }
