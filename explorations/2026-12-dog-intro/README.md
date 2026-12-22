@@ -169,6 +169,11 @@ were made from frame sheets of the whole piece. What changed in `run.html`:
   dog's lane is drawn only as far as the dog has run, and each landing stamps a
   commit that pops once. From the front the dog grows as it comes toward the
   viewer, and the other lanes step aside so nothing white touches it.
+- **The graph bends 90 degrees when the camera comes down.** Beyond the hinge it
+  stays upright and comes down the screen, as it did from above; on this side
+  it lies on the ground and comes toward the viewer. The part beyond the hinge
+  is the same graph drawn again on a wall that stands up there. That bend is
+  what becomes the laptop.
 - **The lane becomes the laptop in four beats:** the far end runs in and stops
   at the height of a screen, the far half hinges up and settles, both halves
   widen from the middle, and the lane's color drains to an ink outline. The dog

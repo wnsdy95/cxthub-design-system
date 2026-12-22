@@ -25,9 +25,11 @@ body { overflow: hidden; background: var(--r-stage); color: var(--on-slab); font
 
 /* The commit graph on the ground: the system's lines and nodes (.cg-line, .cg-node), drawn larger.
    --graph-line-w is set by the page so every part keeps the system's proportions: line 2, node 9, lane 20. */
-#graph { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; --graph-bg: var(--r-stage); }
-#graph .pulse { fill: none; stroke: var(--c); }
-#graph #commits .cg-node { fill: var(--c); }      /* the dog's commits are solid, so they read on the band */
+.graph { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; --graph-bg: var(--r-stage); }
+#wall { position: absolute; left: -4000px; width: 8000px; height: 9000px; transform-origin: 50% 100%; overflow: hidden; }      /* the part of the graph beyond the hinge */
+#wall .graph { left: 4000px; top: 9000px; }
+#commits .pulse { fill: none; stroke: var(--c); }
+#commits .cg-node { fill: var(--c); }      /* the dog's commits are solid, so they read on the band */
 
 /* The dog's own lane. A 2-unit line from above; a broad band, bright at the edges, once the camera is down. */
 .strip { position: absolute; background: var(--r-band); border: 0 solid var(--r-lane-1); }
