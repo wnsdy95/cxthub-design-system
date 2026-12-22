@@ -34,7 +34,7 @@ Stage 1 is a storyboard and a plan. Nothing here is the finished intro.
 | `dog-front.svg` | Twelve front-view run frames: the same gallop as the turn, seen from the front, drawn from the same rounded volumes so it is the same dog as the frames before and after it. Three frames between each of the four poses, with a stronger rise and fall, higher paws and one side leading so the gallop reads from this angle. |
 | `dog-spin.svg` | The frames after the dog stops, all drawn from one set of rounded volumes with the proportions of the front-view frames, so each angle is the same dog; the output is a flat outline per frame. `dog-look-0..6`: standing, turning from facing the viewer to facing the laptop. `dog-spin-0..11`: one turn while running, one frame every 30 degrees; the owner's video shows the dog turning this way (galloping round, about a second per turn) and set the motion. Three bounds in the turn, four frames a bound: gathered on the ground, hind legs pushing off, a short stretch in the air, front paws landing; the body leans about 22 degrees into the circle and the dog heads along the circle it runs. `dog-jump-0..3`: the jump seen from behind: a bend, a deep bend, the drive off the hind legs, the stretch. |
 | `dog-sprites.svg` | Side-view poses. `dog-sit` is the logo silhouette itself, traced from `cxt-logo-light-theme.svg` (1.4 KB instead of about 700 KB). Run and leap reuse the logo's head and tail. |
-| `run.css`, `contrast.json` | What the intro adds to the Swiss system (`../2026-12-juice/swiss/swiss.css`): the fixed colors of the stage, the laptop, and the layout of the product on its screen. The token pairs are measured by `scripts/contrast.mjs` (16 measured, 0 failures). |
+| `run.css`, `contrast.json` | What the intro adds to the Swiss system (`../2026-12-juice/swiss/swiss.css`): the fixed colors of the stage, the laptop, and the layout of the product on its screen. The token pairs are measured by `scripts/contrast.mjs` (10 measured, 0 failures). |
 
 The first storyboard (`frame.html`, `stills/`, `intro.css`) was drawn in the
 Core styling before the design direction was chosen. It no longer matched
@@ -226,3 +226,18 @@ after the animation review:
 Still open: the top-view walk and sprint frames are unchanged, and the landing
 in the screen is the disc opening rather than drawn frames of the dog sitting
 down.
+
+## Reduced to one color
+
+The stage was carrying four colors, a filled band, heavy nodes and a dark
+shadow. It now has one color:
+
+- Black slab, white dog, and the dog's lane in the system's lane 1. Main is ink;
+  every other lane is one quiet grey. Shapes still carry the meaning (circle,
+  diamond, triangle), so nothing depends on the color.
+- The lane is not filled. From the front it is two edges on the slab that bend
+  up in a curve, with the dog's commits between them.
+- The graph is drawn finer (one unit is a hundredth of the dog's size) and
+  sparser, with main and the other branch set well clear of the dog.
+- The contact shadow is a faint ellipse, only once the camera is down.
+

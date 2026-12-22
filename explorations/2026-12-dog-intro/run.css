@@ -5,11 +5,9 @@
 :root {
   --r-stage: light-dark(#000000, #1c1c1c);      /* the slab */
   --r-dog: #ffffff;                             /* the dog, and the ink of the stage */
-  --r-lane-main: #ffffff;                       /* lanes as the system draws them on a dark ground */
-  --r-lane-1: #2fd48f;
-  --r-lane-2: #38c8e8;
-  --r-lane-3: #c2d23a;
-  --r-band: light-dark(#104a32, #235c44);       /* lane 1 once it is a broad band: 35% of the lane over the slab */
+  --r-lane-main: #ffffff;                       /* main */
+  --r-lane-1: #2fd48f;                          /* the dog's lane: the only color on the stage */
+  --r-lane-quiet: #8a8a8a;                      /* every other lane */
   --r-key: light-dark(#6e6e6e, #8a8a8a);        /* key rows and trackpad on the laptop's lower half */
 }
 
@@ -29,14 +27,14 @@ body { overflow: hidden; background: var(--r-stage); color: var(--on-slab); font
 /* The bend: slices along a curve, and a joint at its end that the upright part hangs from. */
 .joint { position: absolute; left: 0; width: 0; height: 0; transform-origin: 0 0; transform-style: preserve-3d; }
 .slice { position: absolute; left: -1600px; top: 0; width: 3200px; transform-origin: 50% 100%; overflow: hidden; --graph-bg: var(--r-stage); }      /* an svg of its own size: it cuts its own stretch of the graph */
-.slice .band { fill: var(--r-band); }
+.slice .band { fill: none; }
 .slice .edge { fill: var(--r-lane-1); }
 #wall { top: -5000px; height: 5000px; transform: none; }      /* the part of the graph beyond the bend */
 #commits .pulse { fill: none; stroke: var(--c); }
 #commits .cg-node { fill: var(--c); }      /* the dog's commits are solid, so they read on the band */
 
 /* The dog's own lane. A 2-unit line from above; a broad band, bright at the edges, once the camera is down. */
-.strip { position: absolute; background: var(--r-band); border: 0 solid var(--r-lane-1); }
+.strip { position: absolute; border: 0 solid var(--r-lane-1); }      /* no fill: two edges on the slab */
 .strip .skin { position: absolute; inset: 0; }
 
 /* The laptop the lane becomes: square, one ink edge (--bz, set by the page so it is a fine line in the last frame). */
@@ -47,7 +45,7 @@ body { overflow: hidden; background: var(--r-stage); color: var(--on-slab); font
 #near .skin { background: var(--r-stage) repeating-linear-gradient(to bottom, transparent 0 21%, var(--r-key) 21% 23%) 0 6% / 100% 60% no-repeat; border: var(--bz) solid var(--r-dog); }
 #near .skin::after { content: ""; position: absolute; left: 36%; right: 36%; top: 62%; bottom: 8%; border: var(--bz) solid var(--r-key); }
 
-.shade { position: absolute; border-radius: 50%; background: #000; }
+.shade { position: absolute; border-radius: 50%; background: var(--r-dog); }      /* a faint contact shadow; the page sets how faint */
 #runner { position: absolute; color: var(--r-dog); overflow: visible; }
 
 /* The product on the screen: the Swiss app at its real size in the last frame. A top bar on the slab, the commit list

@@ -197,19 +197,18 @@ const line = (g, c, d) => el('path', { class: 'cg-line', style: '--c:var(--r-lan
 const dot = (g, c, x, y) => el('circle', { class: 'cg-node', style: '--c:var(--r-lane-' + c + ')', cx: x * G, cy: y * G, r: 4.5 * G }, g);
 const poly = (g, c, pts) => el('polygon', { class: 'cg-node', style: '--c:var(--r-lane-' + c + ')', points: pts.map((p) => p.map((n) => n * G)).join(' ') }, g);
 // The rest of the graph, in the system's shapes: a commit is a circle, a merge a diamond, the head of an open branch a
-// triangle. Main is the lane at -20 with a side lane at -40; another branch runs at +20 with a side lane at +40.
+// triangle. Main is the lane to the left with a side lane beyond it; another branch runs to the right. Only the dog's
+// lane has a color: main is ink and everything else is quiet.
 const LEFT = [
-  (g) => dot(g, 'main', -20, 0),
-  (g) => { line(g, 3, 'M-20 -150C-20 -130 -40 -138 -40 -118V-32C-40 -12 -20 -20 -20 0'); dot(g, 3, -40, -100); dot(g, 3, -40, -50); dot(g, 'main', -20, -150);   // a branch, merged back
-    poly(g, 'main', [[-20, -5.5], [-14.5, 0], [-20, 5.5], [-25.5, 0]]); },
-  (g) => dot(g, 'main', -20, 0),
+  (g) => dot(g, 'main', -44, 0),
+  (g) => { line(g, 'quiet', 'M-44 -150C-44 -130 -64 -138 -64 -118V-32C-64 -12 -44 -20 -44 0'); dot(g, 'quiet', -64, -75); dot(g, 'main', -44, -150);   // a branch, merged back
+    poly(g, 'main', [[-44, -5.5], [-38.5, 0], [-44, 5.5], [-49.5, 0]]); },
 ], RIGHT = [
-  (g) => dot(g, 2, 20, 0),
-  (g) => { line(g, 3, 'M20 -110C20 -90 40 -98 40 -78V-6'); dot(g, 3, 40, -60); dot(g, 2, 20, -110); poly(g, 3, [[40, 6.5], [46.5, -5], [33.5, -5]]); },   // an open branch and its head
-  (g) => dot(g, 2, 20, 0),
+  (g) => dot(g, 'quiet', 44, 0),
+  (g) => { line(g, 'quiet', 'M44 -110C44 -90 64 -98 64 -78V-6'); dot(g, 'quiet', 44, -110); poly(g, 'quiet', [[64, 6.5], [70.5, -5], [57.5, -5]]); },   // an open branch and its head
 ];
 function layout() {
-  W = innerWidth; H = innerHeight; small = W < 700; size = Math.min(W * .5, H * .34, 300); G = size / 60;
+  W = innerWidth; H = innerHeight; small = W < 700; size = Math.min(W * .5, H * .34, 300); G = size / 100;
   // The laptop at rest, worked back from where it should sit on screen, and the frame the camera ends on.
   const ar = small ? .78 : .62, lw = small ? W * .84 : Math.min(W * .42, 620), foot = H * (small ? .8 : .84), po = H * .42, hinge = H * (small ? .5 : .52);
   const c = Math.cos(PITCH * RAD), s = Math.sin(PITCH * RAD);
@@ -228,10 +227,10 @@ function layout() {
     if (Math.floor(ph) !== Math.floor(was) && t < T.stop[0]) lands.push({ t, d: ds, sprint: k > .45 });
   }
   left.replaceChildren(); right.replaceChildren(); commits.replaceChildren();
-  el('line', { class: 'cg-line', style: '--c:var(--r-lane-main)', x1: -20 * G, x2: -20 * G, y1: -6000, y2: 3000 }, left);
-  el('line', { class: 'cg-line', style: '--c:var(--r-lane-2)', x1: 20 * G, x2: 20 * G, y1: -6000, y2: 3000 }, right);
+  el('line', { class: 'cg-line', style: '--c:var(--r-lane-main)', x1: -44 * G, x2: -44 * G, y1: -6000, y2: 3000 }, left);
+  el('line', { class: 'cg-line', style: '--c:var(--r-lane-quiet)', x1: 44 * G, x2: 44 * G, y1: -6000, y2: 3000 }, right);
   for (const [side, kinds, first] of [[left, LEFT, -.3], [right, RIGHT, -.05]])
-    for (let y = H * first, i = 0; y < DS[n - 1] + H; i++) { const g = el('g', { class: 'feat' }, side); g.y = y; kinds[i % kinds.length](g); y += (i % 3 === 0 ? 200 : 105) * G; }
+    for (let y = H * first, i = 0; y < DS[n - 1] + H; i++) { const g = el('g', { class: 'feat' }, side); g.y = y; kinds[i % kinds.length](g); y += (i % 2 ? 330 : 190) * G; }
   for (const l of lands) { const g = el('g', {}, commits); g.land = l;
     g.ring = el('circle', { class: 'pulse', style: '--c:var(--r-lane-1)' }, g); g.dot = el('circle', { class: 'cg-node', style: '--c:var(--r-lane-1)', r: 4.5 * G }, g); }
 }
@@ -262,7 +261,7 @@ function draw(t) {
   // the far end runs in and stops at the height of a screen, both halves widen from the middle,
   // and the lane's color drains to ink.
   const m = unit(b, [0, .35]), fold = u, wide = inout(unit(b, [.42, .9])), skin = unit(b, [.75, 1]);
-  const w = mix(mix(2 * G, L.road, ease(unit(v, [.1, .85]))), L.w, wide), lead = 780 * Math.min(1, u * 2.5), edge = skin === 1 ? 0 : Math.min(w / 2, 2 * G);
+  const w = mix(mix(3 * G, L.road, ease(unit(v, [.1, .85]))), L.w, wide), lead = 780 * Math.min(1, u * 2.5), edge = skin === 1 ? 0 : Math.min(w / 2, 2.5 * G);
   // The bend is far behind the dog while it runs, so a long stretch of ground comes toward the viewer; it is drawn in to
   // where the laptop will stand as the far end runs in. What lies beyond it is drawn again on a wall that stands up there.
   const hd = mix(L.d * 2.3, L.d, inout(unit(b, [0, .4])));
@@ -285,7 +284,7 @@ function draw(t) {
   near.firstElementChild.style.opacity = far.firstElementChild.style.opacity = skin;
   // The other lanes step aside when the camera comes down, and leave as the lane starts to become the laptop.
   const gone = 1 - unit(b, [.02, .25]);
-  const aside = Math.max(46 * G * u, w / 2 - 14 * G);      // just clear of the lane's edge
+  const aside = Math.max(30 * G * u, w / 2 - 34 * G);      // just clear of the lane's edge
   left.setAttribute('transform', 'translate(' + -aside + ' 0)'); right.setAttribute('transform', 'translate(' + aside + ' 0)');
   left.style.opacity = right.style.opacity = mix(1, .6, u) * gone; commits.style.opacity = 1 - unit(b, [.05, .3]);
   for (const g of graph.querySelectorAll('.feat')) { const y = g.y - dist, on = y > -6000 && y < H * .9; g.style.display = on ? '' : 'none'; if (on) g.setAttribute('transform', 'translate(0 ' + y + ')'); }
@@ -307,7 +306,7 @@ function draw(t) {
   runner.style.cssText = 'left:' + (x - s / 2) + 'px;top:' + top + 'px;width:' + s + 'px;height:' + s + 'px;transform-origin:50% ' + FEET * 100 + '%;transform:scale(' + (1 + .04 * bend) + ',' + (1 - .07 * bend) + ');opacity:' + (land > .45 ? 0 : 1);
   const air = (sprint ? .9 : .35) * Math.max(0, -Math.cos(p * 2 * Math.PI)) * (1 - u) * (1 - stop), up = Math.max(hop, air);
   const rx = s * mix(.17, .3, u) * (1 - .2 * up), ry = s * mix(.3, .05, u) * (1 - .2 * up * (1 - u)), sy = mix(cyTop + sTop * (.02 + .07 * air), ground, u);
-  shade.style.cssText = 'left:' + (x - rx + s * .05 * air * (1 - u)) + 'px;top:' + (sy - ry) + 'px;width:' + 2 * rx + 'px;height:' + 2 * ry + 'px;opacity:' + (.55 - .2 * up) * (1 - unit(f, [0, .2]));
+  shade.style.cssText = 'left:' + (x - rx + s * .05 * air * (1 - u)) + 'px;top:' + (sy - ry) + 'px;width:' + 2 * rx + 'px;height:' + 2 * ry + 'px;opacity:' + (.12 - .05 * up) * u * (1 - unit(f, [0, .2]));
   // The screen. The dog lands and a disc opens from its middle: the logo. The logo holds, then goes up to its place
   // in the top bar on an arc; the product is wiped in from the top bar down and its rows follow one by one.
   const gw = glass.clientWidth, gh = glass.clientHeight, ak = gw / L.aw, big = gh * .56, slot = (small ? 24 : 28) * ak, bs = mix(big, slot, pm);

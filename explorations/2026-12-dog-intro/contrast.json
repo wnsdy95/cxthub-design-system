@@ -7,11 +7,6 @@
    "ui"
   ],
   [
-   "r-dog",
-   "r-band",
-   "ui"
-  ],
-  [
    "r-lane-main",
    "r-stage",
    "ui"
@@ -22,18 +17,8 @@
    "ui"
   ],
   [
-   "r-lane-2",
+   "r-lane-quiet",
    "r-stage",
-   "ui"
-  ],
-  [
-   "r-lane-3",
-   "r-stage",
-   "ui"
-  ],
-  [
-   "r-lane-1",
-   "r-band",
    "ui"
   ],
   [
