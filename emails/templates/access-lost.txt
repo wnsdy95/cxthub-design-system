@@ -10,7 +10,7 @@ Started: {{started}}
 Change: {{change}}
 
 Review the change:
-https://cxthub.io/enterprises/{{slug}}?tab=settings
+https://cxthub.io/enterprises/{{slug}}?tab=settings#group-changes
 
 If more people follow, that is another change with its own e-mail.
 
