@@ -25,10 +25,10 @@ const SEMANTIC = [
   ['letter-spacing', 'type'], ['line-height', 'type'], ['font', 'type'],
   ['color', 'color'], ['status', 'status'], ['agent', 'agent'], ['heat', 'heat'], ['lane', 'lane'], ['graph', 'graph'],
   ['space', 'space'], ['size', 'size'], ['radius', 'radius'], ['border', 'border'], ['focus', 'focus'], ['shadow', 'shadow'],
-  ['duration', 'motion'], ['easing', 'motion'], ['z', 'z-index'], ['layout', 'layout'],
+  ['duration', 'motion'], ['delay', 'motion'], ['easing', 'motion'], ['z', 'z-index'], ['layout', 'layout'],
 ];
 const COMPONENT = ['entry-card', 'button', 'field', 'check', 'switch', 'badge', 'menu', 'card', 'table', 'avatar', 'heatmap',
-  'sheet', 'toast', 'divider', 'stepper', 'meter'];
+  'sheet', 'toast', 'scrollbar', 'divider', 'stepper', 'meter'];
 
 function groupOf(layer, name) {
   if (layer === 'primitive') {

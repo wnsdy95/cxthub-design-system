@@ -1,4 +1,4 @@
-# CXTHub component spec, v2.2
+# CXTHub component spec, v2.3
 
 This is the contract for every component the reference screens use. cxthub
 copies this file and `tokens/tokens.css` at a pinned commit of this
@@ -76,8 +76,9 @@ Contents
 54. [Toast](#54-toast)
 55. [Session lists and search](#55-session-lists-and-search)
 56. [Forms: how they are put together](#56-forms-how-they-are-put-together)
-57. [Left to cxthub on purpose](#57-left-to-cxthub-on-purpose)
-58. [Token index](#58-token-index)
+57. [Scrollbar](#57-scrollbar)
+58. [Left to cxthub on purpose](#58-left-to-cxthub-on-purpose)
+59. [Token index](#59-token-index)
 
 ---
 
@@ -98,7 +99,7 @@ and the references between them.
 3. **Component tokens**: a knob one component needs, such as `--button-height`.
    Each points at a semantic token.
 
-Section 58 lists every token with its layer. **To choose a token for a new
+Section 59 lists every token with its layer. **To choose a token for a new
 element:**
 
 1. Look for a semantic token whose *job* fits. A value that happens to match is not
@@ -227,7 +228,9 @@ words. `--duration-fast` for hover and press, `--duration-base` for a menu or
 a disclosure, `--duration-slow` for a drawer or a sheet; `--easing-out` when
 something arrives, `--easing-in-out` when it moves within the page. Under
 `prefers-reduced-motion: reduce` every duration is zero, so never wait for
-`transitionend`. On the landing page only, a figure may draw itself once as it
+`transitionend`. A wait is not motion and stays as it is: `--delay-intent` before
+something answers a pointer that may only be passing, `--delay-linger` before
+something that showed by itself goes away. On the landing page only, a figure may draw itself once as it
 comes into view: `--duration-reveal`, its parts `--duration-stagger` apart.
 
 ### Drawings on the public pages
@@ -1129,24 +1132,70 @@ setup address"); the result is announced through `role="status"`.
 
 ## 23. Movable divider
 
-Reference: `app.html` (`.split`).
+Reference: `app.html` (`.split`) for the movement, `scrolling.html` for every state
+standing still.
 
-**Anatomy.** A hairline ink line between the commit list and the context pane,
-with an ink handle in the middle (`--size-mark-small` by `--size-control`) and
-an invisible grab area `--divider-grab-width` wide. The graph column never gets narrower than `--graph-column-min-width`;
-the context pane never narrower than `--layout-pane-min-width`. The split
-starts at `--layout-split-default` percent.
+**Anatomy.** A gap of paper, `--divider-grab-width` wide, between the commit list and
+the context pane. All of it can be grabbed. In its middle, only when it is wanted: a
+hairline ink line from top to bottom, and an ink handle on it, `--divider-handle-width`
+by `--divider-handle-length`, with a paper halo of `--divider-halo-width`. The handle is
+not a part of its own: it is the thumb of the commit list's scrollbar (section 57), which
+comes here and goes back.
+
+The graph column never gets narrower than `--graph-column-min-width`; the context pane
+never narrower than `--layout-pane-min-width`. The split starts at
+`--layout-split-default` percent. The panes stand on whole pixels, so the handle stays
+sharp.
+
+**Two panes without a line.** The gap parts them. The list's rules and the selected row's
+ink run to the gap and end there. In the context pane every rule begins where the text
+begins, at the gap's other side, so the pane has no padding of its own at the left. No
+other line is added.
 
 **States.**
 
-- hover, drag and focus: the handle grows to `--space-9` tall with a strong
-  paper halo;
-- focus-visible: ring outside at `--focus-offset`;
-- double-click: back to the default split.
+| State | Line | Handle |
+|---|---|---|
+| at rest | hidden | hidden |
+| pointer over the gap for `--divider-show-delay` | shows | comes out of the scrollbar |
+| dragging, also when the pointer leaves the gap | shows | shows |
+| focused from the keyboard | shows | shows at once, with the ring round it at `--focus-offset` |
+| a screen without hover, wider than 960px | hidden until a finger holds the gap | always there, quiet: as large as the thumb, `--color-ink-muted`; under a finger it grows to the handle |
 
-**Tokens.** `--color-ink`, `--color-paper`, `--color-focus`,
-`--graph-column-min-width`, `--layout-pane-min-width`,
-`--layout-split-default`.
+- A pointer that only crosses the gap starts nothing. A press does not wait: the handle
+  can be grabbed from the first moment, wherever in the gap the pointer is, and it moves
+  by as much as the pointer does.
+- double-click: back to the default split;
+- the wheel over the gap scrolls the commit list;
+- the thumb and the gap do not overlap: the thumb stands inside the list, at its edge.
+  A thumb that shows because the list scrolls keeps the pointer while it is on it.
+
+**From scrollbar to handle.** One piece that changes, not two that fade.
+
+1. The line shows at once. The thumb is where the list's scroll position puts it, or
+   appears there at once.
+2. It moves to the middle of the gap and grows into the handle on the way, over
+   `--duration-slow` with `--easing-in-out`, whatever the distance.
+3. The pointer leaves: it goes back to where the list stands now, over `--duration-base`.
+   Then the line and the piece fade together, over `--duration-base`. If the list has just
+   been scrolled, the thumb stays for its own wait.
+
+- A list too short to scroll has no thumb. The handle then grows out of the line in its
+  place, in the same time, and shrinks back into it.
+- The pointer comes back, or leaves, half-way: the piece turns around from where it is.
+- While the piece is the handle, the list has no thumb.
+- Less motion: no way and no growing. The line and the handle are there at once and gone
+  at once; the wait before them stays.
+- Only position, scale and opacity change. To let the piece turn around and the list
+  scroll meanwhile, set the new place at once and animate the distance to it down to
+  nothing.
+- High contrast mode: the list has the system's scrollbar, so the handle grows in its
+  place; the line and the handle take the system's text color.
+
+**Tokens.** `--divider-grab-width`, `--divider-handle-width`, `--divider-handle-length`,
+`--divider-halo-width`, `--divider-show-delay`, `--duration-slow`, `--duration-base`,
+`--easing-in-out`, `--color-ink`, `--color-ink-muted`, `--color-paper`, `--color-focus`,
+`--graph-column-min-width`, `--layout-pane-min-width`, `--layout-split-default`.
 
 **Keyboard and screen reader.**
 
@@ -1156,6 +1205,8 @@ starts at `--layout-split-default` percent.
 - Left and Right move it 2 percent (10 with Shift); Home and End go to the
   limits; Enter goes back to the default.
 - The label says what it resizes ("Resize the commits and the session").
+- The line and the handle are drawings: the separator is there for a screen reader and in
+  the tab order also while nothing shows.
 
 **Breakpoints.** At 960px and below there is no divider: the list and the
 commit are two views, with a back link (section 7) in the commit view.
@@ -1494,7 +1545,7 @@ switcher's states are on the rules page:
   the screen.
 
 This matches cxthub's own graph at `cc6c1f1`. What cxthub decides is in
-section 57.
+section 58.
 
 ---
 
@@ -2593,7 +2644,80 @@ Tab follows the order on the page. After a refusal the first wrong field takes f
 
 ---
 
-## 57. Left to cxthub on purpose
+## 57. Scrollbar
+
+Reference: `app.html` for the movement, `scrolling.html` for every state standing still.
+
+**Anatomy.** Only a thumb: no track, no arrows, and no room kept for it, so nothing
+shifts when it appears. It lies over the content at the right edge of the area that
+scrolls, or at the lower edge when the area scrolls sideways, `--scrollbar-inset` from
+that edge.
+
+- It is `--scrollbar-width` thin and `--scrollbar-length` long, the same however long the
+  content is. Its place says how far down you are: at the start and at the end it stands
+  `--scrollbar-inset` from the area's corner.
+- Its way is the whole height of the area, over a sticky head too. On a page it stands at
+  the window's edge, and its way ends above the consent band.
+- The pointer can take hold of it over `--scrollbar-grab-width`, from the edge inward.
+  Less than `--layout-target-min` is allowed here: the thumb adds nothing that the wheel
+  and the keys do not do.
+
+**Color.** `--scrollbar-color` with a rim of `--scrollbar-halo-width` in
+`--scrollbar-halo-color`: ink with a paper rim, in both themes. Over text the rim keeps
+the two apart; over a selected row, which is ink, the rim is what is seen. The page's own
+thumb crosses the slab in the same way. An area that lies wholly on the slab takes
+`--color-on-slab` with a rim of `--color-slab`.
+
+**States.**
+
+- at rest: nothing;
+- it scrolls, by wheel, touch, keys or a jump to a commit: the thumb is there with the
+  first movement, at once;
+- `--scrollbar-hide-delay` after the last movement it fades over `--duration-base`;
+- the pointer is on it or drags it: it stays; when the pointer leaves, the wait starts
+  again;
+- dragging moves the content as far as the thumb's place says;
+- the content fits: no thumb, ever;
+- the commit list's thumb is also the divider's handle (section 23).
+
+**Where.** Everywhere the same: the commit list, the context pane, the side menu and its
+drawer, a view, a sheet, a long menu, a wide table, a code block, the activity calendar,
+the text of the consent band, and a page that scrolls as a whole. Except:
+
+- a row of tabs or chips (sections 3, 11 and 13) has none: the thumb would lie on the
+  words. The item cut off at the edge says that there is more, and the current one is
+  scrolled into view;
+- a text area and an open select are the browser's, with the browser's bar;
+- a screen without hover, and high contrast mode (`forced-colors`): the system's own bar.
+
+**How it is built.** Scrolling stays the browser's; the thumb is only drawn over it.
+
+- Two boxes: a frame that keeps its place, and in it the box that scrolls. The thumb is a
+  child of the frame, after the box, so it does not scroll away and is not cut off. For
+  the commit list the divider is the frame.
+- The browser's bar is hidden (`scrollbar-width: none`) only where the thumb is drawn. Set
+  the class that hides it before the first paint, as the theme is, or the page moves
+  sideways when the bar goes. Without the script the browser's bar stays.
+- The thumb is outside of the box, so hand the wheel over it on to the box.
+- Follow the scroll event and set a transform, nothing else. Do not measure or change
+  anything in the list.
+
+**Tokens.** `--scrollbar-width`, `--scrollbar-length`, `--scrollbar-inset`,
+`--scrollbar-grab-width`, `--scrollbar-halo-width`, `--scrollbar-color`,
+`--scrollbar-halo-color`, `--scrollbar-hide-delay`, `--duration-base`, `--z-sticky`,
+`--color-on-slab`, `--color-slab`.
+
+**Keyboard and screen reader.** The thumb is `aria-hidden` and no focus stop. An area
+that scrolls and holds nothing to focus is itself a stop, with a role and a name
+(sections 25 and 41), so that the arrow keys scroll it. Wheel, touch, keys and find in
+page work as without it.
+
+**Breakpoints.** At 960px and below the page scrolls in place of the panes, and has the
+thumb.
+
+---
+
+## 58. Left to cxthub on purpose
 
 The design system does not decide these:
 
@@ -2625,7 +2749,7 @@ The design system does not decide these:
 
 ---
 
-## 58. Token index
+## 59. Token index
 
 Every semantic and component token. Primitives are not listed: nothing outside
 `tokens/tokens.css` names them. The values, and what each token points at, are in
@@ -2633,9 +2757,9 @@ Every semantic and component token. Primitives are not listed: nothing outside
 
 | Layer | Tokens |
 |---|---|
-| Primitives | 129 |
-| Semantic | 198 |
-| Component | 31 |
+| Primitives | 130 |
+| Semantic | 200 |
+| Component | 44 |
 
 ### Semantic tokens
 
@@ -2654,8 +2778,8 @@ Every semantic and component token. Primitives are not listed: nothing outside
 | Line widths and styles | `--border-width-hairline`, `--border-width-strong`, `--border-width-edge`, `--border-width-bar`, `--border-style-pending`, `--border-style-link` |
 | The focus ring | `--focus-width`, `--focus-offset`, `--focus-offset-inset` |
 | Shadows | `--shadow-none` (every surface), `--shadow-selected` (the bar of the chosen row) |
-| Motion | `--duration-fast`, `--duration-base`, `--duration-slow`, `--duration-reveal` (landing figure, once), `--duration-stagger` (between its parts), `--easing-out`, `--easing-in-out` |
-| Stacking | `--z-sticky` (sticky heads, the divider and the consent banner), `--z-menu` (menus and tips), `--z-drawer` (the drawer), `--z-sheet` (sheets), `--z-toast` (toasts) |
+| Motion | `--duration-fast`, `--duration-base`, `--duration-slow`, `--duration-reveal` (landing figure, once), `--duration-stagger` (between its parts), `--delay-intent`, `--delay-linger` (waits: they stay under reduced motion), `--easing-out`, `--easing-in-out` |
+| Stacking | `--z-sticky` (sticky heads, the scrollbar's thumb, the divider and the consent banner), `--z-menu` (menus and tips), `--z-drawer` (the drawer), `--z-sheet` (sheets), `--z-toast` (toasts) |
 | Page widths and fixed measures | `--layout-max-width`, `--layout-max-width-public`, `--layout-measure`, `--layout-name-max-width`, `--layout-top-bar-height`, `--layout-menu-width`, `--layout-drawer-width`, `--layout-pane-min-width`, `--layout-split-default`, `--layout-target-min`, `--layout-row-min-height`, `--layout-width-1`, `--layout-width-2`, `--layout-width-3`, `--layout-width-4`, `--layout-width-5`, `--layout-width-6` |
 
 ### Component tokens
@@ -2691,6 +2815,18 @@ Every semantic and component token. Primitives are not listed: nothing outside
 | sheet | `--sheet-padding` | `--space-7` |
 | entry card | `--entry-card-width` | `--layout-width-3` |
 | toast | `--toast-width` | `--layout-width-3` |
-| divider | `--divider-grab-width` | `--space-3` |
+| scrollbar | `--scrollbar-width` | `--space-1` |
+| scrollbar | `--scrollbar-length` | `--space-8` |
+| scrollbar | `--scrollbar-inset` | `--space-half` |
+| scrollbar | `--scrollbar-grab-width` | `--space-3` |
+| scrollbar | `--scrollbar-halo-width` | `--border-width-hairline` |
+| scrollbar | `--scrollbar-color` | `--color-ink` |
+| scrollbar | `--scrollbar-halo-color` | `--color-paper` |
+| scrollbar | `--scrollbar-hide-delay` | `--delay-linger` |
+| divider | `--divider-grab-width` | `--layout-target-min` |
+| divider | `--divider-handle-width` | `--size-mark-small` |
+| divider | `--divider-handle-length` | `--space-9` |
+| divider | `--divider-halo-width` | `--border-width-strong` |
+| divider | `--divider-show-delay` | `--delay-intent` |
 | stepper | `--stepper-height` | `--layout-row-min-height` |
 | meter | `--meter-height` | `--size-icon` |

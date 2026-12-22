@@ -23,9 +23,9 @@ code { font-family: var(--font-mono); font-size: var(--font-size-12); }
 main { max-width: var(--layout-width-6); margin: 0 auto; padding: var(--space-8) var(--space-6) var(--space-10); }
 h1 { font-size: var(--font-size-40); line-height: var(--line-height-40); letter-spacing: var(--letter-spacing-display-small); font-weight: var(--font-weight-bold); }
 .lede { max-width: var(--layout-measure); margin-top: var(--space-4); font-size: var(--font-size-16); line-height: var(--line-height-16); }
-.split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6) var(--space-8); margin-top: var(--space-6); max-width: var(--layout-width-6); }
-.split h3 { font-family: var(--font-mono); font-size: var(--font-size-11); line-height: var(--line-height-11); font-weight: var(--font-weight-bold); letter-spacing: var(--letter-spacing-label); text-transform: uppercase; }
-.split ul { margin-top: var(--space-2); padding-left: var(--space-5); display: grid; gap: var(--space-2); }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6) var(--space-8); margin-top: var(--space-6); max-width: var(--layout-width-6); }
+.two h3 { font-family: var(--font-mono); font-size: var(--font-size-11); line-height: var(--line-height-11); font-weight: var(--font-weight-bold); letter-spacing: var(--letter-spacing-label); text-transform: uppercase; }
+.two ul { margin-top: var(--space-2); padding-left: var(--space-5); display: grid; gap: var(--space-2); }
 section.part { margin-top: var(--space-10); padding-top: var(--space-6); border-top: var(--border-width-strong) solid var(--color-ink); }
 section.part > h2 { font-size: var(--font-size-24); line-height: var(--line-height-24); letter-spacing: var(--letter-spacing-title); font-weight: var(--font-weight-bold); }
 section.part > p { max-width: var(--layout-measure); margin-top: var(--space-3); font-size: var(--font-size-15); line-height: var(--line-height-15); }
@@ -90,7 +90,7 @@ footer { max-width: var(--layout-width-6); margin: 0 auto; padding: var(--space-
 @media (max-width: 800px) {
   .sheets { grid-template-columns: minmax(0, 1fr); }
   .sheet-dark { border-left: 0; border-top: var(--border-width-hairline) solid var(--color-ink); }
-  .split { grid-template-columns: minmax(0, 1fr); }
+  .two { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 600px) {
   main { padding: var(--space-6) var(--space-4) var(--space-9); }
@@ -127,7 +127,7 @@ footer { max-width: var(--layout-width-6); margin: 0 auto; padding: var(--space-
 <main>
 <h1>Commit graph and segment switcher</h1>
 <p class="lede">What the design system gives cxthub for the commit graph and the segment switcher: tokens in <code>tokens/tokens.css</code>, the rules below and one specimen sheet each, in both themes. It is not an app screen; <a href="app.html">the app mock-up</a> shows them in place.</p>
-<div class="split">
+<div class="two">
 <div><h3>The design system decides</h3><ul>
 <li>Lane colors, line width and dash patterns, node shapes and sizes, label styles, row heights, the graph column&rsquo;s minimum width.</li>
 <li>The switcher row, its states (selected, focused, hover, no content), its keyboard pattern, and its narrow and phone forms.</li></ul></div>

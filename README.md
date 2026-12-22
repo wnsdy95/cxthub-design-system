@@ -14,6 +14,21 @@ This repository decides how that product looks and feels.
 [`components/COVERAGE.md`](components/COVERAGE.md) maps every cxthub screen to the
 page that shows it.
 
+**v2.3** adds a scrollbar and hides the divider until it is wanted. The owner decided the
+three rules; [`scrolling.html`](explorations/2026-12-juice/swiss/scrolling.html) draws
+every state.
+
+- **Scrollbar** (section 57, new). A thin, short thumb of one length, over the content.
+  It shows while something scrolls and hides a moment later. The same everywhere, except
+  rows of tabs and chips, which have none.
+- **Divider** (section 23). At rest there is no line and no handle: a gap of paper parts
+  the panes, and all of it can be grabbed. When the pointer rests on it the line shows,
+  and the commit list's thumb moves to the middle and becomes the handle.
+- **Tokens.** 14 added: `--delay-intent` and `--delay-linger`, eight for the scrollbar,
+  four for the divider's handle. One changed: `--divider-grab-width` is now as wide as
+  the smallest pointer target, twice what it was. None was renamed or removed.
+- **Section numbers.** "Left to cxthub on purpose" is now 58 and the token index 59.
+
 **v2.2** answers the 25 open points from building the web app against v2.1 (`50a6db3`).
 One token was added, `--button-height-touch`; none was renamed, removed or changed.
 

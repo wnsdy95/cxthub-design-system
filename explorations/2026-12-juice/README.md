@@ -156,6 +156,19 @@ to stay as they were, so only what the brief named changed:
 
 Everything below that is not in the product is marked **proposal**.
 
+### Since design system v2.3
+
+- **App.** The panes, the menu and the views are frames with a box inside that scrolls.
+  The script draws a thumb for each, for the page at 960px and below, and for a code block
+  in the conversation, which is new. The line between the panes is gone at rest: a gap
+  parts them, and the commit's rules begin where its text begins. On hover the list's
+  thumb becomes the divider's handle. The divider moves by as much as the pointer does and
+  stands on whole pixels; it used to jump by a percent.
+- **Scrollbar and divider**, `swiss/scrolling.html`: a new page, without script, with every
+  state in both themes.
+- **The other pages** have no script, so there the browser's own scrollbar shows. The
+  spec's rule holds for cxthub all the same.
+
 ### Since design system v2.2
 
 Answers to the open points from building the web app (cxthub pull request 780).

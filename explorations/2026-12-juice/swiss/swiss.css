@@ -118,6 +118,47 @@
 .stepper :focus-visible { outline: none; }
 .stepper:has(:focus-visible), .stepper.is-focus { outline: var(--focus-width) solid var(--color-focus); outline-offset: var(--focus-offset); }
 
+/* ---- Scrollbar: a frame (.scroll-area) that keeps its place, a box inside that scrolls, and a thumb the script adds
+   after the box. The browser's own bar is hidden only while the script draws one (.own-bars on the root). ---- */
+.scroll-area { position: relative; min-width: 0; }
+.scroll-box { position: relative; isolation: isolate; height: 100%; overflow-y: auto; }
+.scroll-box-x { height: auto; overflow: auto hidden; }
+.own-bars, .own-bars .scroll-box { scrollbar-width: none; }
+.own-bars::-webkit-scrollbar, .own-bars .scroll-box::-webkit-scrollbar { display: none; }
+/* .thumb is what the pointer can take hold of; the two parts inside are what is seen. It moves by transform and translate,
+   the parts grow by scale, and it goes by opacity: nothing else changes. */
+.thumb { position: absolute; z-index: var(--z-sticky); top: 0; right: 0; width: var(--scrollbar-grab-width); height: var(--scrollbar-length); opacity: 0; pointer-events: none; cursor: default; touch-action: none; user-select: none; transition: opacity var(--duration-base) var(--easing-out); will-change: transform; }
+.thumb.on { opacity: 1; pointer-events: auto; transition: none; }
+.thumb-page { position: fixed; }
+.thumb i { position: absolute; top: 0; bottom: 0; right: var(--scrollbar-inset); width: var(--scrollbar-width); background: var(--scrollbar-color); }
+.thumb i:first-child { top: calc(var(--scrollbar-halo-width) * -1); bottom: calc(var(--scrollbar-halo-width) * -1); right: calc(var(--scrollbar-inset) - var(--scrollbar-halo-width)); width: calc(var(--scrollbar-width) + var(--scrollbar-halo-width) * 2); background: var(--scrollbar-halo-color); }
+.thumb-x { top: auto; bottom: 0; right: auto; left: 0; width: var(--scrollbar-length); height: var(--scrollbar-grab-width); }
+.thumb-x i { top: auto; bottom: var(--scrollbar-inset); right: 0; left: 0; width: auto; height: var(--scrollbar-width); }
+.thumb-x i:first-child { top: auto; bottom: calc(var(--scrollbar-inset) - var(--scrollbar-halo-width)); right: calc(var(--scrollbar-halo-width) * -1); left: calc(var(--scrollbar-halo-width) * -1); width: auto; height: calc(var(--scrollbar-width) + var(--scrollbar-halo-width) * 2); }
+/* On the slab the two colors are the slab's. */
+.on-slab > .thumb i { background: var(--color-on-slab); }
+.on-slab > .thumb i:first-child { background: var(--color-slab); }
+
+/* ---- Divider: the gap between the panes. All of it can be grabbed. At rest it is empty paper. Its handle is the thumb of
+   the list before it (.thumb inside .split), which the script brings here and back. ---- */
+.split { position: relative; z-index: var(--z-sticky); touch-action: none; user-select: none; }
+.js .split { cursor: col-resize; }
+.split::after { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: var(--border-width-hairline); background: var(--color-ink); opacity: 0; transition: opacity var(--duration-base) var(--easing-out); }
+.split.on::after { opacity: 1; transition: none; }
+.split > .thumb { right: 100%; }
+/* While it is the handle, or on its way, the pointer belongs to the divider. */
+.split > .thumb.away { pointer-events: none; }
+.split:focus-visible { outline: none; }
+.split:focus-visible::before { content: ""; position: absolute; top: 50%; left: 50%; width: var(--divider-handle-width); height: var(--divider-handle-length); transform: translate(-50%, -50%); outline: var(--focus-width) solid var(--color-focus); outline-offset: var(--focus-offset); }
+/* Without hover nobody could find it: a quiet handle stays, as large as the thumb. */
+.split > .thumb.quiet i { background: var(--color-ink-muted); }
+.split > .thumb.quiet i:first-child { background: var(--color-paper); }
+/* High contrast: the system's own scrollbars, and system colors for the line and the handle, which are backgrounds. */
+@media (forced-colors: active) {
+  .split::after, .thumb i, .split > .thumb.quiet i { forced-color-adjust: none; background: CanvasText; }
+  .thumb i:first-child, .split > .thumb.quiet i:first-child { background: Canvas; }
+}
+
 /* The language on paper: a small select under the last list of a public footer. */
 .lang-foot { display: inline-block; position: relative; margin-top: var(--space-4); }
 .lang-foot select { appearance: none; min-height: var(--button-height); margin: 0; padding: 0 var(--space-7) 0 var(--space-3); border: var(--border-width-hairline) solid var(--color-ink); border-radius: var(--radius-none); background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); font-size: var(--font-size-13); line-height: var(--line-height-13); letter-spacing: var(--letter-spacing-ui); cursor: pointer; }

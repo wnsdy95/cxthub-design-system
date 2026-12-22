@@ -32,7 +32,7 @@ notices, page states) apply to every row and are not repeated.
 | `device` | Approve a CLI sign-in | [entry.html](../explorations/2026-12-juice/swiss/entry.html) | 33, 34 | the entry card |
 | `mcpConsent` | Approve an MCP connection | [entry.html](../explorations/2026-12-juice/swiss/entry.html) | 33, 35 | the entry card |
 | `repositoryCreate` | New repository | [repository.html](../explorations/2026-12-juice/swiss/repository.html) | 9, 52, 56 | one column of a form |
-| `repository`, tab Sessions | The commit list with the open commit | [app.html](../explorations/2026-12-juice/swiss/app.html), rules in [graph.html](../explorations/2026-12-juice/swiss/graph.html) | 3, 4, 5, 12, 13, 15, 16, 17, 18, 19, 23, 24, 29, 32, 50 | its own (the app) |
+| `repository`, tab Sessions | The commit list with the open commit | [app.html](../explorations/2026-12-juice/swiss/app.html), rules in [graph.html](../explorations/2026-12-juice/swiss/graph.html) | 3, 4, 5, 12, 13, 15, 16, 17, 18, 19, 23, 24, 29, 32, 50, 57 | its own (the app) |
 | `repository`, tab Code repositories | Connected clones, repository details | [repository.html#connections](../explorations/2026-12-juice/swiss/repository.html#connections) | 3, 11, 22, 38, 52 | the app's bar and tabs over one column |
 | `repository`, tab Members | People, roles, invite links, what each role may do | [repository.html#members](../explorations/2026-12-juice/swiss/repository.html#members) | 3, 9, 11, 31, 41, 49, 52 | the same |
 | `repository`, tab Settings | Visibility, GitHub, permissions, team passphrase, notification delivery, storage, danger zone | [repository.html#settings](../explorations/2026-12-juice/swiss/repository.html#settings) | 3, 11, 37, 38, 40, 46, 47, 52, 56 | the same |
@@ -67,6 +67,8 @@ notices, page states) apply to every row and are not repeated.
 | Toast | the app; above the analytics band while that is open | [account.html](../explorations/2026-12-juice/swiss/account.html), [entry.html](../explorations/2026-12-juice/swiss/entry.html) | 54 |
 | App error | in place of a screen that broke | [notfound.html](../explorations/2026-12-juice/swiss/notfound.html) | 51 |
 | Back from GitHub, in the other tab | after choosing repositories on GitHub | [account.html#github](../explorations/2026-12-juice/swiss/account.html#github) | 47 |
+| Scrollbar | everything that scrolls, except rows of tabs and chips | [app.html](../explorations/2026-12-juice/swiss/app.html) (moving), [scrolling.html](../explorations/2026-12-juice/swiss/scrolling.html) (every state) | 57 |
+| Divider | between the commit list and the open commit, wider than 960px | [app.html](../explorations/2026-12-juice/swiss/app.html) (moving), [scrolling.html](../explorations/2026-12-juice/swiss/scrolling.html) (every state) | 23 |
 | Sheet | the checkout, cancelling a subscription, and any question that needs one | [billing.html](../explorations/2026-12-juice/swiss/billing.html) | 26, 27 |
 
 ## Keeping it true
