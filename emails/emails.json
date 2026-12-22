@@ -1,45 +1,382 @@
 {
-  "values": {
-    "logo": "https://cxthub.io/email/logo.png",
+  "site": {
+    "origin": "https://cxthub.io",
+    "logo": "https://cxthub.io/email-logo.png",
     "contact": "legal at example.com"
+  },
+  "values": {
+    "space": {
+      "holds": "the name of the organization or enterprise",
+      "missing": "Never missing."
+    },
+    "a_kind": {
+      "holds": "an organization, or an enterprise",
+      "missing": "Never missing."
+    },
+    "a_kind_capital": {
+      "holds": "A repository, An organization, or An enterprise",
+      "missing": "Never missing."
+    },
+    "kind": {
+      "holds": "repository, organization or enterprise",
+      "missing": "Never missing."
+    },
+    "inviter": {
+      "holds": "the inviter's handle, without the @; never the display name",
+      "missing": "When the account is gone, send `invitation-no-inviter`. It says \"You are invited to ...\" and is the same otherwise."
+    },
+    "role": {
+      "holds": "Member, Admin or Owner, with a capital",
+      "missing": "Never missing."
+    },
+    "email": {
+      "holds": "the address the account or the invitation is for",
+      "missing": "Never missing."
+    },
+    "expires": {
+      "holds": "date and time",
+      "missing": "Never missing."
+    },
+    "id": {
+      "holds": "the id in the address, percent-encoded",
+      "missing": "Never missing."
+    },
+    "requester": {
+      "holds": "the handle of who asked, without the @; never the display name",
+      "missing": "Never missing."
+    },
+    "target": {
+      "holds": "the organization's handle, or owner/repository",
+      "missing": "Never missing."
+    },
+    "setting": {
+      "holds": "the setting in the words of the settings page (table below)",
+      "missing": "For a setting without words, write its key."
+    },
+    "value": {
+      "holds": "the asked value as it is stored",
+      "missing": "Never missing."
+    },
+    "asked": {
+      "holds": "date and time",
+      "missing": "Never missing."
+    },
+    "name": {
+      "holds": "the name of what was deleted; a repository as owner/repository",
+      "missing": "Never missing."
+    },
+    "deleted": {
+      "holds": "the day of the deletion",
+      "missing": "Never missing."
+    },
+    "from": {
+      "holds": "the first day it can be deleted for good",
+      "missing": "Never missing."
+    },
+    "date": {
+      "holds": "the day it is deleted for good by itself; in E1 the day the notice is about",
+      "missing": "Never missing."
+    },
+    "reason": {
+      "holds": "one of the four sentences below",
+      "missing": "Never missing."
+    },
+    "enterprise": {
+      "holds": "the enterprise's name",
+      "missing": "Never missing."
+    },
+    "host": {
+      "holds": "the endpoint's host",
+      "missing": "Never missing."
+    },
+    "error": {
+      "holds": "the last error's class",
+      "missing": "Write \"unknown\", as the server does today. The row stays."
+    },
+    "stopped": {
+      "holds": "date and time",
+      "missing": "Never missing."
+    },
+    "slug": {
+      "holds": "the enterprise's part of an address, percent-encoded",
+      "missing": "Never missing."
+    },
+    "count": {
+      "holds": "a number of 20 or more",
+      "missing": "Never missing."
+    },
+    "group": {
+      "holds": "the group's name at the identity provider",
+      "missing": "Never missing."
+    },
+    "started": {
+      "holds": "date and time",
+      "missing": "Never missing."
+    },
+    "change": {
+      "holds": "the change's id",
+      "missing": "Never missing."
+    },
+    "link": {
+      "holds": "a whole address, https://cxthub.io/..., often 300 characters or longer in D",
+      "missing": "Never missing: a notice always has a page to read."
+    },
+    "new_email": {
+      "holds": "the address the account uses from now on, or after the reader confirms",
+      "missing": "Never missing."
+    },
+    "title": {
+      "holds": "the notice in one line; it is the subject and the heading, and we write it",
+      "missing": "Never missing."
+    },
+    "preheader": {
+      "holds": "one sentence that goes on from the subject",
+      "missing": "Never missing."
+    },
+    "intro": {
+      "holds": "one short paragraph",
+      "missing": "Never missing."
+    },
+    "change_1": {
+      "holds": "one change, one sentence",
+      "missing": "Never missing."
+    },
+    "change_2": {
+      "holds": "the second change",
+      "missing": "With one change send `notice-1`: the list has one item."
+    },
+    "change_3": {
+      "holds": "the third change",
+      "missing": "With two changes send `notice-2`."
+    },
+    "change_4": {
+      "holds": "the fourth change",
+      "missing": "With three changes send `notice-3`. More than four do not fit: name the most important and link to the rest."
+    },
+    "date_label": {
+      "holds": "\"Takes effect\", or \"Starts\" for planned maintenance",
+      "missing": "Never missing."
+    },
+    "action": {
+      "holds": "the button's words; they make sense alone",
+      "missing": "Never missing."
+    },
+    "contact": {
+      "holds": "the contact address in our terms",
+      "missing": "Never missing."
+    }
   },
   "emails": [
     {
       "id": "A1",
-      "file": "invitation",
-      "sentWhen": "An owner or admin invites somebody by e-mail. This version names the inviter.",
+      "title": "Invitation",
       "subject": "You are invited to {{a_kind}} on CXTHub",
       "preheader": "Review the invitation. You join only if you accept.",
       "heading": "Join {{space}} on CXTHub",
+      "file": "invitation",
       "body": [
-        "{{inviter}} invited you to {{space}}.",
+        "@{{inviter}} invited you to {{space}}.",
         "CXTHub keeps the AI coding sessions behind each Git commit, so that a team can see how the code came about."
       ],
-      "facts": [["Invited as", "{{role}}"], ["For", "{{email}}"], ["Expires", "{{expires}}"]],
-      "button": ["Review invitation", "/invite/{{id}}"],
+      "facts": [
+        [
+          "Invited as",
+          "{{role}}"
+        ],
+        [
+          "For",
+          "{{email}}"
+        ],
+        [
+          "Expires",
+          "{{expires}}"
+        ]
+      ],
+      "button": [
+        "Review invitation",
+        "https://cxthub.io/invite/{{id}}"
+      ],
       "note": "Sign in or sign up with {{email}} to accept. If you did not expect this, ignore this e-mail and nothing happens.",
-      "sample": { "a_kind": "an organization", "inviter": "alex", "space": "Acme Labs", "role": "Member", "email": "mina at example.com", "expires": "December 29, 2026, 4:43 PM UTC", "id": "7c1e5f0a9b3d4e28" }
+      "sample": {
+        "role": "Member",
+        "email": "mina at example.com",
+        "expires": "December 29, 2026, 4:43 PM UTC",
+        "id": "7c1e5f0a9b3d4e28",
+        "a_kind": "an organization",
+        "inviter": "alex",
+        "space": "Acme Labs"
+      }
     },
     {
       "id": "A1",
-      "file": "invitation-no-inviter",
-      "sentWhen": "The same invitation, when the inviter is not named.",
+      "title": "Invitation",
       "subject": "You are invited to {{a_kind}} on CXTHub",
       "preheader": "Review the invitation. You join only if you accept.",
       "heading": "Join {{space}} on CXTHub",
+      "file": "invitation-no-inviter",
+      "variant": "without the inviter",
       "body": [
         "You are invited to {{space}}.",
         "CXTHub keeps the AI coding sessions behind each Git commit, so that a team can see how the code came about."
       ],
-      "facts": [["Invited as", "{{role}}"], ["For", "{{email}}"], ["Expires", "{{expires}}"]],
-      "button": ["Review invitation", "/invite/{{id}}"],
+      "facts": [
+        [
+          "Invited as",
+          "{{role}}"
+        ],
+        [
+          "For",
+          "{{email}}"
+        ],
+        [
+          "Expires",
+          "{{expires}}"
+        ]
+      ],
+      "button": [
+        "Review invitation",
+        "https://cxthub.io/invite/{{id}}"
+      ],
       "note": "Sign in or sign up with {{email}} to accept. If you did not expect this, ignore this e-mail and nothing happens.",
-      "sample": { "a_kind": "an enterprise", "space": "Acme Group", "role": "Admin", "email": "mina at example.com", "expires": "December 29, 2026, 4:43 PM UTC", "id": "7c1e5f0a9b3d4e28" }
+      "sample": {
+        "role": "Admin",
+        "email": "mina at example.com",
+        "expires": "December 29, 2026, 4:43 PM UTC",
+        "id": "7c1e5f0a9b3d4e28",
+        "a_kind": "an enterprise",
+        "space": "Acme Group"
+      }
+    },
+    {
+      "id": "A2",
+      "title": "Setting change request",
+      "file": "setting-change-request",
+      "subject": "Someone asked you to change a setting on CXTHub",
+      "preheader": "Nothing changes unless you change it.",
+      "heading": "Setting change request",
+      "body": [
+        "@{{requester}} asked for a change in the {{kind}} {{target}}."
+      ],
+      "facts": [
+        [
+          "Setting",
+          "{{setting}}"
+        ],
+        [
+          "Asked value",
+          "{{value}}",
+          "mono"
+        ],
+        [
+          "Asked",
+          "{{asked}}"
+        ]
+      ],
+      "button": [
+        "Read the request",
+        "https://cxthub.io/settings/requests/{{id}}"
+      ],
+      "note": "They may have left a message. You can read it after signing in. You receive this because you may change this setting.",
+      "sample": {
+        "requester": "mina",
+        "kind": "repository",
+        "target": "acme-labs/checkout",
+        "setting": "Visibility",
+        "value": "private",
+        "asked": "December 22, 2026, 4:43 PM UTC",
+        "id": "scr_4f1c8e2a7b9d3065"
+      }
+    },
+    {
+      "id": "B1",
+      "title": "Deleted",
+      "file": "deletion-deleted",
+      "subject": "{{a_kind_capital}} was deleted on CXTHub",
+      "preheader": "You can still restore it.",
+      "heading": "{{name}} was deleted",
+      "body": [
+        "Nobody can reach the {{kind}} any more, but nothing is lost yet: you can restore it."
+      ],
+      "facts": [
+        [
+          "Deleted",
+          "{{deleted}}"
+        ],
+        [
+          "Can be deleted for good from",
+          "{{from}}"
+        ],
+        [
+          "Deleted for good by itself on",
+          "{{date}}"
+        ]
+      ],
+      "button": [
+        "Restore the {{kind}}",
+        "https://cxthub.io/settings/deletions"
+      ],
+      "note": "To have it deleted for good earlier, write to the contact address in [our terms](/legal/terms). It is done after an online meeting that confirms who is asking.",
+      "why": "You receive this because you are an owner of {{name}}.",
+      "sample": {
+        "kind": "repository",
+        "name": "acme-labs/checkout",
+        "a_kind_capital": "A repository",
+        "deleted": "December 17, 2026",
+        "from": "March 17, 2027",
+        "date": "December 17, 2027"
+      }
+    },
+    {
+      "id": "B2",
+      "subject": "You can now decide about a deleted {{kind}}",
+      "preheader": "Restore it, or delete it for good.",
+      "heading": "Decide about {{name}}",
+      "title": "Three months are over",
+      "file": "deletion-decide",
+      "variant": "organization or enterprise",
+      "body": [
+        "The three months since {{name}} was deleted are over. You can now delete it for good, or restore it.",
+        "If nobody decides, it is deleted for good on {{date}}."
+      ],
+      "button": [
+        "Restore or delete for good",
+        "https://cxthub.io/settings/deletions"
+      ],
+      "why": "You receive this because you are an owner of {{name}}.",
+      "sample": {
+        "kind": "organization",
+        "name": "Acme Labs",
+        "date": "December 17, 2027"
+      }
+    },
+    {
+      "id": "B2",
+      "subject": "You can now decide about a deleted {{kind}}",
+      "preheader": "Restore it, or delete it for good.",
+      "heading": "Decide about {{name}}",
+      "title": "Three months are over",
+      "file": "deletion-decide-repository",
+      "variant": "repository",
+      "body": [
+        "The three months since {{name}} was deleted are over. You can now delete it for good, or restore it.",
+        "If nobody decides, it is deleted for good on {{date}}.",
+        "From now until then its content counts towards your storage again."
+      ],
+      "button": [
+        "Restore or delete for good",
+        "https://cxthub.io/settings/deletions"
+      ],
+      "why": "You receive this because you are an owner of {{name}}.",
+      "sample": {
+        "kind": "repository",
+        "name": "acme-labs/checkout",
+        "date": "December 17, 2027"
+      }
     },
     {
       "id": "B3",
+      "title": "Last notice",
       "file": "deletion-last-notice",
-      "sentWhen": "Shortly before something deleted is deleted for good. To its owners.",
       "subject": "Last notice: a deleted {{kind}} will be deleted for good",
       "preheader": "On {{date}}. Until then you can restore it.",
       "date": "{{date}}",
@@ -48,25 +385,239 @@
         "The {{kind}} {{name}} was deleted on {{deleted}}. Until {{date}} you can still restore it.",
         "After that, everything in it is gone and cannot be restored."
       ],
-      "button": ["Restore the {{kind}}", "/settings/deletions"],
+      "button": [
+        "Restore the {{kind}}",
+        "https://cxthub.io/settings/deletions"
+      ],
       "why": "You receive this because you are an owner of {{name}}.",
-      "sample": { "kind": "repository", "name": "acme-labs/checkout", "deleted": "December 17, 2026", "date": "December 17, 2027" }
+      "sample": {
+        "kind": "repository",
+        "name": "acme-labs/checkout",
+        "deleted": "December 17, 2026",
+        "date": "December 17, 2027"
+      }
+    },
+    {
+      "id": "B4",
+      "title": "Deleted for good",
+      "file": "deletion-final",
+      "subject": "{{a_kind_capital}} was deleted for good",
+      "preheader": "It cannot be restored.",
+      "heading": "{{name}} was deleted for good",
+      "body": [
+        "The {{kind}} {{name}} was deleted for good, because {{reason}}. It cannot be restored.",
+        "Backups may hold it for up to 30 more days."
+      ],
+      "why": "You receive this because you were an owner of {{name}}.",
+      "sample": {
+        "kind": "repository",
+        "name": "acme-labs/checkout",
+        "a_kind_capital": "A repository",
+        "reason": "an owner asked for it"
+      }
     },
     {
       "id": "C1",
+      "title": "Audit log delivery stopped",
       "file": "audit-delivery-stopped",
-      "sentWhen": "The endpoint of an enterprise's audit log failed for a week. To its owners and admins.",
       "subject": "Audit log delivery stopped",
       "preheader": "Your endpoint failed for a week. No event is lost.",
       "heading": "Audit log delivery stopped",
       "body": [
         "We could not deliver the audit log of {{enterprise}} for a week, so we stopped trying. The events stay in the audit log and in its export."
       ],
-      "facts": [["Endpoint", "{{host}}", "mono"], ["Last error", "{{error}}", "mono"], ["Stopped", "{{stopped}}"]],
-      "button": ["Open enterprise settings", "/enterprises/{{slug}}?tab=settings"],
+      "facts": [
+        [
+          "Endpoint",
+          "{{host}}",
+          "mono"
+        ],
+        [
+          "Last error",
+          "{{error}}",
+          "mono"
+        ],
+        [
+          "Stopped",
+          "{{stopped}}"
+        ]
+      ],
+      "button": [
+        "Open enterprise settings",
+        "https://cxthub.io/enterprises/{{slug}}?tab=settings"
+      ],
       "note": "To start again, an enterprise owner saves the audit log endpoint once more in the settings.",
       "why": "You receive this because you are an owner or admin of {{enterprise}}.",
-      "sample": { "enterprise": "Acme Group", "host": "logs.example.com", "error": "http_503", "stopped": "December 22, 2026, 4:43 PM UTC", "slug": "acme-group" }
+      "sample": {
+        "enterprise": "Acme Group",
+        "host": "logs.example.com",
+        "error": "http_503",
+        "stopped": "December 22, 2026, 4:43 PM UTC",
+        "slug": "acme-group"
+      }
+    },
+    {
+      "id": "C2",
+      "title": "Many people lost access",
+      "file": "access-lost",
+      "subject": "People lost access in your enterprise",
+      "preheader": "An enterprise owner can give it back within 30 days.",
+      "heading": "At least {{count}} people lost access",
+      "body": [
+        "They had access in {{enterprise}} through the group {{group}} of your identity provider, and a change ended it.",
+        "If this was a mistake, an enterprise owner can give the access back within 30 days."
+      ],
+      "facts": [
+        [
+          "Group",
+          "{{group}}"
+        ],
+        [
+          "People",
+          "at least {{count}}"
+        ],
+        [
+          "Started",
+          "{{started}}"
+        ],
+        [
+          "Change",
+          "{{change}}",
+          "mono"
+        ]
+      ],
+      "button": [
+        "Review the change",
+        "https://cxthub.io/enterprises/{{slug}}?tab=settings"
+      ],
+      "note": "If more people follow, that is another change with its own e-mail.",
+      "why": "You receive this because you are an owner or admin of {{enterprise}}.",
+      "sample": {
+        "enterprise": "Acme Group",
+        "group": "platform-engineers",
+        "count": "24",
+        "started": "December 22, 2026, 4:43 PM UTC",
+        "change": "idgchg_5b0e7a91c4d2f638",
+        "slug": "acme-group"
+      }
+    },
+    {
+      "id": "D1",
+      "title": "Confirm your address",
+      "file": "confirm-email",
+      "subject": "Confirm your e-mail address",
+      "preheader": "One step left to open your CXTHub account.",
+      "heading": "Confirm your e-mail address",
+      "body": [
+        "Confirm that {{email}} is yours to finish signing up for CXTHub."
+      ],
+      "button": [
+        "Confirm e-mail address",
+        "{{link}}"
+      ],
+      "note": "If you did not sign up, ignore this e-mail.",
+      "sample": {
+        "email": "mina at example.com",
+        "link": "https://cxthub.io/auth/action?mode=verifyEmail&lang=en&oobCode=sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample"
+      }
+    },
+    {
+      "id": "D2",
+      "title": "Confirm another address",
+      "file": "confirm-new-email",
+      "subject": "Confirm your new e-mail address",
+      "preheader": "Your account uses it only after you confirm.",
+      "heading": "Confirm your new e-mail address",
+      "body": [
+        "You asked to use {{new_email}} for your CXTHub account. Confirm that it is yours."
+      ],
+      "button": [
+        "Confirm new address",
+        "{{link}}"
+      ],
+      "note": "If you did not ask for this, ignore this e-mail and nothing changes.",
+      "sample": {
+        "new_email": "mina at mail.example.com",
+        "link": "https://cxthub.io/auth/action?mode=verifyAndChangeEmail&lang=en&oobCode=sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample"
+      }
+    },
+    {
+      "id": "D3",
+      "title": "Reset your password",
+      "file": "reset-password",
+      "subject": "Reset your CXTHub password",
+      "preheader": "Choose a new password with this link.",
+      "heading": "Reset your password",
+      "body": [
+        "Someone asked to reset the password of the CXTHub account {{email}}. If it was you, choose a new one."
+      ],
+      "button": [
+        "Choose a new password",
+        "{{link}}"
+      ],
+      "note": "The link works once and for a limited time. If it was not you, ignore this e-mail. Your password stays the same.",
+      "sample": {
+        "email": "mina at example.com",
+        "link": "https://cxthub.io/auth/action?mode=resetPassword&lang=en&oobCode=sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample"
+      }
+    },
+    {
+      "id": "D4",
+      "title": "Your address was changed",
+      "file": "email-changed",
+      "subject": "Your CXTHub e-mail address was changed",
+      "preheader": "If this was not you, undo it now.",
+      "heading": "Your e-mail address was changed",
+      "body": [
+        "The address of your CXTHub account is now {{new_email}}.",
+        "If this was not you, undo it now."
+      ],
+      "button": [
+        "Undo the change",
+        "{{link}}"
+      ],
+      "note": "If you made this change, you do not need to do anything.",
+      "why": "You receive this because this was the address of your CXTHub account.",
+      "sample": {
+        "new_email": "mina at mail.example.com",
+        "link": "https://cxthub.io/auth/action?mode=recoverEmail&lang=en&oobCode=sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample"
+      }
+    },
+    {
+      "id": "E1",
+      "title": "General notice",
+      "file": "notice",
+      "subject": "{{title}}",
+      "preheader": "{{preheader}}",
+      "heading": "{{title}}",
+      "body": [
+        "{{intro}}"
+      ],
+      "changes": 4,
+      "facts": [
+        [
+          "{{date_label}}",
+          "{{date}}"
+        ]
+      ],
+      "button": [
+        "{{action}}",
+        "{{link}}"
+      ],
+      "note": "You receive this because you have a CXTHub account.",
+      "sample": {
+        "title": "Our terms change on January 1, 2027",
+        "preheader": "What changes, and from when.",
+        "intro": "We changed our terms of service. Until January 1, 2027 the current terms apply.",
+        "change_1": "Article 3 now says how early we announce a change.",
+        "change_2": "Article 6 now names the currency of every price.",
+        "change_3": "Articles 4 and 5 are in simpler words. They mean the same.",
+        "change_4": "Refunds have a policy of their own, linked from the terms.",
+        "date_label": "Takes effect",
+        "date": "January 1, 2027",
+        "action": "Read the new terms",
+        "link": "https://cxthub.io/legal/terms"
+      }
     }
   ]
 }

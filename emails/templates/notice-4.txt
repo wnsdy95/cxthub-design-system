@@ -1,0 +1,21 @@
+{{title}}
+
+{{intro}}
+
+- {{change_1}}
+- {{change_2}}
+- {{change_3}}
+- {{change_4}}
+
+{{date_label}}: {{date}}
+
+{{action}}:
+{{link}}
+
+You receive this because you have a CXTHub account.
+
+This address does not receive replies. Write to {{contact}}.
+
+CXTHub: https://cxthub.io
+Terms: https://cxthub.io/legal/terms
+Refunds: https://cxthub.io/legal/refund

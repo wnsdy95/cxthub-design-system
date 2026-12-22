@@ -1,0 +1,14 @@
+Confirm your e-mail address
+
+Confirm that {{email}} is yours to finish signing up for CXTHub.
+
+Confirm e-mail address:
+{{link}}
+
+If you did not sign up, ignore this e-mail.
+
+This address does not receive replies. Write to {{contact}}.
+
+CXTHub: https://cxthub.io
+Terms: https://cxthub.io/legal/terms
+Refunds: https://cxthub.io/legal/refund

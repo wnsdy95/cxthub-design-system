@@ -1,0 +1,18 @@
+Setting change request
+
+@mina asked for a change in the repository acme-labs/checkout.
+
+Setting: Visibility
+Asked value: private
+Asked: December 22, 2026, 4:43 PM UTC
+
+Read the request:
+https://cxthub.io/settings/requests/scr_4f1c8e2a7b9d3065
+
+They may have left a message. You can read it after signing in. You receive this because you may change this setting.
+
+This address does not receive replies. Write to legal at example.com.
+
+CXTHub: https://cxthub.io
+Terms: https://cxthub.io/legal/terms
+Refunds: https://cxthub.io/legal/refund

@@ -1,4 +1,4 @@
-# CXTHub component spec, v2.6
+# CXTHub component spec, v2.7
 
 This is the contract for every component the reference screens use. cxthub
 copies this file and `tokens/tokens.css` at a pinned commit of this
@@ -2773,8 +2773,9 @@ window on `--color-paper`. No card and no box: an e-mail is a page. From the top
 
 1. the logo's mark, alone, `--space-8` high, linked to cxthub.io;
 2. a strong ink rule, and under it the one heading, bold, `--font-size-24`;
-3. one to three short paragraphs, `--font-size-16`;
-4. the facts, when there are two or more: the label in `--color-ink-soft` at the left, the
+3. one to three short paragraphs, `--font-size-16`. A notice to everyone has a list below
+   them: one to four sentences, each with a square, indented by `--space-5`;
+4. the facts, when there are two or more, or the one date of a notice: the label in `--color-ink-soft` at the left, the
    value in ink at the right, an ink hairline above the first and a `--color-hairline` rule
    under each;
 5. one button, filled with ink, and under it "If the button does not work, open this
@@ -2785,12 +2786,13 @@ window on `--color-paper`. No card and no box: an e-mail is a page. From the top
 
 **Variants.** *The date leads*: when a date is the message (the last notice before something
 is deleted for good), it stands first in the heading, regular, `--font-size-40`. *No
-action*: without the button and its address.
+action*: without the button and its address, when nothing can be done any more.
 
 **Words.**
 
 - The subject never holds a name that a person chose, so nobody can send their own message
   through CXTHub. Names stand only in the body.
+- A person is named by their handle, "@alex", never by the display name, which is free text.
 - A button says what happens, also when it is read alone: "Review invitation", never "Click
   here". A second action is a text link in the note.
 - A deletion is not red. Its words say what is lost, until when, and what can still be done.

@@ -70,7 +70,7 @@ notices, page states) apply to every row and are not repeated.
 | Scrollbar | everything that scrolls, except rows of tabs and chips | [app.html](../explorations/2026-12-juice/swiss/app.html) (moving), [scrolling.html](../explorations/2026-12-juice/swiss/scrolling.html) (every state) | 57 |
 | Divider: the line and its handle | between the commit list and the open commit, wider than 960px | [app.html](../explorations/2026-12-juice/swiss/app.html) (moving), [scrolling.html](../explorations/2026-12-juice/swiss/scrolling.html) (every state) | 23 |
 | Sheet | the checkout, cancelling a subscription, and any question that needs one | [billing.html](../explorations/2026-12-juice/swiss/billing.html) | 26, 27 |
-| E-mails: invitation, last notice before a deletion, audit log delivery stopped | sent by the server; the others follow | [emails/README.md](../emails/README.md), [layout.html](../emails/layout.html) | 58 |
+| E-mails: invitation, setting change request, the four about a deletion, audit log delivery stopped, lost access, the four about an account's address and password, general notice | sent by the server; the four about an account come from the sign-in service for now | [emails/README.md](../emails/README.md), [layout.html](../emails/layout.html) | 58 |
 
 ## Keeping it true
 

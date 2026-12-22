@@ -1,0 +1,14 @@
+Confirm your e-mail address
+
+Confirm that mina at example.com is yours to finish signing up for CXTHub.
+
+Confirm e-mail address:
+https://cxthub.io/auth/action?mode=verifyEmail&lang=en&oobCode=sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample
+
+If you did not sign up, ignore this e-mail.
+
+This address does not receive replies. Write to legal at example.com.
+
+CXTHub: https://cxthub.io
+Terms: https://cxthub.io/legal/terms
+Refunds: https://cxthub.io/legal/refund

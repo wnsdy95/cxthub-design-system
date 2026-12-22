@@ -1,0 +1,18 @@
+Your e-mail address was changed
+
+The address of your CXTHub account is now mina at mail.example.com.
+
+If this was not you, undo it now.
+
+Undo the change:
+https://cxthub.io/auth/action?mode=recoverEmail&lang=en&oobCode=sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample-sample
+
+If you made this change, you do not need to do anything.
+
+You receive this because this was the address of your CXTHub account.
+
+This address does not receive replies. Write to legal at example.com.
+
+CXTHub: https://cxthub.io
+Terms: https://cxthub.io/legal/terms
+Refunds: https://cxthub.io/legal/refund

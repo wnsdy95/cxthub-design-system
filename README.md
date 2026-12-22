@@ -14,9 +14,15 @@ This repository decides how that product looks and feels.
 [`components/COVERAGE.md`](components/COVERAGE.md) maps every cxthub screen to the
 page that shows it.
 
+**v2.7** completes CXTHub's e-mails: thirteen, in eighteen templates (section 58). The
+[README of `emails/`](emails/README.md) has one table with every subject, preheader and
+value, for the server's code. New in the frame: a list of one to four changes. The logo's
+address is now `https://cxthub.io/email-logo.png`. No token was added, changed, renamed or
+removed.
+
 **v2.6** adds CXTHub's e-mails ([`emails/`](emails/README.md), section 58): one frame, and
 the invitation, the last notice before a deletion and the stopped audit log delivery, as
-HTML and plain text. The other e-mails follow. "Left to cxthub on purpose" is now section
+HTML and plain text. "Left to cxthub on purpose" is now section
 59 and the token index section 60. No token was added, changed, renamed or removed.
 
 **v2.5** brings the line between the panes back and puts every scrollbar at the right end

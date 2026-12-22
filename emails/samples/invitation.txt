@@ -1,6 +1,6 @@
 Join Acme Labs on CXTHub
 
-alex invited you to Acme Labs.
+@alex invited you to Acme Labs.
 
 CXTHub keeps the AI coding sessions behind each Git commit, so that a team can see how the code came about.
 

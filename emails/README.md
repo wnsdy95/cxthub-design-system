@@ -3,8 +3,8 @@
 One frame, and every e-mail built from it. An e-mail looks like a page of CXTHub: soft
 white, the logo's black, square corners, hairlines, everything at the left.
 
-**State.** The frame and the first three e-mails are here: A1 (in two versions), B3 and C1.
-The others (A2, B1, B2, B4, C2, D1 to D4, E1) follow when these are approved.
+All thirteen e-mails are here, in eighteen templates: A1 and B2 have two versions, and E1
+has one for each number of changes.
 
 | Where | What |
 |---|---|
@@ -13,23 +13,128 @@ The others (A2, B1, B2, B4, C2, D1 to D4, E1) follow when these are approved.
 | `templates/` | what the server sends: an `.html` and a `.txt` for each e-mail, with `{{name}}` where a value goes |
 | `samples/` | the same with invented values, to look at |
 | `screenshots/` | each sample at 600px and 375px, light and dark |
-| `logo.png` | the logo, to be served at `https://cxthub.io/email/logo.png` |
+| `logo.png` | the logo, served at `https://cxthub.io/email-logo.png`; every template points there |
 
 `templates/` and `samples/` are written by `node scripts/emails.mjs`. Change the look in
 `layout.html` and the words in `emails.json`, never the results.
 
-## Subjects and preheaders
+## Every e-mail and every value
 
-Sender: `CXTHub`, from a no-reply address of `notification.cxthub.io`.
+Sender: `CXTHub`, from a no-reply address of `notification.cxthub.io`. Both tables are
+written by the script, from `emails.json`.
 
-| E-mail | File | Subject | Preheader |
-|---|---|---|---|
-| A1 Invitation | `invitation` | You are invited to {{a_kind}} on CXTHub | Review the invitation. You join only if you accept. |
-| A1 without the inviter | `invitation-no-inviter` | You are invited to {{a_kind}} on CXTHub | Review the invitation. You join only if you accept. |
-| B3 Last notice | `deletion-last-notice` | Last notice: a deleted {{kind}} will be deleted for good | On {{date}}. Until then you can restore it. |
-| C1 Audit log delivery stopped | `audit-delivery-stopped` | Audit log delivery stopped | Your endpoint failed for a week. No event is lost. |
+<!-- tables: written by scripts/emails.mjs -->
+| E-mail | File | Subject | Preheader | Values, each with an example |
+|---|---|---|---|---|
+| A1 Invitation | `invitation` | You are invited to {{a_kind}} on CXTHub | Review the invitation. You join only if you accept. | `{{a_kind}}` an organization<br>`{{space}}` Acme Labs<br>`{{inviter}}` alex<br>`{{role}}` Member<br>`{{email}}` mina at example.com<br>`{{expires}}` December 29, 2026, 4:43 PM UTC<br>`{{id}}` 7c1e5f0a9b3d4e28<br>`{{contact}}` legal at example.com |
+| A1 Invitation, without the inviter | `invitation-no-inviter` | You are invited to {{a_kind}} on CXTHub | Review the invitation. You join only if you accept. | `{{a_kind}}` an enterprise<br>`{{space}}` Acme Group<br>`{{role}}` Admin<br>`{{email}}` mina at example.com<br>`{{expires}}` December 29, 2026, 4:43 PM UTC<br>`{{id}}` 7c1e5f0a9b3d4e28<br>`{{contact}}` legal at example.com |
+| A2 Setting change request | `setting-change-request` | Someone asked you to change a setting on CXTHub | Nothing changes unless you change it. | `{{requester}}` mina<br>`{{kind}}` repository<br>`{{target}}` acme-labs/checkout<br>`{{setting}}` Visibility<br>`{{value}}` private<br>`{{asked}}` December 22, 2026, 4:43 PM UTC<br>`{{id}}` scr_4f1c8e2a7b9d3065<br>`{{contact}}` legal at example.com |
+| B1 Deleted | `deletion-deleted` | {{a_kind_capital}} was deleted on CXTHub | You can still restore it. | `{{a_kind_capital}}` A repository<br>`{{name}}` acme-labs/checkout<br>`{{kind}}` repository<br>`{{deleted}}` December 17, 2026<br>`{{from}}` March 17, 2027<br>`{{date}}` December 17, 2027<br>`{{contact}}` legal at example.com |
+| B2 Three months are over, organization or enterprise | `deletion-decide` | You can now decide about a deleted {{kind}} | Restore it, or delete it for good. | `{{kind}}` organization<br>`{{name}}` Acme Labs<br>`{{date}}` December 17, 2027<br>`{{contact}}` legal at example.com |
+| B2 Three months are over, repository | `deletion-decide-repository` | You can now decide about a deleted {{kind}} | Restore it, or delete it for good. | `{{kind}}` repository<br>`{{name}}` acme-labs/checkout<br>`{{date}}` December 17, 2027<br>`{{contact}}` legal at example.com |
+| B3 Last notice | `deletion-last-notice` | Last notice: a deleted {{kind}} will be deleted for good | On {{date}}. Until then you can restore it. | `{{kind}}` repository<br>`{{date}}` December 17, 2027<br>`{{name}}` acme-labs/checkout<br>`{{deleted}}` December 17, 2026<br>`{{contact}}` legal at example.com |
+| B4 Deleted for good | `deletion-final` | {{a_kind_capital}} was deleted for good | It cannot be restored. | `{{a_kind_capital}}` A repository<br>`{{name}}` acme-labs/checkout<br>`{{kind}}` repository<br>`{{reason}}` an owner asked for it<br>`{{contact}}` legal at example.com |
+| C1 Audit log delivery stopped | `audit-delivery-stopped` | Audit log delivery stopped | Your endpoint failed for a week. No event is lost. | `{{enterprise}}` Acme Group<br>`{{host}}` logs.example.com<br>`{{error}}` http_503<br>`{{stopped}}` December 22, 2026, 4:43 PM UTC<br>`{{slug}}` acme-group<br>`{{contact}}` legal at example.com |
+| C2 Many people lost access | `access-lost` | People lost access in your enterprise | An enterprise owner can give it back within 30 days. | `{{count}}` 24<br>`{{enterprise}}` Acme Group<br>`{{group}}` platform-engineers<br>`{{started}}` December 22, 2026, 4:43 PM UTC<br>`{{change}}` idgchg_5b0e7a91c4d2f638<br>`{{slug}}` acme-group<br>`{{contact}}` legal at example.com |
+| D1 Confirm your address | `confirm-email` | Confirm your e-mail address | One step left to open your CXTHub account. | `{{email}}` mina at example.com<br>`{{link}}` https://cxthub.io/auth/action?mode=verifyEmail&l... (328 characters)<br>`{{contact}}` legal at example.com |
+| D2 Confirm another address | `confirm-new-email` | Confirm your new e-mail address | Your account uses it only after you confirm. | `{{new_email}}` mina at mail.example.com<br>`{{link}}` https://cxthub.io/auth/action?mode=verifyAndChan... (337 characters)<br>`{{contact}}` legal at example.com |
+| D3 Reset your password | `reset-password` | Reset your CXTHub password | Choose a new password with this link. | `{{email}}` mina at example.com<br>`{{link}}` https://cxthub.io/auth/action?mode=resetPassword... (330 characters)<br>`{{contact}}` legal at example.com |
+| D4 Your address was changed | `email-changed` | Your CXTHub e-mail address was changed | If this was not you, undo it now. | `{{new_email}}` mina at mail.example.com<br>`{{link}}` https://cxthub.io/auth/action?mode=recoverEmail&... (329 characters)<br>`{{contact}}` legal at example.com |
+| E1 General notice | `notice-1` to `notice-4`, by the number of changes | {{title}} | {{preheader}} | `{{title}}` Our terms change on January 1, 2027<br>`{{preheader}}` What changes, and from when.<br>`{{intro}}` We changed our terms of service. Until January 1, 2027 the current terms apply.<br>`{{change_1}}` Article 3 now says how early we announce a change.<br>`{{change_2}}` Article 6 now names the currency of every price.<br>`{{change_3}}` Articles 4 and 5 are in simpler words. They mean the same.<br>`{{change_4}}` Refunds have a policy of their own, linked from the terms.<br>`{{date_label}}` Takes effect<br>`{{date}}` January 1, 2027<br>`{{action}}` Read the new terms<br>`{{link}}` https://cxthub.io/legal/terms<br>`{{contact}}` legal at example.com |
+
+| Value | What it holds | When it is missing |
+|---|---|---|
+| `{{space}}` | the name of the organization or enterprise | Never missing. |
+| `{{a_kind}}` | an organization, or an enterprise | Never missing. |
+| `{{a_kind_capital}}` | A repository, An organization, or An enterprise | Never missing. |
+| `{{kind}}` | repository, organization or enterprise | Never missing. |
+| `{{inviter}}` | the inviter's handle, without the @; never the display name | When the account is gone, send `invitation-no-inviter`. It says "You are invited to ..." and is the same otherwise. |
+| `{{role}}` | Member, Admin or Owner, with a capital | Never missing. |
+| `{{email}}` | the address the account or the invitation is for | Never missing. |
+| `{{expires}}` | date and time | Never missing. |
+| `{{id}}` | the id in the address, percent-encoded | Never missing. |
+| `{{requester}}` | the handle of who asked, without the @; never the display name | Never missing. |
+| `{{target}}` | the organization's handle, or owner/repository | Never missing. |
+| `{{setting}}` | the setting in the words of the settings page (table below) | For a setting without words, write its key. |
+| `{{value}}` | the asked value as it is stored | Never missing. |
+| `{{asked}}` | date and time | Never missing. |
+| `{{name}}` | the name of what was deleted; a repository as owner/repository | Never missing. |
+| `{{deleted}}` | the day of the deletion | Never missing. |
+| `{{from}}` | the first day it can be deleted for good | Never missing. |
+| `{{date}}` | the day it is deleted for good by itself; in E1 the day the notice is about | Never missing. |
+| `{{reason}}` | one of the four sentences below | Never missing. |
+| `{{enterprise}}` | the enterprise's name | Never missing. |
+| `{{host}}` | the endpoint's host | Never missing. |
+| `{{error}}` | the last error's class | Write "unknown", as the server does today. The row stays. |
+| `{{stopped}}` | date and time | Never missing. |
+| `{{slug}}` | the enterprise's part of an address, percent-encoded | Never missing. |
+| `{{count}}` | a number of 20 or more | Never missing. |
+| `{{group}}` | the group's name at the identity provider | Never missing. |
+| `{{started}}` | date and time | Never missing. |
+| `{{change}}` | the change's id | Never missing. |
+| `{{link}}` | a whole address, https://cxthub.io/..., often 300 characters or longer in D | Never missing: a notice always has a page to read. |
+| `{{new_email}}` | the address the account uses from now on, or after the reader confirms | Never missing. |
+| `{{title}}` | the notice in one line; it is the subject and the heading, and we write it | Never missing. |
+| `{{preheader}}` | one sentence that goes on from the subject | Never missing. |
+| `{{intro}}` | one short paragraph | Never missing. |
+| `{{change_1}}` | one change, one sentence | Never missing. |
+| `{{change_2}}` | the second change | With one change send `notice-1`: the list has one item. |
+| `{{change_3}}` | the third change | With two changes send `notice-2`. |
+| `{{change_4}}` | the fourth change | With three changes send `notice-3`. More than four do not fit: name the most important and link to the rest. |
+| `{{date_label}}` | "Takes effect", or "Starts" for planned maintenance | Never missing. |
+| `{{action}}` | the button's words; they make sense alone | Never missing. |
+| `{{contact}}` | the contact address in our terms | Never missing. |
+<!-- /tables -->
 
 A subject never holds a name that a person chose. The script checks it.
+
+**No template has a condition.** Where an e-mail can look different, there is a file for each
+case, and the server picks one:
+
+- A1: `invitation`, or `invitation-no-inviter` when the inviter's account is gone;
+- B2: `deletion-decide-repository` for a repository, with the sentence about storage;
+  `deletion-decide` for an organization or an enterprise;
+- E1: `notice-1` to `notice-4`, by the number of changes.
+
+**No value is escaped in a template.** The server does it:
+
+- in the `.html`, escape every value for HTML (`&`, `<`, `>`, `"`), also inside an address,
+  and take out line breaks. The text around a value is escaped already;
+- in the `.txt` and in the subject, take the values as they are, without line breaks;
+- `{{id}}` and `{{slug}}` are parts of an address: percent-encode them first. `{{link}}` is a
+  whole address: only escape it.
+
+**People are named by their handle**, `@alex`, never by the display name. That one is free
+text, so a stranger could call themselves "CXTHub Support". The templates write the `@`.
+
+**Dates.** "December 29, 2026"; with a time, "December 29, 2026, 4:43 PM UTC". The server
+works out every day in the deletion e-mails and fills it in. No text says "one year",
+because the last day can be later than that.
+
+**`{{reason}}`** in B4 is one of these:
+
+| Why | Text |
+|---|---|
+| an owner decided it | an owner asked for it |
+| the operator did it after an online meeting | an owner asked us for it in an online meeting |
+| the last day passed | nobody decided about it in time |
+| the organization or enterprise it was in is gone | what it belonged to was deleted for good |
+
+**`{{setting}}`** in A2 has the words of the settings page:
+
+| Of | Key | Text |
+|---|---|---|
+| repository | `visibility` | Visibility |
+| repository | `public_role` | Default non-member role |
+| repository | `secrets_policy` | .cxtsecrets settings |
+| repository | `settings_policy` | Team settings (.claude/.agents/.codex) upload |
+| repository | `gh_visibility_sync` | Sync with GitHub repo visibility |
+| organization | `repository_creation` | Who can create repositories |
+| organization | `default_repository_visibility` | Default visibility |
+| organization | `allow_public_repositories` | Allow public repositories |
+| organization | `default_repository_role` | Base repository permission |
+
+In the samples an e-mail address is written with "at", because this repository holds none.
 
 ## Parts
 
@@ -42,29 +147,13 @@ In this order. An e-mail leaves out what it does not need.
 | `heading` | the one `h1`, under a strong rule | always, unless the date leads |
 | `heading-date` | the same `h1` with a date in display size as its first line | B3 only: when the date is the message |
 | `paragraph` | one to three | always |
-| `facts`, `fact` | label at the left, value at the right, a hairline under each | two or more values |
+| `list`, `item` | one to four sentences with a square at the left | E1 only: what changes |
+| `facts`, `fact` | label at the left, value at the right, a hairline under each | two or more values; in E1 the one date |
 | `fact-mono` | the same, the value in the mono stack | a value a machine printed |
-| `button` | one action, and its full address below | when there is something to do |
+| `button` | one action, and its full address below | when there is something to do; B4 has none |
 | `note` | what to do if this was not expected, or how to go on | when there is one |
 | `link` | a link inside a note | a second action; never a second button |
 | `why`, `footer` | why the reader gets this, where to write, three links | the footer always; `why` when the text above does not say it |
-
-## Values the server fills in
-
-| Value | Holds | Example |
-|---|---|---|
-| `{{a_kind}}` | with its article | an organization, an enterprise |
-| `{{kind}}` | without it | repository, organization, enterprise |
-| `{{role}}` | with a capital | Member, Admin, Owner |
-| `{{expires}}`, `{{stopped}}` | date and time | December 29, 2026, 4:43 PM UTC |
-| `{{date}}`, `{{deleted}}` | a date: the last day, the day of the deletion | December 17, 2027 |
-| `{{space}}`, `{{name}}`, `{{enterprise}}`, `{{inviter}}` | a name a person chose | Acme Labs, acme-labs/checkout, alex |
-| `{{host}}`, `{{error}}` | as the machine wrote it | logs.example.com, http_503 |
-| `{{email}}`, `{{contact}}` | an e-mail address; in the samples it is written with "at" | |
-| `{{id}}`, `{{slug}}` | a part of an address, percent-encoded | acme-group |
-
-Escape every value for HTML (`&`, `<`, `>`, `"`) and take out line breaks. The `.txt` takes
-the values as they are, without line breaks.
 
 ## Colors
 
@@ -105,10 +194,10 @@ the mark. On light the disc does not show; on dark it is a thin ring, and the do
 | `--line-height-14-read` | `22px` | the same |
 | `--border-width-strong` | `2px` | the rule under the logo |
 | `--border-width-hairline` | `1px` | every other rule, the button's edge |
-| `--space-2` | `8px` | a fact, above and below; between the lines of the footer |
+| `--space-2` | `8px` | a fact, above and below; under an item of the list; between the lines of the footer |
 | `--space-3` | `12px` | the button, above and below |
 | `--space-4` | `16px` | between paragraphs; the button's sides; the sides on a phone |
-| `--space-5` | `20px` | from the strong rule to the heading |
+| `--space-5` | `20px` | from the strong rule to the heading; the list's indent |
 | `--space-6` | `24px` | around the facts and before the note |
 | `--space-7` | `32px` | the sides; before the button |
 | `--space-8` | `40px` | the logo's height; above it; before the footer |
@@ -134,13 +223,13 @@ No web font.
   the alt text has room when images are off.
 - A long name or address wraps; tables have a fixed layout.
 - No script, form, inline SVG, background image, tracking pixel or click tracking.
-- Under 60 KB each; the largest is about 9 KB.
+- Under 60 KB each; the largest is about 10 KB.
 
 ## Checked, and not
 
 Checked in Chromium at 320, 375, 600 and 1200px, light and dark, with and without the
-`<style>` blocks, with 80-character names without a space and with Korean values. Images
-off and forced inversion are simulated there.
+`<style>` blocks, with 80-character names without a space, with Korean values and with
+addresses of more than 300 characters. Images off and forced inversion are simulated there.
 
 Not checked in a real program. Before the first e-mail goes out, send each template to
 Gmail (web, Android, iOS), Apple Mail, Outlook (new and classic) and Naver Mail.
