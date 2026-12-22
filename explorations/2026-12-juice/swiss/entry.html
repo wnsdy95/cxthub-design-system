@@ -21,7 +21,7 @@
 <section class="part" aria-labelledby="part-1">
 <header class="part-head">
 <h2 id="part-1">Sign in and sign up</h2>
-<p class="soft read">The card a signed-out person gets, on its own or in place of a page that needs an account.</p></header>
+<p class="soft read">The card a signed-out person gets, on its own or in place of a page that needs an account. Back is there when there is a page to go back to.</p></header>
 <div class="stage">
 <div class="entry">
 <div class="row row-end">
@@ -30,7 +30,8 @@
 <div class="field"><label for="a-email">Email</label><input class="input" id="a-email" autocomplete="email" placeholder="you at your company"></div>
 <div class="field"><label for="a-pw">Password</label>
 <div class="with-btn"><input class="input" id="a-pw" type="password" value="retry-queue-7" autocomplete="current-password"><button type="button" class="btn" aria-pressed="false">Show<span class="vh"> password</span></button></div></div><button type="button" class="btn btn-1 btn-l">Sign in</button>
-<p class="or">or</p><button type="button" class="btn btn-l">Continue with Google</button><button type="button" class="btn btn-l">Continue with GitHub</button></div></div>
+<p class="or">or</p><button type="button" class="btn btn-l">Continue with Google</button><button type="button" class="btn btn-l">Continue with GitHub</button>
+<p><button type="button" class="quiet">Back</button></p></div></div>
 <div class="specs" style="margin-top: var(--space-7)">
 <div class="spec">
 <p class="cap">Came from another page: the reason comes first</p>
@@ -42,7 +43,8 @@
 <div class="field"><label for="b-email">Email</label><input class="input" id="b-email" autocomplete="email" placeholder="you at your company"></div>
 <div class="field"><label for="b-pw">Password</label>
 <div class="with-btn"><input class="input" id="b-pw" type="password" value="retry-queue-7" autocomplete="current-password"><button type="button" class="btn" aria-pressed="false">Show<span class="vh"> password</span></button></div></div><button type="button" class="btn btn-1 btn-l">Sign in</button>
-<p class="or">or</p><button type="button" class="btn btn-l">Continue with Google</button><button type="button" class="btn btn-l">Continue with GitHub</button></div></div>
+<p class="or">or</p><button type="button" class="btn btn-l">Continue with Google</button><button type="button" class="btn btn-l">Continue with GitHub</button>
+<p><button type="button" class="quiet">Back</button></p></div></div>
 <div class="spec">
 <p class="cap">Wrong password</p>
 <div class="entry">
@@ -53,7 +55,8 @@
 <div class="field"><label for="c-pw">Password</label>
 <div class="with-btn"><input class="input" id="c-pw" type="password" value="retry-queue-7" autocomplete="current-password" aria-invalid="true" aria-describedby="c-pw-e"><button type="button" class="btn" aria-pressed="false">Show<span class="vh"> password</span></button></div>
 <p class="err" id="c-pw-e">Incorrect email or password.</p></div><button type="button" class="btn btn-1 btn-l">Sign in</button>
-<p class="or">or</p><button type="button" class="btn btn-l">Continue with Google</button><button type="button" class="btn btn-l">Continue with GitHub</button></div></div>
+<p class="or">or</p><button type="button" class="btn btn-l">Continue with Google</button><button type="button" class="btn btn-l">Continue with GitHub</button>
+<p><button type="button" class="quiet">Back</button></p></div></div>
 <div class="spec">
 <p class="cap">Sign up, sending</p>
 <div class="entry">
@@ -64,7 +67,8 @@
 <div class="field"><label for="d-email">Email</label><input class="input" id="d-email" autocomplete="email" placeholder="you at your company"></div>
 <div class="field"><label for="d-pw">Password</label>
 <div class="with-btn"><input class="input" id="d-pw" type="password" value="retry-queue-7" autocomplete="new-password"><button type="button" class="btn" aria-pressed="false">Show<span class="vh"> password</span></button></div></div><button type="button" class="btn btn-1 btn-l" aria-busy="true">Signing in&hellip;</button>
-<p class="or">or</p><button type="button" class="btn btn-l">Continue with Google</button><button type="button" class="btn btn-l">Continue with GitHub</button></div></div></div></section>
+<p class="or">or</p><button type="button" class="btn btn-l">Continue with Google</button><button type="button" class="btn btn-l">Continue with GitHub</button>
+<p><button type="button" class="quiet">Back</button></p></div></div></div></section>
 <section class="part" aria-labelledby="part-2">
 <header class="part-head">
 <h2 id="part-2">Password field, language, sign-in steps</h2></header>
@@ -109,7 +113,8 @@
 <div class="spec">
 <p class="cap">Waiting for the person</p>
 <div class="entry">
-<p class="entry-logo"><svg aria-hidden="true"><use href="#cxt-logo"/></svg>CXTHub</p>
+<div class="row row-end">
+<p class="entry-logo"><svg aria-hidden="true"><use href="#cxt-logo"/></svg>CXTHub</p><span class="sel sel-s"><select class="input" aria-label="Language"><option selected>English</option><option>Korean</option></select><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></span></div>
 <h3 class="h2">Approve CLI sign-in</h3>
 <p class="code">WXQT-7R4K</p>
 <div class="note note-warn" role="note"><b>Check</b>
@@ -120,7 +125,8 @@
 <div class="spec">
 <p class="cap">Approving</p>
 <div class="entry">
-<p class="entry-logo"><svg aria-hidden="true"><use href="#cxt-logo"/></svg>CXTHub</p>
+<div class="row row-end">
+<p class="entry-logo"><svg aria-hidden="true"><use href="#cxt-logo"/></svg>CXTHub</p><span class="sel sel-s"><select class="input" aria-label="Language"><option selected>English</option><option>Korean</option></select><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></span></div>
 <h3 class="h2">Approve CLI sign-in</h3>
 <p class="code">WXQT-7R4K</p>
 <div class="note note-warn" role="note"><b>Check</b>
@@ -132,11 +138,13 @@
 <p class="cap">Approved, no code, expired</p>
 <div class="stack wide">
 <div class="entry">
-<p class="entry-logo"><svg aria-hidden="true"><use href="#cxt-logo"/></svg>CXTHub</p>
+<div class="row row-end">
+<p class="entry-logo"><svg aria-hidden="true"><use href="#cxt-logo"/></svg>CXTHub</p><span class="sel sel-s"><select class="input" aria-label="Language"><option selected>English</option><option>Korean</option></select><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></span></div>
 <h3 class="h2">Approved</h3>
 <p role="status">Return to your terminal — cxt will finish signing in automatically. You can close this tab.</p></div>
 <div class="entry">
-<p class="entry-logo"><svg aria-hidden="true"><use href="#cxt-logo"/></svg>CXTHub</p>
+<div class="row row-end">
+<p class="entry-logo"><svg aria-hidden="true"><use href="#cxt-logo"/></svg>CXTHub</p><span class="sel sel-s"><select class="input" aria-label="Language"><option selected>English</option><option>Korean</option></select><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></span></div>
 <h3 class="h2">Approve CLI sign-in</h3>
 <p>There is no code in this address. Open the link that cxt login printed in your terminal, or run cxt login again.</p></div>
 <div class="note note-bad" role="alert"><b>Error</b>
@@ -150,7 +158,8 @@
 <div class="spec">
 <p class="cap">Waiting for the person</p>
 <div class="entry">
-<p class="entry-logo"><svg aria-hidden="true"><use href="#cxt-logo"/></svg>CXTHub</p>
+<div class="row row-end">
+<p class="entry-logo"><svg aria-hidden="true"><use href="#cxt-logo"/></svg>CXTHub</p><span class="sel sel-s"><select class="input" aria-label="Language"><option selected>English</option><option>Korean</option></select><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></span></div>
 <p class="row"><span class="b">Read only &middot; MCP</span></p>
 <h3 class="h2">Connect read-only context to this agent?</h3>
 <p><b>Claude Code</b> wants to read your CXTHub sessions.</p>
@@ -163,7 +172,8 @@
 <div class="spec">
 <p class="cap">Connecting</p>
 <div class="entry">
-<p class="entry-logo"><svg aria-hidden="true"><use href="#cxt-logo"/></svg>CXTHub</p>
+<div class="row row-end">
+<p class="entry-logo"><svg aria-hidden="true"><use href="#cxt-logo"/></svg>CXTHub</p><span class="sel sel-s"><select class="input" aria-label="Language"><option selected>English</option><option>Korean</option></select><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></span></div>
 <p class="row"><span class="b">Read only &middot; MCP</span></p>
 <h3 class="h2">Connect read-only context to this agent?</h3>
 <p><b>Claude Code</b> wants to read your CXTHub sessions.</p>
@@ -181,7 +191,8 @@
 <p role="status">Checking the connection request&hellip;</p>
 <div class="sk" aria-hidden="true"><i></i><i></i></div></div>
 <div class="entry">
-<p class="entry-logo"><svg aria-hidden="true"><use href="#cxt-logo"/></svg>CXTHub</p>
+<div class="row row-end">
+<p class="entry-logo"><svg aria-hidden="true"><use href="#cxt-logo"/></svg>CXTHub</p><span class="sel sel-s"><select class="input" aria-label="Language"><option selected>English</option><option>Korean</option></select><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></span></div>
 <h3 class="h2">This connection request can’t be used</h3>
 <div class="note note-bad" role="alert"><b>Error</b>
 <div>
@@ -195,7 +206,8 @@
 <div class="spec">
 <p class="cap">Pending</p>
 <div class="entry">
-<p class="entry-logo"><svg aria-hidden="true"><use href="#cxt-logo"/></svg>CXTHub</p>
+<div class="row row-end">
+<p class="entry-logo"><svg aria-hidden="true"><use href="#cxt-logo"/></svg>CXTHub</p><span class="sel sel-s"><select class="input" aria-label="Language"><option selected>English</option><option>Korean</option></select><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></span></div>
 <div class="row"><span class="av av-m av-space" aria-hidden="true">A</span>
 <h3 class="h2">You’re invited to join the organization acme-labs as member</h3></div>
 <p>Accepting adds you to acme-labs. You then see its repositories as your role allows.</p>
@@ -204,7 +216,8 @@
 <div class="spec">
 <p class="cap">For another account</p>
 <div class="entry">
-<p class="entry-logo"><svg aria-hidden="true"><use href="#cxt-logo"/></svg>CXTHub</p>
+<div class="row row-end">
+<p class="entry-logo"><svg aria-hidden="true"><use href="#cxt-logo"/></svg>CXTHub</p><span class="sel sel-s"><select class="input" aria-label="Language"><option selected>English</option><option>Korean</option></select><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></span></div>
 <div class="row"><span class="av av-m av-space" aria-hidden="true">A</span>
 <h3 class="h2">You’re invited to join the organization acme-labs as member</h3></div>
 <div class="note note-warn" role="note"><b>Other account</b>
@@ -213,14 +226,16 @@
 <div class="spec">
 <p class="cap">Accepted</p>
 <div class="entry">
-<p class="entry-logo"><svg aria-hidden="true"><use href="#cxt-logo"/></svg>CXTHub</p>
+<div class="row row-end">
+<p class="entry-logo"><svg aria-hidden="true"><use href="#cxt-logo"/></svg>CXTHub</p><span class="sel sel-s"><select class="input" aria-label="Language"><option selected>English</option><option>Korean</option></select><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></span></div>
 <div class="row"><span class="av av-m av-space" aria-hidden="true">A</span>
 <h3 class="h2">You joined the organization acme-labs as member</h3></div>
 <p role="status">Membership confirmed</p><button type="button" class="btn btn-1 btn-l">Open space</button></div></div>
 <div class="spec">
 <p class="cap">No longer open</p>
 <div class="entry">
-<p class="entry-logo"><svg aria-hidden="true"><use href="#cxt-logo"/></svg>CXTHub</p>
+<div class="row row-end">
+<p class="entry-logo"><svg aria-hidden="true"><use href="#cxt-logo"/></svg>CXTHub</p><span class="sel sel-s"><select class="input" aria-label="Language"><option selected>English</option><option>Korean</option></select><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></span></div>
 <div class="row"><span class="av av-m av-space" aria-hidden="true">A</span>
 <h3 class="h2">Invitation to join the organization acme-labs as member</h3></div>
 <p>This invitation is no longer open: it was already answered, cancelled, or it has expired.</p>
@@ -228,40 +243,61 @@
 <div class="spec">
 <p class="cap">Not found</p>
 <div class="entry">
-<p class="entry-logo"><svg aria-hidden="true"><use href="#cxt-logo"/></svg>CXTHub</p>
+<div class="row row-end">
+<p class="entry-logo"><svg aria-hidden="true"><use href="#cxt-logo"/></svg>CXTHub</p><span class="sel sel-s"><select class="input" aria-label="Language"><option selected>English</option><option>Korean</option></select><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></span></div>
 <h3 class="h2">Invitations</h3>
 <div class="note note-bad" role="alert"><b>Error</b>
 <div>
 <p>This invitation does not exist or was cancelled.</p></div></div>
-<p class="meta">Ask the person who invited you for a new link.</p></div></div></div></section>
+<p class="meta">Ask the person who invited you for a new link.</p></div></div>
+<div class="spec">
+<p class="cap">To a repository, and the link no longer works: a card, not a toast</p>
+<div class="entry">
+<div class="row row-end">
+<p class="entry-logo"><svg aria-hidden="true"><use href="#cxt-logo"/></svg>CXTHub</p><span class="sel sel-s"><select class="input" aria-label="Language"><option selected>English</option><option>Korean</option></select><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></span></div>
+<h3 class="h2">Join a repository</h3>
+<div class="note note-bad" role="alert"><b>Error</b>
+<div>
+<p>This invitation link has expired, was withdrawn or does not exist. Ask the person who sent it for a new one.</p>
+<details><summary class="fold">What the server said</summary>
+<p class="mono any">404 invite not found</p></details></div></div><a class="btn btn-1 btn-l" href="profile.html">My repositories</a></div></div></div></section>
 <section class="part" aria-labelledby="part-6">
 <header class="part-head">
 <h2 id="part-6">Analytics consent</h2>
-<p class="soft read">The last thing on the page. It sticks to the bottom of the window and keeps its own room there, so it never hides the end of the page. Accept is the primary button and comes first; Decline stands beside it at every width, the same size. The footer link opens the band again.</p></header>
+<p class="soft read">The last thing on the page. It sticks to the bottom of the window and keeps its own room there, so it never hides the end of the page. It is at most half the window high: the heading and the buttons stay in sight, and the text scrolls. Accept is the primary button and comes first; Decline stands beside it at every width, the same size. The footer link opens the band again. This page has no script, so its text can always be reached with Tab; in the app only while it scrolls.</p></header>
 <div class="stack stack-l wide">
 <div class="spec">
 <p class="cap">First visit</p>
-<section class="consent" aria-label="Product analytics, first visit">
+<section class="consent" aria-labelledby="cn-1">
 <div>
-<h3 class="h3">Product analytics</h3>
-<p class="small">To improve the experience, this site uses an outside analytics service (PostHog) to analyze page views, a few actions and how fast pages load. An approximate location (country, region and time zone) is derived from the connection, and the IP address is discarded. Sensitive information such as e-mail addresses, names, repository names, paths, search text, and uploaded context is never sent. With your consent, one random anonymous ID is kept in this browser's local storage so that visits can be analyzed together. It is not a cookie and is never linked to your account, e-mail or name. With your consent, where you click is also analyzed, including repeated and unresponsive clicks, and shown as heatmaps: only the kind of element and its position on the page are sent, never its text, its link or what you type. A masked recording of how you move through a page may also be kept, in which every text and everything you type is replaced by asterisks and every address is reduced to the kind of page. Without consent, nothing is stored in your browser, clicks are not analyzed, nothing is recorded, and each page load is counted on its own.</p></div>
+<h3 class="h3" id="cn-1">Product analytics</h3>
+<div class="consent-text" role="group" tabindex="0" aria-labelledby="cn-1"><p class="small">To improve the experience, this site uses an outside analytics service (PostHog) to analyze page views, a few actions and how fast pages load. An approximate location (country, region and time zone) is derived from the connection, and the IP address is discarded. Sensitive information such as e-mail addresses, names, repository names, paths, search text, and uploaded context is never sent. With your consent, one random anonymous ID is kept in this browser's local storage so that visits can be analyzed together. It is not a cookie and is never linked to your account, e-mail or name. With your consent, where you click is also analyzed, including repeated and unresponsive clicks, and shown as heatmaps: only the kind of element and its position on the page are sent, never its text, its link or what you type. A masked recording of how you move through a page may also be kept, in which every text and everything you type is replaced by asterisks and every address is reduced to the kind of page. Without consent, nothing is stored in your browser, clicks are not analyzed, nothing is recorded, and each page load is counted on its own.</p></div></div>
 <div class="consent-acts"><button type="button" class="btn btn-1 btn-l">Accept</button><button type="button" class="btn btn-l">Decline</button></div></section></div>
 <div class="spec">
 <p class="cap">Opened again from the footer</p>
-<section class="consent" aria-label="Product analytics, opened again">
+<section class="consent" aria-labelledby="cn-2">
 <div>
-<h3 class="h3">Product analytics</h3>
-<p class="small">To improve the experience, this site uses an outside analytics service (PostHog) to analyze page views, a few actions and how fast pages load. An approximate location (country, region and time zone) is derived from the connection, and the IP address is discarded. Sensitive information such as e-mail addresses, names, repository names, paths, search text, and uploaded context is never sent. With your consent, one random anonymous ID is kept in this browser's local storage so that visits can be analyzed together. It is not a cookie and is never linked to your account, e-mail or name. With your consent, where you click is also analyzed, including repeated and unresponsive clicks, and shown as heatmaps: only the kind of element and its position on the page are sent, never its text, its link or what you type. A masked recording of how you move through a page may also be kept, in which every text and everything you type is replaced by asterisks and every address is reduced to the kind of page. Without consent, nothing is stored in your browser, clicks are not analyzed, nothing is recorded, and each page load is counted on its own.</p>
-<p class="small"><b>You have declined the anonymous ID, click analysis and the masked recording.</b></p></div>
+<h3 class="h3" id="cn-2">Product analytics</h3>
+<div class="consent-text" role="group" tabindex="0" aria-labelledby="cn-2"><p class="small">To improve the experience, this site uses an outside analytics service (PostHog) to analyze page views, a few actions and how fast pages load. An approximate location (country, region and time zone) is derived from the connection, and the IP address is discarded. Sensitive information such as e-mail addresses, names, repository names, paths, search text, and uploaded context is never sent. With your consent, one random anonymous ID is kept in this browser's local storage so that visits can be analyzed together. It is not a cookie and is never linked to your account, e-mail or name. With your consent, where you click is also analyzed, including repeated and unresponsive clicks, and shown as heatmaps: only the kind of element and its position on the page are sent, never its text, its link or what you type. A masked recording of how you move through a page may also be kept, in which every text and everything you type is replaced by asterisks and every address is reduced to the kind of page. Without consent, nothing is stored in your browser, clicks are not analyzed, nothing is recorded, and each page load is counted on its own.</p>
+<p class="small"><b>You have declined the anonymous ID, click analysis and the masked recording.</b></p></div></div>
 <div class="consent-acts"><button type="button" class="btn btn-1 btn-l">Accept</button><button type="button" class="btn btn-l">Decline</button><button type="button" class="btn btn-l">Close</button></div></section></div>
 <div class="spec">
 <p class="cap">The browser already said no</p>
-<section class="consent" aria-label="Product analytics, privacy signal">
+<section class="consent" aria-labelledby="cn-3">
 <div>
-<h3 class="h3">Product analytics</h3>
-<p class="small">To improve the experience, this site uses an outside analytics service (PostHog) to analyze page views, a few actions and how fast pages load. An approximate location (country, region and time zone) is derived from the connection, and the IP address is discarded. Sensitive information such as e-mail addresses, names, repository names, paths, search text, and uploaded context is never sent. With your consent, one random anonymous ID is kept in this browser's local storage so that visits can be analyzed together. It is not a cookie and is never linked to your account, e-mail or name. With your consent, where you click is also analyzed, including repeated and unresponsive clicks, and shown as heatmaps: only the kind of element and its position on the page are sent, never its text, its link or what you type. A masked recording of how you move through a page may also be kept, in which every text and everything you type is replaced by asterisks and every address is reduced to the kind of page. Without consent, nothing is stored in your browser, clicks are not analyzed, nothing is recorded, and each page load is counted on its own.</p>
-<p class="small"><b>Your browser sends Do Not Track or Global Privacy Control, so nothing is stored and nothing is sent.</b></p></div>
-<div class="consent-acts"><button type="button" class="btn btn-l">Close</button></div></section></div></div></section></main>
+<h3 class="h3" id="cn-3">Product analytics</h3>
+<div class="consent-text" role="group" tabindex="0" aria-labelledby="cn-3"><p class="small">To improve the experience, this site uses an outside analytics service (PostHog) to analyze page views, a few actions and how fast pages load. An approximate location (country, region and time zone) is derived from the connection, and the IP address is discarded. Sensitive information such as e-mail addresses, names, repository names, paths, search text, and uploaded context is never sent. With your consent, one random anonymous ID is kept in this browser's local storage so that visits can be analyzed together. It is not a cookie and is never linked to your account, e-mail or name. With your consent, where you click is also analyzed, including repeated and unresponsive clicks, and shown as heatmaps: only the kind of element and its position on the page are sent, never its text, its link or what you type. A masked recording of how you move through a page may also be kept, in which every text and everything you type is replaced by asterisks and every address is reduced to the kind of page. Without consent, nothing is stored in your browser, clicks are not analyzed, nothing is recorded, and each page load is counted on its own.</p>
+<p class="small"><b>Your browser sends Do Not Track or Global Privacy Control, so nothing is stored and nothing is sent.</b></p></div></div>
+<div class="consent-acts"><button type="button" class="btn btn-l">Close</button></div></section></div>
+<div class="spec">
+<p class="cap">On a phone, with a toast: the toast stands above the band</p>
+<div class="phone">
+<div class="toast" role="status"><span>Link copied.</span><button type="button">Close</button></div>
+<section class="consent" aria-labelledby="cn-4">
+<div>
+<h3 class="h3" id="cn-4">Product analytics</h3>
+<div class="consent-text" role="group" tabindex="0" aria-labelledby="cn-4"><p class="small">To improve the experience, this site uses an outside analytics service (PostHog) to analyze page views, a few actions and how fast pages load. An approximate location (country, region and time zone) is derived from the connection, and the IP address is discarded. Sensitive information such as e-mail addresses, names, repository names, paths, search text, and uploaded context is never sent. With your consent, one random anonymous ID is kept in this browser's local storage so that visits can be analyzed together. It is not a cookie and is never linked to your account, e-mail or name. With your consent, where you click is also analyzed, including repeated and unresponsive clicks, and shown as heatmaps: only the kind of element and its position on the page are sent, never its text, its link or what you type. A masked recording of how you move through a page may also be kept, in which every text and everything you type is replaced by asterisks and every address is reduced to the kind of page. Without consent, nothing is stored in your browser, clicks are not analyzed, nothing is recorded, and each page load is counted on its own.</p></div></div>
+<div class="consent-acts"><button type="button" class="btn btn-1 btn-l">Accept</button><button type="button" class="btn btn-l">Decline</button></div></section></div></div></div></section></main>
 <footer class="foot">
 <div class="foot-in">
 <p class="soft">CXTHub design system, Swiss. A mock-up: the names and data are invented.</p>

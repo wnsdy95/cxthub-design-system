@@ -14,7 +14,28 @@ This repository decides how that product looks and feels.
 [`components/COVERAGE.md`](components/COVERAGE.md) maps every cxthub screen to the
 page that shows it.
 
-**v2.1** settles four things cxthub found while applying v2 (`9d38e5f`). No token was
+**v2.2** answers the 25 open points from building the web app against v2.1 (`50a6db3`).
+One token was added, `--button-height-touch`; none was renamed, removed or changed.
+
+- **Billing.** The number of seats is a stepper with a field to type in, and its states
+  are drawn. A purchase is a sheet. Six more states of a subscription are drawn: the badge
+  says how it stands, a note says what to do.
+- **On a phone.** Large buttons, and every button of a public page, are
+  `--button-height-touch` tall at 800px and below. A name in the app's bar decides where
+  the theme goes; the word CXTHub is on public pages and entry cards only.
+- **Analytics consent banner.** At most half the window high; its text scrolls and the
+  buttons stay. A toast stands above it.
+- **Entry cards.** Every one has the language, signed in or not. The sign-in card can have
+  "Back". A repository's invitation that no longer works is a card, not a toast.
+- **Repository.** Settings have seven sections in a fixed order. What each role may do
+  stands on Members. Worktrees, the last upload and storage changes are gone.
+- **Public pages.** The language is drawn in the footer. The landing page has plain
+  prices, a sample commit list that does not look like links, and larger words in its
+  drawing between 801 and 1199px. Pricing no longer marks a "Current plan".
+- **Profile and sub-sessions.** What waits for your answer comes first. A sub-session with
+  no commit of its own is named after its parent and has no badge.
+
+**v2.1** settled four things cxthub found while applying v2 (`9d38e5f`). No token was
 added, renamed or changed.
 
 - **Analytics consent banner.** Accept is the primary button and comes first; Decline

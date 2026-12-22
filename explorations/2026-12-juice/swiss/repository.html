@@ -34,7 +34,13 @@
 <div class="savebar is-dirty"><span role="status">Unsaved changes</span><button type="button" class="btn btn-1">Save</button></div></div></section>
 <section class="sec sec-2" aria-labelledby="sec-2">
 <header>
-<h2 id="sec-2">Permissions</h2></header>
+<h2 id="sec-2">GitHub</h2></header>
+<div class="stack wide">
+<p class="soft read">Whether the server reads this repository&rsquo;s pushed commits on GitHub. Sessions appear under commits only once it is paired.</p>
+<p>Paired with acme-labs/checkout-service &middot; Connected by /acme-labs</p></div></section>
+<section class="sec sec-2" aria-labelledby="sec-3">
+<header>
+<h2 id="sec-3">Permissions</h2></header>
 <div class="form">
 <p class="soft read">Per-action scope (enforced on web &amp; CLI). On the role ladder, writing team assets needs maintainer+; this policy can narrow it to Owner only. Adjust per-user via role changes in the Members tab.</p>
 <div class="field"><label for="tp">Team settings (.claude/.agents/.codex) upload</label><span class="sel"><select class="input" id="tp"><option selected>maintainer+ (default)</option><option>Owner only</option></select><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></span></div>
@@ -43,37 +49,39 @@
 <div class="field"><label for="rt">Keep replaced session reports</label><input class="input" id="rt" value="400" inputmode="numeric" aria-invalid="true" aria-describedby="rt-e">
 <p class="err" id="rt-e">Enter a whole number of days from 1 to 365, or leave it empty to keep them with no time limit.</p></div>
 <div class="savebar is-dirty"><span role="status">Unsaved changes</span><button type="button" class="btn btn-1">Save</button></div></div></section>
-<section class="sec sec-2" aria-labelledby="sec-3">
+<section class="sec sec-2" aria-labelledby="sec-4">
 <header>
-<h2 id="sec-3">Storage</h2></header>
+<h2 id="sec-4">Team passphrase</h2></header>
+<div class="stack wide">
+<p class="soft read">Members share secrets with the same passphrase. Set or rotate it with <code>cxt secrets</code>.</p>
+<p>Set &middot; key <code>a1b2c3</code> &middot; updated by mina</p></div></section>
+<section class="sec sec-2" aria-labelledby="sec-5">
+<header>
+<h2 id="sec-5">Notification delivery</h2></header>
+<div class="stack wide">
+<p class="soft read">Latest 100 events. Delivery retries survive server restarts. A receiver may see the same event ID more than once.</p>
+<ul class="rows">
+<li>
+<article class="stack stack-s" aria-label="Delivered: Team secrets updated by mina">
+<p class="row"><span class="b b-ok">Delivered</span><span>Team secrets updated by mina</span></p>
+<p class="meta">12-18 10:22 &middot; Attempts 1 &middot; HTTP 200</p></article></li>
+<li>
+<article class="stack stack-s" aria-label="Needs attention: jonas joined as viewer">
+<p class="row"><span class="b b-bad">Needs attention</span><span>jonas joined as viewer</span></p>
+<p class="meta">12-16 11:40 &middot; Attempts 8 &middot; HTTP 404</p>
+<p class="small">Reason: Receiver rejected the request</p></article>
+<div class="acts"><button type="button" class="btn btn-s">Retry with current webhook</button></div></li></ul>
+<p class="meta">Retry uses the webhook currently saved in repository settings.</p></div></section>
+<section class="sec sec-2" aria-labelledby="sec-6">
+<header>
+<h2 id="sec-6">Storage</h2></header>
 <div class="stack wide">
 <p>21.4 GiB of 60 GiB used <span class="soft">&middot; Pro plan</span></p>
 <div class="meter" role="meter" aria-label="Storage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="36" aria-valuetext="21.4 GiB of 60 GiB"><i style="width: 36%"></i></div>
-<p class="meta read">This limit is shared by all repositories in this repository's space, and the amount above is what they hold together. This repository holds 6.2 GiB of it.</p>
-<h3>Usage changes &middot; latest 50</h3>
-<div class="tbl-box" role="region" tabindex="0" aria-label="Usage changes &middot; latest 50">
-<table class="tbl"><caption class="vh">Usage changes &middot; latest 50</caption><thead>
-<tr><th scope="col">Time</th><th scope="col">Reason</th><th scope="col" class="num">Bytes</th></tr></thead><tbody>
-<tr><td class="mono">12-18 10:20</td><td>Storage changed</td><td class="num">+14.2 MiB</td></tr>
-<tr><td class="mono">12-17 14:41</td><td>Storage changed</td><td class="num">+3.1 MiB</td></tr>
-<tr><td class="mono">12-16 02:00</td><td>Reconciliation adjustment</td><td class="num">&minus;0.4 MiB</td></tr>
-<tr><td class="mono">12-01 00:00</td><td>Plan policy changed</td><td class="num">0 B</td></tr></tbody></table></div></div></section>
-<section class="sec sec-2" aria-labelledby="sec-4">
+<p class="meta read">This limit is shared by all repositories in this repository's space, and the amount above is what they hold together. This repository holds 6.2 GiB of it.</p></div></section>
+<section class="sec sec-2" aria-labelledby="sec-7">
 <header>
-<h2 id="sec-4">Role capabilities</h2></header>
-<div class="stack wide">
-<div class="tbl-box" role="region" tabindex="0" aria-label="Repository capabilities by role">
-<table class="tbl"><caption class="vh">Repository capabilities by role</caption><thead>
-<tr><th scope="col">Capability</th><th scope="col">viewer</th><th scope="col">puller</th><th scope="col">member</th><th scope="col">maintainer</th><th scope="col">owner</th></tr></thead><tbody>
-<tr><th scope="row">Read sessions on the web</th><td><svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 6 3 3 5-6"/></svg><span class="vh">viewer: Read sessions on the web allowed</span></td><td><svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 6 3 3 5-6"/></svg><span class="vh">puller: Read sessions on the web allowed</span></td><td><svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 6 3 3 5-6"/></svg><span class="vh">member: Read sessions on the web allowed</span></td><td><svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 6 3 3 5-6"/></svg><span class="vh">maintainer: Read sessions on the web allowed</span></td><td><svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 6 3 3 5-6"/></svg><span class="vh">owner: Read sessions on the web allowed</span></td></tr>
-<tr><th scope="row">Download team settings and secrets</th><td><span class="no" aria-hidden="true">&minus;</span><span class="vh">viewer: Download team settings and secrets not allowed</span></td><td><svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 6 3 3 5-6"/></svg><span class="vh">puller: Download team settings and secrets allowed</span></td><td><svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 6 3 3 5-6"/></svg><span class="vh">member: Download team settings and secrets allowed</span></td><td><svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 6 3 3 5-6"/></svg><span class="vh">maintainer: Download team settings and secrets allowed</span></td><td><svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 6 3 3 5-6"/></svg><span class="vh">owner: Download team settings and secrets allowed</span></td></tr>
-<tr><th scope="row">Upload sessions</th><td><span class="no" aria-hidden="true">&minus;</span><span class="vh">viewer: Upload sessions not allowed</span></td><td><span class="no" aria-hidden="true">&minus;</span><span class="vh">puller: Upload sessions not allowed</span></td><td><svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 6 3 3 5-6"/></svg><span class="vh">member: Upload sessions allowed</span></td><td><svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 6 3 3 5-6"/></svg><span class="vh">maintainer: Upload sessions allowed</span></td><td><svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 6 3 3 5-6"/></svg><span class="vh">owner: Upload sessions allowed</span></td></tr>
-<tr><th scope="row">Manage secrets &middot; team settings</th><td><span class="no" aria-hidden="true">&minus;</span><span class="vh">viewer: Manage secrets &middot; team settings not allowed</span></td><td><span class="no" aria-hidden="true">&minus;</span><span class="vh">puller: Manage secrets &middot; team settings not allowed</span></td><td><span class="no" aria-hidden="true">&minus;</span><span class="vh">member: Manage secrets &middot; team settings not allowed</span></td><td><svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 6 3 3 5-6"/></svg><span class="vh">maintainer: Manage secrets &middot; team settings allowed</span></td><td><svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 6 3 3 5-6"/></svg><span class="vh">owner: Manage secrets &middot; team settings allowed</span></td></tr>
-<tr><th scope="row">Administer repository</th><td><span class="no" aria-hidden="true">&minus;</span><span class="vh">viewer: Administer repository not allowed</span></td><td><span class="no" aria-hidden="true">&minus;</span><span class="vh">puller: Administer repository not allowed</span></td><td><span class="no" aria-hidden="true">&minus;</span><span class="vh">member: Administer repository not allowed</span></td><td><span class="no" aria-hidden="true">&minus;</span><span class="vh">maintainer: Administer repository not allowed</span></td><td><svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 6 3 3 5-6"/></svg><span class="vh">owner: Administer repository allowed</span></td></tr></tbody></table></div>
-<p class="meta">Cumulative from lower to higher access. Every role includes the capabilities to its left. Policies in Repository Settings can narrow maintainer team-asset writes to Owner only, but can never grant access below the baseline role.</p></div></section>
-<section class="sec sec-2" aria-labelledby="sec-5">
-<header>
-<h2 id="sec-5">Danger zone</h2>
+<h2 id="sec-7">Danger zone</h2>
 <p class="meta">Each of these applies at once, without Save.</p></header>
 <ul class="rows">
 <li>
@@ -167,7 +175,7 @@
 <section class="part" aria-labelledby="part-7">
 <header class="part-head">
 <h2 id="part-7">Members <span class="count">4</span></h2>
-<p class="soft read">The Members tab: people and their role, then invite links.</p></header>
+<p class="soft read">The Members tab: people and their role, then invite links, then what each role may do.</p></header>
 <div class="specs specs-wide">
 <div class="spec">
 <p class="cap">People</p>
@@ -212,7 +220,20 @@
 <div class="spec">
 <p class="cap">No invites</p>
 <div class="empty">
-<p class="soft">No pending invites — pick a role above and create a link.</p></div></div></div></section></div>
+<p class="soft">No pending invites — pick a role above and create a link.</p></div></div></div>
+<div class="spec" style="margin-top: var(--space-7)">
+<p class="cap">Role capabilities: the last thing on Members, where every member can read it</p>
+<h3>Role capabilities</h3>
+<div class="stack wide">
+<div class="tbl-box" role="region" tabindex="0" aria-label="Repository capabilities by role">
+<table class="tbl"><caption class="vh">Repository capabilities by role</caption><thead>
+<tr><th scope="col">Capability</th><th scope="col">viewer</th><th scope="col">puller</th><th scope="col">member</th><th scope="col">maintainer</th><th scope="col">owner</th></tr></thead><tbody>
+<tr><th scope="row">Read sessions on the web</th><td><svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 6 3 3 5-6"/></svg><span class="vh">viewer: Read sessions on the web allowed</span></td><td><svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 6 3 3 5-6"/></svg><span class="vh">puller: Read sessions on the web allowed</span></td><td><svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 6 3 3 5-6"/></svg><span class="vh">member: Read sessions on the web allowed</span></td><td><svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 6 3 3 5-6"/></svg><span class="vh">maintainer: Read sessions on the web allowed</span></td><td><svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 6 3 3 5-6"/></svg><span class="vh">owner: Read sessions on the web allowed</span></td></tr>
+<tr><th scope="row">Download team settings and secrets</th><td><span class="no" aria-hidden="true">&minus;</span><span class="vh">viewer: Download team settings and secrets not allowed</span></td><td><svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 6 3 3 5-6"/></svg><span class="vh">puller: Download team settings and secrets allowed</span></td><td><svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 6 3 3 5-6"/></svg><span class="vh">member: Download team settings and secrets allowed</span></td><td><svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 6 3 3 5-6"/></svg><span class="vh">maintainer: Download team settings and secrets allowed</span></td><td><svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 6 3 3 5-6"/></svg><span class="vh">owner: Download team settings and secrets allowed</span></td></tr>
+<tr><th scope="row">Upload sessions</th><td><span class="no" aria-hidden="true">&minus;</span><span class="vh">viewer: Upload sessions not allowed</span></td><td><span class="no" aria-hidden="true">&minus;</span><span class="vh">puller: Upload sessions not allowed</span></td><td><svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 6 3 3 5-6"/></svg><span class="vh">member: Upload sessions allowed</span></td><td><svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 6 3 3 5-6"/></svg><span class="vh">maintainer: Upload sessions allowed</span></td><td><svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 6 3 3 5-6"/></svg><span class="vh">owner: Upload sessions allowed</span></td></tr>
+<tr><th scope="row">Manage secrets &middot; team settings</th><td><span class="no" aria-hidden="true">&minus;</span><span class="vh">viewer: Manage secrets &middot; team settings not allowed</span></td><td><span class="no" aria-hidden="true">&minus;</span><span class="vh">puller: Manage secrets &middot; team settings not allowed</span></td><td><span class="no" aria-hidden="true">&minus;</span><span class="vh">member: Manage secrets &middot; team settings not allowed</span></td><td><svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 6 3 3 5-6"/></svg><span class="vh">maintainer: Manage secrets &middot; team settings allowed</span></td><td><svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 6 3 3 5-6"/></svg><span class="vh">owner: Manage secrets &middot; team settings allowed</span></td></tr>
+<tr><th scope="row">Administer repository</th><td><span class="no" aria-hidden="true">&minus;</span><span class="vh">viewer: Administer repository not allowed</span></td><td><span class="no" aria-hidden="true">&minus;</span><span class="vh">puller: Administer repository not allowed</span></td><td><span class="no" aria-hidden="true">&minus;</span><span class="vh">member: Administer repository not allowed</span></td><td><span class="no" aria-hidden="true">&minus;</span><span class="vh">maintainer: Administer repository not allowed</span></td><td><svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 6 3 3 5-6"/></svg><span class="vh">owner: Administer repository allowed</span></td></tr></tbody></table></div>
+<p class="meta">Cumulative from lower to higher access. Every role includes the capabilities to its left. Policies in Repository Settings can narrow maintainer team-asset writes to Owner only, but can never grant access below the baseline role.</p></div></div></section></div>
 <div id="connections">
 <section class="part" aria-labelledby="part-8">
 <header class="part-head">
@@ -225,8 +246,8 @@
 <li>
 <div>
 <p class="name mono">github.com/acme-labs/checkout-service</p>
-<p class="meta">2 worktrees &middot; last upload 12-18 10:20</p></div>
-<div class="acts"><a class="btn btn-s" href="#connections">Open code repository</a></div></li></ul></div>
+<p class="meta">Setup address: <code class="any">https://cxthub.io/acme-labs/checkout-service</code></p></div>
+<div class="acts"><button type="button" class="btn btn-s">Copy<span class="vh"> the setup address</span></button><a class="btn btn-s" href="#connections">Open code repository</a><a class="btn btn-s" href="app.html">Sessions</a></div></li></ul></div>
 <div class="spec">
 <p class="cap">Nothing connected yet</p>
 <div class="empty">
@@ -295,6 +316,24 @@
 <nav class="menu" aria-label="Personal navigation">
 <p class="meta" style="padding: var(--space-2) var(--space-3)">@alex</p><a href="profile.html">My profile</a><a href="organization.html">My organizations</a><a href="organization.html">My enterprises</a><a href="account.html">GitHub connections</a><a href="billing.html">Billing</a><a href="account.html">Account settings</a>
 <div class="rule"></div><a href="entry.html">Sign out</a></nav></div></div></section>
+<section class="part" aria-labelledby="part-12">
+<header class="part-head">
+<h2 id="part-12">The bar on a phone</h2>
+<p class="soft read">A name decides. With a name in the bar the first row is the name&rsquo;s, and the theme goes to the end of the second row, beside the search field where there is one. Without a name the theme stays in the first row. On every page of the app the word CXTHub is hidden, and still read.</p></header>
+<div class="specs">
+<div class="spec">
+<p class="cap">Sessions: a name and a search field</p>
+<div class="bar bar-phone" aria-hidden="true"><div><span class="sq"><svg class="icon" viewBox="0 0 16 16"><path d="M2 4.5h12M2 8h12M2 11.5h12"/></svg></span><span class="bar-logo"><svg aria-hidden="true"><use href="#cxt-logo"/></svg></span><span class="crumb-btn">checkout-service<svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></span><span class="sq end">+</span><span class="sq"><i class="av-dot"></i></span></div><div><span class="find">Search commits, branches, conversations</span><span class="theme-pic "><span>Auto</span><span>Light</span><span>Dark</span></span></div></div></div>
+<div class="spec">
+<p class="cap">A name, no search field: repository settings, for example</p>
+<div class="bar bar-phone" aria-hidden="true"><div><span class="bar-logo"><svg aria-hidden="true"><use href="#cxt-logo"/></svg></span><span class="crumb-btn">checkout-service<svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></span><span class="sq end">+</span><span class="sq"><i class="av-dot"></i></span></div><div><span class="theme-pic end"><span>Auto</span><span>Light</span><span>Dark</span></span></div></div></div>
+<div class="spec">
+<p class="cap">No name: the logo stands alone</p>
+<div class="bar bar-phone" aria-hidden="true"><div><span class="bar-logo"><svg aria-hidden="true"><use href="#cxt-logo"/></svg></span><span class="theme-pic end"><span>Auto</span><span>Light</span><span>Dark</span></span><span class="sq">+</span><span class="sq"><i class="av-dot"></i></span></div></div></div>
+<div class="spec">
+<p class="cap">A public page or an entry card: the word stays</p>
+<div class="bar bar-phone" aria-hidden="true"><div><span class="bar-logo"><svg aria-hidden="true"><use href="#cxt-logo"/></svg><span>CXTHub</span></span><span class="theme-pic end"><span>Auto</span><span>Light</span><span>Dark</span></span></div></div></div>
+</div></section>
 <section class="part" aria-labelledby="part-10">
 <header class="part-head">
 <h2 id="part-10">New repository</h2>

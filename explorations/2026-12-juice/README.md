@@ -156,6 +156,26 @@ to stay as they were, so only what the brief named changed:
 
 Everything below that is not in the product is marked **proposal**.
 
+### Since design system v2.2
+
+Answers to the open points from building the web app (cxthub pull request 780).
+
+- **Billing.** The seat stepper is two buttons around a number field; the checkout is a
+  sheet in place of a fold; "Seats: other states" and "Subscription: other states" are
+  drawn under the page. The word CXTHub leaves the bar at 960px and below.
+- **Landing.** Plain prices in the price band, sample commits that are not links, the
+  language in the footer. At 1199px and below the two drawings stand side by side under
+  the text, so their words stay readable.
+- **Pricing.** The "Current plan" state is gone; the language is in the footer.
+- **Repository.** Settings in seven sections, GitHub, Team passphrase and Notification
+  delivery among them. The table of roles moved to Members. Worktrees, the last upload
+  and the table of storage changes are gone. "The bar on a phone" is new.
+- **Entry.** The language on every card, "Back" on the sign-in card, a repository's
+  invitation that no longer works, the consent band at half the window with a toast
+  above it.
+- **Profile.** Requests and invitations first, then repositories, then activity. The
+  calendar's weekday names stay in place and its edge fades.
+
 ### Since design system v2.1
 
 - **Landing.** The drawing over "$ git push" was the app's menu (Repositories, Settings,

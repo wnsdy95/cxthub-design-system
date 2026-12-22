@@ -107,6 +107,22 @@
   .segsw-row:is([aria-selected="true"], .is-sel):not(.segsw-solo):focus-visible { outline-offset: var(--focus-offset); }
 }
 
+/* ---- Stepper: a count between a minus and a plus. The ring goes round the whole; the button pressed from the keyboard is inverted. ---- */
+.stepper { display: inline-grid; grid-template-columns: var(--stepper-height) var(--size-media) var(--stepper-height); height: calc(var(--stepper-height) + var(--border-width-hairline) * 2); border: var(--border-width-hairline) solid var(--color-ink); background: var(--color-paper); }
+.stepper > * { min-width: 0; height: 100%; margin: 0; padding: 0; border: 0; border-radius: var(--radius-none); background: transparent; color: var(--color-ink); font-size: var(--font-size-18); line-height: var(--line-height-18); text-align: center; }
+.stepper button { cursor: pointer; }
+.stepper button:hover, .stepper button:focus-visible { background: var(--color-ink); color: var(--color-paper); }
+.stepper button[aria-disabled="true"] { background: transparent; color: var(--color-ink-muted); cursor: default; }
+.stepper input { appearance: textfield; border-inline: var(--border-width-hairline) solid var(--color-ink); font-family: var(--font-mono); letter-spacing: 0; }
+.stepper input::-webkit-inner-spin-button, .stepper input::-webkit-outer-spin-button { appearance: none; margin: 0; }
+.stepper :focus-visible { outline: none; }
+.stepper:has(:focus-visible), .stepper.is-focus { outline: var(--focus-width) solid var(--color-focus); outline-offset: var(--focus-offset); }
+
+/* The language on paper: a small select under the last list of a public footer. */
+.lang-foot { display: inline-block; position: relative; margin-top: var(--space-4); }
+.lang-foot select { appearance: none; min-height: var(--button-height); margin: 0; padding: 0 var(--space-7) 0 var(--space-3); border: var(--border-width-hairline) solid var(--color-ink); border-radius: var(--radius-none); background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); font-size: var(--font-size-13); line-height: var(--line-height-13); letter-spacing: var(--letter-spacing-ui); cursor: pointer; }
+.lang-foot svg { position: absolute; right: var(--space-3); top: 50%; width: var(--size-icon-small); height: var(--size-icon-small); transform: translateY(-50%); fill: none; stroke: currentColor; stroke-width: var(--border-width-strong); pointer-events: none; }
+
 /* Notices: four levels, each with a word, never color alone. */
 .note { display: grid; grid-template-columns: auto 1fr; gap: var(--space-1) var(--space-3); padding: var(--space-3) var(--space-4); border: var(--border-width-hairline) solid var(--color-ink); border-left-width: var(--border-width-bar); background: var(--color-paper); color: var(--color-ink); font-size: var(--font-size-14); line-height: var(--line-height-14); }
 .note > b:first-child { font-weight: var(--font-weight-bold); }

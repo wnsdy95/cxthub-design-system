@@ -6,17 +6,17 @@ and 375px:
 
 | Screen | File | What it shows |
 |---|---|---|
-| Landing | [`landing.html`](../explorations/2026-12-juice/swiss/landing.html) | public header and footer, the display line, command lines, a drawing of a commit and its sessions, a graph excerpt |
+| Landing | [`landing.html`](../explorations/2026-12-juice/swiss/landing.html) | public header and footer, the display line, command lines, a drawing of a commit and its sessions, a sample commit list |
 | Pricing | [`pricing.html`](../explorations/2026-12-juice/swiss/pricing.html) | plan cards, the monthly or yearly control, the comparison table |
-| Billing | [`billing.html`](../explorations/2026-12-juice/swiss/billing.html) | app top bar, summary, seat stepper, storage meter, notices, the cancel sheet, page states |
+| Billing | [`billing.html`](../explorations/2026-12-juice/swiss/billing.html) | app top bar, summary, seat stepper and its states, storage meter, notices, the checkout and cancel sheets, the states of a subscription, page states |
 | App | [`app.html`](../explorations/2026-12-juice/swiss/app.html) | top bar (signed in or not), side menu and drawer, commit cards and graph, the context pane, segment switcher, conversation, the divider, page states |
 | Session views | [`views.html`](../explorations/2026-12-juice/swiss/views.html) | all sessions, on hold, waiting, archived, search; a commit's extra parts; branch, worktree and pull request |
 | Session | [`session.html`](../explorations/2026-12-juice/swiss/session.html) | a whole session, every part of a conversation, Markdown, calls between agents |
-| Repository | [`repository.html`](../explorations/2026-12-juice/swiss/repository.html) | settings and form controls, members and invites, details, the switcher and the bar's menus, creating, a visitor's view |
+| Repository | [`repository.html`](../explorations/2026-12-juice/swiss/repository.html) | settings and form controls, members, invites and roles, details, the switcher and the bar's menus, the bar on a phone, creating, a visitor's view |
 | Account | [`account.html`](../explorations/2026-12-juice/swiss/account.html) | account settings, upload tokens, photo upload, notification delivery, GitHub connections, toast |
-| Profile | [`profile.html`](../explorations/2026-12-juice/swiss/profile.html) | the activity heatmap, avatars, the invitation inbox, repository cards |
+| Profile | [`profile.html`](../explorations/2026-12-juice/swiss/profile.html) | transfer requests and the invitation inbox, repository cards, the activity heatmap, avatars |
 | Organization | [`organization.html`](../explorations/2026-12-juice/swiss/organization.html) | people, teams, policies, audit log, storage; enterprise and identity; invitations; setting-change requests |
-| Entry | [`entry.html`](../explorations/2026-12-juice/swiss/entry.html) | the sign-in card, device approval, MCP consent, an invitation, the analytics choice |
+| Entry | [`entry.html`](../explorations/2026-12-juice/swiss/entry.html) | the sign-in card, device approval, MCP consent, invitations, the analytics choice, also with a toast |
 | Legal | [`legal.html`](../explorations/2026-12-juice/swiss/legal.html) | long documents |
 | Not found | [`notfound.html`](../explorations/2026-12-juice/swiss/notfound.html) | 404, the app error, private or missing |
 | Graph rules | [`graph.html`](../explorations/2026-12-juice/swiss/graph.html) | the commit graph and the segment switcher: rules and specimen sheets |
