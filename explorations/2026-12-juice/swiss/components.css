@@ -107,6 +107,7 @@ h3, .h3 { font-size: var(--font-size-14); line-height: var(--line-height-14); fo
 .btn-w { width: 100%; }
 .btn:disabled, .btn[aria-disabled="true"] { border-color: var(--color-ink-muted); background: var(--color-paper); color: var(--color-ink-muted); cursor: not-allowed; }
 .is-focus { outline: var(--focus-width) solid var(--color-focus); outline-offset: var(--focus-offset); }
+.bar .is-focus { outline-color: var(--color-focus-on-slab); }
 .quiet { padding: 0; border: 0; background: none; text-decoration: underline; text-underline-offset: var(--font-underline-offset); font-size: var(--font-size-13); line-height: var(--layout-target-min); cursor: pointer; }
 .quiet:hover { text-decoration-thickness: var(--border-width-strong); }
 
@@ -127,6 +128,15 @@ textarea.input { min-height: calc(var(--field-height) * 2); padding: var(--space
 .sel:has(:disabled) { color: var(--color-ink-muted); }
 .sel-s { width: auto; }
 .sel-s > select { width: auto; min-height: var(--button-height); font-size: var(--font-size-13); line-height: var(--line-height-13); }
+/* The drop-down on the slab, in the menu button's look (SPEC section 50). No page has one now; dropdown.html shows it. */
+.sel-slab { width: auto; color: var(--color-on-slab); }
+.sel-slab > select { appearance: none; height: var(--size-control); margin: 0; padding: 0 var(--space-7) 0 var(--space-3); border: var(--border-width-hairline) solid var(--color-on-slab-muted); border-radius: var(--radius-none); background: var(--color-slab); color: inherit; font-family: var(--font-sans); font-size: var(--font-size-13); line-height: var(--line-height-13); letter-spacing: var(--letter-spacing-ui); }
+.sel-slab option { background: var(--color-paper); color: var(--color-ink); }
+.sel-slab:hover, .sel-slab.is-hover, .sel-slab.is-open { color: var(--color-slab); }
+.sel-slab:hover > select, .sel-slab.is-hover > select, .sel-slab.is-open > select { border-color: var(--color-on-slab); background: var(--color-on-slab); }
+/* On its own: a browser that does not know :open drops this rule only. */
+.sel-slab:has(> select:open) { color: var(--color-slab); }
+.sel-slab > select:open { border-color: var(--color-on-slab); background: var(--color-on-slab); }
 .with-btn { display: flex; gap: var(--space-2); }
 .with-btn .input { flex: 1; min-width: 0; }
 .with-btn .btn { min-height: var(--field-height); flex: none; }
@@ -280,7 +290,7 @@ a.card:hover .name { text-decoration: underline; }
 .entry .btn { width: 100%; }
 .entry .with-btn .btn { width: auto; }
 .entry .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
-.entry-logo { display: inline-flex; align-items: center; gap: var(--space-2); font-size: var(--font-size-18); line-height: var(--line-height-18); }
+.entry-logo { display: flex; align-items: center; gap: var(--space-2); min-height: var(--button-height); font-size: var(--font-size-18); line-height: var(--line-height-18); }
 .entry-logo svg { width: var(--size-icon-large); height: var(--size-icon-large); }
 .or { display: flex; align-items: center; gap: var(--space-3); font-size: var(--font-size-12); color: var(--color-ink-soft); }
 .or::before, .or::after { content: ""; flex: 1; border-top: var(--border-width-hairline) solid var(--color-hairline); }

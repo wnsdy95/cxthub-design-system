@@ -514,7 +514,7 @@ body:has(#md-prompts:checked) .conv-stream .turn:not(.t-user) { display: none; }
 .skel i { display: block; height: var(--size-icon-small); background-color: var(--color-hairline); }
 .skel i:first-child { width: 70%; }
 .skel i + i { width: 40%; }
-/* Not signed in: the language switcher and Sign in take the place of the menus, and what only a member has is gone. */
+/* Not signed in: Sign in takes the place of the menus, and what only a member has is gone. */
 body:not(:has(#sv-visitor:checked)) .out-only, body:has(#sv-visitor:checked) .in-only { display: none; }
 body:has(#sv-loading:checked) .work, body:has(#sv-empty:checked) .work, body:has(#sv-error:checked) .work, body:has(#sv-denied:checked) .work { display: none; }
 body:has(#sv-loading:checked) #sv-loading-v, body:has(#sv-empty:checked) #sv-empty-v, body:has(#sv-error:checked) #sv-error-v, body:has(#sv-denied:checked) #sv-denied-v { display: block; }
@@ -589,7 +589,7 @@ body:has(#sv-denied:checked) .menu .side-section:not(.sv-section), body:has(#sv-
 <fieldset class="theme"><legend>Theme</legend><label><input type="radio" name="theme" id="t-auto" checked>Auto</label><label><input type="radio" name="theme" id="t-light">Light</label><label><input type="radio" name="theme" id="t-dark">Dark</label></fieldset>
 <details class="dd in-only"><summary class="icon-btn"><span aria-hidden="true">+</span><span class="vh">Create new</span></summary><ul class="dd-menu dd-r"><li><a href="repository.html">New repository</a></li><li><a href="organization.html#create">New organization</a></li><li><a href="organization.html#create">New enterprise</a></li></ul></details>
 <details class="dd in-only"><summary class="user-pill"><span class="user-sq" aria-hidden="true"></span>alex<span class="vh">, Profile menu</span></summary><ul class="dd-menu dd-r"><li><a href="profile.html">@alex</a></li><li><a href="profile.html">My profile</a></li><li><a href="organization.html#create">My organizations</a></li><li><a href="organization.html#enterprise">My enterprises</a></li><li><a href="account.html#github">GitHub connections</a></li><li><a href="billing.html">Billing</a></li><li><a href="account.html">Account settings</a></li><li><a href="landing.html">Sign out</a></li></ul></details>
-<span class="lang out-only"><select aria-label="Language"><option selected>English</option><option>Korean</option></select><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg><svg class="globe" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><ellipse cx="8" cy="8" rx="2.75" ry="6.5"/><path d="M1.5 8h13"/></svg></span><a class="bar-btn out-only" href="entry.html">Sign in</a>
+<a class="bar-btn out-only" href="entry.html">Sign in</a>
 </div>
 </div>
 <nav class="repo-tabs" aria-label="Repository"><a class="repo-tab active" href="app.html" aria-current="page">Sessions</a><a class="repo-tab in-only" href="repository.html#connections">Code repositories <span class="n">1</span></a><a class="repo-tab in-only" href="repository.html#members">Members <span class="n">4</span></a><a class="repo-tab in-only" href="repository.html">Settings</a></nav>

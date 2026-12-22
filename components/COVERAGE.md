@@ -20,7 +20,7 @@ notices, page states) apply to every row and are not repeated.
 | `legal` | Terms of service; Refund and automatic renewal | [legal.html](../explorations/2026-12-juice/swiss/legal.html), [#refund](../explorations/2026-12-juice/swiss/legal.html#refund) | 2, 53 | its own; both documents share it |
 | `user`, a person | A profile: repositories, token activity; on your own, first the transfer requests and the invitation inbox | [profile.html](../explorations/2026-12-juice/swiss/profile.html) | 3, 30, 31, 48, 49, 52 | its own (the profile layout) |
 | `user`, an organization | Repositories, teams, people, policies, audit log, storage, settings | [organization.html](../explorations/2026-12-juice/swiss/organization.html) | 3, 11, 31, 40, 41, 48, 49, 52, 56 | the profile layout |
-| `account`, section `account` | Account settings | [account.html](../explorations/2026-12-juice/swiss/account.html) | 9, 31, 37, 38, 40, 45, 50, 56 | its own (the account area) |
+| `account`, section `account` | Account settings | [account.html](../explorations/2026-12-juice/swiss/account.html) | 9, 31, 37, 38, 40, 45, 56 | its own (the account area) |
 | `account`, section `billing` | Billing | [billing.html](../explorations/2026-12-juice/swiss/billing.html) | 3, 12, 26, 27 | its own |
 | `account`, section `organizations` | Your organizations; create one | [organization.html#create](../explorations/2026-12-juice/swiss/organization.html#create) | 31, 48, 56 | the account area, with a list of spaces |
 | `account`, section `enterprises` | Your enterprises; create one | [organization.html#create](../explorations/2026-12-juice/swiss/organization.html#create) | 31, 48, 56 | `account`, section `organizations`, with other words |
@@ -32,7 +32,7 @@ notices, page states) apply to every row and are not repeated.
 | `device` | Approve a CLI sign-in | [entry.html](../explorations/2026-12-juice/swiss/entry.html) | 33, 34 | the entry card |
 | `mcpConsent` | Approve an MCP connection | [entry.html](../explorations/2026-12-juice/swiss/entry.html) | 33, 35 | the entry card |
 | `repositoryCreate` | New repository | [repository.html](../explorations/2026-12-juice/swiss/repository.html) | 9, 52, 56 | one column of a form |
-| `repository`, tab Sessions | The commit list with the open commit | [app.html](../explorations/2026-12-juice/swiss/app.html), rules in [graph.html](../explorations/2026-12-juice/swiss/graph.html) | 3, 4, 5, 12, 13, 15, 16, 17, 18, 19, 23, 24, 29, 32, 50, 57 | its own (the app) |
+| `repository`, tab Sessions | The commit list with the open commit | [app.html](../explorations/2026-12-juice/swiss/app.html), rules in [graph.html](../explorations/2026-12-juice/swiss/graph.html) | 3, 4, 5, 12, 13, 15, 16, 17, 18, 19, 23, 24, 29, 32, 57 | its own (the app) |
 | `repository`, tab Code repositories | Connected clones, repository details | [repository.html#connections](../explorations/2026-12-juice/swiss/repository.html#connections) | 3, 11, 22, 38, 52 | the app's bar and tabs over one column |
 | `repository`, tab Members | People, roles, invite links, what each role may do | [repository.html#members](../explorations/2026-12-juice/swiss/repository.html#members) | 3, 9, 11, 31, 41, 49, 52 | the same |
 | `repository`, tab Settings | Visibility, GitHub, permissions, team passphrase, notification delivery, storage, danger zone | [repository.html#settings](../explorations/2026-12-juice/swiss/repository.html#settings) | 3, 11, 37, 38, 40, 46, 47, 52, 56 | the same |
@@ -61,7 +61,7 @@ notices, page states) apply to every row and are not repeated.
 | Part | Where cxthub shows it | Reference page | SPEC section |
 |---|---|---|---|
 | Sign-in card | in place of a page that needs an account | [entry.html](../explorations/2026-12-juice/swiss/entry.html) | 33 |
-| Language switcher | the app's bar when nobody is signed in, the public footer, every entry card, the account settings | [app.html](../explorations/2026-12-juice/swiss/app.html) (Not signed in), [entry.html](../explorations/2026-12-juice/swiss/entry.html), [account.html](../explorations/2026-12-juice/swiss/account.html) | 3, 50 |
+| Drop-down | not used on a page now in its look for a bar; its look on paper picks roles and how long an invite link lasts | [dropdown.html](../explorations/2026-12-juice/swiss/dropdown.html) | 50 |
 | Analytics consent banner | over the public pages and the app | [entry.html](../explorations/2026-12-juice/swiss/entry.html) | 36 |
 | Repository switcher, create menu, account menu | the app's bar | [repository.html](../explorations/2026-12-juice/swiss/repository.html) | 9, 32 |
 | Toast | the app; above the analytics band while that is open | [account.html](../explorations/2026-12-juice/swiss/account.html), [entry.html](../explorations/2026-12-juice/swiss/entry.html) | 54 |

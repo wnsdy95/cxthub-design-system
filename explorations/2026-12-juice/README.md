@@ -156,6 +156,19 @@ to stay as they were, so only what the brief named changed:
 
 Everything below that is not in the product is marked **proposal**.
 
+### Since design system v2.4
+
+- **The language menu is gone** from entry, account, organization, app, repository,
+  landing, pricing, legal and not found: CXTHub follows the browser's language.
+- **Entry cards.** The logo stands alone in its row, which keeps its height. The card that
+  checks a connection request had a lower row; it now has the same one, so nothing moves
+  when the request appears.
+- **Account.** Preferences holds the two switches.
+- **Landing.** The footer had a fixed least height, which left an empty field under the last
+  list. It is now as high as its content, like the other footers.
+- **Drop-down**, `swiss/dropdown.html`: a new page with both looks of the component, on
+  paper and on the slab, in every state.
+
 ### Since design system v2.3
 
 - **App.** The panes, the menu and the views are frames with a box inside that scrolls.

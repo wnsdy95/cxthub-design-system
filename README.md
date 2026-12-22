@@ -14,6 +14,20 @@ This repository decides how that product looks and feels.
 [`components/COVERAGE.md`](components/COVERAGE.md) maps every cxthub screen to the
 page that shows it.
 
+**v2.4** takes the choice of language off every page. CXTHub follows the browser's language:
+Korean for a browser that has Korean first, English for every other. This was the owner's
+decision, and it replaces what v2.1 and v2.2 say below about the language switcher.
+
+- **Pages.** The menu is gone from the app's bar, the public footer, every entry card and
+  the account settings. The logo row of an entry card keeps its height, so the title below
+  it stands where it did.
+- **Drop-down** (section 50, was "Language switcher"). The component stays, with a general
+  name and both looks. [`dropdown.html`](explorations/2026-12-juice/swiss/dropdown.html)
+  draws every state. The globe icon is gone.
+- **Language** (section 1, new). The browser rule, in one place, and how Korean text
+  breaks.
+- **Tokens and section numbers.** No change.
+
 **v2.3** adds a scrollbar and hides the divider until it is wanted. The owner decided the
 three rules; [`scrolling.html`](explorations/2026-12-juice/swiss/scrolling.html) draws
 every state.

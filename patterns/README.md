@@ -20,6 +20,7 @@ and 375px:
 | Legal | [`legal.html`](../explorations/2026-12-juice/swiss/legal.html) | long documents |
 | Not found | [`notfound.html`](../explorations/2026-12-juice/swiss/notfound.html) | 404, the app error, private or missing |
 | Scrollbar and divider | [`scrolling.html`](../explorations/2026-12-juice/swiss/scrolling.html) | every state of both, standing still, and the way from one to the other |
+| Drop-down | [`dropdown.html`](../explorations/2026-12-juice/swiss/dropdown.html) | the drop-down on paper and on the slab, in every state |
 | Graph rules | [`graph.html`](../explorations/2026-12-juice/swiss/graph.html) | the commit graph and the segment switcher: rules and specimen sheets |
 
 Which page shows which cxthub screen is in

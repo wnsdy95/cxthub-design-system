@@ -1,4 +1,4 @@
-# CXTHub component spec, v2.3
+# CXTHub component spec, v2.4
 
 This is the contract for every component the reference screens use. cxthub
 copies this file and `tokens/tokens.css` at a pinned commit of this
@@ -69,7 +69,7 @@ Contents
 47. [GitHub connections and repository picker](#47-github-connections-and-repository-picker)
 48. [Organization, team and enterprise screens](#48-organization-team-and-enterprise-screens)
 49. [Invitations and setting-change requests](#49-invitations-and-setting-change-requests)
-50. [Language switcher](#50-language-switcher)
+50. [Drop-down](#50-drop-down)
 51. [Not found and app errors](#51-not-found-and-app-errors)
 52. [Repository screens: public browse, dashboard, settings, create](#52-repository-screens-public-browse-dashboard-settings-create)
 53. [Legal and long documents](#53-legal-and-long-documents)
@@ -178,6 +178,21 @@ except the mono section label.
 
 Reading text never runs wider than `--layout-measure`.
 
+### Language
+
+CXTHub follows the browser's language. Someone whose browser has Korean as its first
+language gets Korean; everyone else gets English, whatever their language is. There is no
+setting for it and nothing is remembered: a change in the browser shows at the next load.
+So no page draws a choice of language.
+
+Every page works in both:
+
+- Korean words are longer or shorter than the English ones. No width, row or line break
+  depends on the length of an English word.
+- Korean text breaks between words, never inside one (`word-break: keep-all`). Only a
+  word longer than its line is broken (`overflow-wrap`).
+- The page's `lang` names the language it is shown in.
+
 ### Focus
 
 Focus is always visible and never color alone: a ring of `--focus-width` in
@@ -284,8 +299,8 @@ Reference: `landing.html`, `pricing.html` (`.slab`, `.nav-*`, `.band-footer`).
 the slab: the wordmark, four navigation links, Sign in, Sign up (a filled on-slab
 button) and the theme toggle, on one row over a hairline `--color-on-slab` rule. The headline follows on the slab.
 The footer is three columns over a hairline ink rule: the wordmark and copyright
-line, then two link lists. The language (section 50) is a small select under the last
-list, `--space-4` below it.
+line, then two link lists. The last list ends its column; the footer is as high as its
+content.
 
 The landing page asks for the sign-up twice: in the slab and with the button of step 1.
 There is no closing band that asks again. Its prices are the plain prices; the launch
@@ -336,10 +351,10 @@ Reference: `app.html`, `billing.html` (`.top-bar`, `.repo-tabs`).
 6. create menu: a + icon button (section 9);
 7. account menu: a `--size-mark` `--color-on-slab` square and the person's name.
 
-*Nobody signed in* (a public repository, a public profile): two things take the place
-of 6 and 7, in this order after the theme toggle: the language switcher (section 50),
-then Sign in, a link in the menu button's look, `--button-padding-x` at its sides. Sign
-in is last, where the account menu is for everyone else. The badge says "Public".
+*Nobody signed in* (a public repository, a public profile): Sign in takes the place of 6
+and 7, right after the theme toggle. It is a link in the menu button's look,
+`--button-padding-x` at its sides, and stands last, where the account menu is for
+everyone else. The search field may use the room. The badge says "Public".
 Reference: `app.html`, "Not signed in" under Show this page.
 
 Under it, on the same slab over a `--color-slab-rule` line, the repository
@@ -359,12 +374,12 @@ while the menu is open (`aria-expanded="true"`). Focus as on the slab.
 The menu button has `aria-expanded` and `aria-controls` pointing at the side
 menu. The search field sits in `role="search"`. The account menu's summary
 reads the name, then visually hidden ", Profile menu". Tab goes through the bar in
-the order it is drawn: theme, language, Sign in.
+the order it is drawn: with nobody signed in, the theme, then Sign in.
 
 **Breakpoints.** When the bar is short of room, the search field gives way first, down
 to `--layout-width-1`; only then are the owner and the repository name cut with an
-ellipsis. At 1199px and below the menu button opens a drawer (section 4), and the
-language switcher shrinks to a globe. At 960px and below the words Browse, CXTHub and
+ellipsis. At 1199px and below the menu button opens a drawer (section 4). Sign in keeps
+its words at every width. At 960px and below the words Browse, CXTHub and
 the owner are visually hidden (still read) and the account menu shrinks to its square in
 a `--button-height` box. The word CXTHub is hidden on every page of the app, with or
 without a name in the bar, so the bar is the same everywhere; public pages and entry
@@ -376,7 +391,7 @@ decides. Reference: `repository.html`, "The bar on a phone".
 
 | The bar holds | First row | Second row |
 |---|---|---|
-| a name and a search field (Sessions) | menu button, logo, name, the two menus (or the globe and Sign in) | the search field, then the theme at its right end |
+| a name and a search field (Sessions) | menu button, logo, name, the two menus (or Sign in) | the search field, then the theme at its right end |
 | a name, no search field (repository settings) | logo, name, the two menus | the theme alone, at the right |
 | no name | logo, the theme, the two menus | none |
 | a public page or an entry card | logo and the word CXTHub, the theme | none |
@@ -611,7 +626,7 @@ screen-reader behaviour is the platform's:
   `--field-height` tall, `--field-padding-x` at the sides, room on the right
   for a chevron;
 - in a row of a list or a toolbar: `--button-height` tall and as wide as its
-  longest choice;
+  longest choice (the drop-down, section 50);
 - `appearance: none`; the chevron is an inline SVG beside it, `--size-icon-small`,
   that does not take the pointer;
 - states as the text input; the open list is the platform's own.
@@ -725,8 +740,8 @@ drawn as joined buttons with hairline ink rules between them. A legend names the
 least `--size-control-small` tall.
 
 Use it, not a select, when there are two to five short choices that fit in one row at
-375px: every choice is in view and one press away. A select is for longer lists, for
-values in a form, and for the language (section 50).
+375px: every choice is in view and one press away. A select is for longer lists and for
+values in a form (sections 9 and 50).
 
 **States.** Default paper ground, ink text. Chosen: ink fill, paper text,
 bold. Hover: underline. Focus: ring outside, `--focus-offset`. The control
@@ -1695,8 +1710,9 @@ then what else one can do.
   under the form, after the word "or". A server that has only one shows one.
 - When the person was sent here, a line says why ("acme-labs/checkout-service is
   private or does not exist. Sign in if you were given access.").
-- The language switcher (section 50) stands at the top right of every entry card, beside
-  the logo, also when the person is signed in.
+- The logo row holds the logo and the wordmark alone, at the left. It is `--button-height`
+  tall on every entry card, also while the card loads, so the title always stands at the
+  same height.
 - "Back" is a quiet button (section 6), the last thing in the sign-in card. It is there
   only when there is a page to go back to.
 
@@ -2348,60 +2364,50 @@ announced only near the end.
 
 ---
 
-## 50. Language switcher
+## 50. Drop-down
 
-Reference: `app.html` ("Not signed in" under Show this page) and `repository.html`
-(`.lang`, on the bar); `account.html` (Preferences); `entry.html`.
+Reference: `dropdown.html` (`.sel-s` on paper, `.sel-slab` on the slab).
 
-**Where it stands.** Each page has it once:
+**Anatomy.** A select (section 9) outside a form: one choice from a list, in a row or a
+bar. As wide as its longest choice, a chevron `--size-icon-small` wide, `--space-3` from
+the right. It has two looks:
 
-| Page | Place |
-|---|---|
-| the app bar with nobody signed in: a public repository, a public profile | in the bar, between the theme toggle and Sign in |
-| a public page: landing, pricing, legal, not found | in the footer, a small select under the last list of links, `--space-4` below it |
-| an entry card, signed in or not; it is also what a visitor gets for a repository that is private or not there | at the card's top right |
-| every other page of someone signed in | in the account settings only; the bar holds the two menus instead |
+- *On paper*: `--button-height` tall, a hairline ink edge, paper ground, ink text. It
+  picks a role in a list of people and how long an invite link lasts (sections 48 and 52).
+- *On the slab*, in the menu button's look: `--size-control` tall, a hairline
+  `--color-on-slab-muted` edge, `--color-slab` ground, the chosen words and the chevron in
+  `--color-on-slab`. No page has it now.
 
-The card decides, not the sign-in: approving a device or an agent, answering an
-invitation or joining an enterprise is a page someone arrives at from elsewhere, often
-once, and cannot be sent to the settings from. Signed in, a choice made there is saved to
-the account too.
+Both are the native select. The open list is the platform's own, `--color-ink` on
+`--color-paper` in both looks.
 
-It is in the bar because a public repository has no footer in view: its panes fill the
-window. A visitor who cannot read the page must find it without scrolling.
+*When.* Two to five short choices that fit in one row are a segmented control
+(section 12). A list that does things or leads somewhere is a menu button (section 9).
+The language is not a choice (section 1).
 
-**Anatomy.** A select (section 9) labelled "Language". Every language is written in
-its own language, never translated and never a flag. This repository holds English
-only, so the reference shows the second choice as "Korean"; cxthub shows its own
-name for it, with `lang` set on the option.
+**States.**
 
-*On the bar* it is still the native select, in the menu button's look: `--size-control`
-tall, a hairline `--color-on-slab-muted` edge, `--color-slab` ground, the chosen
-language in `--color-on-slab` and a chevron `--space-3` from the right. The open list is
-the platform's own, `--color-ink` on `--color-paper`.
+| State | On paper | On the slab |
+|---|---|---|
+| hover | no change | inverted: `--color-on-slab` ground, `--color-slab` words and chevron |
+| focus | ring in `--color-focus`, at `--focus-offset` | the same ring in `--color-focus-on-slab` |
+| open | no change | inverted while the list is open |
+| disabled | edge, words and chevron in `--color-ink-muted` | not drawn: leave it out |
 
-**States.** As a select. On the bar, hover inverts it (`--color-on-slab` ground,
-`--color-slab` word and chevron) and the focus ring is the slab's
-(`--color-focus-on-slab`). Choosing changes the words at once and stays on the page;
-signed in, it is saved to the account.
+Choosing takes effect at once, with no Save.
 
-**Tokens.** As a select; in the footer `--button-height`, `--font-size-13`, `--space-4`.
-On the bar: `--color-slab`, `--color-on-slab`,
-`--color-on-slab-muted`, `--color-focus-on-slab`, `--color-paper`, `--color-ink`,
-`--size-control`, `--size-icon`, `--size-icon-small`, `--space-3`, `--space-7`,
-`--font-size-13`, `--line-height-13`, `--border-width-hairline`.
+**Tokens.** `--button-height`, `--color-ink`, `--color-ink-muted`, `--color-paper`,
+`--color-focus`; on the slab `--size-control`, `--color-slab`, `--color-on-slab`,
+`--color-on-slab-muted`, `--color-focus-on-slab`; both `--size-icon-small`, `--space-3`,
+`--space-7`, `--font-size-13`, `--line-height-13`, `--letter-spacing-ui`,
+`--border-width-hairline`, `--focus-width`, `--focus-offset`.
 
-**Keyboard and screen reader.** Native, with `aria-label="Language"` on the bar: read
-as "Language, English". The globe and the chevron are `aria-hidden`. The page's `lang`
-changes with it.
+**Keyboard and screen reader.** Native, as section 9. It has a label in view beside it or
+an `aria-label` that names the choice, and is read as "Time span, Last 30 days". The
+chevron is `aria-hidden`.
 
-**Breakpoints.** On the bar, at 1199px and below, the word gives way to a globe, an
-inline SVG `--size-icon` wide in a `--size-control` square, as the menu button gives up
-its word at 960px. The select fills that square, so the press, the open list and what is
-read stay the same. At 375px it stays in the bar's first row, just left of Sign in, and
-the theme toggle is in the row below, at the end of the search field. In an entry card
-and in the public footer it is as wide as its longest choice; in the settings it is a
-field.
+**Breakpoints.** None: it keeps its words at every width. A choice whose words do not fit
+in the bar on a phone does not belong in the bar.
 
 ---
 
@@ -2458,7 +2464,7 @@ Settings), content.
 - A storage note over the tabs when the space is near or at its limit.
 
 *A visitor's view* of a public repository is the same screen, read only: the
-badge "Public" in the bar, the language switcher and Sign in in place of the menus
+badge "Public" in the bar, Sign in in place of the menus
 (section 3), only the Sessions tab, a side menu without On Hold, Worktrees and the setup
 address, sessions as far as they are pushed. Someone signed in who is not a member keeps
 their menus, and the badge says "Public view". Private or not there: one title, one
@@ -2625,6 +2631,8 @@ Reference: `repository.html` (Settings), `account.html`, `organization.html`.
   hints under, errors under the hint.
 - A page of settings is a list of sections, each with its name and one line at the
   left (`--layout-width-1`) and its form at the right, over a hairline ink rule.
+- A section may hold a single field. It looks the same: its name and line at the left, the
+  one field at the right, nothing in place of the others. A section with no field left goes.
 - One form has one Save (section 40). What acts at once stands outside it.
 - Actions that cannot be undone come last, ask first, and keep the way out as the
   primary button.
@@ -2726,7 +2734,7 @@ The design system does not decide these:
 - **Selection and addresses**: which segment is selected first, what the
   address keeps, what is highlighted.
 - **Where preferences are remembered** (theme, menu open or closed, divider
-  position, what a conversation shows, the language of someone not signed in).
+  position, what a conversation shows).
 - **Font loading**: Arimo and Roboto Mono are named first in the stacks;
   self-hosting them, subsetting, and `font-display` are cxthub's. Text that
   falls outside their character sets (Hangul in session titles, for
@@ -2741,8 +2749,6 @@ The design system does not decide these:
 - **Migration**: cxthub's current custom properties (such as its short names for
   ink and lines) do not collide with the token names, so both can live side by side
   while screens move over.
-- **The second language's own name** in the language switcher (section 50): this
-  repository holds English only.
 - **Cutting an uploaded picture to a square** (section 31): how, and how large.
 - **When to announce** changes that arrive while a page is open (sections 44, 46,
   47): the reference draws the states, not the timing.
