@@ -107,11 +107,11 @@ Median per shot; a frame at 60 fps has 16.7 ms.
 
 | | Work in `draw()` | Frame interval |
 |---|---|---|
-| 1440 × 900 | 2 to 5 ms | 17 to 33 ms |
+| 1440 × 900 | 3 to 5 ms | 17 to 33 ms |
 | 375 × 812 | 1 to 2 ms | 17 ms |
-| 375 × 812, 4× CPU throttle | 4 to 10 ms | 17 to 50 ms |
+| 375 × 812, 4× CPU throttle | 6 to 8 ms | 33 to 50 ms |
 
-The slowest shots are the camera's drop and the front run. A real GPU draws the
+The slowest shots are the camera's drop, the front run and the fold. A real GPU draws the
 canvas much faster than this, but that has not been measured on a device.
 
 Payload: about 85 KB of HTML with the frames, 22 KB of script and 10 KB of
