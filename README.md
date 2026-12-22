@@ -14,6 +14,11 @@ This repository decides how that product looks and feels.
 [`components/COVERAGE.md`](components/COVERAGE.md) maps every cxthub screen to the
 page that shows it.
 
+**v2.8** adds two e-mails about payments (section 58): the one that says something was
+deleted, for something whose paid plan can still come back, and one that tells the person
+who pays that the payments of a restored plan go on. That makes fourteen, in twenty
+templates. The other files did not change. No token was added, changed, renamed or removed.
+
 **v2.7** completes CXTHub's e-mails: thirteen, in eighteen templates (section 58). The
 [README of `emails/`](emails/README.md) has one table with every subject, preheader and
 value, for the server's code. New in the frame: a list of one to four changes. The logo's

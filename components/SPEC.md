@@ -1,4 +1,4 @@
-# CXTHub component spec, v2.7
+# CXTHub component spec, v2.8
 
 This is the contract for every component the reference screens use. cxthub
 copies this file and `tokens/tokens.css` at a pinned commit of this

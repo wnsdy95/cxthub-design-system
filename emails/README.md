@@ -3,7 +3,7 @@
 One frame, and every e-mail built from it. An e-mail looks like a page of CXTHub: soft
 white, the logo's black, square corners, hairlines, everything at the left.
 
-All thirteen e-mails are here, in eighteen templates: A1 and B2 have two versions, and E1
+All fourteen e-mails are here, in twenty templates: A1, B1 and B2 have two versions, and E1
 has one for each number of changes.
 
 | Where | What |
@@ -30,6 +30,7 @@ written by the script, from `emails.json`.
 | A1 Invitation, without the inviter | `invitation-no-inviter` | You are invited to {{a_kind}} on CXTHub | Review the invitation. You join only if you accept. | `{{a_kind}}` an enterprise<br>`{{space}}` Acme Group<br>`{{role}}` Admin<br>`{{email}}` mina at example.com<br>`{{expires}}` December 29, 2026, 4:43 PM UTC<br>`{{id}}` 7c1e5f0a9b3d4e28<br>`{{contact}}` legal at example.com |
 | A2 Setting change request | `setting-change-request` | Someone asked you to change a setting on CXTHub | Nothing changes unless you change it. | `{{requester}}` mina<br>`{{kind}}` repository<br>`{{target}}` acme-labs/checkout<br>`{{setting}}` Visibility<br>`{{value}}` private<br>`{{asked}}` December 22, 2026, 4:43 PM UTC<br>`{{id}}` scr_4f1c8e2a7b9d3065<br>`{{contact}}` legal at example.com |
 | B1 Deleted | `deletion-deleted` | {{a_kind_capital}} was deleted on CXTHub | You can still restore it. | `{{a_kind_capital}}` A repository<br>`{{name}}` acme-labs/checkout<br>`{{kind}}` repository<br>`{{deleted}}` December 17, 2026<br>`{{from}}` March 17, 2027<br>`{{date}}` December 17, 2027<br>`{{contact}}` legal at example.com |
+| B1 Deleted, with a paid plan | `deletion-deleted-paid` | {{a_kind_capital}} was deleted on CXTHub | You can still restore it. | `{{a_kind_capital}}` A repository<br>`{{name}}` acme-labs/checkout<br>`{{kind}}` repository<br>`{{paid_until}}` January 14, 2027<br>`{{plan}}` Basic<br>`{{deleted}}` December 17, 2026<br>`{{from}}` March 17, 2027<br>`{{date}}` December 17, 2027<br>`{{contact}}` legal at example.com |
 | B2 Three months are over, organization or enterprise | `deletion-decide` | You can now decide about a deleted {{kind}} | Restore it, or delete it for good. | `{{kind}}` organization<br>`{{name}}` Acme Labs<br>`{{date}}` December 17, 2027<br>`{{contact}}` legal at example.com |
 | B2 Three months are over, repository | `deletion-decide-repository` | You can now decide about a deleted {{kind}} | Restore it, or delete it for good. | `{{kind}}` repository<br>`{{name}}` acme-labs/checkout<br>`{{date}}` December 17, 2027<br>`{{contact}}` legal at example.com |
 | B3 Last notice | `deletion-last-notice` | Last notice: a deleted {{kind}} will be deleted for good | On {{date}}. Until then you can restore it. | `{{kind}}` repository<br>`{{date}}` December 17, 2027<br>`{{name}}` acme-labs/checkout<br>`{{deleted}}` December 17, 2026<br>`{{contact}}` legal at example.com |
@@ -41,6 +42,7 @@ written by the script, from `emails.json`.
 | D3 Reset your password | `reset-password` | Reset your CXTHub password | Choose a new password with this link. | `{{email}}` mina at example.com<br>`{{link}}` https://cxthub.io/auth/action?mode=resetPassword... (330 characters)<br>`{{contact}}` legal at example.com |
 | D4 Your address was changed | `email-changed` | Your CXTHub e-mail address was changed | If this was not you, undo it now. | `{{new_email}}` mina at mail.example.com<br>`{{link}}` https://cxthub.io/auth/action?mode=recoverEmail&... (329 characters)<br>`{{contact}}` legal at example.com |
 | E1 General notice | `notice-1` to `notice-4`, by the number of changes | {{title}} | {{preheader}} | `{{title}}` Our terms change on January 1, 2027<br>`{{preheader}}` What changes, and from when.<br>`{{intro}}` We changed our terms of service. Until January 1, 2027 the current terms apply.<br>`{{change_1}}` Article 3 now says how early we announce a change.<br>`{{change_2}}` Article 6 now names the currency of every price.<br>`{{change_3}}` Articles 4 and 5 are in simpler words. They mean the same.<br>`{{change_4}}` Refunds have a policy of their own, linked from the terms.<br>`{{date_label}}` Takes effect<br>`{{date}}` January 1, 2027<br>`{{action}}` Read the new terms<br>`{{link}}` https://cxthub.io/legal/terms<br>`{{contact}}` legal at example.com |
+| F1 Payments continue | `payments-continue` | Payments continue for a restored {{kind}} | The next payment is on {{next_payment}}. | `{{kind}}` repository<br>`{{next_payment}}` January 14, 2027<br>`{{name}}` acme-labs/checkout<br>`{{plan}}` Basic<br>`{{restored}}` December 22, 2026<br>`{{link}}` https://cxthub.io/settings/billing<br>`{{contact}}` legal at example.com |
 
 | Value | What it holds | When it is missing |
 |---|---|---|
@@ -58,11 +60,15 @@ written by the script, from `emails.json`.
 | `{{setting}}` | the setting in the words of the settings page (table below) | For a setting without words, write its key. |
 | `{{value}}` | the asked value as it is stored | Never missing. |
 | `{{asked}}` | date and time | Never missing. |
-| `{{name}}` | the name of what was deleted; a repository as owner/repository | Never missing. |
+| `{{name}}` | the name of what was deleted or restored; a repository as owner/repository | Never missing. |
 | `{{deleted}}` | the day of the deletion | Never missing. |
 | `{{from}}` | the first day it can be deleted for good | Never missing. |
 | `{{date}}` | the day it is deleted for good by itself; in E1 the day the notice is about | Never missing. |
 | `{{reason}}` | one of the four sentences below | Never missing. |
+| `{{paid_until}}` | the last day a restore brings the plan back: the end of the period already paid for | When no plan can come back, send `deletion-deleted`. It has neither this row nor the paragraph about payments, and is the same otherwise. |
+| `{{plan}}` | Basic, Pro or Enterprise | In B1 as for `{{paid_until}}`. In F1 never missing. |
+| `{{restored}}` | the day it was restored | Never missing. |
+| `{{next_payment}}` | the day of the next payment | Never missing: it is in the preheader too. |
 | `{{enterprise}}` | the enterprise's name | Never missing. |
 | `{{host}}` | the endpoint's host | Never missing. |
 | `{{error}}` | the last error's class | Write "unknown", as the server does today. The row stays. |
@@ -72,7 +78,7 @@ written by the script, from `emails.json`.
 | `{{group}}` | the group's name at the identity provider | Never missing. |
 | `{{started}}` | date and time | Never missing. |
 | `{{change}}` | the change's id | Never missing. |
-| `{{link}}` | a whole address, https://cxthub.io/..., often 300 characters or longer in D | Never missing: a notice always has a page to read. |
+| `{{link}}` | a whole address, https://cxthub.io/..., often 300 characters or longer in D | Never missing: these e-mails always have a page to open. |
 | `{{new_email}}` | the address the account uses from now on, or after the reader confirms | Never missing. |
 | `{{title}}` | the notice in one line; it is the subject and the heading, and we write it | Never missing. |
 | `{{preheader}}` | one sentence that goes on from the subject | Never missing. |
@@ -92,6 +98,7 @@ A subject never holds a name that a person chose. The script checks it.
 case, and the server picks one:
 
 - A1: `invitation`, or `invitation-no-inviter` when the inviter's account is gone;
+- B1: `deletion-deleted-paid` when a paid plan can still come back, or `deletion-deleted`;
 - B2: `deletion-decide-repository` for a repository, with the sentence about storage;
   `deletion-decide` for an organization or an enterprise;
 - E1: `notice-1` to `notice-4`, by the number of changes.
@@ -223,7 +230,7 @@ No web font.
   the alt text has room when images are off.
 - A long name or address wraps; tables have a fixed layout.
 - No script, form, inline SVG, background image, tracking pixel or click tracking.
-- Under 60 KB each; the largest is about 10 KB.
+- Under 60 KB each; the largest is about 11 KB.
 
 ## Checked, and not
 

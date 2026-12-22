@@ -1,0 +1,22 @@
+The plan of acme-labs/checkout goes on
+
+The repository acme-labs/checkout was restored, so its plan and the automatic payment by PayPal go on.
+
+Nothing was charged while it was deleted.
+
+Plan: Basic
+Restored: December 22, 2026
+Next payment: January 14, 2027
+
+Open billing:
+https://cxthub.io/settings/billing
+
+To stop the payments, cancel the plan there or in your PayPal account.
+
+You receive this because you pay for acme-labs/checkout.
+
+This address does not receive replies. Write to legal at example.com.
+
+CXTHub: https://cxthub.io
+Terms: https://cxthub.io/legal/terms
+Refunds: https://cxthub.io/legal/refund

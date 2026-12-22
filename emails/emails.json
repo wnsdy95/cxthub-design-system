@@ -62,7 +62,7 @@
       "missing": "Never missing."
     },
     "name": {
-      "holds": "the name of what was deleted; a repository as owner/repository",
+      "holds": "the name of what was deleted or restored; a repository as owner/repository",
       "missing": "Never missing."
     },
     "deleted": {
@@ -80,6 +80,22 @@
     "reason": {
       "holds": "one of the four sentences below",
       "missing": "Never missing."
+    },
+    "paid_until": {
+      "holds": "the last day a restore brings the plan back: the end of the period already paid for",
+      "missing": "When no plan can come back, send `deletion-deleted`. It has neither this row nor the paragraph about payments, and is the same otherwise."
+    },
+    "plan": {
+      "holds": "Basic, Pro or Enterprise",
+      "missing": "In B1 as for `{{paid_until}}`. In F1 never missing."
+    },
+    "restored": {
+      "holds": "the day it was restored",
+      "missing": "Never missing."
+    },
+    "next_payment": {
+      "holds": "the day of the next payment",
+      "missing": "Never missing: it is in the preheader too."
     },
     "enterprise": {
       "holds": "the enterprise's name",
@@ -119,7 +135,7 @@
     },
     "link": {
       "holds": "a whole address, https://cxthub.io/..., often 300 characters or longer in D",
-      "missing": "Never missing: a notice always has a page to read."
+      "missing": "Never missing: these e-mails always have a page to open."
     },
     "new_email": {
       "holds": "the address the account uses from now on, or after the reader confirms",
@@ -324,6 +340,53 @@
         "deleted": "December 17, 2026",
         "from": "March 17, 2027",
         "date": "December 17, 2027"
+      }
+    },
+    {
+      "id": "B1",
+      "title": "Deleted",
+      "variant": "with a paid plan",
+      "file": "deletion-deleted-paid",
+      "subject": "{{a_kind_capital}} was deleted on CXTHub",
+      "preheader": "You can still restore it.",
+      "heading": "{{name}} was deleted",
+      "body": [
+        "Nobody can reach the {{kind}} any more, but nothing is lost yet: you can restore it.",
+        "Its payments are paused. If you restore it by {{paid_until}}, its {{plan}} plan and the automatic payment go on. After that the plan ends."
+      ],
+      "facts": [
+        [
+          "Deleted",
+          "{{deleted}}"
+        ],
+        [
+          "Paid until",
+          "{{paid_until}}"
+        ],
+        [
+          "Can be deleted for good from",
+          "{{from}}"
+        ],
+        [
+          "Deleted for good by itself on",
+          "{{date}}"
+        ]
+      ],
+      "button": [
+        "Restore the {{kind}}",
+        "https://cxthub.io/settings/deletions"
+      ],
+      "note": "To have it deleted for good earlier, write to the contact address in [our terms](/legal/terms). It is done after an online meeting that confirms who is asking.",
+      "why": "You receive this because you are an owner of {{name}}.",
+      "sample": {
+        "kind": "repository",
+        "name": "acme-labs/checkout",
+        "a_kind_capital": "A repository",
+        "deleted": "December 17, 2026",
+        "from": "March 17, 2027",
+        "date": "December 17, 2027",
+        "paid_until": "January 14, 2027",
+        "plan": "Basic"
       }
     },
     {
@@ -617,6 +680,46 @@
         "date": "January 1, 2027",
         "action": "Read the new terms",
         "link": "https://cxthub.io/legal/terms"
+      }
+    },
+    {
+      "id": "F1",
+      "title": "Payments continue",
+      "file": "payments-continue",
+      "subject": "Payments continue for a restored {{kind}}",
+      "preheader": "The next payment is on {{next_payment}}.",
+      "heading": "The plan of {{name}} goes on",
+      "body": [
+        "The {{kind}} {{name}} was restored, so its plan and the automatic payment by PayPal go on.",
+        "Nothing was charged while it was deleted."
+      ],
+      "facts": [
+        [
+          "Plan",
+          "{{plan}}"
+        ],
+        [
+          "Restored",
+          "{{restored}}"
+        ],
+        [
+          "Next payment",
+          "{{next_payment}}"
+        ]
+      ],
+      "button": [
+        "Open billing",
+        "{{link}}"
+      ],
+      "note": "To stop the payments, cancel the plan there or in your PayPal account.",
+      "why": "You receive this because you pay for {{name}}.",
+      "sample": {
+        "kind": "repository",
+        "name": "acme-labs/checkout",
+        "plan": "Basic",
+        "restored": "December 22, 2026",
+        "next_payment": "January 14, 2027",
+        "link": "https://cxthub.io/settings/billing"
       }
     }
   ]
