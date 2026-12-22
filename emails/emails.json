@@ -1,0 +1,72 @@
+{
+  "values": {
+    "logo": "https://cxthub.io/email/logo.png",
+    "contact": "legal at example.com"
+  },
+  "emails": [
+    {
+      "id": "A1",
+      "file": "invitation",
+      "sentWhen": "An owner or admin invites somebody by e-mail. This version names the inviter.",
+      "subject": "You are invited to {{a_kind}} on CXTHub",
+      "preheader": "Review the invitation. You join only if you accept.",
+      "heading": "Join {{space}} on CXTHub",
+      "body": [
+        "{{inviter}} invited you to {{space}}.",
+        "CXTHub keeps the AI coding sessions behind each Git commit, so that a team can see how the code came about."
+      ],
+      "facts": [["Invited as", "{{role}}"], ["For", "{{email}}"], ["Expires", "{{expires}}"]],
+      "button": ["Review invitation", "/invite/{{id}}"],
+      "note": "Sign in or sign up with {{email}} to accept. If you did not expect this, ignore this e-mail and nothing happens.",
+      "sample": { "a_kind": "an organization", "inviter": "alex", "space": "Acme Labs", "role": "Member", "email": "mina at example.com", "expires": "December 29, 2026, 4:43 PM UTC", "id": "7c1e5f0a9b3d4e28" }
+    },
+    {
+      "id": "A1",
+      "file": "invitation-no-inviter",
+      "sentWhen": "The same invitation, when the inviter is not named.",
+      "subject": "You are invited to {{a_kind}} on CXTHub",
+      "preheader": "Review the invitation. You join only if you accept.",
+      "heading": "Join {{space}} on CXTHub",
+      "body": [
+        "You are invited to {{space}}.",
+        "CXTHub keeps the AI coding sessions behind each Git commit, so that a team can see how the code came about."
+      ],
+      "facts": [["Invited as", "{{role}}"], ["For", "{{email}}"], ["Expires", "{{expires}}"]],
+      "button": ["Review invitation", "/invite/{{id}}"],
+      "note": "Sign in or sign up with {{email}} to accept. If you did not expect this, ignore this e-mail and nothing happens.",
+      "sample": { "a_kind": "an enterprise", "space": "Acme Group", "role": "Admin", "email": "mina at example.com", "expires": "December 29, 2026, 4:43 PM UTC", "id": "7c1e5f0a9b3d4e28" }
+    },
+    {
+      "id": "B3",
+      "file": "deletion-last-notice",
+      "sentWhen": "Shortly before something deleted is deleted for good. To its owners.",
+      "subject": "Last notice: a deleted {{kind}} will be deleted for good",
+      "preheader": "On {{date}}. Until then you can restore it.",
+      "date": "{{date}}",
+      "heading": "{{name}} will be deleted for good",
+      "body": [
+        "The {{kind}} {{name}} was deleted on {{deleted}}. Until {{date}} you can still restore it.",
+        "After that, everything in it is gone and cannot be restored."
+      ],
+      "button": ["Restore the {{kind}}", "/settings/deletions"],
+      "why": "You receive this because you are an owner of {{name}}.",
+      "sample": { "kind": "repository", "name": "acme-labs/checkout", "deleted": "December 17, 2026", "date": "December 17, 2027" }
+    },
+    {
+      "id": "C1",
+      "file": "audit-delivery-stopped",
+      "sentWhen": "The endpoint of an enterprise's audit log failed for a week. To its owners and admins.",
+      "subject": "Audit log delivery stopped",
+      "preheader": "Your endpoint failed for a week. No event is lost.",
+      "heading": "Audit log delivery stopped",
+      "body": [
+        "We could not deliver the audit log of {{enterprise}} for a week, so we stopped trying. The events stay in the audit log and in its export."
+      ],
+      "facts": [["Endpoint", "{{host}}", "mono"], ["Last error", "{{error}}", "mono"], ["Stopped", "{{stopped}}"]],
+      "button": ["Open enterprise settings", "/enterprises/{{slug}}?tab=settings"],
+      "note": "To start again, an enterprise owner saves the audit log endpoint once more in the settings.",
+      "why": "You receive this because you are an owner or admin of {{enterprise}}.",
+      "sample": { "enterprise": "Acme Group", "host": "logs.example.com", "error": "http_503", "stopped": "December 22, 2026, 4:43 PM UTC", "slug": "acme-group" }
+    }
+  ]
+}

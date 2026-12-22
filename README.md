@@ -14,6 +14,11 @@ This repository decides how that product looks and feels.
 [`components/COVERAGE.md`](components/COVERAGE.md) maps every cxthub screen to the
 page that shows it.
 
+**v2.6** adds CXTHub's e-mails ([`emails/`](emails/README.md), section 58): one frame, and
+the invitation, the last notice before a deletion and the stopped audit log delivery, as
+HTML and plain text. The other e-mails follow. "Left to cxthub on purpose" is now section
+59 and the token index section 60. No token was added, changed, renamed or removed.
+
 **v2.5** brings the line between the panes back and puts every scrollbar at the right end
 of its own area. It replaces what v2.3 says below about the divider: hiding the line was a
 mistake in the brief.
@@ -124,11 +129,18 @@ components/
   SPEC.md             # every component: anatomy, states, tokens, keyboard and screen reader,
                       # breakpoints; how to choose a token; the index of all tokens
   COVERAGE.md         # every cxthub screen: its reference page and its spec sections
+emails/
+  layout.html         # the frame every e-mail is built from, and its parts
+  emails.json         # the words of every e-mail and its sample values
+  templates/          # what the server sends, as .html and .txt, with {{name}} for a value
+  samples/            # the same with invented values; screenshots/ shows them
 patterns/             # points to the reference screens
 explorations/         # dated explorations; kept for the record, never imported
 scripts/
   check-push.sh       # the checks every push must pass (see CLAUDE.md)
   contrast.mjs        # WCAG 2.2 contrast of every pair in a contrast.json
+  emails.mjs          # writes the e-mails from the frame and the words; --check compares them
+                      # and their values with tokens.css
   layers.mjs          # raw values only in the primitives, no primitive in a page or the spec,
                       # no empty cell in COVERAGE.md
   token-css.mjs       # reads tokens.css for the other scripts

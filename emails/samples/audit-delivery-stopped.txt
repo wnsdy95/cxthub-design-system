@@ -1,0 +1,20 @@
+Audit log delivery stopped
+
+We could not deliver the audit log of Acme Group for a week, so we stopped trying. The events stay in the audit log and in its export.
+
+Endpoint: logs.example.com
+Last error: http_503
+Stopped: December 22, 2026, 4:43 PM UTC
+
+Open enterprise settings:
+https://cxthub.io/enterprises/acme-group?tab=settings
+
+To start again, an enterprise owner saves the audit log endpoint once more in the settings.
+
+You receive this because you are an owner or admin of Acme Group.
+
+This address does not receive replies. Write to legal at example.com.
+
+CXTHub: https://cxthub.io
+Terms: https://cxthub.io/legal/terms
+Refunds: https://cxthub.io/legal/refund

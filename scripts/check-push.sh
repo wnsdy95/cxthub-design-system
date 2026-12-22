@@ -41,5 +41,8 @@ if ! node scripts/layers.mjs; then echo "FAIL token layers"; fail=1; fi
 # Every color pair in use meets WCAG 2.2 AA in both themes.
 if ! node scripts/contrast.mjs --quiet; then echo "FAIL contrast"; fail=1; fi
 
+# The e-mails are generated from emails/layout.html and emails/emails.json, and hold the tokens' values.
+if ! node scripts/emails.mjs --check; then echo "FAIL e-mails"; fail=1; fi
+
 [ $fail -eq 0 ] && echo "check-push: clean"
 exit $fail

@@ -1,0 +1,16 @@
+December 17, 2027: acme-labs/checkout will be deleted for good
+
+The repository acme-labs/checkout was deleted on December 17, 2026. Until December 17, 2027 you can still restore it.
+
+After that, everything in it is gone and cannot be restored.
+
+Restore the repository:
+https://cxthub.io/settings/deletions
+
+You receive this because you are an owner of acme-labs/checkout.
+
+This address does not receive replies. Write to legal at example.com.
+
+CXTHub: https://cxthub.io
+Terms: https://cxthub.io/legal/terms
+Refunds: https://cxthub.io/legal/refund

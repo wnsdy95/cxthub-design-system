@@ -41,7 +41,10 @@ diff or the tree:
 - has a `tokens/tokens.json` that is out of date (`scripts/tokens.mjs`);
 - holds a raw color, size or duration, or names a primitive token, outside the
   primitive layer of `tokens/tokens.css` (`scripts/layers.mjs`);
-- has a color pair below WCAG 2.2 AA (`scripts/contrast.mjs`).
+- has a color pair below WCAG 2.2 AA (`scripts/contrast.mjs`);
+- has an e-mail that is out of date, or one whose written-out values are not the
+  tokens' (`scripts/emails.mjs`). E-mail programs drop custom properties, so
+  `emails/` is the one other place that holds raw values.
 
 Do not push when it fails. Fix the cause; never weaken the check to pass.
 

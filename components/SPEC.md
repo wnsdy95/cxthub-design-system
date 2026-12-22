@@ -1,4 +1,4 @@
-# CXTHub component spec, v2.5
+# CXTHub component spec, v2.6
 
 This is the contract for every component the reference screens use. cxthub
 copies this file and `tokens/tokens.css` at a pinned commit of this
@@ -77,8 +77,9 @@ Contents
 55. [Session lists and search](#55-session-lists-and-search)
 56. [Forms: how they are put together](#56-forms-how-they-are-put-together)
 57. [Scrollbar](#57-scrollbar)
-58. [Left to cxthub on purpose](#58-left-to-cxthub-on-purpose)
-59. [Token index](#59-token-index)
+58. [E-mail](#58-e-mail)
+59. [Left to cxthub on purpose](#59-left-to-cxthub-on-purpose)
+60. [Token index](#60-token-index)
 
 ---
 
@@ -1573,7 +1574,7 @@ switcher's states are on the rules page:
   the screen.
 
 This matches cxthub's own graph at `cc6c1f1`. What cxthub decides is in
-section 58.
+section 59.
 
 ---
 
@@ -2762,7 +2763,72 @@ thumb.
 
 ---
 
-## 58. Left to cxthub on purpose
+## 58. E-mail
+
+Reference: `emails/` (`layout.html`, `samples/`, `screenshots/`). Its README has the values
+written out, the subjects, and the rules of the markup.
+
+**Anatomy.** One column, at most as wide as the phone breakpoint, 600px, at the left of the
+window on `--color-paper`. No card and no box: an e-mail is a page. From the top:
+
+1. the logo's mark, alone, `--space-8` high, linked to cxthub.io;
+2. a strong ink rule, and under it the one heading, bold, `--font-size-24`;
+3. one to three short paragraphs, `--font-size-16`;
+4. the facts, when there are two or more: the label in `--color-ink-soft` at the left, the
+   value in ink at the right, an ink hairline above the first and a `--color-hairline` rule
+   under each;
+5. one button, filled with ink, and under it "If the button does not work, open this
+   address:" with the full address;
+6. a note: what to do if the e-mail was not expected, or how to go on;
+7. after a hairline the footer: why the reader gets this, where to write, and links to
+   CXTHub, Terms and Refunds.
+
+**Variants.** *The date leads*: when a date is the message (the last notice before something
+is deleted for good), it stands first in the heading, regular, `--font-size-40`. *No
+action*: without the button and its address.
+
+**Words.**
+
+- The subject never holds a name that a person chose, so nobody can send their own message
+  through CXTHub. Names stand only in the body.
+- A button says what happens, also when it is read alone: "Review invitation", never "Click
+  here". A second action is a text link in the note.
+- A deletion is not red. Its words say what is lost, until when, and what can still be done.
+- What a machine printed (an endpoint, an error, a setting's value) is in `--font-mono`.
+- "December 29, 2026"; with a time, "December 29, 2026, 4:43 PM UTC".
+- No picture but the logo, no icon, no marketing, no "unsubscribe": these e-mails are part
+  of the service.
+
+**States.** Light and dark. An e-mail program may also ignore the dark theme or invert the
+colors by itself. All of them stay readable:
+
+- the button's edge is `--color-ink-muted`, not ink, so that it keeps its shape when only
+  the ground is darkened;
+- the logo is one picture for every ground: the mark in ink over a soft-white disc a little
+  wider than the mark;
+- with images off, the logo's alt text stands in its place as the wordmark. Nothing else is
+  a picture.
+
+**Tokens.** The values are written out, because e-mail programs drop custom properties;
+`scripts/emails.mjs` compares them with `tokens/tokens.css`. `--color-paper`, `--color-ink`,
+`--color-ink-soft`, `--color-ink-muted`, `--color-hairline`, `--font-size-40`,
+`--letter-spacing-display-small`, `--font-size-24`, `--letter-spacing-title`,
+`--font-size-18`, `--font-size-16`, `--line-height-16`, `--font-size-14`,
+`--line-height-14-read`, `--border-width-strong`, `--border-width-hairline`, `--space-2`,
+`--space-3`, `--space-4`, `--space-5`, `--space-6`, `--space-7`, `--space-8`, `--space-9`.
+Every line is at least one and a half times its size, so that Korean fits; the heading and
+the leading date have no token for that.
+
+**Keyboard and screen reader.** One `h1`. The layout tables are `role="presentation"`; the
+facts are a table with row headers. `lang` is on the column too, because some programs drop
+the document around it. The button is a link, higher than `--button-height-touch`.
+
+**Breakpoints.** At 600px and below the sides shrink from `--space-7` to `--space-4`.
+Nothing stacks or hides.
+
+---
+
+## 59. Left to cxthub on purpose
 
 The design system does not decide these:
 
@@ -2792,7 +2858,7 @@ The design system does not decide these:
 
 ---
 
-## 59. Token index
+## 60. Token index
 
 Every semantic and component token. Primitives are not listed: nothing outside
 `tokens/tokens.css` names them. The values, and what each token points at, are in
