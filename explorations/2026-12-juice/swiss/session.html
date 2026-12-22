@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Session &middot; Swiss &middot; CXTHub design system</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="components.css">
+</head>
+<body>
+<i id="light" hidden></i><i id="dark" hidden></i>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="cxt-logo" viewBox="59.33 51.8 905.58 905.58"><path fill="currentColor" d="M 562.50 953.95 C533.55,957.30 495.44,957.38 468.50,954.15 C463.55,953.56 455.65,952.61 450.94,952.05 C435.11,950.15 402.55,942.69 379.50,935.67 C358.82,929.37 320.94,913.25 299.50,901.62 C269.00,885.08 234.93,860.78 211.04,838.52 C207.49,835.21 202.64,830.70 200.27,828.50 C192.82,821.58 169.12,795.51 162.84,787.34 C140.91,758.77 136.12,751.79 123.01,729.29 C115.85,717.00 103.46,692.08 97.86,678.70 C93.55,668.39 82.45,635.92 80.02,626.50 C69.27,584.87 65.28,557.29 64.30,518.00 C63.04,467.28 69.34,420.67 83.97,372.47 C97.45,328.07 119.54,283.50 148.38,242.50 C174.10,205.95 216.55,163.21 251.49,138.69 C278.40,119.81 310.48,101.81 331.84,93.60 C336.98,91.62 342.61,89.36 344.34,88.57 C346.08,87.78 352.90,85.33 359.50,83.12 C432.21,58.85 509.31,51.80 579.81,62.99 C591.97,64.92 598.27,66.04 617.00,69.62 C626.39,71.41 657.55,80.48 668.50,84.61 C672.35,86.06 679.10,88.61 683.50,90.28 C695.94,94.99 727.13,110.48 741.50,119.09 C779.90,142.09 803.44,161.00 837.50,196.17 C856.56,215.85 867.63,229.81 885.36,256.50 C898.30,275.98 902.70,283.61 913.94,306.11 C945.27,368.83 961.19,436.32 961.20,506.50 C961.21,541.60 958.60,567.10 951.39,602.50 C939.40,661.32 912.96,722.05 878.68,769.52 C864.89,788.62 860.78,793.70 844.72,811.52 C837.07,820.00 813.47,841.70 805.97,847.14 C798.53,852.54 784.69,861.00 783.30,861.00 C781.27,861.00 781.77,858.14 784.25,855.64 C795.59,844.19 813.29,816.72 825.49,791.61 C852.23,736.60 856.04,676.90 835.86,629.08 C822.55,597.54 807.21,579.36 786.63,570.71 C775.67,566.10 762.00,566.91 762.00,572.16 C762.00,573.38 763.95,576.88 766.32,579.94 C771.47,586.55 780.17,603.90 782.92,613.00 C795.98,656.27 789.63,709.31 767.24,744.00 C759.15,756.53 740.87,774.00 735.85,774.00 C733.60,774.00 733.54,772.57 735.54,766.88 C736.39,764.48 738.26,756.89 739.69,750.01 C741.95,739.16 742.30,734.98 742.34,718.50 C742.39,697.16 741.29,689.48 735.34,669.56 C725.07,635.19 706.13,604.74 678.38,577.98 C666.64,566.66 644.89,548.20 640.18,545.56 C639.26,545.05 634.01,541.34 628.51,537.33 C613.27,526.23 610.51,524.26 597.63,515.37 C571.50,497.32 557.61,480.39 553.07,461.07 C547.54,437.50 552.65,418.77 568.79,403.55 C572.13,400.40 572.27,400.05 570.47,399.43 C565.06,397.57 558.00,394.00 558.00,393.12 C558.00,391.91 559.89,391.35 566.94,390.45 C574.48,389.49 581.57,386.89 588.03,382.73 C599.75,375.17 605.06,366.69 610.68,346.58 C611.34,344.22 612.45,343.35 616.50,342.01 C621.15,340.46 621.72,339.89 624.66,333.94 C630.34,322.43 631.30,311.91 628.09,296.36 C623.56,274.44 607.69,251.96 589.00,241.02 C578.82,235.06 577.94,233.00 585.56,233.00 C593.11,233.00 591.16,230.91 575.97,222.69 C565.68,217.12 550.08,213.00 539.31,213.00 C535.35,213.00 531.88,212.61 531.58,212.13 C530.09,209.72 543.09,203.62 552.10,202.50 C557.51,201.83 560.94,200.59 559.97,199.65 C559.71,199.40 555.24,197.53 550.03,195.50 C541.34,192.12 539.51,191.77 527.53,191.27 C516.20,190.80 513.39,191.02 506.00,192.93 C496.62,195.36 483.95,201.64 477.81,206.90 L 473.83 210.30 L 465.43 209.05 C453.54,207.28 425.51,207.47 414.91,209.39 C406.09,211.00 388.49,216.69 381.78,220.11 C351.35,235.64 330.37,265.91 325.02,302.00 C324.41,306.12 323.24,310.17 322.42,311.00 C321.16,312.27 316.13,312.50 289.71,312.50 C259.57,312.50 258.36,312.57 254.43,314.68 C249.22,317.47 248.43,318.48 245.89,325.61 C243.07,333.54 242.81,359.30 245.43,371.50 C251.19,398.39 268.38,424.12 290.44,438.89 C309.57,451.69 340.18,460.85 372.86,463.54 C385.39,464.57 386.38,466.12 383.51,480.18 C380.86,493.20 377.59,502.54 370.47,517.50 C364.97,529.06 361.34,540.02 357.33,557.13 C353.92,571.68 353.48,594.46 356.36,607.80 C361.06,629.57 368.55,644.44 381.29,657.29 L 387.44 663.50 L 387.61 730.46 C387.71,767.29 387.42,798.39 386.98,799.56 C386.22,801.54 385.23,801.75 373.83,802.29 C359.70,802.97 350.37,804.75 344.02,807.99 C337.44,811.35 328.41,820.45 325.28,826.90 C322.89,831.83 322.56,833.69 322.53,842.50 C322.50,851.62 322.76,853.01 325.45,858.32 C331.27,869.81 339.87,874.60 357.20,876.03 C363.64,876.55 453.24,876.97 565.42,876.98 C673.73,876.99 762.60,877.27 762.92,877.59 C766.24,880.91 705.70,914.49 676.50,925.52 C673.20,926.76 667.35,928.98 663.50,930.43 C642.48,938.40 610.90,946.88 589.00,950.44 C583.78,951.29 571.85,952.87 562.50,953.95 ZM 492.79 852.42 C492.04,853.76 489.48,854.00 476.03,854.00 C464.23,854.00 460.06,853.68 459.74,852.75 C459.51,852.06 460.62,848.44 462.21,844.70 C468.28,830.39 477.63,789.22 480.99,762.00 C483.07,745.13 483.23,745.02 491.03,754.63 C497.68,762.82 507.89,771.70 518.46,778.46 C527.73,784.39 533.42,787.00 547.91,791.95 C558.79,795.66 561.62,797.83 558.98,800.42 C557.93,801.45 554.08,802.03 545.79,802.42 C532.58,803.05 527.96,803.90 518.37,807.51 C510.60,810.44 502.11,817.23 498.58,823.33 C494.43,830.53 491.99,840.17 492.89,845.86 C493.32,848.59 493.28,851.54 492.79,852.42 Z"/></symbol></svg>
+<header class="bar">
+<div class="bar-row"><a class="bar-logo" href="landing.html"><svg aria-hidden="true"><use href="#cxt-logo"/></svg><span>CXTHub</span></a>
+<nav aria-label="Breadcrumb">
+<ol class="crumb">
+<li class="crumb-owner"><a href="organization.html">acme-labs</a><span aria-hidden="true">/</span></li>
+<li><button type="button" class="crumb-btn" aria-haspopup="dialog" aria-expanded="false">checkout-service<svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg><span class="vh">, Switch repository</span></button></li></ol></nav><fieldset class="theme"><legend>Theme</legend><label><input type="radio" name="theme" id="t-auto" checked>Auto</label><label><input type="radio" name="theme" id="t-light">Light</label><label><input type="radio" name="theme" id="t-dark">Dark</label></fieldset><a class="bar-user" href="profile.html"><span class="av" aria-hidden="true">A</span>alex<span class="vh">, profile</span></a></div>
+<nav aria-label="Repository">
+<div class="tabs"><a href="app.html" aria-current="page">Sessions</a><a href="repository.html#connections">Code repositories <span class="count">1</span></a><a href="repository.html#members">Members <span class="count">4</span></a><a href="repository.html">Settings</a></div></nav></header>
+<div class="wrap cols cols-side"><aside aria-label="Segments">
+<h2>Segments</h2>
+<p class="meta" style="margin: var(--space-1) 0 var(--space-3)">A session is cut at each commit it made. Pick a segment to read from there.</p>
+<ul class="segs">
+<li class="commit">
+<p class="commit-top"><a class="name" href="#conv">Read the retry count on start</a><code>e5520fd</code></p>
+<p class="meta row"><span>Segment 1 of 3 &middot; 12-18 09:47</span></p></li>
+<li class="commit is-on">
+<p class="commit-top"><a class="name" href="#conv" aria-current="true">Store the retry count with the job</a><code>a41c09b</code></p>
+<p class="meta row"><span>Segment 2 of 3 &middot; 12-18 10:20</span></p></li>
+<li class="commit">
+<p class="commit-top"><a class="name" href="#conv">After the last commit</a><code></code></p>
+<p class="meta row"><span>Segment 3 of 3</span><span class="b b-dash">not pushed yet</span></p></li></ul>
+<h2 style="margin-top: var(--space-6)">Calls between agents</h2>
+<p class="meta">2 sent &middot; 2 received</p>
+<ul class="rows" style="margin-top: var(--space-2)">
+<li>
+<div>
+<p><a class="name" href="#exchanges">Read the queue code</a></p>
+<p class="meta">sent &middot; completed</p></div></li>
+<li>
+<div>
+<p><a class="name" href="#exchanges">Write the migration test</a></p>
+<p class="meta">sent &middot; completed</p></div></li></ul></aside>
+<main>
+<p class="row meta"><a href="views.html">All sessions</a><span aria-hidden="true">/</span><span>Session <code>5e1f0c</code></span></p>
+<div class="row row-end" style="margin-top: var(--space-2)">
+<h1>Make the retry queue survive a restart</h1><button type="button" class="btn btn-s">Archive session</button></div>
+<p class="row meta" style="margin: var(--space-2) 0 var(--space-5)"><span class="ag mono">Claude Code</span><span>alex &middot; 12-18 09:12 to 10:41 &middot; <span class="mono">fix/retry</span></span><span class="b">Claude Code on a computer</span><span class="b b-info">shown in part</span><span>214 records &middot; 31 commands &middot; 3 segments</span></p>
+<div class="row row-end rule-bottom">
+<h2>Conversation</h2><fieldset class="seg"><legend class="vh">What the conversation shows</legend><label><input type="radio" name="mode" id="md-chat" checked>Conversation only</label><label><input type="radio" name="mode" id="md-prompts">Prompts only</label><label><input type="radio" name="mode" id="md-all">Everything</label></fieldset></div>
+<div class="conv" id="conv">
+<p class="divide"><span>Segment 2 &middot; after <code>e5520fd</code></span></p>
+<div class="turn">
+<p class="who"><span class="who-user">user</span></p>
+<div class="text">The count is read on start now. Store it with the job as well, or a restart in the middle loses it.</div></div>
+<button type="button" class="fold-btn" aria-expanded="false"><svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg>Show the work before this answer (6 steps)</button>
+<div class="turn">
+<p class="who"><span class="ag mono">Claude Code</span></p>
+<div class="md">
+<p>The count now lives in the job row, in the same write as the state. If the process stops between the two, both roll back.</p>
+<p>I ran the three restart tests; all pass.</p></div></div>
+<div class="turn">
+<p class="who"><span class="who-user">user</span></p>
+<div class="text">Good. What about jobs that were already waiting?</div></div>
+<div class="stack stack-s"><button type="button" class="fold-btn" aria-expanded="true"><svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg>Show the work before this answer (4 steps)</button></div>
+<div class="work">
+<div class="call">
+<p><b>Read</b>(<span class="any">queue/store.py</span>)</p>
+<p class="out">def save(job): &hellip;</p></div>
+<div class="call">
+<p><b>Edit</b>(<span class="any">queue/migrations/0007.sql</span>)</p>
+<div class="diff"><span class="del"><b class="vh">removed: </b>&minus;ALTER TABLE jobs ADD retries INT;</span><span class="add"><b class="vh">added: </b>+ALTER TABLE jobs ADD retries INT NOT NULL DEFAULT 0;</span><span class="add"><b class="vh">added: </b>+UPDATE jobs SET retries = 0 WHERE state = 'waiting';</span></div></div>
+<div class="call">
+<p><b>Bash</b></p>
+<p>$ pytest tests/restart -q</p>
+<p class="out">3 passed in 1.42s</p></div>
+</div>
+<div class="turn">
+<p class="who"><span class="ag mono">Claude Code</span></p>
+<div class="md">
+<p>They start from zero. The migration sets it, so no waiting job has an empty count.</p></div></div>
+<p class="divide"><span><code>a41c09b</code> Store the retry count with the job</span></p>
+<p class="divide is-dash"><span>not pushed yet, so not shown</span></p>
+<p><button type="button" class="btn">Load more</button></p>
+</div></main></div>
+<div class="wrap">
+<div id="modes">
+<section class="part" aria-labelledby="part-1">
+<header class="part-head">
+<h2 id="part-1">What the conversation shows</h2>
+<p class="soft read">Choose what the conversation shows: what was said, only the prompts, or every recorded event.</p></header>
+<div class="specs">
+<div class="spec">
+<p class="cap">Conversation only</p>
+<div class="conv">
+<div class="turn">
+<p class="who"><span class="who-user">user</span></p>
+<div class="text">Good. What about jobs that were already waiting?</div></div><button type="button" class="fold-btn" aria-expanded="false"><svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg>Show the work before this answer (4 steps)</button>
+<div class="turn">
+<p class="who"><span class="ag mono">Claude Code</span></p>
+<div class="md">
+<p>They start from zero. The migration sets it.</p></div></div></div></div>
+<div class="spec">
+<p class="cap">Prompts only</p>
+<div class="conv">
+<div class="turn">
+<p class="who"><span class="who-user">user</span></p>
+<div class="text">Store it with the job as well.</div></div><button type="button" class="fold-btn" aria-expanded="false"><svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg>Show this turn (9 events)</button>
+<div class="turn">
+<p class="who"><span class="who-user">user</span></p>
+<div class="text">Good. What about jobs that were already waiting?</div></div><button type="button" class="fold-btn" aria-expanded="false"><svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg>Show this turn (7 events)</button></div></div>
+<div class="spec">
+<p class="cap">Everything</p>
+<div class="conv">
+<div class="turn">
+<p class="who"><span class="who-user">user</span></p>
+<div class="text">Good. What about jobs that were already waiting?</div></div>
+<div class="work">
+<div class="turn">
+<p class="who">reasoning</p>
+<p class="small soft">Jobs in the waiting state have no count, so the read on start would find nothing.</p></div>
+<div class="call">
+<p><b>Read</b>(<span class="any">queue/store.py</span>)</p>
+<p class="out">def save(job): &hellip;</p></div>
+<p class="meta">Recorded event: file-history-snapshot</p></div></div></div></div></section></div>
+<div id="parts">
+<section class="part" aria-labelledby="part-2">
+<header class="part-head">
+<h2 id="part-2">Parts of a conversation</h2>
+<p class="soft read">Each is one shape. Work sits behind a rule at the left; what a person said has an ink label.</p></header>
+<div class="specs">
+<div class="spec">
+<p class="cap">A command, its result, a failed step</p>
+<div class="work">
+<div class="call">
+<p><b>Bash</b></p>
+<p>$ pytest tests/restart -q</p>
+<p class="out"><span class="b b-bad">failed</span> 1 failed, 2 passed in 1.51s</p></div>
+<div class="call">
+<p><b>Grep</b>(<span class="any">retries, queue/</span>)</p>
+<p class="out">The tool returned nothing.</p></div>
+<p><button type="button" class="fold-btn" aria-expanded="false"><svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg>View input</button></p></div></div>
+<div class="spec">
+<p class="cap">A change to a file, cut at 40 lines</p>
+<div class="work">
+<div class="call">
+<p><b>Write</b>(<span class="any">queue/retry.py</span>)</p>
+<div class="diff"><span class="add"><b class="vh">added: </b>+def next_delay(retries):</span><span class="add"><b class="vh">added: </b>+    return min(2 ** retries, 300)</span><span class="more">&hellip; 52 more lines</span></div></div></div></div>
+<div class="spec">
+<p class="cap">A patch</p>
+<div class="work">
+<div class="call">
+<p><b>apply_patch</b>(<span class="any">2 files</span>)</p>
+<div class="diff"><span class="more">queue/store.py</span><span class="del"><b class="vh">removed: </b>&minus;    row = (job.id, job.state)</span><span class="add"><b class="vh">added: </b>+    row = (job.id, job.state, job.retries)</span><span class="more">queue/worker.py</span><span class="add"><b class="vh">added: </b>+    job.retries += 1</span></div></div></div></div>
+<div class="spec">
+<p class="cap">Compaction</p>
+<div class="conv">
+<p class="divide"><span>Here the coding tool summarised the earlier conversation to free its context</span></p>
+<div class="box">
+<p class="h3">Context compaction summary (agent-written)</p>
+<p class="small">The retry count moves into the job row. Open: the migration for waiting jobs.</p><button type="button" class="fold-btn" aria-expanded="false"><svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg>Show all</button></div></div></div>
+<div class="spec">
+<p class="cap">A summary cxt added</p>
+<div class="conv">
+<div class="box">
+<p class="h3">Summary cxt added when this session was continued</p>
+<p class="small">Continues from <code>e5520fd</code>: the count is read on start.</p></div></div></div>
+<div class="spec">
+<p class="cap">An attachment, a stop, a notice</p>
+<div class="conv">
+<p><span class="b b-dash">Attachment (not uploaded)</span></p>
+<p class="divide is-dash"><span>The person stopped the agent here</span></p>
+<div class="turn">
+<p class="who">notice</p>
+<p class="small soft">The tool restarted with a new model setting.</p></div></div></div>
+<div class="spec">
+<p class="cap">A large message</p>
+<div class="conv">
+<div class="box">
+<p class="h3">Large message &middot; 482,113 B</p>
+<p class="mono small any">{&quot;rows&quot;: [{&quot;id&quot;: 1, &quot;state&quot;: &quot;waiting&quot;}, &hellip;</p><button type="button" class="fold-btn" aria-expanded="false"><svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg>Show the full message</button></div></div></div>
+<div class="spec">
+<p class="cap">A large message, one part at a time</p>
+<div class="conv">
+<div class="box">
+<p class="h3">Large message &middot; 482,113 B</p>
+<p class="meta">Raw record, bytes 65,536&ndash;131,072 of 482,113. Only this part is loaded.</p>
+<p class="mono small any">&hellip;{&quot;id&quot;: 812, &quot;state&quot;: &quot;done&quot;},</p>
+<div class="row"><button type="button" class="btn btn-s">Earlier part</button><button type="button" class="btn btn-s">Later part</button></div></div></div></div>
+<div class="spec">
+<p class="cap">Where a link or a search leads</p>
+<div class="conv">
+<div class="turn is-target">
+<p class="who"><span class="who-user">user</span></p>
+<div class="text">Store it with the job as well.</div></div></div></div>
+<div class="spec">
+<p class="cap">A prompt outside this part</p>
+<div class="conv">
+<p class="meta">3 events of the turn above</p>
+<p class="meta">2 events before the first prompt</p>
+<p class="meta">The first 118 records belong to a session that started earlier and are not repeated here.</p></div></div>
+<div class="spec spec-2">
+<p class="cap">Markdown in an answer</p>
+<div class="conv">
+<div class="turn">
+<p class="who"><span class="ag mono">Claude Code</span></p>
+<div class="md">
+<h4>What changed</h4>
+<p>The worker reads <code>retries</code> before it takes a job. See <a href="https://example.com/queue" target="_blank" rel="noopener noreferrer">the queue notes</a>.</p>
+<ul>
+<li>Two writes became one<ul>
+<li>state</li>
+<li>count</li></ul></li>
+<li><strong>No</strong> job is taken <em>twice</em></li></ul>
+<ol>
+<li>Stop the worker</li>
+<li>Run the migration</li></ol>
+<h5>The query</h5><pre tabindex="0"><code>UPDATE jobs SET state = 'taken', retries = retries + 1
+ WHERE id = :id AND state = 'waiting';</code></pre><blockquote>
+<p>Keep the old column for one release.</p></blockquote>
+<h6>Timing</h6>
+<div class="tbl-box" role="region" tabindex="0" aria-label="Timing">
+<table class="tbl"><thead>
+<tr><th scope="col">Step</th><th scope="col" class="num">Before</th><th scope="col" class="num">After</th></tr></thead><tbody>
+<tr><td>Take</td><td class="num">4.1 ms</td><td class="num">2.6 ms</td></tr>
+<tr><td>Finish</td><td class="num">3.0 ms</td><td class="num">1.9 ms</td></tr></tbody></table></div></div></div></div></div></div></section></div>
+<div id="exchanges">
+<section class="part" aria-labelledby="part-3">
+<header class="part-head">
+<h2 id="part-3">Between agents</h2>
+<p class="soft read">A box with its kind first, then who, the message, how it ended, and a link to the other session.</p></header>
+<div class="specs">
+<div class="spec">
+<p class="cap">Asked and reported</p>
+<div class="conv">
+<div class="box">
+<p class="h3">Asked a sub-agent</p>
+<p class="meta">Explore agent</p>
+<p class="small">Find every place that reads the retry count.</p>
+<p class="row"><span class="b b-ok">completed</span><a href="session.html" class="link">Open the sub-session</a></p></div>
+<div class="box">
+<p class="h3">Report from a sub-agent</p>
+<p class="meta">Explore agent</p>
+<p class="small">Three places: the worker, the admin page and the export.</p>
+<p class="row"><a href="session.html" class="link">Open the sub-session</a></p></div></div></div>
+<div class="spec">
+<p class="cap">A workflow</p>
+<div class="conv">
+<div class="box">
+<p class="h3">Started a workflow</p>
+<p class="meta">4 sub-agents</p>
+<p class="small">Check each queue in turn.</p>
+<p class="row"><span class="b b-bad">failed</span><a href="session.html" class="link">Open the sub-session</a></p></div>
+<p><button type="button" class="fold-btn" aria-expanded="false"><svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg>View the script</button></p>
+<div class="box">
+<p class="h3">Report from the workflow</p>
+<p class="small">Two of four queues checked.</p>
+<p class="meta">Cut by the coding tool. Each sub-agent's own result is in its sub-session.</p></div></div></div>
+<div class="spec">
+<p class="cap">In a sub-session</p>
+<div class="conv">
+<div class="box">
+<p class="h3">Request from the parent agent</p>
+<p class="meta">alex &middot; Make the retry queue survive a restart</p>
+<p class="small">Find every place that reads the retry count.</p>
+<p class="row"><a href="session.html" class="link">Open the parent session</a></p></div>
+<div class="box">
+<p class="h3">Report to the parent agent</p>
+<p class="meta">to the parent</p>
+<p class="small">Three places: the worker, the admin page and the export.</p>
+<p class="row"><a href="session.html" class="link">Open the parent session</a></p></div></div></div>
+<div class="spec">
+<p class="cap">Not here, failed</p>
+<div class="conv">
+<div class="box">
+<p class="h3">Sent a message to another session</p>
+<p class="small">Hold the release until the migration ran.</p>
+<p class="meta">The other session has not been uploaded.</p></div>
+<div class="box box-dash">
+<p class="h3">Asked a sub-agent</p>
+<p><span class="b b-bad">The call failed</span></p>
+<p class="meta">Its sub-session is not uploaded or not open to you.</p></div></div></div></div></section></div>
+<section class="part" aria-labelledby="part-4">
+<header class="part-head">
+<h2 id="part-4">The page itself: other states</h2></header>
+<div class="specs">
+<div class="spec">
+<p class="cap">Loading, and loading more</p>
+<div class="stack wide">
+<p role="status">Loading conversation&hellip;</p>
+<div class="sk" aria-hidden="true"><i></i><i></i><i></i></div>
+<p><button type="button" class="btn" aria-busy="true">Loading&hellip;</button></p></div></div>
+<div class="spec">
+<p class="cap">Could not load</p>
+<div class="stack wide">
+<div class="note note-bad" role="alert"><b>Error</b>
+<div>
+<p>The conversation could not be loaded. Try again.</p><button type="button" class="btn btn-s">Retry</button></div></div>
+<div class="note note-bad" role="alert"><b>Error</b>
+<div>
+<p>This session is not in this repository. It may have been deleted, or not uploaded yet.</p></div></div></div></div>
+<div class="spec">
+<p class="cap">No conversation</p>
+<div class="empty">
+<p class="soft">The conversation of this session has not been uploaded. Only the ranges of its segments are known.</p></div></div>
+<div class="spec">
+<p class="cap">Archive asks first</p>
+<div class="box wide">
+<p class="h3">Archive session</p>
+<p class="small">The session leaves every list, the search and the summaries for everyone. Nothing of it is removed, and it can be restored from the archived sessions.</p>
+<p class="small">Archive only hides the session: anyone who may read the repository still opens it by its address. To take it off the server for every reader, run this in a clone instead:</p>
+<div class="cmd"><code>cxt segments remove claude 5e1f0c --yes</code><button type="button" class="btn btn-s">Copy<span class="vh"> the command</span></button></div>
+<div class="row"><button type="button" class="btn">Archive session</button><button type="button" class="btn btn-1">Cancel</button></div></div></div>
+<div class="spec">
+<p class="cap">Archived</p>
+<div class="note" role="note"><b>Archived</b>
+<div>
+<p>This session is listed only among the archived sessions. Archived 2026-12-01.</p><button type="button" class="btn btn-s">Restore session</button></div></div></div>
+<div class="spec">
+<p class="cap">A teammate&rsquo;s session</p>
+<div class="stack">
+<p class="small">Session of mina. You see the parts that are pushed.</p>
+<p class="small">Started by session <a href="session.html">Make the retry queue survive a restart</a>, in its segment 2.</p></div></div></div></section></div>
+<footer class="foot">
+<div class="foot-in">
+<p class="soft">CXTHub design system, Swiss. A mock-up: the names and data are invented.</p>
+<nav aria-label="Reference pages">
+<ul>
+<li><a href="landing.html">Landing</a></li>
+<li><a href="pricing.html">Pricing</a></li>
+<li><a href="billing.html">Billing</a></li>
+<li><a href="app.html">App</a></li>
+<li><a href="views.html">Session views</a></li>
+<li><a href="session.html" aria-current="page">Session</a></li>
+<li><a href="repository.html">Repository</a></li>
+<li><a href="profile.html">Profile</a></li>
+<li><a href="account.html">Account</a></li>
+<li><a href="organization.html">Organization and enterprise</a></li>
+<li><a href="entry.html">Sign in and approve</a></li>
+<li><a href="legal.html">Terms and refund</a></li>
+<li><a href="notfound.html">Not found and failures</a></li>
+<li><a href="graph.html">Graph rules</a></li></ul></nav></div></footer>
+</body>
+</html>

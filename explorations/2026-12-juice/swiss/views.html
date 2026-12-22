@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Session views &middot; Swiss &middot; CXTHub design system</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="components.css">
+</head>
+<body>
+<i id="light" hidden></i><i id="dark" hidden></i>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="cxt-logo" viewBox="59.33 51.8 905.58 905.58"><path fill="currentColor" d="M 562.50 953.95 C533.55,957.30 495.44,957.38 468.50,954.15 C463.55,953.56 455.65,952.61 450.94,952.05 C435.11,950.15 402.55,942.69 379.50,935.67 C358.82,929.37 320.94,913.25 299.50,901.62 C269.00,885.08 234.93,860.78 211.04,838.52 C207.49,835.21 202.64,830.70 200.27,828.50 C192.82,821.58 169.12,795.51 162.84,787.34 C140.91,758.77 136.12,751.79 123.01,729.29 C115.85,717.00 103.46,692.08 97.86,678.70 C93.55,668.39 82.45,635.92 80.02,626.50 C69.27,584.87 65.28,557.29 64.30,518.00 C63.04,467.28 69.34,420.67 83.97,372.47 C97.45,328.07 119.54,283.50 148.38,242.50 C174.10,205.95 216.55,163.21 251.49,138.69 C278.40,119.81 310.48,101.81 331.84,93.60 C336.98,91.62 342.61,89.36 344.34,88.57 C346.08,87.78 352.90,85.33 359.50,83.12 C432.21,58.85 509.31,51.80 579.81,62.99 C591.97,64.92 598.27,66.04 617.00,69.62 C626.39,71.41 657.55,80.48 668.50,84.61 C672.35,86.06 679.10,88.61 683.50,90.28 C695.94,94.99 727.13,110.48 741.50,119.09 C779.90,142.09 803.44,161.00 837.50,196.17 C856.56,215.85 867.63,229.81 885.36,256.50 C898.30,275.98 902.70,283.61 913.94,306.11 C945.27,368.83 961.19,436.32 961.20,506.50 C961.21,541.60 958.60,567.10 951.39,602.50 C939.40,661.32 912.96,722.05 878.68,769.52 C864.89,788.62 860.78,793.70 844.72,811.52 C837.07,820.00 813.47,841.70 805.97,847.14 C798.53,852.54 784.69,861.00 783.30,861.00 C781.27,861.00 781.77,858.14 784.25,855.64 C795.59,844.19 813.29,816.72 825.49,791.61 C852.23,736.60 856.04,676.90 835.86,629.08 C822.55,597.54 807.21,579.36 786.63,570.71 C775.67,566.10 762.00,566.91 762.00,572.16 C762.00,573.38 763.95,576.88 766.32,579.94 C771.47,586.55 780.17,603.90 782.92,613.00 C795.98,656.27 789.63,709.31 767.24,744.00 C759.15,756.53 740.87,774.00 735.85,774.00 C733.60,774.00 733.54,772.57 735.54,766.88 C736.39,764.48 738.26,756.89 739.69,750.01 C741.95,739.16 742.30,734.98 742.34,718.50 C742.39,697.16 741.29,689.48 735.34,669.56 C725.07,635.19 706.13,604.74 678.38,577.98 C666.64,566.66 644.89,548.20 640.18,545.56 C639.26,545.05 634.01,541.34 628.51,537.33 C613.27,526.23 610.51,524.26 597.63,515.37 C571.50,497.32 557.61,480.39 553.07,461.07 C547.54,437.50 552.65,418.77 568.79,403.55 C572.13,400.40 572.27,400.05 570.47,399.43 C565.06,397.57 558.00,394.00 558.00,393.12 C558.00,391.91 559.89,391.35 566.94,390.45 C574.48,389.49 581.57,386.89 588.03,382.73 C599.75,375.17 605.06,366.69 610.68,346.58 C611.34,344.22 612.45,343.35 616.50,342.01 C621.15,340.46 621.72,339.89 624.66,333.94 C630.34,322.43 631.30,311.91 628.09,296.36 C623.56,274.44 607.69,251.96 589.00,241.02 C578.82,235.06 577.94,233.00 585.56,233.00 C593.11,233.00 591.16,230.91 575.97,222.69 C565.68,217.12 550.08,213.00 539.31,213.00 C535.35,213.00 531.88,212.61 531.58,212.13 C530.09,209.72 543.09,203.62 552.10,202.50 C557.51,201.83 560.94,200.59 559.97,199.65 C559.71,199.40 555.24,197.53 550.03,195.50 C541.34,192.12 539.51,191.77 527.53,191.27 C516.20,190.80 513.39,191.02 506.00,192.93 C496.62,195.36 483.95,201.64 477.81,206.90 L 473.83 210.30 L 465.43 209.05 C453.54,207.28 425.51,207.47 414.91,209.39 C406.09,211.00 388.49,216.69 381.78,220.11 C351.35,235.64 330.37,265.91 325.02,302.00 C324.41,306.12 323.24,310.17 322.42,311.00 C321.16,312.27 316.13,312.50 289.71,312.50 C259.57,312.50 258.36,312.57 254.43,314.68 C249.22,317.47 248.43,318.48 245.89,325.61 C243.07,333.54 242.81,359.30 245.43,371.50 C251.19,398.39 268.38,424.12 290.44,438.89 C309.57,451.69 340.18,460.85 372.86,463.54 C385.39,464.57 386.38,466.12 383.51,480.18 C380.86,493.20 377.59,502.54 370.47,517.50 C364.97,529.06 361.34,540.02 357.33,557.13 C353.92,571.68 353.48,594.46 356.36,607.80 C361.06,629.57 368.55,644.44 381.29,657.29 L 387.44 663.50 L 387.61 730.46 C387.71,767.29 387.42,798.39 386.98,799.56 C386.22,801.54 385.23,801.75 373.83,802.29 C359.70,802.97 350.37,804.75 344.02,807.99 C337.44,811.35 328.41,820.45 325.28,826.90 C322.89,831.83 322.56,833.69 322.53,842.50 C322.50,851.62 322.76,853.01 325.45,858.32 C331.27,869.81 339.87,874.60 357.20,876.03 C363.64,876.55 453.24,876.97 565.42,876.98 C673.73,876.99 762.60,877.27 762.92,877.59 C766.24,880.91 705.70,914.49 676.50,925.52 C673.20,926.76 667.35,928.98 663.50,930.43 C642.48,938.40 610.90,946.88 589.00,950.44 C583.78,951.29 571.85,952.87 562.50,953.95 ZM 492.79 852.42 C492.04,853.76 489.48,854.00 476.03,854.00 C464.23,854.00 460.06,853.68 459.74,852.75 C459.51,852.06 460.62,848.44 462.21,844.70 C468.28,830.39 477.63,789.22 480.99,762.00 C483.07,745.13 483.23,745.02 491.03,754.63 C497.68,762.82 507.89,771.70 518.46,778.46 C527.73,784.39 533.42,787.00 547.91,791.95 C558.79,795.66 561.62,797.83 558.98,800.42 C557.93,801.45 554.08,802.03 545.79,802.42 C532.58,803.05 527.96,803.90 518.37,807.51 C510.60,810.44 502.11,817.23 498.58,823.33 C494.43,830.53 491.99,840.17 492.89,845.86 C493.32,848.59 493.28,851.54 492.79,852.42 Z"/></symbol></svg>
+<header class="bar">
+<div class="bar-row"><a class="bar-logo" href="landing.html"><svg aria-hidden="true"><use href="#cxt-logo"/></svg><span>CXTHub</span></a>
+<nav aria-label="Breadcrumb">
+<ol class="crumb">
+<li class="crumb-owner"><a href="organization.html">acme-labs</a><span aria-hidden="true">/</span></li>
+<li><button type="button" class="crumb-btn" aria-haspopup="dialog" aria-expanded="false">checkout-service<svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg><span class="vh">, Switch repository</span></button></li></ol></nav><fieldset class="theme"><legend>Theme</legend><label><input type="radio" name="theme" id="t-auto" checked>Auto</label><label><input type="radio" name="theme" id="t-light">Light</label><label><input type="radio" name="theme" id="t-dark">Dark</label></fieldset><a class="bar-user" href="profile.html"><span class="av" aria-hidden="true">A</span>alex<span class="vh">, profile</span></a></div>
+<nav aria-label="Repository">
+<div class="tabs"><a href="app.html" aria-current="page">Sessions</a><a href="repository.html#connections">Code repositories <span class="count">1</span></a><a href="repository.html#members">Members <span class="count">4</span></a><a href="repository.html">Settings</a></div></nav></header>
+<div class="wrap cols">
+<nav aria-label="Worktrees and branches">
+<form class="with-btn" role="search"><input class="input" type="search" aria-label="Search" placeholder="Search"><button type="submit" class="btn">Search</button></form>
+<ul class="nav-list" style="margin-top: var(--space-4)">
+<li><a href="views.html" aria-current="page">All sessions</a></li>
+<li><a href="#held"><span>On Hold <span class="meta">only you</span></span> <span class="count">3</span></a></li>
+<li><a href="#waiting">Waiting <span class="count">2</span></a></li>
+<li><a href="#archived">Archived sessions</a></li></ul>
+<h2>Worktrees</h2>
+<ul class="nav-list">
+<li><a href="#worktree">retry-queue <span class="count">1</span></a></li></ul>
+<h2>Branches</h2>
+<ul class="nav-list">
+<li><a href="#branch"><span class="mono">main</span></a></li>
+<li><a href="#branch"><span class="mono">fix/retry</span></a></li></ul>
+<h2>Pull requests</h2>
+<ul class="nav-list">
+<li><a href="#pull">#41 Retry failed webhooks</a></li></ul></nav>
+<main>
+<h1>All sessions</h1>
+<p class="soft read" style="margin: var(--space-2) 0 var(--space-5)">Sessions that no other session spawned. Sub-sessions sit under their parent.</p>
+<ul class="rows">
+<li>
+<div>
+<p><a class="name" href="session.html">Make the retry queue survive a restart</a></p>
+<p class="meta row"><span class="ag mono">Claude Code</span><span>alex &middot; 12-18 10:20 &middot; 3 segments</span><span class="b">fix/retry</span></p>
+<ul class="subs">
+<li><a href="session.html">Read the queue code</a> <span class="meta">sub-session &middot; 12 commands</span></li>
+<li><a href="session.html">Write the migration test</a> <span class="meta">sub-session &middot; 7 commands</span></li></ul></div></li>
+<li>
+<div>
+<p><a class="name" href="session.html">Move the webhook signature check before parsing</a></p>
+<p class="meta row"><span class="ag ag-codex mono">Codex</span><span>mina &middot; 12-17 16:02 &middot; 2 segments</span><span class="b b-info">shown in part</span></p></div></li>
+<li>
+<div>
+<p><a class="name" href="session.html">Rename the ledger columns</a></p>
+<p class="meta row"><span class="ag mono">Claude Code</span><span>priya &middot; 12-16 11:40 &middot; 1 segment</span><span class="b">Cloud session</span></p></div></li>
+<li>
+<div>
+<p><a class="name" href="session.html">Why did the nightly job stop?</a></p>
+<p class="meta row"><span class="ag mono">Claude Code</span><span>jonas &middot; 12-15 09:12 &middot; 1 segment</span><span class="b b-dash">no conversation</span></p></div></li>
+</ul>
+<p style="margin-top: var(--space-4)"><button type="button" class="btn">Show 20 more</button></p></main></div>
+<div class="wrap">
+<div id="held">
+<section class="part" aria-labelledby="part-1">
+<header class="part-head">
+<h2 id="part-1">On Hold <span class="count">3</span> <span class="b">only you</span></h2>
+<p class="soft read">Your work that is not pushed yet. Only you see this list. A commit opens to the team once it is pushed; work not committed yet, once it is committed and pushed.</p></header>
+<div class="specs specs-wide">
+<div class="spec">
+<p class="cap">Two groups</p>
+<div class="stack wide">
+<h3>Committed, not pushed yet</h3>
+<div class="box">
+<p class="commit-top"><a class="name" href="app.html">Store the retry count with the job</a><code>a41c09b</code></p>
+<p class="meta">fix/retry &middot; 12-18 10:20</p>
+<ul class="rows">
+<li>
+<div>
+<p><a class="name" href="session.html">Make the retry queue survive a restart</a></p>
+<p class="meta row"><span class="ag mono">Claude Code</span><span>Segment 2 of 3</span></p></div></li></ul>
+<p class="meta">2 sub-sessions wait with this and open with it</p></div>
+<h3>Not committed yet: commit and push to open</h3>
+<div class="box box-dash">
+<p class="name">First prompt: Drop the old retry table</p>
+<p class="meta row"><span class="ag mono">Claude Code</span><span>retry-queue &middot; 12-18 10:41</span><span class="b b-info">still working</span></p>
+<p class="small">Open in part; 4 turns after it open once committed and pushed</p></div></div></div>
+<div class="spec">
+<p class="cap">Set aside, and opened by the server&rsquo;s next read</p>
+<div class="stack wide"><details class="box" open><summary><b>Set aside for 14 days or more</b> <span class="count">5</span></summary>
+<p class="small">These are not counted. A commit here still opens once it is pushed, and work not committed yet once it is committed and pushed.</p>
+<p class="name">Try a different queue library</p>
+<p class="meta">2026-11-28</p></details>
+<div class="note note-info" role="note"><b>Opens on the server's next read</b>
+<div>
+<p>The server's own rule opens these with what it has already read, but the server has not stored them as open, so the team cannot read them yet.</p></div></div></div></div>
+<div class="spec">
+<p class="cap">Empty</p>
+<div class="empty">
+<p class="soft">Nothing of yours is waiting to be committed or pushed.</p></div></div></div></section></div>
+<div id="waiting">
+<section class="part" aria-labelledby="part-2">
+<header class="part-head">
+<h2 id="part-2">Waiting <span class="count">2</span></h2>
+<p class="soft read">These pushes came without a session. Each waits for the computers with cxt below to report it, until its wait ends. After that it shows as having no session.</p></header>
+<div class="specs specs-wide">
+<div class="spec">
+<p class="cap">Pushes that wait, and the computers they wait for</p>
+<div class="stack wide">
+<h3>Commits that wait</h3>
+<ul class="rows">
+<li>
+<div>
+<p><a class="name" href="app.html">Pin the build image</a></p>
+<p class="meta"><code>c02d7e1</code> &middot; main &middot; pushed 12-18 08:12 &middot; wait ends 12-21</p></div></li>
+<li>
+<div>
+<p><a class="name" href="app.html">Raise the pool size</a></p>
+<p class="meta"><code>7be9910</code> &middot; main &middot; pushed 12-17 19:55 &middot; wait ends 12-20</p></div></li></ul>
+<p class="meta">and 3 more</p>
+<h3>Waiting for</h3>
+<ul class="rows">
+<li>
+<div>
+<p><span class="name">alex-desk</span> <span class="meta">of alex</span></p>
+<p class="meta">last heard 12-17 18:30 &middot; wait ends 12-21 &middot; 2 commits wait</p></div>
+<div class="acts"><button type="button" class="btn btn-s">Stop waiting</button></div>
+<div class="full">
+<div class="stack stack-s wide"><label class="h3" for="ren">Name for this computer</label>
+<div class="with-btn"><input class="input" id="ren" value="alex-desk" aria-describedby="ren-h"></div>
+<p class="meta" id="ren-h">Only you can name your computers. The name shows in every repository.</p>
+<div class="row"><button type="button" class="btn btn-1 btn-s">Save</button><button type="button" class="btn btn-s">Remove name</button><button type="button" class="btn btn-s">Cancel</button></div></div></div></li>
+<li>
+<div>
+<p><span class="name">mina's computer</span> <span class="meta">of mina</span></p>
+<p class="meta">last heard 12-16 09:02 &middot; wait ends 12-20 &middot; 1 commit waits</p></div>
+<div class="acts"><button type="button" class="btn btn-s">Stop waiting</button></div></li>
+<li>
+<div>
+<p><span class="name">cloud container</span> <span class="meta">of alex</span></p>
+<p class="meta">short-lived &middot; last heard 12-18 07:30 &middot; wait ends 12-21 &middot; 1 commit waits</p></div>
+<div class="acts"><button type="button" class="btn btn-s">Rename</button><button type="button" class="btn btn-s">Stop waiting</button></div></li></ul></div></div>
+<div class="spec">
+<p class="cap">How long a push waits: usual, saving, failed, read only</p>
+<div class="stack stack-l wide">
+<div class="range"><label for="wd1">How long a push waits</label><output for="wd1">3 days</output><input type="range" id="wd1" min="0" max="14" value="3" aria-valuetext="3 days" aria-describedby="wd1-h">
+<p class="hint" id="wd1-h">Drag the slider, or use the arrow keys. It is saved when you stop.</p></div>
+<div class="range"><label for="wd2">How long a push waits</label><output for="wd2">5 days</output><input type="range" id="wd2" min="0" max="14" value="5" aria-valuetext="5 days" aria-describedby="wd2-h">
+<p class="hint" id="wd2-h">Saving&hellip;</p></div>
+<div class="range"><label for="wd3">How long a push waits</label><output for="wd3">5 days</output><input type="range" id="wd3" min="0" max="14" value="5" aria-valuetext="5 days" aria-describedby="wd3-h">
+<p class="hint" id="wd3-h"><span class="err">Could not save how long a push waits. Try again.</span></p></div>
+<div class="range"><label for="wd4">How long a push waits</label><output for="wd4">3 days</output><input type="range" id="wd4" min="0" max="14" value="3" aria-valuetext="3 days" aria-describedby="wd4-h" disabled>
+<p class="hint" id="wd4-h">Only owners and maintainers of the repository can change this.</p></div></div></div>
+<div class="spec">
+<p class="cap">Nothing waits: one line</p><details open><summary><b>Nothing is waiting</b>; a push without a session waits up to 3 days for cxt to report it. <u>Change</u></summary>
+<div style="margin-top: var(--space-3)">
+<div class="range"><label for="wd5">How long a push waits</label><output for="wd5">3 days</output><input type="range" id="wd5" min="0" max="14" value="3" aria-valuetext="3 days" aria-describedby="wd5-h">
+<p class="hint" id="wd5-h">Drag the slider, or use the arrow keys. It is saved when you stop.</p></div></div></details></div>
+<div class="spec">
+<p class="cap">Alerts above the lists</p>
+<div class="stack wide">
+<div class="note note-warn" role="status"><b>cxt</b>
+<div>
+<p>cxt on your computer alex-desk reported that its last run failed. Run <code>cxt segments doctor</code> in the repository on that computer.</p></div></div>
+<div class="note note-warn" role="status"><b>GitHub</b>
+<div>
+<p>CXTHub is not connected to this repository on GitHub, so it cannot see pushes: commits do not appear here, and no session opens to the team.</p><button type="button" class="btn btn-1 btn-s">Connect GitHub</button></div></div>
+<div class="note note-bad" role="alert"><b>Error</b>
+<div>
+<p>Could not read which pushes wait.</p><button type="button" class="btn btn-s">Retry</button></div></div></div></div></div></section></div>
+<div id="archived">
+<section class="part" aria-labelledby="part-3">
+<header class="part-head">
+<h2 id="part-3">Archived sessions</h2>
+<p class="soft read">An archived session is left out of every other list, of the search and of the summaries. It is opened from here; nothing of it is removed.</p></header>
+<div class="specs specs-wide">
+<div class="spec">
+<p class="cap">Archived</p>
+<ul class="rows">
+<li>
+<div>
+<p><a class="name" href="session.html">Spike: a second queue</a></p>
+<p class="meta row"><span class="ag mono">Claude Code</span><span>alex &middot; archived 2026-12-01</span></p></div>
+<div class="acts"><button type="button" class="btn btn-s">Restore session</button></div></li>
+<li>
+<div>
+<p><a class="name" href="session.html">Old import script</a></p>
+<p class="meta row"><span class="ag ag-codex mono">Codex</span><span>mina &middot; archived 2026-11-20</span></p></div></li></ul></div>
+<div class="spec">
+<p class="cap">Empty</p>
+<div class="empty">
+<p class="soft">No archived sessions.</p></div></div></div></section></div>
+<div id="search">
+<section class="part" aria-labelledby="part-4">
+<header class="part-head">
+<h2 id="part-4">Search</h2>
+<p class="soft read">Results take the detail pane. The words that were searched for are marked.</p></header>
+<div class="specs specs-wide">
+<div class="spec">
+<p class="cap">Results</p>
+<div class="stack wide">
+<h3 role="status">Found for "retry"</h3>
+<ul class="rows">
+<li>
+<div>
+<p class="row"><span class="b">Commit</span><a class="name" href="app.html">Store the <mark>retry</mark> count with the job</a></p>
+<p class="meta"><code>a41c09b</code> &middot; alex &middot; 12-18</p></div></li>
+<li>
+<div>
+<p class="row"><span class="b">Segment</span><a class="name" href="app.html">Make the <mark>retry</mark> queue survive a restart</a></p>
+<p class="meta">Segment 2 of 3 &middot; alex</p>
+<p class="small read">&hellip; the job row has no <mark>retry</mark> column, so a restart starts from zero &hellip;</p></div></li>
+<li>
+<div>
+<p class="row"><span class="b">PR</span><a class="name" href="app.html">#41 <mark>Retry</mark> failed webhooks</a></p>
+<p class="meta">open &middot; mina</p></div></li>
+<li>
+<div>
+<p class="row"><span class="b">Branch</span><a class="name" href="app.html">fix/<mark>retry</mark></a></p>
+<p class="meta">2 commits</p></div></li>
+<li>
+<div>
+<p class="row"><span class="b">Note</span><a class="name" href="app.html">Why we <mark>retry</mark> eight times</a></p>
+<p class="meta">manual note &middot; priya</p></div></li></ul>
+<p class="meta">More was found than is listed. A narrower search finds the rest.</p></div></div>
+<div class="spec">
+<p class="cap">Too short, nothing, failed</p>
+<div class="stack wide">
+<p class="soft">Type at least two characters.</p>
+<p class="soft" role="status">Nothing was found.</p>
+<div class="note note-bad" role="alert"><b>Error</b>
+<div>
+<p>The search could not be run. Try again in a moment.</p><button type="button" class="btn btn-s">Retry</button></div></div></div></div></div></section></div>
+<div id="commit">
+<section class="part" aria-labelledby="part-5">
+<header class="part-head">
+<h2 id="part-5">A commit&rsquo;s extra parts</h2>
+<p class="soft read">The commit itself is on the <a href="app.html">App</a> page. These open inside its detail.</p></header>
+<div class="specs specs-wide">
+<div class="spec">
+<p class="cap">Compared with a base</p>
+<div class="stack wide">
+<p class="meta">base <code>7be9910</code></p>
+<h3>2 commits</h3>
+<ul>
+<li class="commit">
+<p class="commit-top"><a class="name" href="app.html">Store the retry count with the job</a><code>a41c09b</code></p>
+<p class="meta">alex &middot; 12-18 10:20</p></li>
+<li class="commit">
+<p class="commit-top"><a class="name" href="app.html">Read the retry count on start</a><code>e5520fd</code></p>
+<p class="meta">alex &middot; 12-18 09:47</p></li></ul><button type="button" class="btn btn-s">Clear compare base</button></div></div>
+<div class="spec">
+<p class="cap">Compare: base chosen, nothing new, incomplete</p>
+<div class="stack wide">
+<p class="soft">This commit is the compare base. Open another commit from the list to see what lies between the two.</p>
+<p class="soft">This commit has nothing the base does not have.</p>
+<div class="note note-warn" role="note"><b>Part</b>
+<div>
+<p>The commits read so far end before the range does. Load more commits to see the rest.</p></div></div></div></div>
+<div class="spec">
+<p class="cap">Merged, rebased and picked</p>
+<div class="stack wide">
+<p class="row"><span class="b">Squash-merged #40 &middot; 2 commits</span><a class="link" href="#pull">via #40</a></p><dl class="dl"><dt>Rebased as</dt><dd><a href="app.html"><code>d10f6a2</code></a> on <span class="mono">main</span></dd><dt>Earlier version</dt><dd><a href="app.html"><code>90b1c44</code></a></dd><dt>Cherry-picked from</dt><dd><a href="app.html"><code>3f7ae08</code></a> on <span class="mono">release/2</span></dd><dt>Cherry-picked as</dt><dd><a href="app.html"><code>b8801de</code></a></dd></dl></div></div>
+<div class="spec">
+<p class="cap">Fork</p>
+<div class="box wide">
+<h3>Fork from this commit</h3>
+<p class="small">Run one of these in your clone of the repository. Nothing is changed on the server.</p>
+<p class="small">A Git branch at this commit. A session started on it is given the summaries along the branch:</p>
+<div class="cmd"><code>cxt segments fork --at a41c09b --branch &lt;name&gt;</code><button type="button" class="btn btn-s">Copy<span class="vh"> the branch command</span></button></div>
+<p class="small">A new session that continues the conversation up to this commit, as far as you may read it.</p>
+<div class="cmd"><code>cxt segments fork claude 5e1f0c --at 2</code><button type="button" class="btn btn-s">Copy<span class="vh"> the conversation command</span></button></div></div></div>
+<div class="spec">
+<p class="cap">Where it was pushed from</p>
+<div class="stack wide">
+<p class="row"><span class="b">no agent session</span><span class="b b-warn">cxt failed</span><span class="b">pushed without cxt</span><span class="b b-dash">origin not known yet</span></p>
+<p class="small read">Pushed from a computer where cxt runs (alex-desk). Its cxt has ended a run well since, so no agent session made this commit.</p></div></div>
+<div class="spec">
+<p class="cap">Manual note: written, writing, not saved</p>
+<div class="stack wide">
+<div class="box">
+<p class="meta">manual note &middot; priya &middot; 12-16</p>
+<p>The receiver drops our address for an hour after eight failures.</p></div>
+<div class="field"><label for="nt">Note text</label><textarea class="input" id="nt" rows="3" aria-describedby="nt-h nt-e" aria-invalid="true">We pinned the image after the 12-17 outage.</textarea>
+<p class="hint" id="nt-h">Known secret formats are masked before the note is stored.</p>
+<p class="err" id="nt-e">The note was not saved. Your text is still here; try saving again.</p></div>
+<div class="row"><button type="button" class="btn btn-1">Save</button><button type="button" class="btn">Cancel</button></div></div></div></div></section></div>
+<div id="branch"></div>
+<div id="worktree"></div>
+<div id="pull">
+<section class="part" aria-labelledby="part-6">
+<header class="part-head">
+<h2 id="part-6">Branch, worktree and pull request</h2>
+<p class="soft read">Three more things the side menu opens. Each is the same detail pane: a kind, a name, facts, then commits or sessions.</p></header>
+<div class="specs specs-wide">
+<div class="spec">
+<p class="cap">Branch</p>
+<div class="stack wide">
+<p class="cap">Branch</p>
+<h3 class="h2 mono any">fix/retry</h3>
+<p class="row"><span class="b b-ok">Current</span><span class="b b-dash">not on GitHub now</span></p>
+<h4 class="h3">Commits not on main yet</h4>
+<ul>
+<li class="commit">
+<p class="commit-top"><a class="name" href="app.html">Store the retry count with the job</a><code>a41c09b</code></p>
+<p class="meta">alex &middot; 12-18 10:20</p></li></ul>
+<h4 class="h3">Earlier branch of this name</h4>
+<p class="meta">2026-09-02 to 2026-09-11 &middot; merged as <code>41ab09e</code></p></div></div>
+<div class="spec">
+<p class="cap">Worktree</p>
+<div class="stack wide">
+<p class="cap">Worktree</p>
+<h3 class="h2 mono any">retry-queue</h3>
+<p class="soft">Uncommitted conversations worked in this worktree.</p>
+<p class="meta">Checked out now: <span class="mono">fix/retry</span></p>
+<ul class="rows">
+<li>
+<div>
+<p><a class="name" href="session.html">Drop the old retry table</a></p>
+<p class="meta row"><span class="ag mono">Claude Code</span><span>alex &middot; 12-18 10:41 &middot; No commit yet</span></p></div></li></ul></div></div>
+<div class="spec">
+<p class="cap">Pull request #41</p>
+<div class="stack wide">
+<p class="cap">Pull request #41</p>
+<h3 class="h2">Retry failed webhooks</h3>
+<p class="row"><span class="b b-ok">open</span><span class="meta mono any">fix/retry &rarr; main</span><a class="link" href="#pull">Open on GitHub ↗</a></p>
+<ul>
+<li class="commit">
+<p class="commit-top"><a class="name" href="app.html">Store the retry count with the job</a><code>a41c09b</code></p>
+<p class="meta">alex &middot; 12-18 10:20</p></li>
+<li class="commit">
+<p class="commit-top"><a class="name" href="app.html">Read the retry count on start</a><code>e5520fd</code></p>
+<p class="meta">alex &middot; 12-18 09:47</p></li></ul></div></div>
+<div class="spec">
+<p class="cap">Merged, closed, not read yet, no sessions</p>
+<div class="stack wide">
+<p class="row"><span class="b b-info">merged</span><span class="meta">merged as <code>41ab09e</code></span></p>
+<p class="row"><span class="b b-bad">closed</span></p>
+<p class="soft">Pull request #44 has not been read yet.</p>
+<p class="soft">No agent session made a commit of this pull request.</p>
+<p class="meta">No branches yet. No worktree holds an uncommitted conversation.</p></div></div></div></section></div>
+<section class="part" aria-labelledby="part-7">
+<header class="part-head">
+<h2 id="part-7">Before there is anything, and when it fails</h2></header>
+<div class="specs specs-wide">
+<div class="spec">
+<p class="cap">Not set up yet</p>
+<div class="stack wide">
+<h3>No code repository is connected yet. Connect once from your clone of it:</h3>
+<p>No session has been uploaded for this repository yet. To upload yours:</p>
+<ol class="steps">
+<li>
+<div class="stack stack-s wide">
+<p>If cxt is not on your computer yet, install it:</p>
+<div class="cmd"><code>curl -fsSL https://raw.githubusercontent.com/wnsdy95/cxthub/main/distrib/install | sh</code><button type="button" class="btn btn-s">Copy<span class="vh"> the install command</span></button></div></div></li>
+<li>
+<div class="stack stack-s wide">
+<p>Then run this once in your clone of the code repository:</p>
+<div class="cmd"><code>cxt setup https://cxthub.io/acme-labs/checkout-service</code><button type="button" class="btn btn-s">Copy<span class="vh"> the command</span></button></div></div></li></ol>
+<p class="meta">After that, your Claude Code and Codex sessions upload by themselves. <code>cxt push</code> uploads the ones recorded before setup.</p></div></div>
+<div class="spec">
+<p class="cap">Loading</p>
+<p role="status">Loading sessions&hellip;</p>
+<div class="sk" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
+<div class="spec">
+<p class="cap">Could not load</p>
+<div class="note note-bad" role="alert"><b>Error</b>
+<div>
+<p>The sessions could not be loaded. Nothing is lost; try again in a moment.</p><details open><summary>What the server said</summary>
+<p class="mono small any">503 upstream timed out</p></details><button type="button" class="btn btn-s">Retry</button></div></div></div>
+<div class="spec">
+<p class="cap">No commits yet</p>
+<div class="empty">
+<p><b>No commits yet.</b></p>
+<p class="soft">Commits appear once CXTHub has read this repository on GitHub.</p></div></div></div></section></div>
+<footer class="foot">
+<div class="foot-in">
+<p class="soft">CXTHub design system, Swiss. A mock-up: the names and data are invented.</p>
+<nav aria-label="Reference pages">
+<ul>
+<li><a href="landing.html">Landing</a></li>
+<li><a href="pricing.html">Pricing</a></li>
+<li><a href="billing.html">Billing</a></li>
+<li><a href="app.html">App</a></li>
+<li><a href="views.html" aria-current="page">Session views</a></li>
+<li><a href="session.html">Session</a></li>
+<li><a href="repository.html">Repository</a></li>
+<li><a href="profile.html">Profile</a></li>
+<li><a href="account.html">Account</a></li>
+<li><a href="organization.html">Organization and enterprise</a></li>
+<li><a href="entry.html">Sign in and approve</a></li>
+<li><a href="legal.html">Terms and refund</a></li>
+<li><a href="notfound.html">Not found and failures</a></li>
+<li><a href="graph.html">Graph rules</a></li></ul></nav></div></footer>
+</body>
+</html>

@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Organization and enterprise &middot; Swiss &middot; CXTHub design system</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="components.css">
+</head>
+<body>
+<i id="light" hidden></i><i id="dark" hidden></i>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="cxt-logo" viewBox="59.33 51.8 905.58 905.58"><path fill="currentColor" d="M 562.50 953.95 C533.55,957.30 495.44,957.38 468.50,954.15 C463.55,953.56 455.65,952.61 450.94,952.05 C435.11,950.15 402.55,942.69 379.50,935.67 C358.82,929.37 320.94,913.25 299.50,901.62 C269.00,885.08 234.93,860.78 211.04,838.52 C207.49,835.21 202.64,830.70 200.27,828.50 C192.82,821.58 169.12,795.51 162.84,787.34 C140.91,758.77 136.12,751.79 123.01,729.29 C115.85,717.00 103.46,692.08 97.86,678.70 C93.55,668.39 82.45,635.92 80.02,626.50 C69.27,584.87 65.28,557.29 64.30,518.00 C63.04,467.28 69.34,420.67 83.97,372.47 C97.45,328.07 119.54,283.50 148.38,242.50 C174.10,205.95 216.55,163.21 251.49,138.69 C278.40,119.81 310.48,101.81 331.84,93.60 C336.98,91.62 342.61,89.36 344.34,88.57 C346.08,87.78 352.90,85.33 359.50,83.12 C432.21,58.85 509.31,51.80 579.81,62.99 C591.97,64.92 598.27,66.04 617.00,69.62 C626.39,71.41 657.55,80.48 668.50,84.61 C672.35,86.06 679.10,88.61 683.50,90.28 C695.94,94.99 727.13,110.48 741.50,119.09 C779.90,142.09 803.44,161.00 837.50,196.17 C856.56,215.85 867.63,229.81 885.36,256.50 C898.30,275.98 902.70,283.61 913.94,306.11 C945.27,368.83 961.19,436.32 961.20,506.50 C961.21,541.60 958.60,567.10 951.39,602.50 C939.40,661.32 912.96,722.05 878.68,769.52 C864.89,788.62 860.78,793.70 844.72,811.52 C837.07,820.00 813.47,841.70 805.97,847.14 C798.53,852.54 784.69,861.00 783.30,861.00 C781.27,861.00 781.77,858.14 784.25,855.64 C795.59,844.19 813.29,816.72 825.49,791.61 C852.23,736.60 856.04,676.90 835.86,629.08 C822.55,597.54 807.21,579.36 786.63,570.71 C775.67,566.10 762.00,566.91 762.00,572.16 C762.00,573.38 763.95,576.88 766.32,579.94 C771.47,586.55 780.17,603.90 782.92,613.00 C795.98,656.27 789.63,709.31 767.24,744.00 C759.15,756.53 740.87,774.00 735.85,774.00 C733.60,774.00 733.54,772.57 735.54,766.88 C736.39,764.48 738.26,756.89 739.69,750.01 C741.95,739.16 742.30,734.98 742.34,718.50 C742.39,697.16 741.29,689.48 735.34,669.56 C725.07,635.19 706.13,604.74 678.38,577.98 C666.64,566.66 644.89,548.20 640.18,545.56 C639.26,545.05 634.01,541.34 628.51,537.33 C613.27,526.23 610.51,524.26 597.63,515.37 C571.50,497.32 557.61,480.39 553.07,461.07 C547.54,437.50 552.65,418.77 568.79,403.55 C572.13,400.40 572.27,400.05 570.47,399.43 C565.06,397.57 558.00,394.00 558.00,393.12 C558.00,391.91 559.89,391.35 566.94,390.45 C574.48,389.49 581.57,386.89 588.03,382.73 C599.75,375.17 605.06,366.69 610.68,346.58 C611.34,344.22 612.45,343.35 616.50,342.01 C621.15,340.46 621.72,339.89 624.66,333.94 C630.34,322.43 631.30,311.91 628.09,296.36 C623.56,274.44 607.69,251.96 589.00,241.02 C578.82,235.06 577.94,233.00 585.56,233.00 C593.11,233.00 591.16,230.91 575.97,222.69 C565.68,217.12 550.08,213.00 539.31,213.00 C535.35,213.00 531.88,212.61 531.58,212.13 C530.09,209.72 543.09,203.62 552.10,202.50 C557.51,201.83 560.94,200.59 559.97,199.65 C559.71,199.40 555.24,197.53 550.03,195.50 C541.34,192.12 539.51,191.77 527.53,191.27 C516.20,190.80 513.39,191.02 506.00,192.93 C496.62,195.36 483.95,201.64 477.81,206.90 L 473.83 210.30 L 465.43 209.05 C453.54,207.28 425.51,207.47 414.91,209.39 C406.09,211.00 388.49,216.69 381.78,220.11 C351.35,235.64 330.37,265.91 325.02,302.00 C324.41,306.12 323.24,310.17 322.42,311.00 C321.16,312.27 316.13,312.50 289.71,312.50 C259.57,312.50 258.36,312.57 254.43,314.68 C249.22,317.47 248.43,318.48 245.89,325.61 C243.07,333.54 242.81,359.30 245.43,371.50 C251.19,398.39 268.38,424.12 290.44,438.89 C309.57,451.69 340.18,460.85 372.86,463.54 C385.39,464.57 386.38,466.12 383.51,480.18 C380.86,493.20 377.59,502.54 370.47,517.50 C364.97,529.06 361.34,540.02 357.33,557.13 C353.92,571.68 353.48,594.46 356.36,607.80 C361.06,629.57 368.55,644.44 381.29,657.29 L 387.44 663.50 L 387.61 730.46 C387.71,767.29 387.42,798.39 386.98,799.56 C386.22,801.54 385.23,801.75 373.83,802.29 C359.70,802.97 350.37,804.75 344.02,807.99 C337.44,811.35 328.41,820.45 325.28,826.90 C322.89,831.83 322.56,833.69 322.53,842.50 C322.50,851.62 322.76,853.01 325.45,858.32 C331.27,869.81 339.87,874.60 357.20,876.03 C363.64,876.55 453.24,876.97 565.42,876.98 C673.73,876.99 762.60,877.27 762.92,877.59 C766.24,880.91 705.70,914.49 676.50,925.52 C673.20,926.76 667.35,928.98 663.50,930.43 C642.48,938.40 610.90,946.88 589.00,950.44 C583.78,951.29 571.85,952.87 562.50,953.95 ZM 492.79 852.42 C492.04,853.76 489.48,854.00 476.03,854.00 C464.23,854.00 460.06,853.68 459.74,852.75 C459.51,852.06 460.62,848.44 462.21,844.70 C468.28,830.39 477.63,789.22 480.99,762.00 C483.07,745.13 483.23,745.02 491.03,754.63 C497.68,762.82 507.89,771.70 518.46,778.46 C527.73,784.39 533.42,787.00 547.91,791.95 C558.79,795.66 561.62,797.83 558.98,800.42 C557.93,801.45 554.08,802.03 545.79,802.42 C532.58,803.05 527.96,803.90 518.37,807.51 C510.60,810.44 502.11,817.23 498.58,823.33 C494.43,830.53 491.99,840.17 492.89,845.86 C493.32,848.59 493.28,851.54 492.79,852.42 Z"/></symbol></svg>
+<header class="bar">
+<div class="bar-row"><a class="bar-logo" href="landing.html"><svg aria-hidden="true"><use href="#cxt-logo"/></svg><span>CXTHub</span></a>
+<nav aria-label="Breadcrumb">
+<ol class="crumb">
+<li><a href="organization.html">Acme Labs</a></li></ol></nav><fieldset class="theme"><legend>Theme</legend><label><input type="radio" name="theme" id="t-auto" checked>Auto</label><label><input type="radio" name="theme" id="t-light">Light</label><label><input type="radio" name="theme" id="t-dark">Dark</label></fieldset><a class="bar-user" href="profile.html"><span class="av" aria-hidden="true">A</span>alex<span class="vh">, profile</span></a></div></header>
+<div class="wrap cols"><aside aria-label="Acme Labs">
+<div class="stack"><span class="av av-l av-space" aria-hidden="true">A</span>
+<div>
+<h1>Acme Labs</h1>
+<p class="mono soft">acme-labs</p></div>
+<p class="row"><span class="b">Organization</span></p>
+<p class="meta">Organization role &middot; Owner</p>
+<p class="small">Payments and the tools around them.</p></div></aside>
+<main>
+<div class="stack stack-l wide">
+<nav aria-label="Organization administration">
+<ul class="page-tabs">
+<li><a href="#repositories">Repositories</a></li>
+<li><a href="#teams">Teams</a></li>
+<li><a href="#people" aria-current="page">People</a></li>
+<li><a href="#policies">Policies</a></li>
+<li><a href="#audit">Audit log</a></li>
+<li><a href="#storage">Storage usage</a></li>
+<li><a href="#settings">Settings</a></li></ul></nav>
+<section class="stack wide" aria-labelledby="pe">
+<h2 id="pe">People <span class="count">4</span></h2>
+<p class="soft read">Organization owners have owner access to every repository. Other members get access through the base repository permission in Policies, through teams, or through a role given on one repository.</p>
+<ul class="rows">
+<li>
+<div class="row"><span class="av av-m" aria-hidden="true">A</span><span><span class="name">alex</span> <span class="meta">you</span></span></div>
+<div class="acts"><span class="sel sel-s"><select class="input" aria-label="Change alex's organization role"><option>Member</option><option>Admin</option><option selected>Owner</option></select><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></span><button type="button" class="btn btn-s">Remove<span class="vh"> alex</span></button></div></li>
+<li>
+<div class="row"><span class="av av-m" aria-hidden="true">M</span><span><span class="name">mina</span></span></div>
+<div class="acts"><span class="sel sel-s"><select class="input" aria-label="Change mina's organization role"><option>Member</option><option selected>Admin</option><option>Owner</option></select><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></span><button type="button" class="btn btn-s">Remove<span class="vh"> mina</span></button></div></li>
+<li>
+<div class="row"><span class="av av-m" aria-hidden="true">P</span><span><span class="name">priya</span></span></div>
+<div class="acts"><span class="sel sel-s"><select class="input" aria-label="Change priya's organization role"><option selected>Member</option><option>Admin</option><option>Owner</option></select><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></span><button type="button" class="btn btn-s">Remove<span class="vh"> priya</span></button></div></li>
+<li>
+<div class="row"><span class="av av-m" aria-hidden="true">J</span><span><span class="name">jonas</span></span></div>
+<div class="acts"><span class="meta">Member</span></div>
+<div class="full">
+<div class="box wide">
+<p class="h3">Remove jonas from Acme Labs?</p>
+<div class="field"><label for="rma">Direct repository access</label><span class="sel"><select class="input" id="rma"><option selected>Choose access after removal</option><option>Revoke all direct grants</option><option>Retain as outside collaborator</option></select><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></span></div>
+<p class="meta">Team access is always revoked. Transfer repositories this person created to another creator before revoking all direct grants.</p>
+<div class="row"><button type="button" class="btn" disabled>Remove</button><button type="button" class="btn btn-1">Cancel</button></div></div></div></li></ul></section>
+<section class="stack wide" aria-labelledby="inv">
+<h2 id="inv">Invitations</h2>
+<div class="row">
+<div class="field"><label for="n1r">Email or @username</label><input class="input" id="n1r"></div>
+<div class="field field-s"><label for="n1o">Invited role</label><span class="sel"><select class="input" id="n1o"><option selected>Member</option><option>Admin</option><option>Owner</option></select><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></span></div></div>
+<p><button type="button" class="btn btn-1">Create invitation</button></p>
+<p class="meta read">An invitation expires after 7 days. The person joins only by accepting.</p></section></div></main></div>
+<div class="wrap">
+<div id="invitations">
+<section class="part" aria-labelledby="part-1">
+<header class="part-head">
+<h2 id="part-1">Invitations</h2>
+<p class="soft read">The same rows for an organization and an enterprise. A repository has its own invite links.</p></header>
+<div class="specs specs-wide">
+<div class="spec">
+<p class="cap">Sent: each state</p>
+<ul class="rows">
+<li>
+<div>
+<p><span class="row"><span class="name">priya</span><span class="b b-info">Pending</span></span></p>
+<p class="meta">Member &middot; Expires 2026-12-25 &middot; Email sent</p></div>
+<div class="acts"><button type="button" class="btn btn-s">Copy invitation link</button><button type="button" class="btn btn-s">Renew and resend invitation</button><button type="button" class="btn btn-s">Cancel invitation</button></div></li>
+<li>
+<div>
+<p><span class="row"><span class="name">sam</span><span class="b b-info">Pending</span></span></p>
+<p class="meta">Admin &middot; Expires 2026-12-25 &middot; Email could not be sent. Copy the link instead.</p></div>
+<div class="acts"><button type="button" class="btn btn-s">Copy invitation link</button><button type="button" class="btn btn-s">Renew and resend invitation</button><button type="button" class="btn btn-s">Cancel invitation</button></div></li>
+<li>
+<div>
+<p><span class="row"><span class="name">mina</span><span class="b b-ok">Accepted</span></span></p>
+<p class="meta">Admin &middot; 2026-12-18</p></div></li>
+<li>
+<div>
+<p><span class="row"><span class="name">lee</span><span class="b">Cancelled</span></span></p>
+<p class="meta">Member &middot; 2026-12-18</p></div></li>
+<li>
+<div>
+<p><span class="row"><span class="name">noor</span><span class="b b-warn">Expired</span></span></p>
+<p class="meta">Member &middot; 2026-12-18</p></div>
+<div class="acts"><button type="button" class="btn btn-s">Renew and resend invitation</button></div></li></ul></div>
+<div class="spec">
+<p class="cap">Email states, in words beside the row</p>
+<ul class="rows">
+<li>
+<div>
+<p>Email queued</p></div></li>
+<li>
+<div>
+<p>Sending email</p></div></li>
+<li>
+<div>
+<p>Email will retry automatically</p></div></li>
+<li>
+<div>
+<p>Email sending is turned off on this server</p></div></li>
+<li>
+<div>
+<p>No email sent. Copy the link.</p></div></li>
+<li>
+<div>
+<p>Email cancelled</p></div></li></ul></div>
+<div class="spec">
+<p class="cap">Create: usual, sending, refused</p>
+<div class="stack wide">
+<div class="row">
+<div class="field"><label for="n2r">Email or @username</label><input class="input" id="n2r"></div>
+<div class="field field-s"><label for="n2o">Invited role</label><span class="sel"><select class="input" id="n2o"><option selected>Member</option><option>Admin</option><option>Owner</option></select><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></span></div></div>
+<p><button type="button" class="btn btn-1">Create invitation</button></p>
+<p><button type="button" class="btn btn-1" aria-busy="true">Sending&hellip;</button></p>
+<div class="field"><label for="n3">Email or @username</label><input class="input" id="n3" value="nobody-here" aria-invalid="true" aria-describedby="n3-e">
+<p class="err" id="n3-e">No account has this username.</p></div></div></div>
+<div class="spec">
+<p class="cap">Copied</p>
+<p class="row"><button type="button" class="btn btn-s">Link copied</button><span class="meta" role="status">Link copied</span></p></div></div></section></div>
+<div id="policies">
+<section class="part" aria-labelledby="part-2">
+<header class="part-head">
+<h2 id="part-2">The other tabs of an organization</h2></header>
+<div class="specs specs-wide">
+<div class="spec">
+<p class="cap">Teams</p>
+<div class="stack wide">
+<ul class="rows">
+<li>
+<div>
+<p><span class="name">Payments</span></p>
+<p class="meta">payments &middot; 2 members &middot; 1 repository</p></div>
+<div class="acts"><button type="button" class="btn btn-s">Open</button></div></li>
+<li>
+<div>
+<p><span class="name">Platform</span></p>
+<p class="meta">platform &middot; 3 members &middot; 2 repositories</p></div>
+<div class="acts"><button type="button" class="btn btn-s">Open</button></div></li></ul>
+<p><button type="button" class="btn btn-1">Create team</button></p></div></div>
+<div class="spec">
+<p class="cap">One team</p>
+<div class="stack wide">
+<div class="row row-end">
+<h3 class="h2">Payments</h3><button type="button" class="btn btn-s">Edit team details</button></div>
+<p class="small">Owns the checkout and the ledger.</p>
+<h4 class="h3">Team members</h4>
+<ul class="rows">
+<li>
+<div>
+<p><span class="name">mina</span></p>
+<p class="meta">Team maintainer</p></div>
+<div class="acts"><button type="button" class="btn btn-s">Remove</button></div></li>
+<li>
+<div>
+<p><span class="name">priya</span></p>
+<p class="meta">Member &middot; Added by the GitHub team connection</p></div>
+<div class="acts"><button type="button" class="btn btn-s">Remove</button></div></li></ul>
+<div class="with-btn"><span class="sel"><select class="input" aria-label="Select an organization member"><option selected>Select an organization member</option><option>jonas</option></select><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></span><button type="button" class="btn">Add member</button></div>
+<h4 class="h3">Repository access</h4>
+<ul class="rows">
+<li>
+<div>
+<p><span class="name">checkout-service</span></p>
+<p class="meta">Member</p></div>
+<div class="acts"><button type="button" class="btn btn-s">Remove</button></div></li></ul>
+<p><button type="button" class="btn btn-s">Delete team</button></p></div></div>
+<div class="spec">
+<p class="cap">Policies</p>
+<div class="form">
+<div class="field"><label for="ba">Base repository permission</label><span class="sel"><select class="input" id="ba"><option>No access</option><option selected>Viewer</option><option>Member</option></select><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></span>
+<p class="hint">Applies to every current member across existing and future repositories, including private ones.</p></div>
+<div class="field"><label for="rc">Who can create repositories</label><span class="sel"><select class="input" id="rc"><option selected>Admins and owners</option><option>All organization members</option></select><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></span></div>
+<div class="field"><label for="dv">Default visibility</label><span class="sel"><select class="input" id="dv"><option selected>Private</option><option>Public</option></select><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></span></div><label class="check"><input type="checkbox" checked><span>Allow public repositories</span></label><label class="check"><input type="checkbox"><span>Emergency read-only</span><span class="hint">This is an emergency access session. It is read-only, time-limited, and every use is audited.</span></label>
+<div class="savebar is-dirty"><span role="status">Unsaved changes</span><button type="button" class="btn btn-1">Save</button></div></div></div>
+<div class="spec">
+<p class="cap">Settings</p>
+<div class="form">
+<div class="upload"><span class="av av-l av-space" aria-hidden="true">A</span>
+<div class="row"><label class="btn file">Upload logo<input type="file" accept="image/*" aria-label="Upload logo"></label></div></div>
+<div class="field"><label for="dn">Display name</label><input class="input" id="dn" value="Acme Labs"></div>
+<div class="field"><label for="ds">Description</label><textarea class="input" id="ds" rows="2">Payments and the tools around them.</textarea></div>
+<div class="field"><label for="ns">Change organization address</label><input class="input" id="ns" value="acme-labs" aria-describedby="ns-h">
+<p class="hint" id="ns-h">The addresses of this organization’s repositories change with it. Old links and cxt setup addresses keep working and lead to the new address.</p></div>
+<div class="savebar"><span role="status">Saved</span><button type="button" class="btn btn-1" disabled>Save</button></div></div></div>
+<div class="spec">
+<p class="cap">Audit log</p>
+<div class="stack wide">
+<ul class="rows">
+<li>
+<div>
+<p><span class="name">Sent an invitation</span></p>
+<p class="meta">By alex &middot; Target: priya</p></div>
+<div class="acts"><span class="mono small">12-18 10:12</span></div></li>
+<li>
+<div>
+<p><span class="name">Gave a team repository access</span></p>
+<p class="meta">By mina &middot; Target: checkout-service</p></div>
+<div class="acts"><span class="mono small">12-17 15:40</span></div></li>
+<li>
+<div>
+<p><span class="name">Changed the policies</span></p>
+<p class="meta">By alex &middot; Target: Acme Labs</p></div>
+<div class="acts"><span class="mono small">12-16 09:03</span></div></li>
+<li>
+<div>
+<p><span class="name">Used emergency access</span></p>
+<p class="meta">By alex &middot; Target: ledger-core &middot; reason: payments down</p></div>
+<div class="acts"><span class="mono small">12-12 22:18</span></div></li></ul>
+<div class="row"><button type="button" class="btn">Load older records</button><button type="button" class="btn">Export loaded records (JSONL)</button></div></div></div>
+<div class="spec">
+<p class="cap">Storage usage</p>
+<div class="stack wide">
+<p class="row"><span class="b b-ok">Within allowance</span></p><dl class="stats">
+<div><dt>Retained storage</dt><dd>21.4 GiB</dd></div>
+<div><dt>Included storage</dt><dd>60 GiB</dd></div>
+<div><dt>Current excess</dt><dd>0 B</dd></div>
+<div><dt>Month (UTC)</dt><dd>2026-12</dd></div></dl>
+<p class="meta read">Metering began 2026-10-01. Earlier consumption is not estimated. Measured from what each space keeps. Plan limits are compared with this number.</p>
+<div class="row"><button type="button" class="btn">Reconcile from stored data</button><span class="meta">Recount from the stored data if the number looks wrong.</span></div></div></div>
+<div class="spec">
+<p class="cap">Storage states, not available</p>
+<div class="stack wide">
+<p class="row"><span class="b b-warn">Approaching included storage</span></p>
+<p class="row"><span class="b b-warn">Grace period</span></p>
+<p class="row"><span class="b b-bad">Storage limit reached</span></p>
+<p class="small">Adjust the storage limit or plan to save new data. Existing history remains readable.</p>
+<div class="note" role="note"><b>Off</b>
+<div>
+<p>Storage reporting is unavailable on this server.</p><button type="button" class="btn btn-s">Reload usage</button></div></div></div></div>
+<div class="spec">
+<p class="cap">Delete this organization</p>
+<div class="box wide">
+<p class="h3">Delete this organization</p>
+<p class="small">Its members, teams and settings are deleted, and so are the repositories below, with their sessions and notes. This cannot be undone.</p>
+<p class="small">Repositories deleted with it: 3</p>
+<ul class="small mono">
+<li>checkout-service</li>
+<li>ledger-core</li>
+<li>infra</li></ul>
+<p class="small">Paid plans are cancelled at once, and the rest of the paid period is not refunded.</p>
+<div class="field"><label for="dc">Type "acme-labs" to confirm</label><input class="input" id="dc" value="acme-labs" autocomplete="off"></div>
+<div class="row"><button type="button" class="btn">Delete permanently</button><button type="button" class="btn btn-1">Cancel</button></div></div></div>
+<div class="spec">
+<p class="cap">Empty tabs</p>
+<div class="stack">
+<p class="soft">No repositories to show.</p>
+<p class="soft">No teams yet.</p>
+<p class="soft">No audit events yet.</p></div></div>
+<div class="spec">
+<p class="cap">A transfer to answer</p>
+<ul class="rows">
+<li>
+<div>
+<p>Request to move harbor-tools/relay to acme-labs</p>
+<p class="meta">Answer by 2026-12-25 &middot; It brings 2.1 GiB. This space holds 21.4 GiB.</p></div>
+<div class="acts"><button type="button" class="btn btn-s">Decline</button><button type="button" class="btn btn-1 btn-s">Accept and move</button></div></li></ul></div></div></section></div>
+<div id="create">
+<section class="part" aria-labelledby="part-3">
+<header class="part-head">
+<h2 id="part-3">Lists of spaces, and creating one</h2>
+<p class="soft read">Organizations and Enterprises in the account area share one list and one form.</p></header>
+<div class="specs specs-wide">
+<div class="spec">
+<p class="cap">Organizations</p>
+<div class="cards"><a class="card" href="organization.html"><span class="row"><span class="av av-m av-space" aria-hidden="true">A</span><span class="name">Acme Labs</span></span><span class="mono small">acme-labs</span><span class="meta">Owner &middot; 4 members</span></a><a class="card" href="organization.html"><span class="row"><span class="av av-m av-space" aria-hidden="true">H</span><span class="name">Harbor Tools</span></span><span class="mono small">harbor-tools</span><span class="meta">Member &middot; 9 members</span></a></div></div>
+<div class="spec">
+<p class="cap">Not in an enterprise</p>
+<div class="empty">
+<p class="soft read">You are not in an enterprise. An enterprise sets shared policies and company sign-in for several organizations. Most teams don’t need one.</p><button type="button" class="btn">Create enterprise</button></div></div>
+<div class="spec">
+<p class="cap">Create organization</p>
+<div class="form">
+<div class="field"><label for="cn">Display name</label><input class="input" id="cn" value="Acme Labs"></div>
+<div class="field"><label for="ca">Organization address</label><input class="input" id="ca" value="acme-labs" aria-invalid="true" aria-describedby="ca-h ca-e">
+<p class="hint" id="ca-h">It becomes the first part of the organization page and of every repository address in it.</p>
+<p class="err" id="ca-e">That address is already taken.</p></div>
+<div class="row"><button type="button" class="btn btn-1 btn-l">Create</button><button type="button" class="btn btn-l">Cancel</button></div></div></div></div></section></div>
+<div id="enterprise">
+<section class="part" aria-labelledby="part-4">
+<header class="part-head">
+<h2 id="part-4">Enterprise</h2>
+<p class="soft read">The same page as an organization: a side with the name and role, and tabs.</p></header>
+<div class="cols cols-in"><aside aria-label="Harbor Group">
+<div class="stack"><span class="av av-l av-space" aria-hidden="true">H</span>
+<div>
+<h1>Harbor Group</h1>
+<p class="mono soft">harbor-group</p></div>
+<p class="row"><span class="b">Enterprise</span></p>
+<p class="meta">Enterprise role &middot; Owner</p>
+<p class="small">Two organizations.</p></div></aside>
+<div>
+<div class="stack stack-l wide">
+<nav aria-label="Enterprise administration">
+<ul class="page-tabs">
+<li><a href="#organizations" aria-current="page">Organizations</a></li>
+<li><a href="#people">People</a></li>
+<li><a href="#shared">Shared policies</a></li>
+<li><a href="#identity">Identity</a></li>
+<li><a href="#audit">Audit log</a></li>
+<li><a href="#settings">Settings</a></li></ul></nav>
+<ul class="rows">
+<li>
+<div>
+<p><span class="name">Acme Labs</span></p>
+<p class="meta">4 members &middot; 3 repositories &middot; 21.4 GiB</p></div>
+<div class="acts"><button type="button" class="btn btn-s">Join as owner</button><button type="button" class="btn btn-s">Remove</button></div></li>
+<li>
+<div>
+<p><span class="name">Harbor Tools</span></p>
+<p class="meta">9 members &middot; 12 repositories &middot; 88.0 GiB</p></div>
+<div class="acts"><button type="button" class="btn btn-s">Remove</button></div></li></ul>
+<p class="meta read">Only names, members, repositories and storage are shown. An organization's repositories and sessions are for its members.</p>
+<div class="field"><label for="eo">Organization slug</label><input class="input" id="eo" aria-describedby="eo-h">
+<p class="hint" id="eo-h">Ask an organization to join by its slug. It joins once one of its owners accepts within 7 days; an organization you own joins at once.</p></div>
+<p><button type="button" class="btn btn-1">Ask to join</button></p></div></div></div>
+<div style="margin-top: var(--space-7)"></div>
+<div class="specs specs-wide">
+<div class="spec">
+<p class="cap">Join requests</p>
+<ul class="rows">
+<li>
+<div>
+<p>Quay Studio asked to join</p>
+<p class="meta">Open until 2026-12-25</p></div>
+<div class="acts"><button type="button" class="btn btn-s">Decline</button><button type="button" class="btn btn-1 btn-s">Accept</button></div></li>
+<li>
+<div>
+<p>You asked Dock Works to join</p>
+<p class="meta">Open until 2026-12-23</p></div>
+<div class="acts"><button type="button" class="btn btn-s">Cancel request</button></div></li>
+<li>
+<div>
+<p>You asked Old Pier to join</p></div>
+<div class="acts"><span class="b b-warn">Expired</span></div></li></ul></div>
+<div class="spec">
+<p class="cap">A member and their organizations</p>
+<ul class="rows">
+<li>
+<div class="row"><span class="av av-m" aria-hidden="true">P</span><span><span class="name">priya</span></span></div>
+<div class="acts"><span class="sel sel-s"><select class="input" aria-label="Change priya's organization role"><option selected>Member</option><option>Admin</option><option>Owner</option></select><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></span></div>
+<div class="full stack stack-s wide">
+<p class="row small"><span class="meta">Organizations</span><span class="tag">Acme Labs</span><span class="tag">Harbor Tools</span></p>
+<div class="with-btn"><span class="sel"><select class="input" aria-label="Organization to assign"><option selected>Organization to assign</option><option>Quay Studio</option></select><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></span><button type="button" class="btn">Assign</button></div></div></li></ul></div>
+<div class="spec">
+<p class="cap">Shared policies</p>
+<div class="form"><label class="check"><input type="checkbox" checked><span>Allow public repositories</span></label>
+<div class="field"><label for="ec">Repository creation within organizations</label><span class="sel"><select class="input" id="ec"><option>Organization administrators only</option><option selected>Use each organization’s policy</option></select><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></span></div><label class="check"><input type="checkbox"><span>Allow organization emergency access</span></label>
+<p class="meta read">Organizations can apply stricter policies. Make existing public repositories private before prohibiting public repositories.</p>
+<div class="savebar is-dirty"><span role="status">Unsaved changes</span><button type="button" class="btn btn-1">Save</button></div></div></div>
+<div class="spec">
+<p class="cap">Not there, or not yours</p>
+<div class="empty">
+<p><b>No enterprise has this address, or you can’t see it</b></p></div></div></div></section></div>
+<div id="identity">
+<section class="part" aria-labelledby="part-5">
+<header class="part-head">
+<h2 id="part-5">Identity</h2>
+<p class="soft read">Every form here follows one plan: a line that says how it stands, what to copy out, what to fill in, then one button.</p></header>
+<div class="specs specs-wide">
+<div class="spec">
+<p class="cap">Provisioned identities (3)</p>
+<div class="stack wide">
+<div class="tbl-box" role="region" tabindex="0" aria-label="Provisioned identities (3)">
+<table class="tbl"><caption class="vh">Provisioned identities (3)</caption><thead>
+<tr><th scope="col">User name</th><th scope="col">State</th><th scope="col">Linked account</th><th scope="col">Updated</th></tr></thead><tbody>
+<tr><th scope="row">priya</th><td><span class="b b-ok">Linked</span></td><td>priya</td><td>12-17 10:20</td></tr>
+<tr><th scope="row">jonas</th><td><span class="b b-info">Waiting for sign-in</span></td><td><span class="soft">Not linked</span></td><td>12-16 08:02</td></tr>
+<tr><th scope="row">mina</th><td><span class="b b-warn">Deactivated</span>
+<p class="small">Still the creator of ledger-core: transfer it to remove this access.</p></td><td>mina</td><td>12-12 17:31</td></tr></tbody></table></div>
+<p class="meta">Showing the first 3 of 41.</p></div></div>
+<div class="spec">
+<p class="cap">Tokens</p>
+<div class="stack wide">
+<div class="field"><label for="su">SCIM base URL</label><input class="input" id="su" value="https://cxthub.io/scim/v2/harbor-group" readonly></div>
+<ul class="rows">
+<li>
+<div>
+<p><span class="name">okta</span> <span class="b b-ok">Active</span></p>
+<p class="meta">Created 2026-11-02 &middot; Last used 12-18 09:00</p></div>
+<div class="acts"><button type="button" class="btn btn-s">Revoke</button></div></li>
+<li>
+<div>
+<p><span class="name">old okta</span> <span class="b">Revoked</span></p>
+<p class="meta">2026-11-02</p></div></li></ul>
+<div class="box wide">
+<div class="note note-warn" role="status"><b>Copy it now</b>
+<div>
+<p>Copy this token into your identity provider now. It is not shown again.</p></div></div>
+<div class="cmd"><code>scim_7f2a-shown-once</code><button type="button" class="btn btn-s">Copy<span class="vh"> the secret</span></button></div>
+<div><button type="button" class="btn btn-1">I saved it</button></div></div></div></div>
+<div class="spec">
+<p class="cap">SAML 2.0 identity</p>
+<div class="form">
+<p class="row"><span class="b b-ok">Valid</span><span class="small">Current certificate, to 2027-12-01</span></p>
+<p class="row"><span class="b b-warn">Expires within 90 days</span><span class="small">Previous certificate, to 2027-02-10</span></p>
+<div class="field"><label for="se">Service provider entity ID</label><input class="input" id="se" value="https://cxthub.io/saml/harbor-group" readonly></div>
+<div class="field"><label for="sa">Assertion consumer URL</label><input class="input" id="sa" value="https://cxthub.io/saml/harbor-group/acs" readonly></div>
+<div class="field"><label for="sm">Identity provider metadata XML</label><textarea class="input mono" id="sm" rows="4">&lt;EntityDescriptor &hellip;&gt;</textarea></div>
+<div class="row"><button type="button" class="btn btn-1">Configure SAML</button><button type="button" class="btn">Verify with SAML</button></div></div></div>
+<div class="spec">
+<p class="cap">OpenID Connect identity</p>
+<div class="form">
+<p class="small">This browser session is verified until 18:20.</p>
+<div class="field"><label for="oi">Issuer URL</label><input class="input" id="oi" value="https://login.example.com" type="url"></div>
+<div class="field"><label for="oc">Client ID</label><input class="input" id="oc" value="cxthub"></div>
+<div class="field"><label for="os">Client secret</label><input class="input" id="os" type="password" autocomplete="off"></div>
+<div class="row"><button type="button" class="btn btn-1">Save identity connection</button><button type="button" class="btn">Disable identity connection</button></div></div></div>
+<div class="spec">
+<p class="cap">Verified domains</p>
+<div class="stack wide">
+<ul class="rows">
+<li>
+<div>
+<p><span class="name">example.com</span> <span class="b b-ok">Verified</span></p>
+<p class="meta">Verification valid until: 2027-01-17</p></div>
+<div class="acts"><button type="button" class="btn btn-s">Release domain claim</button></div></li>
+<li>
+<div>
+<p><span class="name">example.org</span> <span class="b b-info">Awaiting DNS</span></p>
+<p class="meta">Challenge expires: 2026-12-25</p></div>
+<div class="acts"><button type="button" class="btn btn-1 btn-s">Verify DNS record</button></div>
+<div class="full">
+<div class="cmd"><code>_cxthub.example.org TXT cxthub-verify=9f2c</code><button type="button" class="btn btn-s">Copy<span class="vh"> the record</span></button></div></div></li>
+<li>
+<div>
+<p><span class="name">example.net</span> <span class="b b-warn">Expired</span></p></div>
+<div class="acts"><button type="button" class="btn btn-s">Generate new challenge</button></div></li></ul>
+<div class="with-btn"><input class="input" aria-label="Company domain" placeholder="Company domain"><button type="button" class="btn">Create DNS challenge</button></div></div></div>
+<div class="spec">
+<p class="cap">IP allowlist</p>
+<div class="form">
+<p class="row"><span class="b b-ok">On</span><span class="small">2 network(s)</span></p>
+<p class="small">CXTHub sees this browser at 203.0.113.7. The list lets it in.</p>
+<div class="field"><label for="ip">Networks, one per line</label><textarea class="input mono" id="ip" rows="4" aria-describedby="ip-h">203.0.113.0/24 office
+2001:db8::/32 vpn</textarea>
+<p class="hint" id="ip-h">IPv4 and IPv6, at most 100. 203.0.113.0/24 and 2001:db8::/32 are networks; 203.0.113.7 is one address. An IPv4 address written as ::ffff:203.0.113.7 counts as that IPv4 address.</p></div>
+<p><button type="button" class="btn btn-s">Add my address (203.0.113.7)</button></p><label class="check"><input type="checkbox" checked><span>Turn the IP allowlist on</span></label>
+<div class="savebar is-dirty"><span role="status">Unsaved changes</span><button type="button" class="btn btn-1">Save</button></div></div></div>
+<div class="spec">
+<p class="cap">IP allowlist: your address left out</p>
+<div class="form">
+<div class="note note-bad" role="alert"><b>Error</b>
+<div>
+<p>The list leaves out your address (203.0.113.7). Add it, or prepare and save an owner recovery code (Identity → Owner recovery preparation) before saving a list without it.</p></div></div><label class="check"><input type="checkbox"><span>Save without my address (203.0.113.7). I will lose access to these repositories from here, and will come back with my owner recovery code if my network changes.</span></label></div></div>
+<div class="spec">
+<p class="cap">Require SSO</p>
+<div class="form">
+<p class="row"><span class="b">Require SSO is off.</span></p>
+<div class="note note-warn" role="note"><b>First</b>
+<div>
+<p>Before turning Require SSO on, an owner must save a recovery code below: during an identity-provider outage it is the only way to turn the policy off.</p></div></div><label class="check"><input type="checkbox" disabled><span>Require SSO for repository access</span></label><label class="check"><input type="checkbox" disabled><span>Also require multi-factor sign-in</span></label><button type="button" class="btn btn-1" disabled>Save policy</button></div></div>
+<div class="spec">
+<p class="cap">Owner recovery preparation</p>
+<div class="form">
+<p class="small">Prepare a one-use recovery code bound to your owner account, so you can still prove who you are if your company sign-in stops working.</p>
+<p class="row"><span class="b b-ok">A saved recovery code is ready.</span></p>
+<div class="box wide">
+<div class="note note-warn" role="status"><b>Copy it now</b>
+<div>
+<p>This code is shown once. Save it securely, then enter it below to confirm. Your existing code stays valid until confirmation.</p></div></div>
+<div class="cmd"><code>rk-4c71-shown-once</code><button type="button" class="btn btn-s">Copy<span class="vh"> the secret</span></button></div>
+<div><button type="button" class="btn btn-1">Confirm saved code</button></div></div></div></div>
+<div class="spec">
+<p class="cap">Retention period</p>
+<div class="form">
+<p class="small">From 2026-12-25, content older than 365 days is deleted.</p>
+<div class="field"><label for="rd">Days (30 to 3650)</label><input class="input" id="rd" value="365" inputmode="numeric" aria-describedby="rd-h">
+<p class="hint" id="rd-h">A first or shorter period deletes nothing for 7 days after you save it.</p></div>
+<p class="small" role="status">On 2026-12-25, 41 session(s) and 3 kept report(s) in 2 repository(ies) would be deleted.</p>
+<div class="row"><button type="button" class="btn btn-1">Save</button><button type="button" class="btn">Count what would be deleted</button><button type="button" class="btn">Remove the retention period</button></div>
+<h4 class="h3">Legal holds</h4>
+<ul class="rows">
+<li>
+<div>
+<p><span class="name">ledger-core</span></p>
+<p class="meta">Held since 2026-12-02</p></div>
+<div class="acts"><button type="button" class="btn btn-s">Release the hold</button></div></li>
+<li>
+<div>
+<p><span class="name">infra</span></p>
+<p class="meta">Not held</p></div>
+<div class="acts"><button type="button" class="btn btn-s">Place a legal hold</button></div></li></ul></div></div>
+<div class="spec">
+<p class="cap">Audit log delivery</p>
+<div class="form">
+<p class="row"><span class="b b-warn">Retrying</span><span class="small">12 event(s) waiting</span></p>
+<p class="small">Last attempt failed: timeout (HTTP 504)</p>
+<div class="field"><label for="au">Endpoint (https)</label><input class="input" id="au" value="https://intake.example.com/audit" type="url"></div>
+<div class="field"><label for="ah">Header value</label><input class="input" id="ah" type="password" autocomplete="off" aria-describedby="ah-h">
+<p class="hint" id="ah-h">Unchanged unless you type a new value</p></div>
+<div class="row"><button type="button" class="btn btn-1">Save</button><button type="button" class="btn">Send a test batch</button><button type="button" class="btn">New signing key</button><button type="button" class="btn">Stop delivery</button></div></div></div>
+<div class="spec">
+<p class="cap">Audit log delivery: each state</p>
+<p class="row"><span class="b b-ok">Delivering</span><span class="b b-warn">Retrying</span><span class="b b-bad">Failing</span><span class="b b-bad">Suspended</span></p></div>
+<div class="spec">
+<p class="cap">CLI and MCP identity approvals</p>
+<ul class="rows">
+<li>
+<div>
+<p><span class="name">build machine</span> <span class="b b-ok">Identity approved</span></p>
+<p class="meta">Approval deadline 18:20</p></div>
+<div class="acts"><button type="button" class="btn btn-s">Revoke approval</button></div></li>
+<li>
+<div>
+<p><span class="name">Claude Code</span> <span class="b">Not approved</span></p>
+<p class="meta">MCP</p></div>
+<div class="acts"><button type="button" class="btn btn-1 btn-s">Approve this connection</button></div></li></ul></div></div></section></div>
+<div id="join">
+<section class="part" aria-labelledby="part-6">
+<header class="part-head">
+<h2 id="part-6">Join an enterprise</h2>
+<p class="soft read">The sign-in card again: a title, one line, the ways in.</p></header>
+<div class="specs">
+<div class="spec">
+<p class="cap">Usual</p>
+<div class="entry"><span class="entry-logo"><svg aria-hidden="true"><use href="#cxt-logo"/></svg><span>CXTHub</span></span>
+<h3 class="h2">Join Harbor Group</h3>
+<p>Verify with your company&rsquo;s identity provider.</p><button type="button" class="btn btn-1 btn-l">Verify with OIDC</button><button type="button" class="btn btn-l">Verify with SAML</button></div></div>
+<div class="spec">
+<p class="cap">Already a member</p>
+<div class="entry"><span class="entry-logo"><svg aria-hidden="true"><use href="#cxt-logo"/></svg><span>CXTHub</span></span>
+<h3 class="h2">Join Harbor Group</h3>
+<p>You are already a member of this enterprise or one of its organizations.</p><button type="button" class="btn btn-1 btn-l">Open the enterprise</button></div></div>
+<div class="spec">
+<p class="cap">No connection, or nothing here</p>
+<div class="stack wide">
+<div class="entry"><span class="entry-logo"><svg aria-hidden="true"><use href="#cxt-logo"/></svg><span>CXTHub</span></span>
+<h3 class="h2">Join an enterprise</h3>
+<p>The enterprise has no OIDC or SAML connection yet. Ask its owners to configure one.</p></div>
+<div class="entry"><span class="entry-logo"><svg aria-hidden="true"><use href="#cxt-logo"/></svg><span>CXTHub</span></span>
+<h3 class="h2">Join an enterprise</h3>
+<p>There is nothing to join here: the enterprise does not exist, or its identity provider has no one waiting to sign in.</p></div></div></div></div></section></div>
+<div id="request">
+<section class="part" aria-labelledby="part-7">
+<header class="part-head">
+<h2 id="part-7">Ask for a change</h2>
+<p class="soft read">The form a member without the right sees in place of a setting, and the page the request&rsquo;s link opens.</p></header>
+<div class="specs">
+<div class="spec">
+<p class="cap">The form</p>
+<p class="soft">You don&rsquo;t have permission to change these settings. Ask the people who can.</p>
+<div class="form">
+<div class="field"><label for="g1s">Setting</label><span class="sel"><select class="input" id="g1s"><option selected>Visibility</option><option>Default non-member role</option></select><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></span></div>
+<div class="field"><label for="g1v">Value you want</label><span class="sel"><select class="input" id="g1v"><option selected>Public</option><option>Private</option></select><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></span></div>
+<div class="field"><label for="g1m">Message (optional)</label><textarea class="input" id="g1m" rows="3" aria-describedby="g1m-h">The docs link to it, so readers should be able to open it.</textarea>
+<p class="hint" id="g1m-h">442 characters left</p></div><button type="button" class="btn btn-1">Send request</button></div></div>
+<div class="spec">
+<p class="cap">Sending, sent, refused</p>
+<div class="stack wide"><button type="button" class="btn btn-1" aria-busy="true">Sending&hellip;</button>
+<div class="note note-ok" role="status"><b>Sent</b>
+<div>
+<p>The people who can change this setting will get an e-mail.</p></div></div>
+<div class="note note-bad" role="alert"><b>Error</b>
+<div>
+<p>Too many requests. Try again later.</p></div></div>
+<div class="note note-bad" role="alert"><b>Error</b>
+<div>
+<p>No one who can change this setting can be reached by e-mail.</p></div></div></div></div>
+<div class="spec">
+<p class="cap">The page the link opens</p>
+<div class="entry"><span class="entry-logo"><svg aria-hidden="true"><use href="#cxt-logo"/></svg><span>CXTHub</span></span>
+<h3 class="h2">Setting change request</h3>
+<p>@priya asked to change “Visibility” of acme-labs/checkout-service to “Public”.</p>
+<p class="meta">Asked at 12-18 10:20</p>
+<div class="stack stack-s">
+<h4 class="h3">Their message</h4><blockquote class="quote">The docs link to it, so readers should be able to open it.</blockquote></div><a class="btn btn-1 btn-l" href="repository.html">Open the settings</a></div></div>
+<div class="spec">
+<p class="cap">No longer there</p>
+<div class="entry"><span class="entry-logo"><svg aria-hidden="true"><use href="#cxt-logo"/></svg><span>CXTHub</span></span>
+<h3 class="h2">Setting change request</h3>
+<p>This request doesn’t exist, or you can’t change its setting.</p></div></div></div></section></div></div>
+<footer class="foot">
+<div class="foot-in">
+<p class="soft">CXTHub design system, Swiss. A mock-up: the names and data are invented.</p>
+<nav aria-label="Reference pages">
+<ul>
+<li><a href="landing.html">Landing</a></li>
+<li><a href="pricing.html">Pricing</a></li>
+<li><a href="billing.html">Billing</a></li>
+<li><a href="app.html">App</a></li>
+<li><a href="views.html">Session views</a></li>
+<li><a href="session.html">Session</a></li>
+<li><a href="repository.html">Repository</a></li>
+<li><a href="profile.html">Profile</a></li>
+<li><a href="account.html">Account</a></li>
+<li><a href="organization.html" aria-current="page">Organization and enterprise</a></li>
+<li><a href="entry.html">Sign in and approve</a></li>
+<li><a href="legal.html">Terms and refund</a></li>
+<li><a href="notfound.html">Not found and failures</a></li>
+<li><a href="graph.html">Graph rules</a></li></ul></nav></div></footer>
+</body>
+</html>

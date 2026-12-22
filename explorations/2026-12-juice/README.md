@@ -14,7 +14,7 @@ Juice made them. Editorial and Technical are unchanged and stay as a record.
 
 | Folder | Style | Pages |
 |---|---|---|
-| `swiss/` | Swiss typographic minimalism (type and grid only) | [landing](swiss/landing.html), [pricing](swiss/pricing.html), [billing](swiss/billing.html), [app](swiss/app.html), and the rules page [graph](swiss/graph.html) |
+| `swiss/` | Swiss typographic minimalism (type and grid only) | [landing](swiss/landing.html), [pricing](swiss/pricing.html), [billing](swiss/billing.html), [app](swiss/app.html), and the rules page [graph](swiss/graph.html); since v2 also [views](swiss/views.html), [session](swiss/session.html), [repository](swiss/repository.html), [account](swiss/account.html), [profile](swiss/profile.html), [organization](swiss/organization.html), [entry](swiss/entry.html), [legal](swiss/legal.html), [notfound](swiss/notfound.html) |
 | `editorial/` | Editorial design (magazine, newspaper) | [landing](editorial/landing.html), [pricing](editorial/pricing.html), [billing](editorial/billing.html), [app](editorial/app.html) |
 | `technical/` | Technical drawing style (grid lines, annotations, monospace type) | [landing](technical/landing.html), [pricing](technical/pricing.html), [billing](technical/billing.html), [app](technical/app.html) |
 
@@ -156,7 +156,39 @@ to stay as they were, so only what the brief named changed:
 
 Everything below that is not in the product is marked **proposal**.
 
+### Since design system v2.1
+
+- **Landing.** The drawing over "$ git push" was the app's menu (Repositories, Settings,
+  Sign out). It is now a pushed commit with the two parts of sessions behind it, one
+  from Claude Code and one from Codex. The hero did not change.
+- **Session page.** The segmented control of the app replaces the select.
+- **App.** "Show this page" gained "Not signed in": the language and Sign in stand where
+  the menus are. The bar lets the search field give way before the repository's name,
+  and hides the visibility badge at 600px and below, as cxthub's bar does.
+- **Entry.** In the analytics banner Accept is the primary button and comes first.
+
+### Since design system v2
+
+- **Nine more pages** cover the cxthub screens the first five did not: see
+  [`components/COVERAGE.md`](../../components/COVERAGE.md). They are built from the
+  same system and share `swiss/components.css`. No Juice call, no new look.
+- **Tokens only.** The pages hold no raw color, size or duration any more;
+  `scripts/layers.mjs` checks it. Paddings between two steps of the 4px scale moved
+  to a step, and the breakpoints are the same four everywhere (1199, 960, 800, 600).
+- **The graph** follows cxthub at `cc6c1f1`: a merge is a ring around a dot, a
+  squash or rebase merge adds a small mark, dashed (4 3) joins an earlier version or a
+  picked commit, dotted (2 3) means that the lane goes on. Where the sections below say
+  otherwise, they describe the exploration as it was.
+
 ### Tokens: `swiss/swiss.css`
+
+Since design system v1 the values live in `tokens/tokens.css` at the top of this
+repository. `swiss.css` imports it and keeps the names below as aliases of the v1
+tokens, so the pages keep their layout but take v1's black and white: ink and
+the slab are the logo's black `#2F2F2F`, paper is `#F8F8F6`, and the other
+neutrals, the status colors, the lanes and the agent marks were derived again
+from those two ends (see the main README). The values in this section are the
+exploration's own, kept for the record.
 
 One shared file. All four pages, and the rules page `graph.html`, load it
 after their own styles, so its tokens win. Every color is a `light-dark()` pair.
@@ -192,7 +224,8 @@ after their own styles, so its tokens win. Every color is a `light-dark()` pair.
 - **The rest.** Agent colors, a focus token (2px, ink; white in dark), a scrim,
   the two font stacks (Arimo, Roboto Mono, unchanged), and scales for type,
   space (4px steps), layers, durations and easings.
-- **Measured.** `swiss/contrast.json` lists the 65 pairs the pages use.
+- **Measured.** `swiss/contrast.json` listed the 65 pairs the pages used; v1
+  replaced it with `tokens/contrast.json`.
   `node scripts/contrast.mjs` reports 130 measured (light and dark), 0 failed.
   The lowest is Claude's orange as a mark, 3.12:1 against paper (needs 3).
   Left out on purpose: the yellow fill of a highlighted graph node against the
@@ -261,8 +294,8 @@ underlines its subject instead, and a hovered card gets a 2px edge.
 | Compare: Set as compare base, the base tag, the compare bar, Clear compare base | The same | Kept; the base is marked in yellow. |
 | Open commit: subject, SHA, author and time, branch, pull request | The same line | "Open on GitHub" removed: the product has it on pull request pages only. |
 | Fork from this commit | A disclosure with `cxt segments fork --at <sha> --branch <name>` and `cxt segments fork <tool> <id> --at <sha>` | Juice's single button became the real disclosure. |
-| Segments at this commit (N): one row per segment with the provider mark, the session title, the computer ("alex's computer 2"), "Segment 2 of 3", "copy of 5b0e1d7a93", the commands, the start and end times, and badges (the member it belongs to, sub-session, no conversation) | The segment cards of the open commit: the same fields, with the rule as the title of "Segment {no} of {total}" | The cards became rows of a switcher in the context pane: **proposal** for the form; every field is kept. The draft's "Claude Code on a computer · Segment 2 of 3" line moved into the row. |
-| The selected segment: Session (its id, a link), started, records · commands · segments · sub-sessions, Why it ends here, Commits sharing this segment, Sub-sessions spawned in this segment, ◆ Summary at this commit (Worth keeping, Left to do) | The same lines on each card; the summary is a closed `details` | Kept, for the selected segment. "Why it ends here" is also written out: a hover title alone fails keyboard and touch. The summary is open for one segment and closed for several, so the conversation starts on the first screen. |
+| Segments at this commit (N): one row per segment with the provider mark, the session title, the computer ("alex's computer 2"), "Segment 2 of 3", "copy of 5b0e1d7a93", the commands, the start and end times, and badges (the member it belongs to, sub-session, no conversation) | The segment cards of the open commit: the same fields, with the rule as the title of "Segment {no} of {total}" | The cards became rows of a switcher in the context pane: **proposal** for the form; every field is kept. The draft's "Claude Code on a computer &middot; Segment 2 of 3" line moved into the row. |
+| The selected segment: Session (its id, a link), started, records &middot; commands &middot; segments &middot; sub-sessions, Why it ends here, Commits sharing this segment, Sub-sessions spawned in this segment, &#9670; Summary at this commit (Worth keeping, Left to do) | The same lines on each card; the summary is a closed `details` | Kept, for the selected segment. "Why it ends here" is also written out: a hover title alone fails keyboard and touch. The summary is open for one segment and closed for several, so the conversation starts on the first screen. |
 | Hovering or focusing a row highlights the commits that segment also covers: the pale row, a filled node with an ink ring, "same segment" | "Commits sharing this segment" as links | **Proposal**. |
 | A merge commit: "This merge commit has no session of its own...", Merged pull request #40 and its title, the merged commits with "1 segment" and their marks | mergeSessionsBelow, the pull request, the merged commits | Kept; each merged commit opens that commit and moves the graph's selection to it. The row says "2 sessions via #40". |
 | A commit with no session: "No session", "pushed without cxt" and its one-line reason; Manual notes with "Write a note" | noContext, OriginNote, noteHint, Write a note | Kept; the note form opens in place: **proposal**. |
@@ -272,7 +305,7 @@ underlines its subject instead, and a hovered card gets a 2px edge.
 | Segment divider: "Segment 3", the SHA, Show from the beginning | The same | Kept. |
 | Turns: "user", Claude or Codex; "Show the work before this answer (4 steps)" | The same; no time on a message | Juice's per-message times removed. |
 | Sub-agent: "Asked a sub-agent", "Open the sub-session" | The same | Kept; the sub-session opening in place is a **proposal**. |
-| Edge of a segment: "Segment 2 · Show from the beginning"; at the end, the next segment, or "Segment 3 · not pushed yet, so not shown" | The same links | Kept. |
+| Edge of a segment: "Segment 2 &middot; Show from the beginning"; at the end, the next segment, or "Segment 3 &middot; not pushed yet, so not shown" | The same links | Kept. |
 | Masked secret: `{this is deleted by security policy}` | cxt's exact text | Kept. |
 | A commit card closing each segment (subject, SHA, time) | The product has no commit card, file counts or diff | Juice's "4 files, +118 −4" and "Open the diff" removed; the card itself is a **proposal**. |
 | States (Show this page, at the end of the side list): Loading, A new repository, Could not load, No access; and for the open commit's segments: Segments loading, Segments could not load (with Retry), Segments not open to you | "Loading sessions", the empty setup steps, "The sessions could not be loaded. Nothing is lost; try again in a moment." with Retry and "What the server said", "Access denied" with "Sign in with another account" | Added; they were missing. The server message is sample text. "My repositories" on the no-access state comes from the product's 404 page. |
@@ -288,7 +321,7 @@ The context pane now holds it, as a switcher. From the top:
 2. **Segments at this commit (N):** one compact row per segment.
 3. **The selected segment's details** (see the table above).
 4. **The conversation:** Conversation only / Prompts only / Everything, and
-   "Segment 2 · Show from the beginning".
+   "Segment 2 &middot; Show from the beginning".
 5. **Notes about the commit.**
 
 How the switcher behaves:
@@ -333,7 +366,7 @@ which commits are highlighted; the mock-up only shows one way.
 
 Wording kept from the product where the brief paraphrased it: "Commits sharing
 this segment" (the brief: "Also covers"), "no conversation" ("no content"),
-"alex's computer 2" ("alex · computer 2").
+"alex's computer 2" ("alex &middot; computer 2").
 
 Considered and not chosen:
 
@@ -477,10 +510,8 @@ divider by keyboard and by pointer; each page without its script.
 - The landing keeps Juice's two small reveal scripts; the page works without
   them. The app has the menu and divider script the brief allows. Pricing and
   billing have none.
-- Each page keeps its own CSS from Juice next to `swiss.css`; moving every value
-  to a token is the next step for a real system.
-- Not built, because they are not Swiss pages: the signed-in home, 404, members,
-  settings, invites, organization and enterprise screens.
+- Closed with design system v2: every value in the pages is a token, and the 404,
+  members, settings, invites, organization and enterprise screens are drawn.
 
 ## Editorial: `editorial/`
 
@@ -849,7 +880,8 @@ Technical `gen_tylEZR3wnvIL1B0f9qY-dsYM`.
   refused, 5, 6, 7 and 8 seats). `scripts/contrast.mjs` reads token pairs from a
   `contrast.json` next to a stylesheet; Editorial and Technical have none,
   because the Juice pages' pairs below AA would fail the repository check.
-  Swiss has one now (`swiss/contrast.json`, for `swiss/swiss.css`).
+  Swiss had one (`swiss/contrast.json`); since v1 its pairs are measured from
+  `tokens/contrast.json`.
 - Juice's terms (section 2, updated December 10, 2026) assign the output to the
   customer, who may publish, distribute and license it without attribution.
 - Facts come from the brief, from Core's pages, and from cxthub's `en.ts`,

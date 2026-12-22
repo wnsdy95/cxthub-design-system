@@ -37,7 +37,11 @@ diff or the tree:
 - matches `s+wyg|rii+do|team-context-save-+fork|jy+min` (case-insensitive);
 - holds a character outside `[\x00-\x7F]` other than typographic punctuation
   (em dash, arrows, ×, −, ’ “ ”) and ©. No Korean anywhere. In HTML, write any
-  other character as an entity (`&middot;`, `&hellip;`).
+  other character as an entity (`&middot;`, `&hellip;`);
+- has a `tokens/tokens.json` that is out of date (`scripts/tokens.mjs`);
+- holds a raw color, size or duration, or names a primitive token, outside the
+  primitive layer of `tokens/tokens.css` (`scripts/layers.mjs`);
+- has a color pair below WCAG 2.2 AA (`scripts/contrast.mjs`).
 
 Do not push when it fails. Fix the cause; never weaken the check to pass.
 
