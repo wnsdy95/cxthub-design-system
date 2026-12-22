@@ -1,102 +1,75 @@
-/* The dog intro, in the Swiss system. Tokens and classes come from ../2026-12-juice/swiss/swiss.css; this file
-   adds only what the intro needs. The intro plays on the slab, which is dark in both themes, so the colors of
-   the stage are fixed pairs (light theme, dark theme) taken from the system's values on a dark ground.
-   Measured by scripts/contrast.mjs through contrast.json. */
-:root {
-  --r-stage: light-dark(#000000, #1c1c1c);      /* the slab */
-  --r-dog: #ffffff;                             /* the dog, and the ink of the stage */
-  --r-lane-main: #ffffff;                       /* main */
-  --r-lane-1: #2fd48f;                          /* the dog's lane: the only color on the stage */
-  --r-lane-quiet: #8a8a8a;                      /* every other lane */
-  --r-key: light-dark(#6e6e6e, #8a8a8a);        /* key rows and trackpad on the laptop's lower half */
-}
+/* The dog intro, on the design system's v2 tokens. run.js draws the film on a canvas and reads its colors from the
+   tokens through #probe; this file lays out the page and the product on the laptop's screen.
+   The film plays on the slab. The stage is pinned to the light theme's half of the tokens, so it is the logo's black
+   in both themes; the product on the screen follows the viewer's theme. */
+:root { --r-shadow: rgb(0 0 0 / 0.34); }      /* the dog's shadow: the one value the tokens have no name for */
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { height: 100%; }
-body { overflow: hidden; background: var(--r-stage); color: var(--on-slab); font-family: var(--font-sans); font-size: 14px; line-height: 20px; -webkit-font-smoothing: antialiased; }
-:focus-visible { outline: 2px solid var(--mark); outline-offset: 2px; }
-#theme { position: fixed; top: 16px; right: 16px; z-index: 2; background: var(--r-stage); }
+body { overflow: hidden; background: var(--color-slab); color: var(--color-on-slab); font-family: var(--font-sans); font-size: var(--font-size-14); line-height: var(--line-height-14); -webkit-font-smoothing: antialiased; }
+#theme { position: fixed; top: var(--space-4); right: var(--space-4); z-index: 2; background: var(--color-slab); }
 
-.field { position: fixed; inset: 0; overflow: hidden; background: var(--r-stage); }
-.ground { position: absolute; inset: 0; isolation: isolate; }   /* its own 3D context, so the line never sorts in front of the dog */
-.plane { position: absolute; width: 0; height: 0; transform-origin: 0 0; transform-style: preserve-3d; }
+.field { position: fixed; inset: 0; overflow: hidden; background: var(--color-slab); color-scheme: light; }
+#stage { display: block; width: 100%; height: 100%; }
+#probe { position: absolute; }
 
-/* The commit graph on the ground: the system's lines and nodes (.cg-line, .cg-node), drawn larger.
-   --graph-line-w is set by the page so every part keeps the system's proportions: line 2, node 9, lane 20. */
-.graph { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; --graph-bg: var(--r-stage); }
-/* The bend: slices along a curve, and a joint at its end that the upright part hangs from. */
-.joint { position: absolute; left: 0; width: 0; height: 0; transform-origin: 0 0; transform-style: preserve-3d; }
-.slice { position: absolute; left: -1600px; top: 0; width: 3200px; transform-origin: 50% 100%; overflow: hidden; --graph-bg: var(--r-stage); }      /* an svg of its own size: it cuts its own stretch of the graph */
-.slice .band { fill: none; }
-.slice .edge { fill: var(--r-lane-1); }
-#wall { top: -5000px; height: 5000px; transform: none; }      /* the part of the graph beyond the bend */
-#commits .pulse { fill: none; stroke: var(--c); }
-#commits .cg-node { fill: var(--c); }      /* the dog's commits are solid, so they read on the band */
+/* The laptop's screen: laid over the drawn one, at its real size in the last frame. */
+.lid { position: fixed; transform-origin: 0 0; overflow: hidden; }
+.badge { position: absolute; display: block; border-radius: 50%; background: var(--color-on-slab); color: var(--color-slab); }
+.badge svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.badge use { fill: currentColor; }
+.badge[data-pose=jump] .as-sit, .badge[data-pose=sit] .as-jump { display: none; }
 
-/* The dog's own lane. A 2-unit line from above; a broad band, bright at the edges, once the camera is down. */
-.strip { position: absolute; border: 0 solid var(--r-lane-1); }      /* no fill: two edges on the slab */
-.strip .skin { position: absolute; inset: 0; }
-
-/* The laptop the lane becomes: square, one ink edge (--bz, set by the page so it is a fine line in the last frame). */
-#far .skin { background: var(--r-dog); }
-#far .glass { position: absolute; inset: var(--bz); background: var(--r-stage); overflow: hidden; }
-#far .badge { position: absolute; display: grid; place-items: center; border-radius: 50%; background: var(--r-dog); color: var(--r-stage); overflow: hidden; }
-#far .badge svg { width: 100%; height: 100%; }
-#near .skin { background: var(--r-stage) repeating-linear-gradient(to bottom, transparent 0 21%, var(--r-key) 21% 23%) 0 6% / 100% 60% no-repeat; border: var(--bz) solid var(--r-dog); }
-#near .skin::after { content: ""; position: absolute; left: 36%; right: 36%; top: 62%; bottom: 8%; border: var(--bz) solid var(--r-key); }
-
-.shade { position: absolute; border-radius: 50%; background: var(--r-dog); }      /* a faint contact shadow; the page sets how faint */
-#runner { position: absolute; color: var(--r-dog); overflow: visible; }
-
-/* The product on the screen: the Swiss app at its real size in the last frame. A top bar on the slab, the commit list
-   with its graph, and the session behind the selected commit. */
-#app { --graph-line-w: 2px; position: absolute; left: 0; top: 0; transform-origin: 0 0; display: grid; grid-template-rows: auto minmax(0, 1fr); background: var(--paper); color: var(--ink); text-align: left; font-size: 14px; line-height: 20px; }
-.a-top { padding: 0 24px; background: var(--slab); color: var(--on-slab); }
-.a-bar { display: flex; align-items: center; gap: 12px; min-height: 52px; }
-.a-slot { flex: none; width: 28px; height: 28px; }                 /* the logo's place: the badge the dog became moves into it */
-.a-word { font-size: 20px; line-height: 24px; letter-spacing: -0.5px; }
-.a-repo { margin-left: 12px; font-size: 14px; color: var(--slab-dim); }
-.a-repo b { color: var(--on-slab); }
-.a-top .b { background: none; border-color: var(--slab-dim); color: var(--slab-dim); font-family: var(--font-mono); font-size: 11px; }
-.a-user { display: flex; align-items: center; gap: 8px; margin-left: auto; font-size: 13px; }
-.a-user i { width: 20px; height: 20px; background: var(--mark); }
-.a-tabs { display: flex; gap: 24px; min-height: 36px; border-top: 1px solid var(--slab-rule); font-size: 13px; line-height: 18px; letter-spacing: -0.2px; color: var(--slab-dim); }
-.a-tabs span { position: relative; padding: 9px 0; white-space: nowrap; }
-.a-tabs code { margin-left: 4px; font-family: var(--font-mono); font-size: 11px; }
-.a-tabs .is-on { color: var(--on-slab); font-weight: 700; box-shadow: inset 0 -2px 0 var(--on-slab); }
+/* The product: a top bar on the slab, the commit list with its graph, and the session behind the selected commit. */
+#app { position: absolute; inset: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); background: var(--color-paper); color: var(--color-ink); text-align: left; }
+.a-top { padding: 0 var(--space-6); background: var(--color-slab); color: var(--color-on-slab); }
+.a-bar { display: flex; align-items: center; gap: var(--space-3); min-height: calc(var(--space-9) + var(--space-1)); }
+.a-slot { flex: none; width: var(--space-6); height: var(--space-6); margin-right: var(--space-1); }      /* the logo's place */
+.a-word { font-size: var(--font-size-20); line-height: var(--line-height-20-tight); letter-spacing: var(--letter-spacing-ui); }
+.a-repo { margin-left: var(--space-3); color: var(--color-on-slab-soft); }
+.a-repo b { color: var(--color-on-slab); }
+.a-top .b { background: none; padding: var(--space-hair) var(--space-2); border: var(--border-width-hairline) solid var(--color-on-slab-muted); color: var(--color-on-slab-soft); font-family: var(--font-mono); font-size: var(--font-size-11); line-height: var(--line-height-11); }
+.a-user { display: flex; align-items: center; gap: var(--space-2); margin-left: auto; font-family: var(--font-mono); font-size: var(--font-size-12); }
+.a-user i { width: var(--space-2); height: var(--space-2); background: var(--color-on-slab); }
+.a-tabs { display: flex; gap: var(--space-6); border-top: var(--border-width-hairline) solid var(--color-slab-rule); font-size: var(--font-size-13); line-height: var(--line-height-13); color: var(--color-on-slab-soft); }
+.a-tabs span { padding: var(--space-2) 0; white-space: nowrap; }
+.a-tabs code { margin-left: var(--space-1); font-family: var(--font-mono); font-size: var(--font-size-11); }
+.a-tabs .is-on { color: var(--color-on-slab); font-weight: var(--font-weight-bold); box-shadow: inset 0 calc(var(--space-half) * -1) 0 var(--color-on-slab); }
 .a-body { display: grid; grid-template-columns: 46% minmax(0, 1fr); min-height: 0; }
-.a-commits { display: grid; grid-template-rows: auto minmax(0, 1fr); min-width: 0; min-height: 0; border-right: 1px solid var(--ink); }
-.a-h { display: flex; gap: 8px; padding: 10px 24px; border-bottom: 1px solid var(--ink); font-family: var(--font-mono); font-size: 11px; line-height: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; }
-.a-h span { font-weight: 400; }
-.a-list { list-style: none; max-height: round(down, 100%, var(--graph-row-2)); overflow: hidden; }     /* whole rows only */
-.a-row { position: relative; height: var(--graph-row-2); padding: 15px 24px 0 74px; border-bottom: 1px solid var(--pale-mark); }
-.a-row .a-rail { position: absolute; left: 12px; top: 0; }
-.a-line1 { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
-.a-sub { font-size: 14px; line-height: 20px; letter-spacing: -0.25px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.a-sha { flex: none; font-family: var(--font-mono); font-size: 12px; line-height: 16px; color: var(--term-gfx); }
-.a-line2 { display: flex; align-items: center; gap: 8px; margin-top: 5px; font-size: 12px; line-height: 16px; color: var(--term-gfx); white-space: nowrap; }
-.a-line2 .ag { font-family: var(--font-mono); font-size: 12px; color: var(--term-ink); }
-.a-row.is-sel { box-shadow: inset 4px 0 0 var(--ink); }               /* selected, as the system marks it: an ink bar and bold */
-.a-row.is-sel .a-sub { font-weight: 700; }
-.a-read { min-width: 0; min-height: 0; padding: 20px 32px; overflow: hidden; }
-.a-read h3 { font-size: 22px; line-height: 26px; font-weight: 700; letter-spacing: -0.5px; }
-.a-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 8px; font-size: 13px; line-height: 18px; color: var(--term-gfx); }
-.a-meta code { font-family: var(--font-mono); font-size: 12px; color: var(--ink); }
-.a-lab { margin-top: 18px; padding-top: 10px; border-top: 2px solid var(--ink); font-family: var(--font-mono); font-size: 11px; line-height: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; }
-.a-turn { max-width: 60ch; margin-top: 14px; font-size: 14px; line-height: 21px; }
-.a-turn b { display: block; margin-bottom: 2px; font-family: var(--font-mono); font-size: 12px; line-height: 16px; }
-.a-cut { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; margin-top: 18px; padding-top: 10px; border-top: 1px solid var(--ink); font-family: var(--font-mono); font-size: 12px; line-height: 18px; }
-@media (max-width: 700px) {        /* on a phone: the top bar and whole rows of the list; selection inverts, as in the system */
-  .a-top { padding: 0 12px; }
-  .a-bar { min-height: 40px; gap: 10px; }
-  .a-slot { width: 24px; height: 24px; }
-  .a-word { font-size: 18px; line-height: 22px; }
+.a-commits { display: grid; grid-template-rows: auto minmax(0, 1fr); min-width: 0; min-height: 0; border-right: var(--border-width-hairline) solid var(--color-ink); }
+.a-h { display: flex; gap: var(--space-2); padding: var(--space-3) var(--space-5); border-bottom: var(--border-width-hairline) solid var(--color-ink); font-family: var(--font-mono); font-size: var(--font-size-11); line-height: var(--line-height-label); font-weight: var(--font-weight-bold); letter-spacing: var(--letter-spacing-label); text-transform: uppercase; }
+.a-h span { font-weight: var(--font-weight-regular); }
+.a-list { list-style: none; max-height: round(down, 100%, var(--graph-row-height-two-line)); overflow: hidden; }      /* whole rows only */
+.a-row { position: relative; height: var(--graph-row-height-two-line); padding: var(--space-4) var(--space-5) 0 calc(var(--space-10) + var(--space-3)); border-bottom: var(--border-width-hairline) solid var(--color-hairline); }
+.a-row .a-rail { position: absolute; left: var(--space-2); top: 0; }
+.a-line1 { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); }
+.a-sub { font-weight: var(--font-weight-bold); letter-spacing: var(--letter-spacing-ui); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.a-sha { flex: none; font-family: var(--font-mono); font-size: var(--font-size-12); line-height: var(--line-height-12); color: var(--color-ink-soft); }
+.a-line2 { display: flex; align-items: center; gap: var(--space-2); margin-top: var(--space-1); font-size: var(--font-size-12); line-height: var(--line-height-12); color: var(--color-ink-soft); white-space: nowrap; }
+.ag { font-family: var(--font-mono); font-size: var(--font-size-12); color: var(--color-ink); }
+.ag::before { content: ""; display: inline-block; width: var(--graph-label-swatch-size); height: var(--graph-label-swatch-size); margin-right: var(--space-1); background: var(--agent-claude); }
+.ag-codex::before { background: var(--agent-codex); }
+/* The selected commit: an ink row, with the lanes' colors for an ink ground. */
+.a-row.is-sel { background: var(--color-ink); color: var(--color-paper); --lane-main: var(--lane-main-on-ink); --lane-1: var(--lane-1-on-ink); --graph-ground: var(--color-ink); }
+.a-row.is-sel :is(.a-sha, .a-line2) { color: var(--color-on-ink-soft); }
+.a-row.is-sel .ag { color: var(--color-paper); }
+.a-row.is-sel .cg-branch { border-color: var(--color-paper); --lane-1: var(--status-ok-edge); }
+.a-read { min-width: 0; min-height: 0; padding: var(--space-5) var(--space-7); overflow: hidden; }
+.a-read h3 { font-size: var(--font-size-20); line-height: var(--line-height-20); font-weight: var(--font-weight-bold); letter-spacing: var(--letter-spacing-ui); }
+.a-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); margin-top: var(--space-2); font-size: var(--font-size-13); line-height: var(--line-height-13); color: var(--color-ink-soft); }
+.a-meta code { font-family: var(--font-mono); font-size: var(--font-size-12); color: var(--color-ink); }
+.a-lab { margin-top: var(--space-5); padding-top: var(--space-3); border-top: var(--border-width-hairline) solid var(--color-ink); font-family: var(--font-mono); font-size: var(--font-size-11); line-height: var(--line-height-label); font-weight: var(--font-weight-bold); letter-spacing: var(--letter-spacing-label); text-transform: uppercase; }
+.a-turn { max-width: var(--layout-measure, 100%); margin-top: var(--space-4); font-size: var(--font-size-14); line-height: var(--line-height-14-read); }
+.a-turn b { display: block; margin-bottom: var(--space-half); font-family: var(--font-mono); font-size: var(--font-size-12); line-height: var(--line-height-12); }
+.a-cut { display: grid; grid-template-columns: 1fr auto; gap: var(--space-half) var(--space-3); margin-top: var(--space-5); padding-top: var(--space-3); border-top: var(--border-width-hairline) solid var(--color-hairline); font-family: var(--font-mono); font-size: var(--font-size-12); line-height: var(--line-height-12-read); }
+@media (max-width: 800px) {        /* on a phone: the top bar and whole rows of the list */
+  .a-top { padding: 0 var(--space-3); }
+  .a-bar { min-height: var(--space-8); gap: var(--space-2); }
+  .a-word { font-size: var(--font-size-18); line-height: var(--line-height-18); }
   .a-body { grid-template-columns: minmax(0, 1fr); }
   .a-commits { border-right: 0; grid-template-rows: minmax(0, 1fr); }
-  .a-row { padding: 15px 12px 0 62px; }
+  .a-row { padding: var(--space-4) var(--space-3) 0 var(--space-10); }
   .a-row .a-rail { left: 0; }
+  .cg-branch ~ .ag { display: none; }
   .a-read, .a-h, .a-repo, .a-top .b, .a-user, .a-tabs { display: none; }
-  .a-row.is-sel { background: var(--ink); color: var(--paper); box-shadow: none; --lane-main: var(--lane-main-on-ink); --lane-1: var(--lane-1-on-ink); --graph-bg: var(--ink); }
-  .a-row.is-sel :is(.a-sha, .a-line2, .ag) { color: var(--paper); }
-  .a-row.is-sel .cg-branch { border-color: var(--paper); }
 }

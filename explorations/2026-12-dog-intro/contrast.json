@@ -1,30 +1,8 @@
 {
- "css": "run.css",
- "pairs": [
-  [
-   "r-dog",
-   "r-stage",
-   "ui"
-  ],
-  [
-   "r-lane-main",
-   "r-stage",
-   "ui"
-  ],
-  [
-   "r-lane-1",
-   "r-stage",
-   "ui"
-  ],
-  [
-   "r-lane-quiet",
-   "r-stage",
-   "ui"
-  ],
-  [
-   "r-key",
-   "r-stage",
-   "ui"
+  "css": "../../tokens/tokens.css",
+  "pairs": [
+    ["color-on-slab", "color-slab", "ui"],
+    ["color-on-slab-soft", "color-slab", "text"],
+    ["color-on-ink-soft", "color-ink", "text"]
   ]
- ]
 }

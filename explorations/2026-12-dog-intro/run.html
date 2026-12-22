@@ -11,25 +11,15 @@
 <link rel="stylesheet" href="../2026-12-juice/swiss/swiss.css">
 <link rel="stylesheet" href="run.css">
 </head>
-<!-- The whole intro on its own, with no text, in the Swiss system: it plays on the slab, the graph is drawn
-     with the system's lanes, lines and nodes, and the product on the laptop is the Swiss app.
-     The dog is seen from above with its head toward the bottom of the screen, on its own lane beside main;
-     it walks and speeds up into a sprint. The camera comes down in front of it: the lanes tilt back to a
-     horizon and the dog's lane becomes a broad band under it. The dog stops and looks round. Its lane
-     shortens, bends 90 degrees behind it and widens into a laptop: the standing part is the screen, the
-     part on the ground the keyboard. The dog gallops once round a small circle, leaning into it, jumps
-     into the screen and lands as the logo: it bends, drives off its hind legs and slows as it flies. The
-     badge then moves into the header of the product, which opens on the screen while the camera closes
-     in. Each landing of the run leaves a commit on the dog's lane.
-     Frames: walk (traced from the owner's dog, head and ears redrawn), sprint (same body, legs drawn),
-     turn, front, spin (drawn from one set of volumes).
+<!-- The whole intro on its own, with no text. run.js draws it; README.md describes the shots.
      This page plays by itself for review; in the intro, scroll drives it. -->
 <body>
 <fieldset class="theme" id="theme"><legend>Theme</legend><label><input type="radio" name="theme" id="t-auto" checked>Auto</label><label><input type="radio" name="theme" id="t-light">Light</label><label><input type="radio" name="theme" id="t-dark">Dark</label></fieldset>
-<div class="field" id="field" aria-hidden="true">
-  <div class="ground" id="ground"><div class="plane" id="plane">
-    <div class="strip" id="near"><div class="skin"></div></div>
-    <div class="strip" id="far"><div class="skin"><div class="glass" id="glass"><div id="app">
+<div class="field" aria-hidden="true">
+  <canvas id="stage"></canvas><i id="probe"></i>
+</div>
+<div class="lid" id="lid" aria-hidden="true">
+  <div id="app">
       <header class="a-top">
         <div class="a-bar"><span class="a-slot"></span><span class="a-word">CXTHub</span><span class="a-repo">acme-labs / <b>checkout-service</b></span><span class="b">public</span><span class="a-user"><i></i>alex</span></div>
         <div class="a-tabs"><span class="is-on">Sessions</span><span>Code repositories <code>1</code></span><span>Members <code>4</code></span><span>Settings</span></div>
@@ -37,9 +27,9 @@
       <div class="a-body">
         <section class="a-commits"><h2 class="a-h">Commits <span>12</span></h2><ol class="a-list">
         <li class="a-row" data-r><svg class="a-rail" width="62" height="72" viewBox="0 0 62 72" aria-hidden="true"><path class="cg-line" style="--c:var(--lane-main)" d="M20 25V72"/><g style="--c:var(--lane-main)"><circle class="cg-node" cx="20" cy="25" r="4.5"/></g></svg><span class="a-line1"><span class="a-sub">Update the README with the retry flow</span><code class="a-sha">2c90e7d51a</code></span><span class="a-line2"><span class="cg-branch cg-head">main</span><span>mina &middot; 12-18 10:14</span><span class="ag">Claude Code</span></span></li>
-        <li class="a-row is-sel" data-r><svg class="a-rail" width="62" height="72" viewBox="0 0 62 72" aria-hidden="true"><path class="cg-line" style="--c:var(--lane-main)" d="M20 0V72"/><path class="cg-line" style="--c:var(--lane-1)" d="M40 25V72"/><g class="cg-sel" style="--c:var(--lane-1)"><polygon class="cg-node" points="40,18.5 46.5,30 33.5,30"/></g></svg><span class="a-line1"><span class="a-sub">Skip duplicate events in the retry queue</span><code class="a-sha">b7d20f6e91</code></span><span class="a-line2"><span class="cg-branch" style="--c:var(--lane-1)">retry-queue</span><span>alex &middot; 12-17 14:41</span><span class="ag">Claude Code</span></span></li>
+        <li class="a-row is-sel" data-r><svg class="a-rail" width="62" height="72" viewBox="0 0 62 72" aria-hidden="true"><path class="cg-line" style="--c:var(--lane-main)" d="M20 0V72"/><path class="cg-line" style="--c:var(--lane-1)" d="M40 25V72"/><g class="cg-sel" style="--c:var(--lane-1)"><circle class="cg-node" cx="40" cy="25" r="4.5"/></g></svg><span class="a-line1"><span class="a-sub">Skip duplicate events in the retry queue</span><code class="a-sha">b7d20f6e91</code></span><span class="a-line2"><span class="cg-branch" style="--c:var(--lane-1)">retry-queue</span><span>alex &middot; 12-17 14:41</span><span class="ag">Claude Code</span></span></li>
         <li class="a-row" data-r><svg class="a-rail" width="62" height="72" viewBox="0 0 62 72" aria-hidden="true"><path class="cg-line" style="--c:var(--lane-main)" d="M20 0V72"/><path class="cg-line" style="--c:var(--lane-1)" d="M40 0V72"/><g style="--c:var(--lane-1)"><circle class="cg-node" cx="40" cy="25" r="4.5"/></g></svg><span class="a-line1"><span class="a-sub">Log each retry with its event id</span><code class="a-sha">93ab5c1f7e</code></span><span class="a-line2"><span>alex &middot; 12-17 13:58 &middot; on retry-queue</span><span class="ag ag-codex">Codex</span></span></li>
-        <li class="a-row" data-r><svg class="a-rail" width="62" height="72" viewBox="0 0 62 72" aria-hidden="true"><path class="cg-line" style="--c:var(--lane-main)" d="M20 0V72"/><path class="cg-line" style="--c:var(--lane-1)" d="M40 0C40 14 20 8 20 25"/><path class="cg-line" style="--c:var(--lane-2)" d="M40 72V46C40 34 20 40 20 25"/><g style="--c:var(--lane-main)"><rect class="cg-node" x="15.5" y="20.5" width="9" height="9"/></g></svg><span class="a-line1"><span class="a-sub">Add a retry queue for failed deliveries (#40)</span><code class="a-sha">6f3a9c2e17</code></span><span class="a-line2"><span class="cg-rel">Squash-merged #40</span><span>priya &middot; 12-16 18:22</span></span></li>
+        <li class="a-row" data-r><svg class="a-rail" width="62" height="72" viewBox="0 0 62 72" aria-hidden="true"><path class="cg-line" style="--c:var(--lane-main)" d="M20 0V72"/><path class="cg-line" style="--c:var(--lane-1)" d="M40 0C40 14 20 8 20 25"/><path class="cg-line" style="--c:var(--lane-2)" d="M40 72V46C40 34 20 40 20 25"/><g style="--c:var(--lane-main)"><circle class="cg-merge" cx="20" cy="25" r="5.5"/><circle class="cg-dot" cx="20" cy="25" r="2.5"/></g></svg><span class="a-line1"><span class="a-sub">Add a retry queue for failed deliveries (#40)</span><code class="a-sha">6f3a9c2e17</code></span><span class="a-line2"><span class="cg-rel">Squash-merged #40</span><span>priya &middot; 12-16 18:22</span></span></li>
         <li class="a-row" data-r><svg class="a-rail" width="62" height="72" viewBox="0 0 62 72" aria-hidden="true"><path class="cg-line" style="--c:var(--lane-main)" d="M20 0V72"/><path class="cg-line" style="--c:var(--lane-2)" d="M40 0V72"/><g style="--c:var(--lane-2)"><circle class="cg-node" cx="40" cy="25" r="4.5"/></g></svg><span class="a-line1"><span class="a-sub">Back off between retries</span><code class="a-sha">a8e57c03f1</code></span><span class="a-line2"><span>priya &middot; 12-16 16:50 &middot; on retry-backoff</span><span class="ag ag-codex">Codex</span></span></li>
         <li class="a-row" data-r><svg class="a-rail" width="62" height="72" viewBox="0 0 62 72" aria-hidden="true"><path class="cg-line" style="--c:var(--lane-main)" d="M20 0V72"/><path class="cg-line" style="--c:var(--lane-2)" d="M40 0V72"/><g style="--c:var(--lane-2)"><circle class="cg-node" cx="40" cy="25" r="4.5"/></g></svg><span class="a-line1"><span class="a-sub">Add the retry queue</span><code class="a-sha">51d0b9a7c4</code></span><span class="a-line2"><span>priya &middot; 12-16 15:07 &middot; on retry-backoff</span><span class="ag ag-codex">Codex</span></span></li>
         <li class="a-row" data-r><svg class="a-rail" width="62" height="72" viewBox="0 0 62 72" aria-hidden="true"><path class="cg-line" style="--c:var(--lane-main)" d="M20 0V72"/><path class="cg-line" style="--c:var(--lane-2)" d="M40 0C40 14 20 8 20 25"/><g style="--c:var(--lane-main)"><circle class="cg-node" cx="20" cy="25" r="4.5"/></g></svg><span class="a-line1"><span class="a-sub">Verify the webhook signature first</span><code class="a-sha">e03f6b28d9</code></span><span class="a-line2"><span>mina &middot; 12-15 11:32</span><span class="ag">Claude Code</span></span></li>
@@ -56,38 +46,11 @@
           <p class="a-cut" data-r><code>retry_queue.py</code><span>+18 &minus;4</span><code>test_retry_queue.py</code><span>+31</span></p>
         </section>
       </div>
-    </div><span class="badge" id="badge"><svg viewBox="-48 -37 720 720"><use href="#dog-sit"/></svg></span></div></div></div>
-    <svg id="graph" class="graph"><g id="left"></g><g id="right"></g><g id="commits"></g></svg>
-    <svg id="wall" class="slice"><g id="lift"><use href="#left"/><use href="#right"/><use href="#commits"/></g></svg>
-  </div></div>
-  <div class="shade" id="shade"></div>
-  <svg id="runner" viewBox="0 0 512 512"><g><use id="pose" href="#dog-top-0"/></g></svg>
+    
+  </div>
+  <span class="badge" id="badge"><svg class="as-jump" viewBox="-61 -61 635 635"><use href="#dog-jump-4" width="512" height="512"/></svg><svg class="as-sit" viewBox="151 141.7 723.2 723.2"><use href="#dog-logo"/></svg></span>
 </div>
 <p class="vh">A small white dog, seen from above, walks down its own lane of a commit graph, beside the main lane, and speeds up into a sprint. The camera comes down in front of it and it runs toward the viewer along the lane, now a broad band. It stops and looks round as the lane bends upright behind it and becomes a laptop. The dog gallops round in a circle, crouches, jumps into the screen and becomes the CXTHub logo. The logo settles into the corner of the product as it opens on the screen: a list of commits with their graph, and the coding session behind one of them. Each time the dog lands during the run, a commit appears on its lane.</p>
-<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
-<path id="dog-logo" d="M526 818C505 818 496 817 494 816C487 812 484 795 489 786C495 777 503 772 519 770C525 769 524 767 514 762C509 759 500 754 494 750C483 743 481 742 479 744C479 745 477 754 474 764C467 793 466 795 462 803C455 816 454 816 435 816C426 816 406 816 391 817L362 817L358 813L354 809L354 803C355 799 356 795 357 792C360 784 372 775 384 772C391 770 392 768 393 751C394 743 394 721 394 703L394 671L387 659C372 635 369 620 369 588C368 558 371 548 387 506C391 495 394 485 394 484C393 481 392 481 381 478C345 470 317 452 306 430C299 418 299 416 299 387L299 361L302 358C307 352 319 350 331 354C338 355 345 355 354 352C359 351 362 348 362 343C362 342 363 337 365 333C375 299 401 276 437 267C446 265 474 264 484 266C490 267 490 267 495 264C503 258 509 257 521 257C536 256 542 259 549 271C551 273 553 275 556 276C573 282 584 291 584 300C584 303 585 304 591 310C602 320 606 327 606 338C606 345 605 347 603 351C600 355 600 358 599 368C598 381 597 385 590 393C587 396 584 401 583 403C579 410 567 420 557 423C552 424 551 425 550 432C548 438 543 449 540 453C535 459 535 459 538 467C551 498 565 516 597 538C654 581 671 602 688 651C691 662 696 694 697 719C698 734 698 734 707 726C719 715 730 694 732 678C735 652 730 629 716 607C708 594 707 589 712 583C723 569 747 586 764 619C774 638 776 646 775 678C775 705 774 715 771 723C770 724 769 727 768 730C767 732 764 740 761 747L755 761L745 769C725 787 699 805 677 816L671 819L613 819C582 819 542 818 526 818Z"/>
-<filter id="dog-outline" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="8" result="fat"/><feFlood/><feComposite in2="fat" operator="in" result="line"/><feMerge><feMergeNode in="line"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-<clipPath id="dog-c-head"><rect x="280" y="230" width="350" height="262"/></clipPath>
-<clipPath id="dog-c-tail"><rect x="714" y="560" width="90" height="215"/></clipPath>
-<g id="dog-head"><use href="#dog-logo" clip-path="url(#dog-c-head)"/></g>
-<g id="dog-tail"><use href="#dog-logo" clip-path="url(#dog-c-tail)"/></g>
-<symbol id="dog-sit" viewBox="200 180 720 720" overflow="visible"><g fill="currentColor"><use href="#dog-logo"/></g></symbol>
-<symbol id="dog-run-a" viewBox="200 180 720 720" overflow="visible"><g fill="currentColor"><g transform="translate(0 0) rotate(0 620 580)">
-<line x1="480" y1="610" x2="412" y2="798" stroke="currentColor" stroke-width="54" stroke-linecap="round"/><line x1="715" y1="615" x2="790" y2="800" stroke="currentColor" stroke-width="54" stroke-linecap="round"/>
-<ellipse cx="605" cy="585" rx="180" ry="80"/><ellipse cx="500" cy="575" rx="98" ry="98"/><ellipse cx="715" cy="590" rx="88" ry="82"/>
-<use href="#dog-head" transform="translate(10 55)"/><use href="#dog-tail" transform="translate(40 -215)"/>
-<line x1="505" y1="615" x2="393" y2="781" stroke="currentColor" stroke-width="54" stroke-linecap="round"/><line x1="740" y1="620" x2="863" y2="778" stroke="currentColor" stroke-width="54" stroke-linecap="round"/></g></g></symbol>
-<symbol id="dog-run-b" viewBox="200 180 720 720" overflow="visible"><g fill="currentColor"><g transform="translate(0 -40) rotate(-4 620 580)">
-<line x1="480" y1="610" x2="580" y2="783" stroke="currentColor" stroke-width="54" stroke-linecap="round"/><line x1="715" y1="615" x2="597" y2="777" stroke="currentColor" stroke-width="54" stroke-linecap="round"/>
-<ellipse cx="605" cy="585" rx="180" ry="80"/><ellipse cx="500" cy="575" rx="98" ry="98"/><ellipse cx="715" cy="590" rx="88" ry="82"/>
-<use href="#dog-head" transform="translate(10 55)"/><use href="#dog-tail" transform="translate(40 -215)"/>
-<line x1="505" y1="615" x2="573" y2="803" stroke="currentColor" stroke-width="54" stroke-linecap="round"/><line x1="740" y1="620" x2="652" y2="800" stroke="currentColor" stroke-width="54" stroke-linecap="round"/></g></g></symbol>
-<symbol id="dog-leap" viewBox="200 180 720 720" overflow="visible"><g fill="currentColor"><g transform="translate(0 -30) rotate(-10 620 580)">
-<line x1="480" y1="610" x2="297" y2="691" stroke="currentColor" stroke-width="54" stroke-linecap="round"/><line x1="715" y1="615" x2="895" y2="703" stroke="currentColor" stroke-width="54" stroke-linecap="round"/>
-<ellipse cx="605" cy="585" rx="180" ry="80"/><ellipse cx="500" cy="575" rx="98" ry="98"/><ellipse cx="715" cy="590" rx="88" ry="82"/>
-<use href="#dog-head" transform="translate(10 55)"/><use href="#dog-tail" transform="translate(40 -215)"/>
-<line x1="505" y1="615" x2="311" y2="663" stroke="currentColor" stroke-width="54" stroke-linecap="round"/><line x1="740" y1="620" x2="932" y2="675" stroke="currentColor" stroke-width="54" stroke-linecap="round"/></g></g></symbol>
-</defs></svg>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <symbol id="dog-top-0" viewBox="0 0 512 512" overflow="visible"><path fill="currentColor" d="M228 462C219 458 216 448 220 435C222 426 223 420 222 414C221 411 221 404 220 398C218 383 217 381 202 372C185 362 167 332 172 319C175 309 183 308 197 315C210 322 209 324 212 284C212 277 212 272 211 264C205 232 207 160 214 132C216 122 219 117 227 108C237 96 242 88 245 75C247 66 252 63 258 67C261 69 263 73 265 85C267 97 268 99 277 110C288 125 292 135 294 159C295 166 298 181 300 190C304 213 306 222 307 238C309 260 310 263 319 266C332 270 333 276 323 287C317 294 316 298 316 305C317 314 320 315 329 312C339 308 346 311 349 319C354 333 336 363 315 374C311 377 305 381 302 384C299 388 293 393 289 396C284 399 281 402 281 403C281 405 273 412 270 414C266 416 265 416 256 416C244 415 243 415 244 426C246 447 246 447 244 452C240 461 234 464 228 462Z"/></symbol>
 <symbol id="dog-top-1" viewBox="0 0 512 512" overflow="visible"><path fill="currentColor" d="M230 455C223 449 221 440 224 429C227 419 227 414 225 401C222 385 217 377 205 371C162 352 151 298 192 317C206 322 209 321 208 308C207 303 207 298 209 292C210 282 210 282 207 269C204 254 204 233 206 214C206 210 207 198 207 186C209 143 211 134 226 119C240 104 244 98 250 85C254 78 258 70 262 66C265 62 268 56 270 53C274 45 277 42 281 42C290 42 289 57 280 72C272 83 270 87 268 96C266 108 267 112 277 120C289 129 292 137 292 158C292 170 294 178 299 197C303 213 305 224 307 239C308 252 310 259 314 268C317 275 317 276 317 283C314 325 314 326 329 318C338 313 348 311 352 314C367 324 349 356 320 371C313 375 311 377 307 382C299 392 293 399 288 402C286 404 282 407 280 409C273 415 269 417 260 417C249 417 249 417 250 432C251 453 241 465 230 455Z"/></symbol>
@@ -163,170 +126,7 @@
 <symbol id="dog-jump-3" viewBox="0 0 512 512" overflow="visible"><path fill="currentColor" fill-rule="evenodd" transform="translate(-160 -160)" d="M328 557C321 555 315 551 313 547C309 541 310 535 317 524C320 520 323 487 321 480C319 471 320 467 323 459C326 454 327 450 327 445C328 434 332 424 339 415C342 411 344 406 344 405C345 403 346 397 346 392C347 387 348 378 348 372C348 352 351 342 359 329C366 320 363 316 353 321C323 333 305 276 330 249C334 245 337 240 341 232C348 219 359 207 373 199C378 196 383 192 385 191C403 175 430 175 447 190C449 192 453 195 457 197C469 202 484 219 491 233C495 239 499 247 502 250C521 272 517 308 494 320C487 324 486 324 479 321C469 317 466 321 472 330C482 345 485 359 484 372C483 374 483 380 484 385C485 390 486 397 487 399C487 403 489 406 492 411C499 423 505 438 505 448C505 450 506 454 508 459C512 467 513 472 511 480C510 483 510 489 511 498C513 521 513 522 517 527C528 544 517 558 494 558C470 559 458 542 470 526C475 520 474 513 467 513C462 513 457 511 450 508C444 506 444 506 437 507C424 510 408 511 397 508C387 506 387 506 380 509C377 510 371 512 368 513C358 514 356 519 363 528C376 545 352 565 328 557Z"/></symbol>
 <symbol id="dog-jump-4" viewBox="0 0 512 512" overflow="visible"><path fill="currentColor" fill-rule="evenodd" transform="translate(-160 -160)" d="M332 533C320 528 316 520 321 509C325 501 326 483 324 466C323 461 323 458 325 453C326 449 326 443 327 432C327 407 331 396 347 380C356 371 362 363 361 359C360 358 357 354 354 350C351 347 347 340 345 336C338 324 339 325 328 325C314 324 305 320 299 311C284 288 309 262 338 270C346 272 348 271 353 264C358 258 366 251 375 246C379 244 384 241 386 238C399 222 430 222 446 238C449 241 454 245 458 247C461 249 468 255 474 260C486 271 486 271 496 269C534 262 554 304 521 321C517 323 507 325 499 325C493 325 493 326 488 336C486 340 481 347 478 351C475 355 472 359 472 360C472 364 478 373 486 381C501 397 507 414 505 436C505 442 505 445 507 452C509 458 509 461 508 466C508 470 508 479 508 488C508 502 508 502 511 508C516 518 513 526 502 531C490 537 479 536 467 528C464 526 459 524 456 523C444 520 440 514 440 500C440 495 439 490 439 489C438 489 429 488 418 488C407 488 398 488 397 488C393 488 392 490 392 500C392 514 388 520 376 523C373 524 369 525 366 527C356 535 342 537 332 533Z"/></symbol>
 </defs></svg>
-<script>
-const root = document.documentElement, q = new URLSearchParams(location.search);
-const $ = (id) => document.getElementById(id);
-if ($('t-' + q.get('theme'))) $('t-' + q.get('theme')).checked = true;      // ?theme=light|dark pins it, like the radios
-// The timeline, in ms. Everything drawn is a function of the time t alone, so it can be scrubbed both ways.
-const T = { ramp: [1400, 3000], out: [1400, 3400], turn: [3800, 4900], grow: [4900, 6500], stop: [6500, 6850], back: [7150, 9150], spin: [9400, 10300],
-  jump: [10450, 11430], move: [11930, 12380], app: [12200, 13500], zoom: [12100, 14300], end: 16000 };
-const WALK = 440, SPRINT = 250, FRONT = 380;      // ms per stride
-const HOP = [0, 0, 1, .15];     // how far off the ground each of the four frames of a bound is
-const FEET = .88;               // where the paws touch the ground in a front-view frame, as a share of its height
-const BEND = .306, FLY = .837;  // the jump: it bends until BEND, flies until FLY, then lands
-const PITCH = 76, FOLD = 78, P = 900, TURN_FRAMES = 10, SPIN_FRAMES = 12, RAD = Math.PI / 180, STEP = 4;
-const NS = 'http://www.w3.org/2000/svg';
-const floor = $('ground'), plane = $('plane'), runner = $('runner'), pose = $('pose'), shade = $('shade'), near = $('near'), far = $('far'),
-  glass = $('glass'), badge = $('badge'), app = $('app'), graph = $('graph'), wall = $('wall'), lift = $('lift'), left = $('left'), right = $('right'), commits = $('commits');
-// The bend is a curve: a few narrow slices between the ground and the upright part, each turned a little more than the
-// last. Each shows its own stretch of the graph and of the dog's lane. The upright part hangs from the end of the curve.
-// They live on a second plane laid exactly over the first, so the browser never sorts them against the ground
-// (a slice's plane, carried on, would cut the ground and leave a crack; sorted with the upright part, they hide it).
-const SLICES = 7, slices = [], plane2 = plane.cloneNode(false), hang = document.createElement('div'); plane2.removeAttribute('id'); plane.after(plane2);
-for (let i = 0; i < SLICES; i++) { plane2.insertAdjacentHTML('beforeend', '<svg class="slice"><rect class="band" height="100%"/><rect class="edge" height="100%"/><rect class="edge" height="100%"/><g><use href="#left"/><use href="#right"/><use href="#commits"/></g></svg>'); slices.push(plane2.lastElementChild); }
-const plane3 = plane2.cloneNode(false); plane2.after(plane3); hang.className = 'joint'; plane3.append(hang); hang.append(far, wall);      // and the upright part on a third
-
-const stag = [...app.querySelectorAll('[data-r]')];
-const unit = (t, [a, b]) => Math.min(1, Math.max(0, (t - a) / (b - a))), mix = (a, b, k) => a + (b - a) * k;
-const ease = (x) => x * x * (3 - 2 * x), inout = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2, out = (x) => 1 - Math.pow(1 - x, 3),
-  back = (x) => 1 + 2.4 * Math.pow(x - 1, 3) + 1.4 * Math.pow(x - 1, 2), push = (x) => x < .5 ? 16 * Math.pow(x, 5) : 1 - Math.pow(-2 * x + 2, 5) / 2;
-let W, H, small, size, G, L, PH, DS, lands;
-// One unit of the graph is G. The system draws line 2, node 9, lane 20; here each is G times that.
-const el = (tag, at, to) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); to.append(e); return e; };
-const line = (g, c, d) => el('path', { class: 'cg-line', style: '--c:var(--r-lane-' + c + ')', d: d.replace(/-?\d+(\.\d+)?/g, (n) => n * G) }, g);
-const dot = (g, c, x, y) => el('circle', { class: 'cg-node', style: '--c:var(--r-lane-' + c + ')', cx: x * G, cy: y * G, r: 4.5 * G }, g);
-const poly = (g, c, pts) => el('polygon', { class: 'cg-node', style: '--c:var(--r-lane-' + c + ')', points: pts.map((p) => p.map((n) => n * G)).join(' ') }, g);
-// The rest of the graph, in the system's shapes: a commit is a circle, a merge a diamond, the head of an open branch a
-// triangle. Main is the lane to the left with a side lane beyond it; another branch runs to the right. Only the dog's
-// lane has a color: main is ink and everything else is quiet.
-const LEFT = [
-  (g) => dot(g, 'main', -44, 0),
-  (g) => { line(g, 'quiet', 'M-44 -150C-44 -130 -64 -138 -64 -118V-32C-64 -12 -44 -20 -44 0'); dot(g, 'quiet', -64, -75); dot(g, 'main', -44, -150);   // a branch, merged back
-    poly(g, 'main', [[-44, -5.5], [-38.5, 0], [-44, 5.5], [-49.5, 0]]); },
-], RIGHT = [
-  (g) => dot(g, 'quiet', 44, 0),
-  (g) => { line(g, 'quiet', 'M44 -110C44 -90 64 -98 64 -78V-6'); dot(g, 'quiet', 44, -110); poly(g, 'quiet', [[64, 6.5], [70.5, -5], [57.5, -5]]); },   // an open branch and its head
-];
-function layout() {
-  W = innerWidth; H = innerHeight; small = W < 700; size = Math.min(W * .5, H * .34, 300); G = size / 100;
-  // The laptop at rest, worked back from where it should sit on screen, and the frame the camera ends on.
-  const ar = small ? .78 : .62, lw = small ? W * .84 : Math.min(W * .42, 620), foot = H * (small ? .8 : .84), po = H * .42, hinge = H * (small ? .5 : .52);
-  const c = Math.cos(PITCH * RAD), s = Math.sin(PITCH * RAD);
-  let lo = 0, hi = 5000;                                   // distance along the lane from the dog to the hinge
-  for (let i = 0; i < 40; i++) { const d = (lo + hi) / 2; (po + (foot - d * c - po) * P / (P + d * s) > hinge ? (lo = d) : (hi = d)); }
-  const d = lo, k = P / (P + d * s), tw = Math.round(small ? W * .92 : Math.min(W * .84, (H - 120) / ar)), bz = small ? 3 : 4, zoom = tw / lw;
-  L = { road: Math.max(size * .9, W * .62), foot, po, d, lw, hinge, ar, k, w: lw / k, h: lw * ar / k, kb: lw * .42 / k, zoom, aw: tw - 2 * bz, cy: small ? H * .46 : 64 + tw * ar / 2 };
-  floor.style.setProperty('--bz', bz / k / zoom + 'px'); floor.style.setProperty('--graph-line-w', 2 * G + 'px');
-
-  // How far the dog has run and where it is in its stride at each moment; each landing is a commit.
-  const n = Math.ceil(T.end / STEP) + 1; PH = new Float32Array(n); DS = new Float32Array(n); lands = [];
-  for (let i = 1, ph = 0, ds = 0; i < n; i++) {
-    const t = i * STEP, k = ease(unit(t, T.ramp)), u = inout(unit(t, T.turn)), go = 1 - out(unit(t, T.stop));
-    const stride = mix(mix(WALK, SPRINT, k), FRONT, u), reach = size * mix(.95 + 1.1 * k, 1.6, u);
-    const was = ph; ph += STEP / stride * go; ds += reach / stride * STEP * go; PH[i] = ph; DS[i] = ds;
-    if (Math.floor(ph) !== Math.floor(was) && t < T.stop[0]) lands.push({ t, d: ds, sprint: k > .45 });
-  }
-  left.replaceChildren(); right.replaceChildren(); commits.replaceChildren();
-  el('line', { class: 'cg-line', style: '--c:var(--r-lane-main)', x1: -44 * G, x2: -44 * G, y1: -6000, y2: 3000 }, left);
-  el('line', { class: 'cg-line', style: '--c:var(--r-lane-quiet)', x1: 44 * G, x2: 44 * G, y1: -6000, y2: 3000 }, right);
-  for (const [side, kinds, first] of [[left, LEFT, -.3], [right, RIGHT, -.05]])
-    for (let y = H * first, i = 0; y < DS[n - 1] + H; i++) { const g = el('g', { class: 'feat' }, side); g.y = y; kinds[i % kinds.length](g); y += (i % 2 ? 330 : 190) * G; }
-  for (const l of lands) { const g = el('g', {}, commits); g.land = l;
-    g.ring = el('circle', { class: 'pulse', style: '--c:var(--r-lane-1)' }, g); g.dot = el('circle', { class: 'cg-node', style: '--c:var(--r-lane-1)', r: 4.5 * G }, g); }
-}
-function draw(t) {
-  const i = Math.min(PH.length - 1, Math.floor(t / STEP)), phase = PH[i], dist = DS[i], p = phase % 1, cx = W / 2;
-  const k = ease(unit(t, T.ramp)), v = unit(t, T.turn), u = inout(v), gr = ease(unit(t, T.grow)), stop = unit(t, T.stop), b = unit(t, T.back), be = inout(unit(b, [.35, .95])),
-    sp = unit(t, T.spin), j = unit(t, T.jump), pm = inout(unit(t, T.move)), pa = unit(t, T.app), ze = push(unit(t, T.zoom));
-  let sprint = false; for (const l of lands) if (l.t <= t) sprint = l.sprint;      // the gait changes only at a landing
-  // Which drawing. The camera's drop swaps frames only through its middle; the look round follows the hinge.
-  const v2 = unit(v, [.2, .8]), f = unit(j, [BEND, FLY]), land = unit(j, [FLY, 1]);
-  pose.setAttribute('href', j > 0 ? '#dog-jump-' + (j < .1 ? 0 : j < BEND ? 1 : f < .18 ? 2 : f < .62 ? 3 : 4)
-    : sp > 0 && sp < 1 ? '#dog-spin-' + (6 + Math.round(sp * SPIN_FRAMES)) % SPIN_FRAMES
-    : stop >= 1 ? '#dog-look-' + Math.round(7 * unit(b, [.28, .72]))
-    : stop > 0 ? '#dog-brake-' + (stop < .5 ? 0 : 1)
-    : v2 >= 1 ? '#dog-front-' + Math.floor(p * 12) % 12
-    : v2 > 0 ? '#dog-turn-' + Math.min(TURN_FRAMES - 1, Math.floor(v2 * TURN_FRAMES))
-    : (sprint ? '#dog-sprint-' : '#dog-top-') + Math.floor(p * 8) % 8);
-  // The camera. From above the dog sits high in the frame with room ahead of it, and gets ahead of the camera as it
-  // speeds up; from the front it comes toward us; then the camera pulls back for the laptop.
-  const lag = ease(unit(t, T.out)), sTop = size * (small ? 1 : .8) * mix(1, .84, lag), cyTop = H * mix(.38, .56, lag);
-  const footY = mix(mix(cyTop + sTop * .3, H * mix(.64, .74, gr), u), L.foot, be);
-  floor.style.perspective = P + 'px'; floor.style.perspectiveOrigin = cx + 'px ' + mix(mix(footY - H * .32, H * .3, u), L.po, be) + 'px';
-  plane.style.left = cx + 'px'; plane.style.top = footY + 'px'; plane.style.transform = 'rotateX(' + (PITCH * u + 3 * Math.sin(Math.PI * unit(v, [.7, 1])) * (1 - unit(v, [.99, 1]))) + 'deg)';
-  plane2.style.cssText = plane3.style.cssText = plane.style.cssText;
-  // The dog's lane is drawn as far as the dog has run: the system's line from above, a broad band with bright edges once
-  // the camera is down. As the camera comes down the graph bends 90 degrees: beyond the hinge it stays upright, coming
-  // down the screen, and on this side it lies on the ground and comes toward the viewer. That bend is the laptop:
-  // the far end runs in and stops at the height of a screen, both halves widen from the middle,
-  // and the lane's color drains to ink.
-  const m = unit(b, [0, .35]), fold = u, wide = inout(unit(b, [.42, .9])), skin = unit(b, [.75, 1]);
-  const w = mix(mix(3 * G, L.road, ease(unit(v, [.1, .85]))), L.w, wide), lead = 780 * Math.min(1, u * 2.5), edge = skin === 1 ? 0 : Math.min(w / 2, 2.5 * G);
-  // The bend is far behind the dog while it runs, so a long stretch of ground comes toward the viewer; it is drawn in to
-  // where the laptop will stand as the far end runs in. What lies beyond it is drawn again on a wall that stands up there.
-  const hd = mix(L.d * 2.3, L.d, inout(unit(b, [0, .4])));
-  // The bend itself is an arc of radius R, which closes to a crease as the laptop forms.
-  const turn = mix(FOLD, PITCH, ze) * fold, R = L.d * .55 * (1 - inout(unit(b, [0, .3]))), sl = R * turn * RAD / SLICES, g0 = hd - R;
-  graph.style.clipPath = 'inset(' + -g0 + 'px -4000px -4000px -4000px)'; lift.setAttribute('transform', 'translate(1600 ' + (5000 + g0 + SLICES * sl) + ')');
-  let py = -g0, pz = 0;       // where the curve has got to: along the ground, and up from it
-  slices.forEach((svg, i) => {
-    const a = turn * (i + 1) / (SLICES + 1), [band, e1, e2, part] = svg.children, on = sl > .2 && skin < 1, hs = sl + 3;       // a little over its neighbours, so no seam shows
-    svg.style.cssText = 'height:' + hs + 'px;transform:translate3d(0,' + (py - hs + 1.5) + 'px,' + pz + 'px) rotateX(' + -a + 'deg);display:' + (on ? '' : 'none');
-    band.setAttribute('x', 1600 - w / 2); band.setAttribute('width', w); e1.setAttribute('x', 1600 - w / 2); e2.setAttribute('x', 1600 + w / 2 - edge); e1.setAttribute('width', edge); e2.setAttribute('width', edge);
-    part.setAttribute('transform', 'translate(1600 ' + (sl + 1.5 + g0 + i * sl) + ')');
-    py -= sl * Math.cos(a * RAD); pz += sl * Math.sin(a * RAD);
-  });
-  hang.style.transform = 'translate3d(0,' + py + 'px,' + pz + 'px) rotateX(' + -turn + 'deg)';
-  const nl = mix(g0 + lead, L.kb, inout(unit(b, [.5, .95]))), fl = mix(4000, L.h, b > 0 ? back(m) : 0);
-  const box = 'left:' + -w / 2 + 'px;width:' + w + 'px;border-width:0 ' + edge + 'px;' + (skin === 1 ? 'background:none;' : '');   // nothing of the lane shows round the laptop's corners
-  near.style.cssText = box + 'top:' + -g0 + 'px;height:' + nl + 'px';
-  far.style.cssText = box + 'top:' + -fl + 'px;height:' + fl + 'px';
-  near.firstElementChild.style.opacity = far.firstElementChild.style.opacity = skin;
-  // The other lanes step aside when the camera comes down, and leave as the lane starts to become the laptop.
-  const gone = 1 - unit(b, [.02, .25]);
-  const aside = Math.max(30 * G * u, w / 2 - 34 * G);      // just clear of the lane's edge
-  left.setAttribute('transform', 'translate(' + -aside + ' 0)'); right.setAttribute('transform', 'translate(' + aside + ' 0)');
-  left.style.opacity = right.style.opacity = mix(1, .6, u) * gone; commits.style.opacity = 1 - unit(b, [.05, .3]);
-  for (const g of graph.querySelectorAll('.feat')) { const y = g.y - dist, on = y > -6000 && y < H * .9; g.style.display = on ? '' : 'none'; if (on) g.setAttribute('transform', 'translate(0 ' + y + ')'); }
-  for (const g of commits.children) {       // a landing stamps a commit: it pops, and one ring leaves it
-    const age = t - g.land.t; g.style.display = age < 0 ? 'none' : ''; if (age < 0) continue;
-    const a = unit(age, [0, 220]), pop = a < .6 ? mix(0, 1.25, a / .6) : mix(1.25, 1, (a - .6) / .4), r = out(unit(age, [0, 320]));
-    g.setAttribute('transform', 'translate(0 ' + (g.land.d - dist) + ') scale(' + pop * mix(1, 1.8, u) + ')');
-    g.ring.setAttribute('r', mix(4.5, 13.5, r) * G); g.ring.style.cssText = 'stroke-width:' + 2 * G + 'px;opacity:' + (1 - r);
-  }
-  // The dog.
-  // The turn: it starts facing the laptop and heads along the circle it runs, away first, round to the right and back.
-  const th = 2 * Math.PI * sp, away = Math.sin(th), hop = sp > 0 && sp < 1 ? HOP[Math.round(sp * SPIN_FRAMES) % 4] : 0;
-  // The jump: a bend, a take-off that is fastest at the start, and an arc over the top edge of the screen into it.
-  const jj = 1 - Math.pow(1 - f, 3), g = j > 0 ? glass.getBoundingClientRect() : null, into = g ? g.height * .56 : 0, sh = L.lw * L.ar;
-  const s0 = mix(mix(sTop, size * mix(1, 1.45, gr), u), size * .8, be) * (1 - .2 * away), s = g ? mix(s0, into, jj) : s0;
-  const x = cx + Math.min(s0 * .75, (cx - s0 * .6) / 2) * (1 - Math.cos(th));   // the circle stays on screen
-  const ground = footY - s0 * .26 * away, feet = g ? mix(ground, g.top + g.height / 2 + into * (FEET - .5), jj) - 4 * f * (1 - f) * sh * .4 : ground - s * .05 * hop;
-  const top = mix(cyTop - s / 2, feet - s * FEET, u), bend = Math.sin(Math.PI * unit(j, [0, BEND + .04]));
-  runner.style.cssText = 'left:' + (x - s / 2) + 'px;top:' + top + 'px;width:' + s + 'px;height:' + s + 'px;transform-origin:50% ' + FEET * 100 + '%;transform:scale(' + (1 + .04 * bend) + ',' + (1 - .07 * bend) + ');opacity:' + (land > .45 ? 0 : 1);
-  const air = (sprint ? .9 : .35) * Math.max(0, -Math.cos(p * 2 * Math.PI)) * (1 - u) * (1 - stop), up = Math.max(hop, air);
-  const rx = s * mix(.17, .3, u) * (1 - .2 * up), ry = s * mix(.3, .05, u) * (1 - .2 * up * (1 - u)), sy = mix(cyTop + sTop * (.02 + .07 * air), ground, u);
-  shade.style.cssText = 'left:' + (x - rx + s * .05 * air * (1 - u)) + 'px;top:' + (sy - ry) + 'px;width:' + 2 * rx + 'px;height:' + 2 * ry + 'px;opacity:' + (.12 - .05 * up) * u * (1 - unit(f, [0, .2]));
-  // The screen. The dog lands and a disc opens from its middle: the logo. The logo holds, then goes up to its place
-  // in the top bar on an arc; the product is wiped in from the top bar down and its rows follow one by one.
-  const gw = glass.clientWidth, gh = glass.clientHeight, ak = gw / L.aw, big = gh * .56, slot = (small ? 24 : 28) * ak, bs = mix(big, slot, pm);
-  badge.style.cssText = 'width:' + bs + 'px;height:' + bs + 'px;left:' + mix((gw - big) / 2, (small ? 12 : 24) * ak, pm) + 'px;top:' + (mix((gh - big) / 2, (small ? 8 : 12) * ak, pm) - Math.sin(Math.PI * pm) * gh * .06) +
-    'px;transform:scale(' + (land < .7 ? mix(0, 1.08, land / .7) : mix(1.08, 1, (land - .7) / .3)) + ')';
-  badge.firstElementChild.style.transform = 'scale(' + mix(.7, 1, out(unit(land, [.3, 1]))) + ')';
-  const wipe = out(unit(pa, [0, .4])), ah = gh / ak;
-  app.style.cssText = 'width:' + L.aw + 'px;height:' + ah + 'px;transform:scale(' + ak + ');clip-path:inset(0 0 ' + (1 - wipe) * 100 + '% 0);visibility:' + (pa > 0 ? 'visible' : 'hidden');
-  stag.forEach((e, n) => { const a = out(unit(pa, [.18 + n * .04, .5 + n * .04])); e.style.opacity = a; e.style.transform = 'translateY(' + 12 * (1 - a) + 'px)'; });
-  // The camera closes in until the screen is the frame, square to the viewer, with the product at its real size.
-  floor.style.transformOrigin = cx + 'px ' + (L.hinge - sh / 2) + 'px'; floor.style.transform = 'translateY(' + (L.cy - L.hinge + sh / 2) * ze + 'px) scale(' + mix(1, L.zoom, ze) + ')';
-}
-layout();
-const still = matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData) || q.get('still');
-if (still || q.get('t')) {                 // one frame, nothing moves: the end, or ?t= for any moment
-  const at = () => draw(+q.get('t') || T.end); at(); addEventListener('resize', () => { layout(); at(); });
-} else {
-  addEventListener('resize', layout);
-  const t0 = performance.now(); (function tick(now) { draw((now - t0) % (T.end + 600)); requestAnimationFrame(tick); })(t0);
-}
-</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><path id="dog-logo" d="M526 818C505 818 496 817 494 816C487 812 484 795 489 786C495 777 503 772 519 770C525 769 524 767 514 762C509 759 500 754 494 750C483 743 481 742 479 744C479 745 477 754 474 764C467 793 466 795 462 803C455 816 454 816 435 816C426 816 406 816 391 817L362 817L358 813L354 809L354 803C355 799 356 795 357 792C360 784 372 775 384 772C391 770 392 768 393 751C394 743 394 721 394 703L394 671L387 659C372 635 369 620 369 588C368 558 371 548 387 506C391 495 394 485 394 484C393 481 392 481 381 478C345 470 317 452 306 430C299 418 299 416 299 387L299 361L302 358C307 352 319 350 331 354C338 355 345 355 354 352C359 351 362 348 362 343C362 342 363 337 365 333C375 299 401 276 437 267C446 265 474 264 484 266C490 267 490 267 495 264C503 258 509 257 521 257C536 256 542 259 549 271C551 273 553 275 556 276C573 282 584 291 584 300C584 303 585 304 591 310C602 320 606 327 606 338C606 345 605 347 603 351C600 355 600 358 599 368C598 381 597 385 590 393C587 396 584 401 583 403C579 410 567 420 557 423C552 424 551 425 550 432C548 438 543 449 540 453C535 459 535 459 538 467C551 498 565 516 597 538C654 581 671 602 688 651C691 662 696 694 697 719C698 734 698 734 707 726C719 715 730 694 732 678C735 652 730 629 716 607C708 594 707 589 712 583C723 569 747 586 764 619C774 638 776 646 775 678C775 705 774 715 771 723C770 724 769 727 768 730C767 732 764 740 761 747L755 761L745 769C725 787 699 805 677 816L671 819L613 819C582 819 542 818 526 818Z"/></defs></svg>
+<script src="run.js"></script>
 </body>
 </html>
