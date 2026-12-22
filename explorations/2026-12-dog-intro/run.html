@@ -4,20 +4,40 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>CXTHub intro: the run, the turn and the jump</title>
+<meta name="description" content="CXTHub keeps each Claude Code and Codex session with the Git commits it produced.">
+<title>CXTHub &mdash; Git-native context for coding agents</title>
+<script>
+// Before the first paint, so that nothing shifts: the page is scrolled through the film only where motion is wanted.
+(function (c, q) { if (matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData) || q.has('still')) return; c.add('is-live'); if (q.has('play') || q.has('t')) c.add('is-film'); })(document.documentElement.classList, new URLSearchParams(location.search));
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Roboto+Mono:wght@400;700&display=optional" rel="stylesheet">
 <link rel="stylesheet" href="../2026-12-juice/swiss/swiss.css">
 <link rel="stylesheet" href="run.css">
 </head>
-<!-- The whole intro on its own, with no text. run.js draws it; README.md describes the shots.
-     This page plays by itself for review; in the intro, scroll drives it. -->
 <body>
-<fieldset class="theme" id="theme"><legend>Theme</legend><label><input type="radio" name="theme" id="t-auto" checked>Auto</label><label><input type="radio" name="theme" id="t-light">Light</label><label><input type="radio" name="theme" id="t-dark">Dark</label></fieldset>
-<div class="field" aria-hidden="true">
-  <canvas id="stage"></canvas><i id="probe"></i>
-</div>
+<section class="intro" id="intro" aria-label="Introduction">
+  <div class="over">
+    <svg class="actor" id="actor" viewBox="0 0 512 512" aria-hidden="true"><use href="#dog-top-0"/></svg>
+    <div class="tools"><a href="#start">Skip intro</a><button type="button" id="pause" aria-pressed="false"><span>Pause</span></button></div>
+  </div>
+  <div class="hero" id="hero">
+    <header class="nav">
+      <a class="nav-word" href="#intro">CXTHub</a>
+      <nav aria-label="Landing page navigation"><a href="../2026-12-juice/swiss/pricing.html">Pricing</a><a href="../2026-12-juice/swiss/entry.html">Sign in</a></nav>
+      <fieldset class="theme" id="theme"><legend>Theme</legend><label><input type="radio" name="theme" id="t-auto" checked>Auto</label><label><input type="radio" name="theme" id="t-light">Light</label><label><input type="radio" name="theme" id="t-dark">Dark</label></fieldset>
+    </header>
+    <div class="say">
+      <h1 class="title" id="title"><span class="title-on">Where the <br class="on-phone">code goes, <br>the context <br class="on-phone">follows.</span><span class="title-over" aria-hidden="true">Where the <br class="on-phone">code goes, <br>the context <br class="on-phone">follows.</span></h1>
+      <div class="offer">
+        <p>CXTHub keeps each Claude Code and Codex session with the Git commits it produced.</p>
+        <div><a class="go" href="../2026-12-juice/swiss/entry.html">Sign up &mdash; create a repository, free</a><code class="cmd">curl -fsSL https://raw.githubusercontent.com/wnsdy95/cxthub/main/distrib/install | sh</code></div>
+      </div>
+    </div>
+  </div>
+  <div class="pin" id="pin" aria-hidden="true">
+    <canvas id="stage"></canvas><i id="probe"></i>
 <div class="lid" id="lid" aria-hidden="true">
   <div id="app">
       <header class="a-top">
@@ -50,7 +70,18 @@
   </div>
   <span class="badge" id="badge"><svg class="as-jump" viewBox="-61 -61 635 635"><use href="#dog-jump-4" width="512" height="512"/></svg><svg class="as-sit" viewBox="151 141.7 723.2 723.2"><use href="#dog-logo"/></svg></span>
 </div>
-<p class="vh">A small white dog, seen from above, walks down a broad black lane and speeds up into a sprint. The other lanes of a commit graph run down the page on both sides of it. The camera comes down in front of the dog, the whole graph bends up behind it, and the black lane fills the bottom of the picture. The dog stops and looks round as its lane comes forward, folds, and becomes a laptop. It gallops round in a circle, crouches, jumps into the screen and becomes the CXTHub logo. The logo settles into the corner of the product as it opens on the screen: a list of commits with their graph, and the coding session behind one of them.</p>
+  </div>
+  <p class="vh">A small white dog, seen from above, walks down a broad black lane and speeds up into a sprint. The other lanes of a commit graph run down the page on both sides of it. The camera comes down in front of the dog, the whole graph bends up behind it, and the black lane fills the bottom of the picture. The dog stops and looks round as its lane comes forward, folds, and becomes a laptop. It gallops round in a circle, crouches, jumps into the screen and becomes the CXTHub logo. The logo settles into the corner of the product as it opens on the screen: a list of commits with their graph, and the coding session behind one of them.</p>
+</section>
+<main class="start" id="start" tabindex="-1">
+  <h2>Keep context from the first commit</h2>
+  <div class="start-do">
+    <p>Start with one repository. From your next commit, each session is kept with the commits it made, and teammates read it once you push.</p>
+    <a class="go" href="../2026-12-juice/swiss/entry.html">Sign up &mdash; create a repository, free</a>
+    <h3>Install</h3>
+    <code class="cmd">curl -fsSL https://raw.githubusercontent.com/wnsdy95/cxthub/main/distrib/install | sh</code>
+  </div>
+</main>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <symbol id="dog-top-0" viewBox="0 0 512 512" overflow="visible"><path fill="currentColor" d="M228 462C219 458 216 448 220 435C222 426 223 420 222 414C221 411 221 404 220 398C218 383 217 381 202 372C185 362 167 332 172 319C175 309 183 308 197 315C210 322 209 324 212 284C212 277 212 272 211 264C205 232 207 160 214 132C216 122 219 117 227 108C237 96 242 88 245 75C247 66 252 63 258 67C261 69 263 73 265 85C267 97 268 99 277 110C288 125 292 135 294 159C295 166 298 181 300 190C304 213 306 222 307 238C309 260 310 263 319 266C332 270 333 276 323 287C317 294 316 298 316 305C317 314 320 315 329 312C339 308 346 311 349 319C354 333 336 363 315 374C311 377 305 381 302 384C299 388 293 393 289 396C284 399 281 402 281 403C281 405 273 412 270 414C266 416 265 416 256 416C244 415 243 415 244 426C246 447 246 447 244 452C240 461 234 464 228 462Z"/></symbol>
 <symbol id="dog-top-1" viewBox="0 0 512 512" overflow="visible"><path fill="currentColor" d="M230 455C223 449 221 440 224 429C227 419 227 414 225 401C222 385 217 377 205 371C162 352 151 298 192 317C206 322 209 321 208 308C207 303 207 298 209 292C210 282 210 282 207 269C204 254 204 233 206 214C206 210 207 198 207 186C209 143 211 134 226 119C240 104 244 98 250 85C254 78 258 70 262 66C265 62 268 56 270 53C274 45 277 42 281 42C290 42 289 57 280 72C272 83 270 87 268 96C266 108 267 112 277 120C289 129 292 137 292 158C292 170 294 178 299 197C303 213 305 224 307 239C308 252 310 259 314 268C317 275 317 276 317 283C314 325 314 326 329 318C338 313 348 311 352 314C367 324 349 356 320 371C313 375 311 377 307 382C299 392 293 399 288 402C286 404 282 407 280 409C273 415 269 417 260 417C249 417 249 417 250 432C251 453 241 465 230 455Z"/></symbol>
@@ -128,5 +159,6 @@
 </defs></svg>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><path id="dog-logo" d="M526 818C505 818 496 817 494 816C487 812 484 795 489 786C495 777 503 772 519 770C525 769 524 767 514 762C509 759 500 754 494 750C483 743 481 742 479 744C479 745 477 754 474 764C467 793 466 795 462 803C455 816 454 816 435 816C426 816 406 816 391 817L362 817L358 813L354 809L354 803C355 799 356 795 357 792C360 784 372 775 384 772C391 770 392 768 393 751C394 743 394 721 394 703L394 671L387 659C372 635 369 620 369 588C368 558 371 548 387 506C391 495 394 485 394 484C393 481 392 481 381 478C345 470 317 452 306 430C299 418 299 416 299 387L299 361L302 358C307 352 319 350 331 354C338 355 345 355 354 352C359 351 362 348 362 343C362 342 363 337 365 333C375 299 401 276 437 267C446 265 474 264 484 266C490 267 490 267 495 264C503 258 509 257 521 257C536 256 542 259 549 271C551 273 553 275 556 276C573 282 584 291 584 300C584 303 585 304 591 310C602 320 606 327 606 338C606 345 605 347 603 351C600 355 600 358 599 368C598 381 597 385 590 393C587 396 584 401 583 403C579 410 567 420 557 423C552 424 551 425 550 432C548 438 543 449 540 453C535 459 535 459 538 467C551 498 565 516 597 538C654 581 671 602 688 651C691 662 696 694 697 719C698 734 698 734 707 726C719 715 730 694 732 678C735 652 730 629 716 607C708 594 707 589 712 583C723 569 747 586 764 619C774 638 776 646 775 678C775 705 774 715 771 723C770 724 769 727 768 730C767 732 764 740 761 747L755 761L745 769C725 787 699 805 677 816L671 819L613 819C582 819 542 818 526 818Z"/></defs></svg>
 <script src="run.js"></script>
+<script src="drive.js"></script>
 </body>
 </html>

@@ -3,8 +3,7 @@
 The CXTHub logo is the owner's dog, a white Maltese. In this intro the dog runs
 again: down a commit graph, into a laptop, and into the logo.
 
-This is an exploration under review. It plays by itself; in the finished intro,
-scroll drives it.
+This is an exploration under review. Scrolling `run.html` drives it.
 
 ## The idea
 
@@ -26,9 +25,33 @@ The disc goes on opening and is the product's page.
 - **Nothing cross-fades between ideas.** The lane becomes the sheet, the sheet
   the laptop, the dog the logo, the logo's disc the page.
 
+## How scroll drives it
+
+The first screen is the landing's own headline, lying on the ground across the
+lane: "Where the code goes, the context follows." Like the dog, it is white where
+it crosses the lane. The dog runs over it, the page carries it off, and from
+there on the run has no text.
+
+- **Two clocks.** Scroll moves the story (the camera, the bend, the laptop), both
+  ways. The dog's stride has a clock of its own, so it runs on while the page
+  stands still.
+- **Nothing hangs in the air.** If the page stops inside an action (the camera
+  coming down, the fold, the turn and jump, the opening of the product), the
+  action plays to its end; scrolling back plays it to its beginning.
+- **Length.** 380 vh pinned on a desktop, 320 vh on a phone.
+- **Skip intro and Pause** are the first two stops of the Tab key and stay in
+  reach, on the lane, for the whole intro. Sign up and the install line are on the
+  first screen and again where the intro ends.
+- **Before any script** the first screen is complete in HTML, CSS and one inline
+  SVG. With reduced motion or Save-Data the page has no pinned part: the first
+  screen, then the last frame, then the section after it.
+- Nothing is drawn while the intro is off the screen, or once the dog has stopped
+  and the page stands still.
+
 ## Shots
 
-Times are in ms. `run.html?t=6400` shows any moment as a still.
+Times are in ms. `run.html?t=6400` shows any moment as a still, and
+`run.html?play` plays the film by itself.
 
 | Time | Shot |
 |---|---|
@@ -60,8 +83,9 @@ Times are in ms. `run.html?t=6400` shows any moment as a still.
 
 | File | What it is |
 |---|---|
-| `run.html` | The page: the canvas, the product on the screen as real HTML, a description for screen readers, and the dog's frames as inline SVG. |
+| `run.html` | The page: the first screen, the canvas, the product on the laptop as real HTML, a description for screen readers, the section after the intro, and the dog's frames as inline SVG. |
 | `run.js` | The film. No library, no WebGL. |
+| `drive.js` | Scroll, the two clocks, and playing an action to its end. |
 | `run.css` | The page and the product, on the v2 tokens. |
 | `dog-top.svg`, `dog-sprint.svg` | Eight walk frames and eight sprint frames from above. |
 | `dog-turn.svg` | Ten frames for the camera coming down. |
@@ -74,8 +98,9 @@ Times are in ms. `run.html?t=6400` shows any moment as a still.
   and projected by one camera, so the curve is a true curve and everything
   agrees in perspective. The field and the dog's lane are two sheets, each a flat
   part, an arc and an upright part; the lane's own arc closes to the hinge.
-- **A function of the time.** Stride, distance and commits are worked out ahead,
-  so `draw(t)` can be scrubbed both ways.
+- **A function of the time.** `draw(t)` can be scrubbed both ways; the run (stride,
+  distance and commits) is passed to it. The graph repeats, so the dog can run on
+  for as long as the page stands still.
 - **The graph follows the system.** A commit is a dot, a merge a ring around a
   dot, a branch leaves its neighbour and is merged back. Main is the brightest
   lane beside the dog.
@@ -86,8 +111,7 @@ Times are in ms. `run.html?t=6400` shows any moment as a still.
   graph is drawn in grays here, so that the film has no lane colors.
 - **Contrast**: the dog against what is behind it is 12.59 on the lane and on the
   page in light, 17.62 and 12.59 in dark, and 6.7 on the laptop's lower half.
-- With reduced motion or Save-Data the page shows the last frame and nothing
-  moves (`?still=1` forces it).
+- `?still=1` shows the page as it is with reduced motion.
 - If a device cannot keep up, the canvas drops to one pixel per CSS pixel.
 
 ## How the owner's videos were used
@@ -100,27 +124,25 @@ dog's proportions. A stock clip the owner showed was a reference for timing
 only: nothing of it is traced or committed. The committed frames are vector
 outlines, with no pixels and no metadata.
 
-## Performance, so far
+## Measured
 
-Headless Chromium with software rendering, no GPU, two pixels per CSS pixel.
-Median per shot; a frame at 60 fps has 16.7 ms.
+Headless Chromium with software rendering, no GPU. The page is scrolled from top
+to bottom in 9 s on a first visit, at two pixels per CSS pixel.
 
-| | Work in `draw()` | Frame interval |
-|---|---|---|
-| 1440 × 900 | 3 to 5 ms | 17 to 33 ms |
-| 375 × 812 | 1 to 2 ms | 17 ms |
-| 375 × 812, 4× CPU throttle | 6 to 8 ms | 33 to 50 ms |
+| | Frames per second | Work per frame, median | Slowest shot |
+|---|---|---|---|
+| 1440 × 900 | 55 | 5 ms | 17 ms a frame |
+| 375 × 740 | 60 | 2 ms | 17 ms a frame |
+| 375 × 740, 4× CPU throttle | 34 | 10 ms | 67 ms, the camera's drop |
 
-The slowest shots are the camera's drop, the front run and the fold. A real GPU draws the
-canvas much faster than this, but that has not been measured on a device.
+It has not been measured on a real phone. If a device cannot keep up, the canvas
+drops to one pixel per CSS pixel.
 
-Payload: about 85 KB of HTML with the frames, 22 KB of script and 10 KB of
-styles, uncompressed, besides the landing page's own fonts.
+Lighthouse, mobile, from a local server: performance 97, accessibility 100, LCP
+2.1 s, CLS 0, no blocking time, 229 KB in all with the fonts.
 
 ## Open
 
 1. The dog's front-view frames with the ears flung out are the weakest drawings.
-2. Scroll control, "Skip intro", the headline and the main action, and
-   Lighthouse numbers.
-3. Where the headline goes: over the first shot, above the intro, or after it.
-4. The dog's name, for the description that screen readers get.
+2. A run on real phones.
+3. The dog's name, for the description that screen readers get.

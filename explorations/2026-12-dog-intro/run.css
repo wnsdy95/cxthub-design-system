@@ -18,16 +18,72 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { height: 100%; }
-body { overflow: hidden; background: var(--r-stage); color: var(--color-ink); font-family: var(--font-sans); font-size: var(--font-size-14); line-height: var(--line-height-14); -webkit-font-smoothing: antialiased; }
-#theme { position: fixed; top: var(--space-4); right: var(--space-4); z-index: var(--z-sticky); background: var(--color-slab); }
+html { color-scheme: light dark; }
+body { background: var(--r-stage); color: var(--color-ink); font-family: var(--font-sans); font-size: var(--font-size-14); line-height: var(--line-height-14); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible, button:focus-visible, .cmd:focus-visible { outline: var(--focus-width) solid var(--color-focus); outline-offset: var(--focus-offset-inset); }
 
-.field { position: fixed; inset: 0; overflow: hidden; background: var(--r-stage); }
+/* The page. --u is one unit of the drawing on this screen, as run.js works it out; with it the lane and the dog of the
+   first frame are there in CSS and SVG before any script has run, and stay there when it does not. */
+.intro { --u: clamp(.72px, min(calc(100vw / 1440), calc(100lvh / 900)), 1.7px); --road: calc(var(--u) * 125.44); --dog: calc(var(--u) * 174.4); --dog-y: 40lvh; position: relative; }
+.hero { position: relative; display: flex; flex-direction: column; justify-content: space-between; min-height: 100svh; background: linear-gradient(var(--r-sheet), var(--r-sheet)) center / var(--road) 100% no-repeat; }
+.is-drawn .hero { background: none; }      /* the canvas has it from here */
+.pin { position: relative; z-index: 0; height: 100lvh; overflow: hidden; background: var(--r-stage); }
 #stage { display: block; width: 100%; height: 100%; }
 #probe { position: absolute; }
 
+.nav { position: relative; z-index: 3; display: flex; align-items: center; gap: var(--space-6); padding: var(--space-5) var(--space-7); }
+.nav-word { margin-right: auto; font-size: var(--font-size-24); line-height: var(--line-height-24); letter-spacing: var(--letter-spacing-title); }
+.nav nav { display: flex; gap: var(--space-6); }
+.nav a { padding: var(--space-1) 0; }
+.nav nav a:hover { text-decoration: underline; text-underline-offset: var(--space-1); }
+.theme { background: var(--color-slab); }
+
+/* The headline lies on the ground, across the lane. The dog runs over it. Like the dog, it is white where it is over
+   the lane: the same words again, cut to the lane's two edges. */
+.title { position: relative; z-index: 1; padding: 0 var(--space-7); font-size: min(10.4vw, 16.4svh); line-height: .94; font-weight: var(--font-weight-regular); letter-spacing: var(--letter-spacing-display); text-align: center; }
+.title span { display: block; }
+.title-over { position: absolute; inset: 0 var(--space-7); color: var(--r-dog); clip-path: inset(-10% calc(50% - var(--road) / 2)); }
+.on-phone { display: none; }
+.offer { position: relative; z-index: 3; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: calc(var(--road) + var(--space-9)); padding: var(--space-6) var(--space-7) var(--space-7); }
+.offer p { max-width: var(--layout-width-3); font-size: var(--font-size-18); line-height: var(--line-height-18); letter-spacing: var(--letter-spacing-ui); }
+.offer .cmd { margin-top: var(--space-2); font-size: var(--font-size-11); }
+.go { display: inline-flex; align-items: center; min-height: var(--button-height-large); padding: var(--space-2) var(--button-padding-x-large); background: var(--color-ink); color: var(--color-paper); white-space: nowrap; }
+.go:hover { background: var(--color-paper); color: var(--color-ink); box-shadow: inset 0 0 0 var(--border-width-hairline) var(--color-ink); }
+.cmd { display: block; padding: var(--space-1) 0; font-family: var(--font-mono); font-size: var(--font-size-12); line-height: var(--line-height-12-read); overflow-wrap: anywhere; user-select: all; }
+
+/* Over the headline, under the rest: the dog while it is up there, and the way past the intro, on the lane like a plate in the road. */
+.over { position: absolute; z-index: 2; top: 0; left: 0; right: 0; height: 0; }
+.actor { position: absolute; left: 50%; top: var(--dog-y); width: var(--dog); height: var(--dog); margin: calc(var(--dog) / -2) 0 0 calc(var(--dog) / -2); overflow: visible; color: var(--r-dog); stroke: var(--r-sheet); stroke-width: 22; stroke-linejoin: round; paint-order: stroke; pointer-events: none; }
+.tools { display: none; }
+
+@media screen {
+  .is-live .intro { height: calc(100lvh + 380vh); }
+  .is-live .pin { position: sticky; top: 0; }
+  .is-live .over { position: sticky; }
+  .is-live .hero { position: absolute; top: 0; left: 0; right: 0; }
+  .is-live .tools { position: absolute; left: 50%; top: calc(100svh - var(--space-7)); display: flex; transform: translate(-50%, -50%); background: var(--color-slab); color: var(--color-on-slab); font-size: var(--font-size-12); line-height: var(--line-height-12); white-space: nowrap; }
+  .is-done .tools { visibility: hidden; }
+  .tools > * { padding: var(--space-1) var(--space-2); }
+  .tools :is(a, button):hover { text-decoration: underline; text-underline-offset: var(--space-half); }
+  .tools :is(a, button):focus-visible { outline-color: var(--color-mark); }
+  .tools button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+  .tools button[aria-pressed=true] { background: var(--color-on-slab); color: var(--color-slab); }
+  .is-film .intro { height: 100lvh; }
+  .is-film :is(.hero, .over), .is-film .start { display: none; }
+}
+
+/* Where the intro ends. */
+.start { display: grid; grid-template-columns: 1fr 1fr; align-content: center; gap: var(--space-7); min-height: 100svh; padding: var(--space-11) var(--space-7); border-top: var(--border-width-hairline) solid var(--color-ink); background: var(--color-paper); }
+.start:focus { outline: none; }
+.start h2 { max-width: var(--layout-width-4); font-size: var(--font-size-72); line-height: var(--line-height-72); font-weight: var(--font-weight-regular); letter-spacing: var(--letter-spacing-display); }
+.start-do { max-width: var(--layout-width-4); }
+.start-do p { font-size: var(--font-size-18); line-height: var(--line-height-20); }
+.start-do .go { margin-top: var(--space-6); }
+.start-do h3 { margin-top: var(--space-9); padding-top: var(--space-3); border-top: var(--border-width-hairline) solid var(--color-ink); font-family: var(--font-mono); font-size: var(--font-size-11); line-height: var(--line-height-label); text-transform: uppercase; }
+
 /* The laptop's screen: laid over the drawn one, at its real size in the last frame. */
-.lid { position: fixed; transform-origin: 0 0; overflow: hidden; --lane-1: var(--color-ink-muted); --lane-2: var(--color-ink-muted); }   /* the film has no lane colors */
+.lid { position: absolute; transform-origin: 0 0; overflow: hidden; --lane-1: var(--color-ink-muted); --lane-2: var(--color-ink-muted); }   /* the film has no lane colors */
 .badge { position: absolute; display: block; border-radius: 50%; background: var(--color-on-slab); color: light-dark(var(--color-ink), var(--color-paper)); }
 .badge svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .badge use { fill: currentColor; }
@@ -75,7 +131,21 @@ body { overflow: hidden; background: var(--r-stage); color: var(--color-ink); fo
 .a-turn { max-width: var(--layout-measure, 100%); margin-top: var(--space-4); font-size: var(--font-size-14); line-height: var(--line-height-14-read); }
 .a-turn b { display: block; margin-bottom: var(--space-half); font-family: var(--font-mono); font-size: var(--font-size-12); line-height: var(--line-height-12); }
 .a-cut { display: grid; grid-template-columns: 1fr auto; gap: var(--space-half) var(--space-3); margin-top: var(--space-5); padding-top: var(--space-3); border-top: var(--border-width-hairline) solid var(--color-hairline); font-family: var(--font-mono); font-size: var(--font-size-12); line-height: var(--line-height-12-read); }
-@media (max-width: 800px) {        /* on a phone: the top bar and whole rows of the list */
+@media (max-width: 800px) {        /* on a phone: four lines, the offer on a plate, the top bar and whole rows of the list */
+  .intro { --dog-y: 30lvh; }
+  .nav { padding: var(--space-3) var(--space-4); }
+  .nav nav { display: none; }
+  .on-phone { display: inline; }
+  .title { padding: 0 var(--space-3); font-size: min(17vw, 9.6svh); }
+  .title-over { inset: 0 var(--space-3); }
+  .offer { display: block; margin-top: var(--space-5); padding: var(--space-4) var(--space-4) var(--space-9); border-top: var(--border-width-hairline) solid var(--color-ink); background: var(--color-paper); }
+  .offer p { font-size: var(--font-size-15); line-height: var(--line-height-15); }
+  .offer .cmd { display: none; }      /* nobody installs it on a phone; it is in the section below */
+  .offer .go { margin-top: var(--space-3); }
+  .go { display: flex; justify-content: center; }
+  .start { grid-template-columns: minmax(0, 1fr); padding: var(--space-10) var(--space-4); }
+  .start h2 { font-size: var(--font-size-43); line-height: var(--line-height-43); }
+  .is-live .intro { height: calc(100lvh + 320vh); }
   .a-top { padding: 0 var(--space-3); }
   .a-bar { min-height: var(--space-8); gap: var(--space-2); }
   .a-word { font-size: var(--font-size-18); line-height: var(--line-height-18); }
