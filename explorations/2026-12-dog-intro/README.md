@@ -172,8 +172,10 @@ were made from frame sheets of the whole piece. What changed in `run.html`:
 - **The graph bends 90 degrees when the camera comes down.** Beyond the hinge it
   stays upright and comes down the screen, as it did from above; on this side
   it lies on the ground and comes toward the viewer. The part beyond the hinge
-  is the same graph drawn again on a wall that stands up there. That bend is
-  what becomes the laptop.
+  is the same graph drawn again on a wall that stands up there. While the dog
+  runs the bend is far behind it, so a long stretch of ground comes toward the
+  viewer; it is drawn in to where the laptop will stand, and that bend is what
+  becomes the laptop.
 - **The lane becomes the laptop in four beats:** the far end runs in and stops
   at the height of a screen, the far half hinges up and settles, both halves
   widen from the middle, and the lane's color drains to an ink outline. The dog

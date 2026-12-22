@@ -177,7 +177,7 @@ const BEND = .306, FLY = .837;  // the jump: it bends until BEND, flies until FL
 const PITCH = 76, FOLD = 78, P = 900, TURN_FRAMES = 10, SPIN_FRAMES = 12, RAD = Math.PI / 180, STEP = 4;
 const NS = 'http://www.w3.org/2000/svg';
 const floor = $('ground'), plane = $('plane'), runner = $('runner'), pose = $('pose'), shade = $('shade'), near = $('near'), far = $('far'),
-  glass = $('glass'), badge = $('badge'), app = $('app'), graph = $('graph'), wall = $('wall'), left = $('left'), right = $('right'), commits = $('commits');
+  glass = $('glass'), badge = $('badge'), app = $('app'), graph = $('graph'), wall = $('wall'), lift = $('lift'), left = $('left'), right = $('right'), commits = $('commits');
 const stag = [...app.querySelectorAll('[data-r]')];
 const unit = (t, [a, b]) => Math.min(1, Math.max(0, (t - a) / (b - a))), mix = (a, b, k) => a + (b - a) * k;
 const ease = (x) => x * x * (3 - 2 * x), inout = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2, out = (x) => 1 - Math.pow(1 - x, 3),
@@ -210,8 +210,7 @@ function layout() {
   const d = lo, k = P / (P + d * s), tw = Math.round(small ? W * .92 : Math.min(W * .84, (H - 120) / ar)), bz = small ? 3 : 4, zoom = tw / lw;
   L = { foot, po, d, lw, hinge, ar, k, w: lw / k, h: lw * ar / k, kb: lw * .42 / k, zoom, aw: tw - 2 * bz, cy: small ? H * .46 : 64 + tw * ar / 2 };
   plane.style.setProperty('--bz', bz / k / zoom + 'px'); plane.style.setProperty('--graph-line-w', 2 * G + 'px');
-  // The graph bends where the lane does: what lies beyond the hinge is drawn again on a wall that stands up there.
-  graph.style.clipPath = 'inset(' + -d + 'px -4000px -4000px -4000px)'; wall.style.top = -d - 9000 + 'px'; $('lift').setAttribute('transform', 'translate(0 ' + d + ')');
+
   // How far the dog has run and where it is in its stride at each moment; each landing is a commit.
   const n = Math.ceil(T.end / STEP) + 1; PH = new Float32Array(n); DS = new Float32Array(n); lands = [];
   for (let i = 1, ph = 0, ds = 0; i < n; i++) {
@@ -255,11 +254,15 @@ function draw(t) {
   // and the lane's color drains to ink.
   const m = unit(b, [0, .35]), fold = u * (1 + .07 * Math.sin(Math.PI * unit(b, [.3, .7]))), wide = inout(unit(b, [.42, .9])), skin = unit(b, [.75, 1]);
   const w = mix(mix(2 * G, size * .9, ease(unit(v, [0, .5]))), L.w, wide), lead = size * .14 * u, edge = skin === 1 ? 0 : Math.min(w / 2, 2 * G);
-  const nl = mix(L.d + lead, L.kb, inout(unit(b, [.5, .95]))), fl = mix(4000, L.h, b > 0 ? back(m) : 0);
+  // The bend is far behind the dog while it runs, so a long stretch of ground comes toward the viewer; it is drawn in to
+  // where the laptop will stand as the far end runs in. What lies beyond it is drawn again on a wall that stands up there.
+  const hd = mix(L.d * 2.3, L.d, inout(unit(b, [0, .4])));
+  graph.style.clipPath = 'inset(' + -hd + 'px -4000px -4000px -4000px)'; wall.style.top = -hd - 9000 + 'px'; lift.setAttribute('transform', 'translate(0 ' + hd + ')');
+  const nl = mix(hd + lead, L.kb, inout(unit(b, [.5, .95]))), fl = mix(4000, L.h, b > 0 ? back(m) : 0);
   const box = 'left:' + -w / 2 + 'px;width:' + w + 'px;border-width:0 ' + edge + 'px;' + (skin === 1 ? 'background:none;' : '');   // nothing of the lane shows round the laptop's corners
-  near.style.cssText = box + 'top:' + -L.d + 'px;height:' + nl + 'px';
+  near.style.cssText = box + 'top:' + (-hd - 3) + 'px;height:' + (nl + 3) + 'px';      // a little under the upright part, so no seam shows at the bend
   const stand = 'rotateX(' + -mix(FOLD, PITCH, ze) * fold + 'deg)';
-  far.style.cssText = box + 'top:' + (-L.d - fl) + 'px;height:' + fl + 'px;transform:' + stand; wall.style.transform = stand;
+  far.style.cssText = box + 'top:' + (-hd - fl) + 'px;height:' + fl + 'px;transform:' + stand; wall.style.transform = stand;
   near.firstElementChild.style.opacity = far.firstElementChild.style.opacity = skin;
   // The other lanes step aside when the camera comes down, and leave as the lane starts to become the laptop.
   const gone = 1 - unit(b, [.02, .25]);
