@@ -8,18 +8,22 @@ scroll drives it.
 
 ## The idea
 
-**One small white dog in a very large graph.** Seen from above there is only a
-line and a dog. As it speeds up, the rest of the graph comes after it in a
-wedge. The camera drops in front of the dog and the whole field of lanes sweeps
-up behind it like a studio cove, with the dog's own lane as one solid sheet that
-fills the bottom of the frame. That sheet comes forward, folds, and is the
-laptop. The dog jumps into it, a white disc opens from the dog's middle, and
-the white dog on green is the dark dog on white: the logo. The disc goes on
-opening and is the product's page.
+**One small white dog in a very large graph, in black and white.** Seen from
+above there is only a black lane and a dog. As it speeds up, the rest of the
+graph comes after it in a wedge. The camera drops in front of the dog and the
+whole field of lanes sweeps up behind it like a studio cove, with the dog's lane
+as one solid black sheet that fills the bottom of the frame. That sheet comes
+forward, folds, and is the laptop. The dog jumps into it, a white disc opens from
+the dog's middle, and the white dog on black is the black dog on white: the logo.
+The disc goes on opening and is the product's page.
 
-- **One color.** Black, white, and the dog's lane in the system's lane 1.
+- **No color.** Paper and the logo's black. The film has the logo's palette
+  because it ends as the logo.
+- **Figure and ground.** The dog is white where it is over black and black where
+  it is over paper, cut exactly at the edge. It first turns when the lane slides
+  out from under it, and the last turn is the logo.
 - **Scale does the work.** The dog is small, the field is huge.
-- **Nothing cross-fades between ideas.** The line becomes the sheet, the sheet
+- **Nothing cross-fades between ideas.** The lane becomes the sheet, the sheet
   the laptop, the dog the logo, the logo's disc the page.
 
 ## Shots
@@ -28,19 +32,21 @@ Times are in ms. `run.html?t=6400` shows any moment as a still.
 
 | Time | Shot |
 |---|---|
-| 0 to 1300 | From above. One line, one dog, walking. Each landing leaves a commit. |
+| 0 to 1300 | From above. One black lane, one dog, walking. Each landing leaves a commit. |
 | 900 to 3400 | It speeds up into a sprint. The other lanes follow it in a wedge and run on past it. Commits are drawn out by the speed. |
-| 3500 to 5200 | The camera comes down in front. The field bends 90 degrees in a wide curve, far behind the dog; the line widens into a sheet. |
+| 3500 to 5200 | The camera comes down in front. The field bends 90 degrees in a wide curve, far behind the dog; the lane widens into a sheet. |
 | 5200 to 7450 | The dog runs at the viewer, closer and closer, and brakes. |
-| 7750 to 9750 | The sheet lets go of the field: its bend comes forward and tightens to a hinge, its far end runs in to the height of a screen, its near end to the depth of a keyboard. The dog looks round at it. |
+| 7750 to 9750 | The sheet lets go of the field: its bend comes forward and tightens to a hinge, its far end runs in to the height of a screen, its near end to the depth of a keyboard. The dog looks round at it, and turns black from the feet up as the lane leaves it. |
 | 9950 to 10900 | One gallop round a real circle on the ground. |
-| 11050 to 12050 | A bend, a jump that is fastest at take-off, an arc into the screen. The disc opens on landing. |
+| 11050 to 12050 | A bend with a step back, a jump that is fastest at take-off, an arc into the screen. The disc opens on landing. |
 | 12700 to 15100 | The disc becomes the page, the logo goes up to its place in the top bar, the rows follow, and the camera closes in until the interface is at its real size. |
 
 ## Decisions the owner made
 
 - No 3D look: the dog is a flat white silhouette in every scene, with no
   shading. The shadow it throws on the ground is flat too.
+- No green. An earlier version drew the lane in the system's lane 1; the owner
+  rejected it. Six palettes were compared on the same frames before this one.
 - The dog is animated frame by frame. The run has no text.
 - Top view first, head down; then the camera comes down to the front; one
   running turn; a crouch and a jump into the laptop.
@@ -73,12 +79,13 @@ Times are in ms. `run.html?t=6400` shows any moment as a still.
 - **The graph follows the system.** A commit is a dot, a merge a ring around a
   dot, a branch leaves its neighbour and is merged back. Main is the brightest
   lane beside the dog.
-- **Colors come from the tokens**, read from the page. The stage is pinned to
-  the light theme's half, so it is the logo's black in both themes; the product
-  follows the viewer's theme. One value has no token: the shadow.
-- **Contrast**: dog on slab 12.59, dog on its lane 4.28, line on slab 6.97. The lane
-  as a sheet is 2.94 on the slab: a large plain area that carries no meaning on
-  its own, with the dog and the commits on it.
+- **Colors come from the tokens**, through a short list of roles at the top of
+  `run.css`. In light the page is paper and the lane is ink. In dark the page is
+  that black, the lane is a step blacker, and the dog is white throughout. Two
+  values have no token: that blacker black and the shadow. The product's own
+  graph is drawn in grays here, so that the film has no lane colors.
+- **Contrast**: the dog against what is behind it is 12.59 on the lane and on the
+  page in light, 17.62 and 12.59 in dark, and 6.7 on the laptop's lower half.
 - With reduced motion or Save-Data the page shows the last frame and nothing
   moves (`?still=1` forces it).
 - If a device cannot keep up, the canvas drops to one pixel per CSS pixel.
@@ -107,7 +114,7 @@ Median per shot; a frame at 60 fps has 16.7 ms.
 The slowest shots are the camera's drop and the front run. A real GPU draws the
 canvas much faster than this, but that has not been measured on a device.
 
-Payload: about 85 KB of HTML with the frames, 21 KB of script and 8 KB of
+Payload: about 85 KB of HTML with the frames, 22 KB of script and 10 KB of
 styles, uncompressed, besides the landing page's own fonts.
 
 ## Open

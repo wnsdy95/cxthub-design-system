@@ -1,21 +1,34 @@
 /* The dog intro, on the design system's v2 tokens. run.js draws the film on a canvas and reads its colors from the
-   tokens through #probe; this file lays out the page and the product on the laptop's screen.
-   The film plays on the slab. The stage is pinned to the light theme's half of the tokens, so it is the logo's black
-   in both themes; the product on the screen follows the viewer's theme. */
-:root { --r-shadow: rgb(0 0 0 / 0.34); }      /* the dog's shadow: the one value the tokens have no name for */
+   --r-* roles below; this file also lays out the page and the product on the laptop's screen.
+   Black and white, like the logo. In light the page is paper and the dog's lane is the logo's black: the dog is white on
+   the lane and black off it. In dark the page is that black, the lane is a step blacker, and the dog is white on both. */
+:root {
+  --r-black: rgb(18 18 18);                                                   /* under the page's black; the system has no token for it */
+  --r-stage: var(--color-paper);                                              /* the page the film plays on */
+  --r-field: var(--color-ink);                                                /* the other lanes and their commits */
+  --r-sheet: light-dark(var(--color-slab), var(--r-black));                    /* the dog's lane, and the laptop's dark screen */
+  --r-dog: var(--color-on-slab);                                              /* the dog on its lane, and off it */
+  --r-off: var(--color-ink);
+  --r-mark: light-dark(var(--color-on-slab-muted), var(--color-slab-rule));   /* the dog's own commits */
+  --r-bezel: light-dark(var(--color-slab), var(--color-slab-rule));            /* the laptop: its frame, lower half, keys and trackpad */
+  --r-deck: var(--color-slab-rule);
+  --r-key: light-dark(var(--color-slab), var(--r-black));
+  --r-pad: light-dark(var(--color-ink-soft), var(--color-hairline));
+  --r-shadow: rgb(0 0 0 / 0.42);
+}
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { height: 100%; }
-body { overflow: hidden; background: var(--color-slab); color: var(--color-on-slab); font-family: var(--font-sans); font-size: var(--font-size-14); line-height: var(--line-height-14); -webkit-font-smoothing: antialiased; }
-#theme { position: fixed; top: var(--space-4); right: var(--space-4); z-index: 2; background: var(--color-slab); }
+body { overflow: hidden; background: var(--r-stage); color: var(--color-ink); font-family: var(--font-sans); font-size: var(--font-size-14); line-height: var(--line-height-14); -webkit-font-smoothing: antialiased; }
+#theme { position: fixed; top: var(--space-4); right: var(--space-4); z-index: var(--z-sticky); background: var(--color-slab); }
 
-.field { position: fixed; inset: 0; overflow: hidden; background: var(--color-slab); color-scheme: light; }
+.field { position: fixed; inset: 0; overflow: hidden; background: var(--r-stage); }
 #stage { display: block; width: 100%; height: 100%; }
 #probe { position: absolute; }
 
 /* The laptop's screen: laid over the drawn one, at its real size in the last frame. */
-.lid { position: fixed; transform-origin: 0 0; overflow: hidden; }
-.badge { position: absolute; display: block; border-radius: 50%; background: var(--color-on-slab); color: var(--color-slab); }
+.lid { position: fixed; transform-origin: 0 0; overflow: hidden; --lane-1: var(--color-ink-muted); --lane-2: var(--color-ink-muted); }   /* the film has no lane colors */
+.badge { position: absolute; display: block; border-radius: 50%; background: var(--color-on-slab); color: light-dark(var(--color-ink), var(--color-paper)); }
 .badge svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .badge use { fill: currentColor; }
 .badge[data-pose=jump] .as-sit, .badge[data-pose=sit] .as-jump { display: none; }
@@ -50,10 +63,10 @@ body { overflow: hidden; background: var(--color-slab); color: var(--color-on-sl
 .ag::before { content: ""; display: inline-block; width: var(--graph-label-swatch-size); height: var(--graph-label-swatch-size); margin-right: var(--space-1); background: var(--agent-claude); }
 .ag-codex::before { background: var(--agent-codex); }
 /* The selected commit: an ink row, with the lanes' colors for an ink ground. */
-.a-row.is-sel { background: var(--color-ink); color: var(--color-paper); --lane-main: var(--lane-main-on-ink); --lane-1: var(--lane-1-on-ink); --graph-ground: var(--color-ink); }
+.a-row.is-sel { background: var(--color-ink); color: var(--color-paper); --lane-main: var(--lane-main-on-ink); --lane-1: var(--color-on-ink-soft); --graph-ground: var(--color-ink); }
 .a-row.is-sel :is(.a-sha, .a-line2) { color: var(--color-on-ink-soft); }
 .a-row.is-sel .ag { color: var(--color-paper); }
-.a-row.is-sel .cg-branch { border-color: var(--color-paper); --lane-1: var(--status-ok-edge); }
+.a-row.is-sel .cg-branch { border-color: var(--color-paper); --lane-1: var(--color-ink-muted); }
 .a-read { min-width: 0; min-height: 0; padding: var(--space-5) var(--space-7); overflow: hidden; }
 .a-read h3 { font-size: var(--font-size-20); line-height: var(--line-height-20); font-weight: var(--font-weight-bold); letter-spacing: var(--letter-spacing-ui); }
 .a-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); margin-top: var(--space-2); font-size: var(--font-size-13); line-height: var(--line-height-13); color: var(--color-ink-soft); }

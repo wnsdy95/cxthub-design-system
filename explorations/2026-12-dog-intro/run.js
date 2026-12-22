@@ -13,7 +13,7 @@ const FEET = .88;                                   // where the paws touch the 
 const BEND = .306, FLY = .837;                      // the jump: it bends until BEND, flies until FLY, then lands
 const TURN_FRAMES = 10, SPIN_FRAMES = 12, RAD = Math.PI / 180, STEP = 4;
 const DOG = 132, COVE = { hinge: 1060, r: 700 };     // world units: the dog's frame; where the field has become a wall, and the radius of its bend
-const PITCH = 26, GAP = 40;                         // from one lane to the next; from the dog's lane to the first of them
+const PITCH = 26, GAP = 40, ROAD = 112;                         // from one lane to the next; from the dog's lane to the first of them; the dog's lane, seen from above
 
 const canvas = $('stage'), ctx = canvas.getContext('2d'), lid = $('lid'), app = $('app'), badge = $('badge'), probe = $('probe');
 const bar = app.querySelector('.a-top'), body = app.querySelector('.a-body');
@@ -40,7 +40,7 @@ function layout() {
   W = innerWidth; H = innerHeight; small = W < 700; S = Math.min(1.7, Math.max(.72, Math.min(W / 1440, H / 900)));
   const dpr = Math.min(sharp, devicePixelRatio || 1); canvas.width = W * dpr; canvas.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   const color = (name) => { probe.style.color = 'var(' + name + ')'; return getComputedStyle(probe).color; };
-  C = { slab: color('--color-slab'), ink: color('--color-on-slab'), line: color('--lane-1-on-ink'), sheet: color('--lane-1'), metal: color('--color-slab-rule'), key: color('--color-slab'), shadow: color('--r-shadow') };
+  C = {}; for (const part of ['stage', 'field', 'dog', 'off', 'sheet', 'mark', 'bezel', 'deck', 'key', 'pad', 'shadow']) C[part] = color('--r-' + part);
   // The laptop at rest, worked back from where it should sit on screen, and the frame the camera ends on.
   const ar = small ? .985 : .62, w = small ? 430 : 640, h = w * ar, hinge = 500, deck = small ? 210 : 300, F = 1800 * S;
   const wide = small ? W * .84 : Math.min(W * .47, H * .78), z1 = F * w / wide, hy = H * (small ? .56 : .565), high = small ? 620 : 480;
@@ -113,12 +113,12 @@ function draw(t) {
     E = { th: 0, dist: zl - L.hinge, F: L.F, high, y: cy + L.F * (L.h / 2 - high) / zl };
   const c = {}; for (const k in A) c[k] = mix(mix(A[k], B[k], k === 'th' ? u : inout(unit(v, [.05, 1]))), E[k], be); camera(c);
 
-  ctx.fillStyle = C.slab; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = C.stage; ctx.fillRect(0, 0, W, H);
 
   // The field.
   const fold = inout(unit(v, [.12, 1])) * 90 * RAD, field = sheet(COVE.hinge, COVE.r, fold), low = edge(field, H + 60, cam.near, 60), top = Math.min(6500, field.up + 5200);
-  const run = b > 0 ? 1 : inout(unit(v, [.18, .95])), broad = small ? 1.02 * W / field.on(0, low)[2] : 1.06 * W / field.on(0, low)[2];
-  const wide = mix(mix(7, Math.min(broad, small ? 230 : 520), run), L.w, inout(unit(b, [.3, .85])));
+  const run = b > 0 ? 1 : inout(unit(v, [.18, .95])), broad = 1.06 * W / field.on(0, low)[2];
+  const wide = mix(mix(ROAD, small ? 370 : Math.min(broad, 520), run), L.w, inout(unit(b, [.3, .85])));
   const quiet = mix(1, .42, inout(unit(b, [0, .6]))) * mix(1, .6, ze), stretch = Math.max(0, speed - .35) * 34, half = mix(wide / 2, L.w * .32, inout(unit(b, [0, .6]))) + GAP;
   const buckets = new Map(), edge0 = u < .02 ? (H * .7) / cam.F * cam.dist + 40 : field.up + 1400;
   for (const lane of lanes) {
@@ -138,17 +138,17 @@ function draw(t) {
     for (const y of lane.dots) { const s = dist - y; if (s > from && s < top) disc(field, X, s, lane.main ? 5.4 : 3.5, stretch, bk.dots); }
     for (const y of lane.rings) { const s = dist - y; if (s > from && s < top) { disc(field, X, s, 8, 0, bk.dots); disc(field, X, s, 5.8, 0, bk.dots, true); disc(field, X, s, 2.8, 0, bk.dots); } }
   }
-  for (const bk of buckets.values()) { fill(bk.path, C.ink, bk.alpha * quiet); fill(bk.dots, C.ink, Math.min(1, bk.alpha * 1.9) * quiet); }
-  // The wall goes up into the dark.
-  const dark = ctx.createLinearGradient(0, 0, 0, H * .5); dark.addColorStop(0, C.slab); dark.addColorStop(1, C.slab.replace(')', ' / 0)').replace(/rgb\((\d+), (\d+), (\d+)/, 'rgb($1 $2 $3'));
+  for (const bk of buckets.values()) { fill(bk.path, C.field, bk.alpha * quiet); fill(bk.dots, C.field, Math.min(1, bk.alpha * 1.9) * quiet); }
+  // The wall goes up into the page.
+  const dark = ctx.createLinearGradient(0, 0, 0, H * .5); dark.addColorStop(0, C.stage); dark.addColorStop(1, C.stage.replace(')', ' / 0)').replace(/rgb\((\d+), (\d+), (\d+)/, 'rgb($1 $2 $3'));
   ctx.globalAlpha = .92 * u; ctx.fillStyle = dark; ctx.fillRect(0, 0, W, H * .5); ctx.globalAlpha = 1;
 
-  // The dog's lane: a line drawn by the dog from above, a solid sheet once the camera is down. It lets go of the field and
+  // The dog's lane: a broad stripe from above, and once the camera is down a sheet that fills the bottom of the frame. It lets go of the field and
   // comes forward; its far end runs in to the height of a screen, its near end to the depth of a keyboard: a bent
   // sheet, which is the laptop.
   const pull = inout(unit(b, [.02, .62])), own = sheet(mix(COVE.hinge, L.hinge, pull), mix(COVE.r, .5, pull), fold);
-  const tip = own.up + mix(5200, L.h, b > 0 ? back(unit(b, [.05, .55])) : 0), near = mix(mix(-8, low, inout(unit(v, [.05, .5]))), own.g - L.deck, inout(unit(b, [.42, .95]))), skin = unit(b, [.8, 1]);
-  const lane = new Path2D(); ribbon(own, near, tip, 0, wide, lane); if (skin < 1) { fill(lane, C.line); fill(lane, C.sheet, inout(unit(v, [.2, .8]))); }
+  const tip = own.up + mix(5200, L.h, b > 0 ? back(unit(b, [.05, .55])) : 0), near = mix(low, own.g - L.deck, inout(unit(b, [.42, .95]))), skin = unit(b, [.8, 1]);
+  const lane = new Path2D(); ribbon(own, near, tip, 0, wide, lane); if (skin < 1) fill(lane, C.sheet);
   // Each landing is a commit on it: it pops, and one ring leaves it.
   const marks = new Path2D(), rings = new Path2D(), fade = 1 - unit(b, [.05, .3]);
   for (const l of lands) {
@@ -157,14 +157,14 @@ function draw(t) {
     disc(own, 0, s, base * pop, stretch * u * .5, marks);
     if (r < 1) { disc(own, 0, s, base * mix(1, 4.4, r), 0, rings); disc(own, 0, s, base * mix(1, 4.4, r) - mix(5, .3, r), 0, rings, true); }
   }
-  fill(marks, C.line, fade); fill(rings, C.line, fade);
-  // The laptop's own parts: a frame round the screen, the lower half in metal, a block of keys and a trackpad.
+  fill(marks, C.mark, fade); fill(rings, C.mark, fade);
+  // The laptop's own parts: a frame round the screen, the lower half, a block of keys and a trackpad.
   if (skin > 0) {
     const face = new Path2D(), base = new Path2D(), keys = new Path2D(), pad = new Path2D(), D = L.deck;
     ribbon(own, own.g, own.up + L.h, 0, L.w, face); { const m = [own.on(-L.w / 2 + L.bz, own.up + L.bz), own.on(L.w / 2 - L.bz, own.up + L.h - L.bz)]; face.rect(m[0][0], m[1][1], m[1][0] - m[0][0], m[0][1] - m[1][1]); }
     ribbon(own, own.g - D, own.g, 0, L.w, base); ribbon(own, own.g - D * .56, own.g - D * .1, 0, L.w * .88, keys); ribbon(own, own.g - D * .94, own.g - D * .64, 0, L.w * .3, pad);
-    if (skin === 1) { const glass = new Path2D(), m = [own.on(-L.w / 2 + L.bz / 2, own.up + L.bz / 2), own.on(L.w / 2 - L.bz / 2, own.up + L.h - L.bz / 2)]; glass.rect(m[0][0], m[1][1], m[1][0] - m[0][0], m[0][1] - m[1][1]); fill(glass, pa > .5 ? C.metal : C.sheet); }
-    fill(face, C.metal, skin, 'evenodd'); fill(base, C.metal, skin); fill(keys, C.key, skin); fill(pad, C.key, skin * .45);
+    if (skin === 1) { const glass = new Path2D(), m = [own.on(-L.w / 2 + L.bz / 2, own.up + L.bz / 2), own.on(L.w / 2 - L.bz / 2, own.up + L.h - L.bz / 2)]; glass.rect(m[0][0], m[1][1], m[1][0] - m[0][0], m[0][1] - m[1][1]); fill(glass, pa > .5 ? C.bezel : C.sheet); }
+    fill(face, C.bezel, skin, 'evenodd'); fill(base, C.deck, skin); fill(keys, C.key, skin); fill(pad, C.pad, skin);
   }
 
   // The dog. Which drawing: the camera's drop swaps frames only through its middle.
@@ -176,32 +176,34 @@ function draw(t) {
     : v2 >= 1 ? 'dog-front-' + Math.floor(p * 12) % 12
     : v2 > 0 ? 'dog-turn-' + Math.min(TURN_FRAMES - 1, Math.floor(v2 * TURN_FRAMES))
     : (sprint ? 'dog-sprint-' : 'dog-top-') + Math.floor(p * 8) % 8;
-  // The turn is a real circle on the ground: away first, round to the right and back. The jump is a bend, a take-off
+  // The turn is a real circle on the ground: away first, round to the right and back. The jump is a bend with a step back, a take-off
   // that is fastest at the start, and an arc into the middle of the screen.
   const th = 2 * Math.PI * sp, kd = L.F / (L.z1 - L.hinge), r = Math.min(150, (W / 2 / kd - DOG * .55) / 2), hop = sp > 0 && sp < 1 ? HOP[Math.round(sp * SPIN_FRAMES) % 4] : 0;
   const jj = 1 - Math.pow(1 - f, 2.6), into = L.h * .5, size = mix(mix(DOG * 1.18, DOG, u), into, jj), bow = Math.sin(Math.PI * unit(j, [0, BEND + .04]));
-  const X = r * (1 - Math.cos(th)), at = mix(r * .95 * Math.sin(th), L.hinge - 6, jj), up = f > 0 ? mix(0, L.h / 2 - into * (FEET - .5), jj) + 4 * f * (1 - f) * L.h * .34 : 7 * hop;
+  const X = r * (1 - Math.cos(th)), at = mix(r * .95 * Math.sin(th), L.hinge - 6, jj) - 46 * bow * (1 - jj), up = f > 0 ? mix(0, L.h / 2 - into * (FEET - .5), jj) + 4 * f * (1 - f) * L.h * .34 : 7 * hop;
   const o = project(X, at, up), k = o[2] * size / 512, foot = mix(.5, FEET, inout(unit(v, [.1, .9])));
   if (land < .5) {
     if (u > .3 && f < 1) {        // the light comes from the wall, so a long flat shadow runs ahead of the dog
       const sh = new Path2D(), q = size / 512, len = mix(.4, 1.5, unit(u, [.3, 1])) * (1 - .4 * be), slant = .5;
-      drawing(id).pts.forEach(([x, y], n) => { const e = Math.max(0, y) * q, g = project(X + x * q + e * slant + up * .5, Math.max(cam.near + 6, at - e * len - up), 0); n ? sh.lineTo(g[0], g[1]) : sh.moveTo(g[0], g[1]); });
-      sh.closePath(); fill(sh, C.shadow, unit(u, [.3, 1]) * (1 - unit(f, [0, .25])));
+      let px = 1e4, py = 1e4; drawing(id).pts.forEach(([x, y]) => { const hop = Math.hypot(x - px, y - py) > 60; px = x; py = y;   // a jump in the outline is its next piece
+        const e = Math.max(0, y) * q, g = project(X + x * q + e * slant + up * .5, Math.max(cam.near + 6, at - e * len - up), 0); hop ? sh.moveTo(g[0], g[1]) : sh.lineTo(g[0], g[1]); });
+      sh.closePath(); fill(sh, C.shadow, unit(u, [.3, 1]) * (1 - unit(f, [0, .25])), 'evenodd');
     }
-    ctx.save(); ctx.translate(o[0], o[1]); ctx.scale(k * (1 + .04 * bow), k * (1 - .07 * bow)); ctx.translate(-256, -512 * foot); fill(drawing(id).path, C.ink, 1, 'evenodd'); ctx.restore();
+    ctx.save(); ctx.translate(o[0], o[1]); ctx.scale(k * (1 + .04 * bow), k * (1 - .07 * bow)); ctx.translate(-256, -512 * foot); fill(drawing(id).path, C.off, 1, 'evenodd'); ctx.restore();
+    // Figure and ground: where the dog is over its lane it is white, and off it, on the page, it is the page's ink.
+    ctx.save(); ctx.clip(lane); ctx.translate(o[0], o[1]); ctx.scale(k * (1 + .04 * bow), k * (1 - .07 * bow)); ctx.translate(-256, -512 * foot); fill(drawing(id).path, C.dog, 1, 'evenodd'); ctx.restore();
   }
 
   // The screen: rings run out over it as the dog lands.
   const g0 = own.on(-L.w / 2 + L.bz, own.up + L.h - L.bz), g1 = own.on(L.w / 2 - L.bz, own.up + L.bz), gw = g1[0] - g0[0], gh = g1[1] - g0[1], show = j > 0;
   const hit = T.jump[0] + (T.jump[1] - T.jump[0]) * FLY, wave = unit(t, [hit, hit + 900]);
   if (wave > 0 && wave < 1) {
-    ctx.save(); ctx.beginPath(); ctx.rect(g0[0], g0[1], gw, gh); ctx.clip(); ctx.strokeStyle = C.line;
+    ctx.save(); ctx.beginPath(); ctx.rect(g0[0], g0[1], gw, gh); ctx.clip(); ctx.strokeStyle = C.mark;
     for (let n = 0; n < 3; n++) { const w = out(unit(wave, [n * .12, .76 + n * .12])); if (w <= 0) continue; ctx.globalAlpha = 1 - w; ctx.lineWidth = mix(14, 1, w) * S; ctx.beginPath(); ctx.arc((g0[0] + g1[0]) / 2, (g0[1] + g1[1]) / 2, gh * mix(.2, .95, w), 0, 7); ctx.stroke(); }
     ctx.restore();
   }
   // On the screen itself, in HTML: the logo, and the product. A white disc opens from the dog's middle and turns it from
-  // white on the lane to dark on white: the logo. The disc goes on opening and is the
-  // product's page, while the logo goes up to its place in the top bar.
+  // white on black to black on white: the logo. The disc goes on opening and is the product's page, while the logo goes up to its place in the top bar.
   const ak = gw / L.aw, ah = gh / ak, big = ah * .62, slot = small ? 24 : 28, bs = mix(big, slot, pm);
   lid.style.cssText = 'left:' + g0[0] + 'px;top:' + g0[1] + 'px;width:' + L.aw + 'px;height:' + ah + 'px;transform:scale(' + ak + ');visibility:' + (show ? 'visible' : 'hidden');
   const open = land < .62 ? mix(0, 54, out(land / .62)) : mix(54, 50, ease((land - .62) / .38));
@@ -215,7 +217,9 @@ function draw(t) {
 
 layout();
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData) || q.get('still');
-document.querySelectorAll('#theme input').forEach((e) => e.addEventListener('change', layout));
+const themed = () => { layout(); if (still || q.get('t')) draw(+q.get('t') || T.end); };
+document.querySelectorAll('#theme input').forEach((e) => e.addEventListener('change', themed));
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', themed);
 if (still || q.get('t')) {                 // one frame, nothing moves: the end, or ?t= for any moment
   const at = () => draw(+q.get('t') || T.end); at(); addEventListener('resize', () => { layout(); at(); });
 } else {
