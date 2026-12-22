@@ -163,6 +163,7 @@ Answers to the open points from building the web app (cxthub pull request 780).
 - **Billing.** The seat stepper is two buttons around a number field; the checkout is a
   sheet in place of a fold; "Seats: other states" and "Subscription: other states" are
   drawn under the page. The word CXTHub leaves the bar at 960px and below.
+  "Cancel subscription" is ink, no longer red, as SPEC section 6 says.
 - **Landing.** Plain prices in the price band, sample commits that are not links, the
   language in the footer. At 1199px and below the two drawings stand side by side under
   the text, so their words stay readable.

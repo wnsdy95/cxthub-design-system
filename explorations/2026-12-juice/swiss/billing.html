@@ -162,7 +162,6 @@
     :root:has(#ci-m:checked) .cy, :root:has(#ci-y:checked) .cm { display: none !important; }
     .fine { font-size: var(--font-size-13); line-height: var(--line-height-13); }
     .fine a { text-decoration: underline; text-underline-offset: var(--font-underline-offset); }
-    .stop { color: var(--color-ink); }
     /* ---- Fitted to the product (Swiss system) ---- */
     .user-area { display: flex; align-items: center; gap: var(--space-4); font-family: var(--font-mono); font-size: var(--font-size-12); }
     .dd { position: relative; }
@@ -196,7 +195,6 @@
     .links a, .fine a { text-decoration: underline; text-underline-offset: var(--font-underline-offset); }
     .more { margin-top: var(--space-4); }
     .more a { text-decoration: underline; text-underline-offset: var(--font-underline-offset); }
-    .stop { color: var(--status-bad-text); }
     .state { display: none; padding: var(--space-6) 0; }
     .state .empty { padding: var(--space-6); border: var(--border-width-hairline) var(--border-style-pending) var(--color-ink); max-width: var(--layout-width-4); display: grid; gap: var(--space-3); justify-items: start; }
     :root:has(#st-loading:checked) .content, :root:has(#st-error:checked) .content, :root:has(#st-denied:checked) .content { display: none; }
@@ -303,7 +301,7 @@
     <li><code>infra</code><span class="plan-name">Pro</span><span class="hint">Included in its space's Pro; nothing to buy.</span></li>
     <li><code>checkout-service</code><span class="plan-name">Public &#183; free</span><span class="hint">Public: free, with unlimited storage (fair use); nothing to buy. If it is made private, its plan's limit applies again.</span></li>
   </ul></div></div>
-  <div class="ends"><button class="quiet stop" type="button" popovertarget="cancel">Cancel subscription</button></div>
+  <div class="ends"><button class="quiet" type="button" popovertarget="cancel">Cancel subscription</button></div>
 </section>
 
 <section class="space" aria-labelledby="sp2">
@@ -325,7 +323,7 @@
 <section class="space" aria-labelledby="kb-h"><header><div><h2 class="section-heading" id="kb-h">Subscription: other states</h2><p class="body-text">The badge says how the subscription stands; the note says what happened and what to do. Part of the mock-up, not of the page.</p></div></header>
 <div class="kinds">
 <div class="kind"><p class="cap2">Launch offer: plain words beside the badge</p><div><p class="hint">Personal space &middot; <code>alex</code></p><h3>alex: Pro</h3></div><p class="status"><span class="b b-ok">Active</span><span>Monthly</span><span>Launch offer</span></p><p class="sumline"><b>Next payment January 21, 2027</b><span>1 seat × $8/mo = <b>$8/mo</b></span></p></div>
-<div class="kind"><p class="cap2">A payment failed: Free applies, and no next payment is shown</p><div><p class="hint">Organization &middot; <code>harbor-tools</code></p><h3>harbor-tools: Free</h3></div><p class="status"><span class="b b-bad">Suspended after a failed payment</span><span>Monthly</span></p><div class="note note-bad" role="alert"><b>PayPal</b><div><p>PayPal could not take the payment, so the plan is suspended and Free applies. The problem is at PayPal, not at CXTHub. Nothing stored is deleted. Check the payment method in your PayPal account, or cancel here and subscribe again.</p></div></div><button class="quiet stop" type="button">Cancel subscription</button></div>
+<div class="kind"><p class="cap2">A payment failed: Free applies, and no next payment is shown</p><div><p class="hint">Organization &middot; <code>harbor-tools</code></p><h3>harbor-tools: Free</h3></div><p class="status"><span class="b b-bad">Suspended after a failed payment</span><span>Monthly</span></p><div class="note note-bad" role="alert"><b>PayPal</b><div><p>PayPal could not take the payment, so the plan is suspended and Free applies. The problem is at PayPal, not at CXTHub. Nothing stored is deleted. Check the payment method in your PayPal account, or cancel here and subscribe again.</p></div></div><button class="quiet" type="button">Cancel subscription</button></div>
 <div class="kind"><p class="cap2">The person who pays is no longer an owner</p><div><p class="hint">Organization &middot; <code>acme-labs</code></p><h3>acme-labs: Pro</h3></div><p class="status"><span class="b b-ok">Active</span><span>Monthly</span></p><p class="sumline"><b>Next payment January 14, 2027</b><span>6 seats × $8/mo = <b>$48/mo</b></span></p><div class="note note-warn" role="status"><b>Payment</b><div><p>The person who pays for this subscription is no longer an owner. The subscription stays, but another owner should take over the payment: subscribe again, then cancel the old subscription.</p></div></div></div>
 <div class="kind"><p class="cap2">A refund: the enterprise&rsquo;s plan took over</p><div><p class="hint">Organization &middot; <code>acme-labs</code></p><h3>acme-labs: Enterprise</h3></div><p class="hint">Included in the enterprise's Enterprise; nothing to buy.</p><div class="note note-info" role="status"><b>Refund</b><div><p>The enterprise's Enterprise plan covers this organization since December 1, 2026, and its own plan ended. $19.20 for the rest of its period was refunded through PayPal.</p></div></div></div>
 <div class="kind"><p class="cap2">Several subscriptions: the first block shows the payment due first, never a sum</p><div class="total"><div><p class="label">Next payment</p><p class="due">$48</p><p class="v">January 14, 2027</p><p class="hint">1 more subscription is below, with its own date.</p></div><div><p class="label">For</p><p class="v">acme-labs: Pro</p><p class="hint">6 seats &middot; Monthly</p></div></div></div>
@@ -342,7 +340,7 @@
 <dl class="when"><dt>Until January 14, 2027</dt><dd>Nothing changes: 6 seats and 60 GiB. Nothing more is charged.</dd>
 <dt>After that</dt><dd>acme-labs is on Free, with 1 GiB for each private repository. ledger-core, mobile-app and infra hold more, so they take no new uploads.</dd>
 <dt>Always</dt><dd>Nothing stored is deleted, and everything stays readable.</dd></dl>
-<p class="btns"><button class="btn-line stop" type="button" popovertarget="cancel" popovertargetaction="hide">Cancel subscription</button><button class="btn btn-black" type="button" autofocus popovertarget="cancel" popovertargetaction="hide">Keep Pro</button></p></dialog>
+<p class="btns"><button class="btn-line" type="button" popovertarget="cancel" popovertargetaction="hide">Cancel subscription</button><button class="btn btn-black" type="button" autofocus popovertarget="cancel" popovertargetaction="hide">Keep Pro</button></p></dialog>
 <dialog popover class="slip" id="checkout" aria-labelledby="checkout-h"><h2 id="checkout-h">Subscribe to Pro</h2>
 <div class="co">
 <div class="note note-info" role="note"><b>PayPal</b><div><p>For now a PayPal account registered in South Korea cannot pay: PayPal does not allow payments between two accounts registered in Korea.</p></div></div>
