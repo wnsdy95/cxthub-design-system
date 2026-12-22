@@ -58,7 +58,7 @@
       </div>
     </div><span class="badge" id="badge"><svg viewBox="-48 -37 720 720"><use href="#dog-sit"/></svg></span></div></div></div>
     <svg id="graph" class="graph"><g id="left"></g><g id="right"></g><g id="commits"></g></svg>
-    <div id="wall"><svg class="graph"><g id="lift"><use href="#left"/><use href="#right"/><use href="#commits"/></g></svg></div>
+    <svg id="wall" class="slice"><g id="lift"><use href="#left"/><use href="#right"/><use href="#commits"/></g></svg>
   </div></div>
   <div class="shade" id="shade"></div>
   <svg id="runner" viewBox="0 0 512 512"><g><use id="pose" href="#dog-top-0"/></g></svg>
@@ -178,6 +178,14 @@ const PITCH = 76, FOLD = 78, P = 900, TURN_FRAMES = 10, SPIN_FRAMES = 12, RAD = 
 const NS = 'http://www.w3.org/2000/svg';
 const floor = $('ground'), plane = $('plane'), runner = $('runner'), pose = $('pose'), shade = $('shade'), near = $('near'), far = $('far'),
   glass = $('glass'), badge = $('badge'), app = $('app'), graph = $('graph'), wall = $('wall'), lift = $('lift'), left = $('left'), right = $('right'), commits = $('commits');
+// The bend is a curve: a few narrow slices between the ground and the upright part, each turned a little more than the
+// last. Each shows its own stretch of the graph and of the dog's lane. The upright part hangs from the end of the curve.
+// They live on a second plane laid exactly over the first, so the browser never sorts them against the ground
+// (a slice's plane, carried on, would cut the ground and leave a crack; sorted with the upright part, they hide it).
+const SLICES = 7, slices = [], plane2 = plane.cloneNode(false), hang = document.createElement('div'); plane2.removeAttribute('id'); plane.after(plane2);
+for (let i = 0; i < SLICES; i++) { plane2.insertAdjacentHTML('beforeend', '<svg class="slice"><rect class="band" height="100%"/><rect class="edge" height="100%"/><rect class="edge" height="100%"/><g><use href="#left"/><use href="#right"/><use href="#commits"/></g></svg>'); slices.push(plane2.lastElementChild); }
+const plane3 = plane2.cloneNode(false); plane2.after(plane3); hang.className = 'joint'; plane3.append(hang); hang.append(far, wall);      // and the upright part on a third
+
 const stag = [...app.querySelectorAll('[data-r]')];
 const unit = (t, [a, b]) => Math.min(1, Math.max(0, (t - a) / (b - a))), mix = (a, b, k) => a + (b - a) * k;
 const ease = (x) => x * x * (3 - 2 * x), inout = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2, out = (x) => 1 - Math.pow(1 - x, 3),
@@ -208,8 +216,8 @@ function layout() {
   let lo = 0, hi = 5000;                                   // distance along the lane from the dog to the hinge
   for (let i = 0; i < 40; i++) { const d = (lo + hi) / 2; (po + (foot - d * c - po) * P / (P + d * s) > hinge ? (lo = d) : (hi = d)); }
   const d = lo, k = P / (P + d * s), tw = Math.round(small ? W * .92 : Math.min(W * .84, (H - 120) / ar)), bz = small ? 3 : 4, zoom = tw / lw;
-  L = { foot, po, d, lw, hinge, ar, k, w: lw / k, h: lw * ar / k, kb: lw * .42 / k, zoom, aw: tw - 2 * bz, cy: small ? H * .46 : 64 + tw * ar / 2 };
-  plane.style.setProperty('--bz', bz / k / zoom + 'px'); plane.style.setProperty('--graph-line-w', 2 * G + 'px');
+  L = { road: Math.max(size * .9, W * .62), foot, po, d, lw, hinge, ar, k, w: lw / k, h: lw * ar / k, kb: lw * .42 / k, zoom, aw: tw - 2 * bz, cy: small ? H * .46 : 64 + tw * ar / 2 };
+  floor.style.setProperty('--bz', bz / k / zoom + 'px'); floor.style.setProperty('--graph-line-w', 2 * G + 'px');
 
   // How far the dog has run and where it is in its stride at each moment; each landing is a commit.
   const n = Math.ceil(T.end / STEP) + 1; PH = new Float32Array(n); DS = new Float32Array(n); lands = [];
@@ -247,26 +255,38 @@ function draw(t) {
   const footY = mix(mix(cyTop + sTop * .3, H * mix(.64, .74, gr), u), L.foot, be);
   floor.style.perspective = P + 'px'; floor.style.perspectiveOrigin = cx + 'px ' + mix(mix(footY - H * .32, H * .3, u), L.po, be) + 'px';
   plane.style.left = cx + 'px'; plane.style.top = footY + 'px'; plane.style.transform = 'rotateX(' + (PITCH * u + 3 * Math.sin(Math.PI * unit(v, [.7, 1])) * (1 - unit(v, [.99, 1]))) + 'deg)';
+  plane2.style.cssText = plane3.style.cssText = plane.style.cssText;
   // The dog's lane is drawn as far as the dog has run: the system's line from above, a broad band with bright edges once
   // the camera is down. As the camera comes down the graph bends 90 degrees: beyond the hinge it stays upright, coming
   // down the screen, and on this side it lies on the ground and comes toward the viewer. That bend is the laptop:
   // the far end runs in and stops at the height of a screen, both halves widen from the middle,
   // and the lane's color drains to ink.
   const m = unit(b, [0, .35]), fold = u, wide = inout(unit(b, [.42, .9])), skin = unit(b, [.75, 1]);
-  const w = mix(mix(2 * G, size * .9, ease(unit(v, [0, .5]))), L.w, wide), lead = size * .14 * u, edge = skin === 1 ? 0 : Math.min(w / 2, 2 * G);
+  const w = mix(mix(2 * G, L.road, ease(unit(v, [.1, .85]))), L.w, wide), lead = 780 * Math.min(1, u * 2.5), edge = skin === 1 ? 0 : Math.min(w / 2, 2 * G);
   // The bend is far behind the dog while it runs, so a long stretch of ground comes toward the viewer; it is drawn in to
   // where the laptop will stand as the far end runs in. What lies beyond it is drawn again on a wall that stands up there.
   const hd = mix(L.d * 2.3, L.d, inout(unit(b, [0, .4])));
-  graph.style.clipPath = 'inset(' + -hd + 'px -4000px -4000px -4000px)'; wall.style.top = -hd - 9000 + 'px'; lift.setAttribute('transform', 'translate(0 ' + hd + ')');
-  const nl = mix(hd + lead, L.kb, inout(unit(b, [.5, .95]))), fl = mix(4000, L.h, b > 0 ? back(m) : 0);
+  // The bend itself is an arc of radius R, which closes to a crease as the laptop forms.
+  const turn = mix(FOLD, PITCH, ze) * fold, R = L.d * .55 * (1 - inout(unit(b, [0, .3]))), sl = R * turn * RAD / SLICES, g0 = hd - R;
+  graph.style.clipPath = 'inset(' + -g0 + 'px -4000px -4000px -4000px)'; lift.setAttribute('transform', 'translate(1600 ' + (5000 + g0 + SLICES * sl) + ')');
+  let py = -g0, pz = 0;       // where the curve has got to: along the ground, and up from it
+  slices.forEach((svg, i) => {
+    const a = turn * (i + 1) / (SLICES + 1), [band, e1, e2, part] = svg.children, on = sl > .2 && skin < 1, hs = sl + 3;       // a little over its neighbours, so no seam shows
+    svg.style.cssText = 'height:' + hs + 'px;transform:translate3d(0,' + (py - hs + 1.5) + 'px,' + pz + 'px) rotateX(' + -a + 'deg);display:' + (on ? '' : 'none');
+    band.setAttribute('x', 1600 - w / 2); band.setAttribute('width', w); e1.setAttribute('x', 1600 - w / 2); e2.setAttribute('x', 1600 + w / 2 - edge); e1.setAttribute('width', edge); e2.setAttribute('width', edge);
+    part.setAttribute('transform', 'translate(1600 ' + (sl + 1.5 + g0 + i * sl) + ')');
+    py -= sl * Math.cos(a * RAD); pz += sl * Math.sin(a * RAD);
+  });
+  hang.style.transform = 'translate3d(0,' + py + 'px,' + pz + 'px) rotateX(' + -turn + 'deg)';
+  const nl = mix(g0 + lead, L.kb, inout(unit(b, [.5, .95]))), fl = mix(4000, L.h, b > 0 ? back(m) : 0);
   const box = 'left:' + -w / 2 + 'px;width:' + w + 'px;border-width:0 ' + edge + 'px;' + (skin === 1 ? 'background:none;' : '');   // nothing of the lane shows round the laptop's corners
-  near.style.cssText = box + 'top:' + -hd + 'px;height:' + nl + 'px';
-  const stand = 'rotateX(' + -mix(FOLD, PITCH, ze) * fold + 'deg)';
-  far.style.cssText = box + 'top:' + (-hd - fl) + 'px;height:' + fl + 'px;transform:' + stand; wall.style.transform = stand;
+  near.style.cssText = box + 'top:' + -g0 + 'px;height:' + nl + 'px';
+  far.style.cssText = box + 'top:' + -fl + 'px;height:' + fl + 'px';
   near.firstElementChild.style.opacity = far.firstElementChild.style.opacity = skin;
   // The other lanes step aside when the camera comes down, and leave as the lane starts to become the laptop.
   const gone = 1 - unit(b, [.02, .25]);
-  left.setAttribute('transform', 'translate(' + -46 * G * u + ' 0)'); right.setAttribute('transform', 'translate(' + 46 * G * u + ' 0)');
+  const aside = Math.max(46 * G * u, w / 2 - 14 * G);      // just clear of the lane's edge
+  left.setAttribute('transform', 'translate(' + -aside + ' 0)'); right.setAttribute('transform', 'translate(' + aside + ' 0)');
   left.style.opacity = right.style.opacity = mix(1, .6, u) * gone; commits.style.opacity = 1 - unit(b, [.05, .3]);
   for (const g of graph.querySelectorAll('.feat')) { const y = g.y - dist, on = y > -6000 && y < H * .9; g.style.display = on ? '' : 'none'; if (on) g.setAttribute('transform', 'translate(0 ' + y + ')'); }
   for (const g of commits.children) {       // a landing stamps a commit: it pops, and one ring leaves it
