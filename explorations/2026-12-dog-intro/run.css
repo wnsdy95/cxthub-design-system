@@ -10,10 +10,15 @@
   --r-dog: var(--color-on-slab);                                              /* the dog on its lane, and off it */
   --r-off: var(--color-ink);
   --r-mark: light-dark(var(--color-on-slab-muted), var(--color-slab-rule));   /* the dog's own commits */
-  --r-bezel: light-dark(var(--color-slab), var(--color-slab-rule));            /* the laptop: its frame, lower half, keys and trackpad */
+  --r-bezel: light-dark(var(--color-slab), var(--color-slab-rule));           /* the laptop: the lid, the deck, the keyboard */
   --r-deck: var(--color-slab-rule);
-  --r-key: light-dark(var(--color-slab), var(--r-black));
-  --r-pad: light-dark(var(--color-ink-soft), var(--color-hairline));
+  --r-well: light-dark(var(--color-slab), var(--r-black));
+  --r-key: light-dark(var(--color-ink-soft), var(--color-hairline));
+  --r-lit: var(--color-on-slab);
+  --r-edge: var(--color-on-slab-muted);                                       /* the front edge of its base: the metal, the light on its top, its lower side, the cut for a finger */
+  --r-edge-top: var(--color-on-slab-soft);
+  --r-edge-low: var(--color-slab-rule);
+  --r-lip: light-dark(var(--color-paper), var(--r-black));
   --r-shadow: rgb(0 0 0 / 0.42);
 }
 
@@ -105,7 +110,7 @@ a:focus-visible, button:focus-visible, .cmd:focus-visible { outline: var(--focus
 .a-tabs span { padding: var(--space-2) 0; white-space: nowrap; }
 .a-tabs code { margin-left: var(--space-1); font-family: var(--font-mono); font-size: var(--font-size-11); }
 .a-tabs .is-on { color: var(--color-on-slab); font-weight: var(--font-weight-bold); box-shadow: inset 0 calc(var(--space-half) * -1) 0 var(--color-on-slab); }
-.a-body { display: grid; grid-template-columns: 46% minmax(0, 1fr); min-height: 0; }
+.a-body { background: var(--color-paper); display: grid; grid-template-columns: 46% minmax(0, 1fr); min-height: 0; }
 .a-commits { display: grid; grid-template-rows: auto minmax(0, 1fr); min-width: 0; min-height: 0; border-right: var(--border-width-hairline) solid var(--color-ink); }
 .a-h { display: flex; gap: var(--space-2); padding: var(--space-3) var(--space-5); border-bottom: var(--border-width-hairline) solid var(--color-ink); font-family: var(--font-mono); font-size: var(--font-size-11); line-height: var(--line-height-label); font-weight: var(--font-weight-bold); letter-spacing: var(--letter-spacing-label); text-transform: uppercase; }
 .a-h span { font-weight: var(--font-weight-regular); }
@@ -152,8 +157,8 @@ a:focus-visible, button:focus-visible, .cmd:focus-visible { outline: var(--focus
   .a-word { font-size: var(--font-size-18); line-height: var(--line-height-18); }
   .a-body { grid-template-columns: minmax(0, 1fr); }
   .a-commits { border-right: 0; grid-template-rows: minmax(0, 1fr); }
-  .a-row { padding: var(--space-4) var(--space-3) 0 var(--space-10); }
+  .a-row { padding: var(--space-4) var(--space-3) 0 calc(var(--space-9) + var(--space-2)); }
   .a-row .a-rail { left: 0; }
-  .cg-branch ~ .ag { display: none; }
+  .a-row .ag { display: none; }
   .a-read, .a-h, .a-repo, .a-top .b, .a-user, .a-tabs { display: none; }
 }

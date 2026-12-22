@@ -60,9 +60,9 @@ Times are in ms. `run.html?t=6400` shows any moment as a still, and
 | 3500 to 5200 | The camera comes down in front. The field bends 90 degrees in a wide curve, far behind the dog; the lane widens into a sheet. |
 | 5200 to 7450 | The dog runs at the viewer, closer and closer, and brakes. |
 | 7750 to 9750 | The sheet lets go of the field: its bend comes forward and tightens to a hinge, its far end runs in to the height of a screen, its near end to the depth of a keyboard. The dog looks round at it, and turns black from the feet up as the lane leaves it. |
-| 9950 to 10900 | One gallop round a real circle on the ground. |
-| 11050 to 12050 | A bend with a step back, a jump that is fastest at take-off, an arc into the screen. The disc opens on landing. |
-| 12700 to 15100 | The disc becomes the page, the logo goes up to its place in the top bar, the rows follow, and the camera closes in until the interface is at its real size. |
+| 9950 to 10900 | One gallop round, on the free ground in front of the laptop. |
+| 11050 to 13100 | A bend with a step back, a jump that is fastest at take-off, an arc into the screen. The disc opens on landing, and the light of it runs out once over the keys. |
+| 12700 to 15100 | The disc becomes the page, the logo goes up to its place in the top bar, the rows follow, and the camera closes in and comes down to eye level, until the interface is at its real size and the laptop stands square to the viewer. |
 
 ## Decisions the owner made
 
@@ -76,6 +76,8 @@ Times are in ms. `run.html?t=6400` shows any moment as a still, and
 - The graph comes down the screen and bends toward the viewer in a smooth
   curve, far behind the dog, and the lane fills the bottom of the frame.
 - The first drawing of the dog stays (a second one is in the history, 4b1b005).
+- The laptop is drawn after one the owner showed: thin, square to the viewer,
+  round corners at the top, a base with a front edge and a cut for a finger.
 - The design has to be minimal and striking. This version replaces the earlier
   line-drawn ones, which are in the branch history.
 
@@ -98,6 +100,10 @@ Times are in ms. `run.html?t=6400` shows any moment as a still, and
   and projected by one camera, so the curve is a true curve and everything
   agrees in perspective. The field and the dog's lane are two sheets, each a flat
   part, an arc and an upright part; the lane's own arc closes to the hinge.
+- **The laptop is a thing with a thickness.** As the sheet folds it is lifted off
+  the ground, and the base gets a front edge: metal, a light line on top, a
+  darker lower side, two feet and a flat shadow. The keyboard is 62 keys, each
+  drawn by itself. All of it is flat tones of gray.
 - **A function of the time.** `draw(t)` can be scrubbed both ways; the run (stride,
   distance and commits) is passed to it. The graph repeats, so the dog can run on
   for as long as the page stands still.
@@ -121,7 +127,8 @@ repository**; no frame, crop or mask from them is committed. The top-view walk
 frames are the dog's outline from eight video frames, with the head and ears
 redrawn. The other frames are drawn from one set of rounded volumes with the
 dog's proportions. A stock clip the owner showed was a reference for timing
-only: nothing of it is traced or committed. The committed frames are vector
+only, and a video of a laptop a reference for its proportions and its parts:
+nothing of either is traced or committed. The committed frames are vector
 outlines, with no pixels and no metadata.
 
 ## Measured
@@ -131,15 +138,15 @@ to bottom in 9 s on a first visit, at two pixels per CSS pixel.
 
 | | Frames per second | Work per frame, median | Slowest shot |
 |---|---|---|---|
-| 1440 × 900 | 55 | 5 ms | 17 ms a frame |
+| 1440 × 900 | 51 | 4 ms | 33 ms, the fold |
 | 375 × 740 | 60 | 2 ms | 17 ms a frame |
-| 375 × 740, 4× CPU throttle | 34 | 10 ms | 67 ms, the camera's drop |
+| 375 × 740, 4× CPU throttle | 44 | 8 ms | 33 ms, the camera's drop |
 
 It has not been measured on a real phone. If a device cannot keep up, the canvas
 drops to one pixel per CSS pixel.
 
 Lighthouse, mobile, from a local server: performance 97, accessibility 100, LCP
-2.1 s, CLS 0, no blocking time, 229 KB in all with the fonts.
+2.1 s, CLS 0, no blocking time, 234 KB in all with the fonts.
 
 ## Open
 

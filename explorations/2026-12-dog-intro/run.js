@@ -64,12 +64,13 @@ function layout() {
   W = pin.clientWidth; H = pin.clientHeight; small = W < 700; S = Math.min(1.7, Math.max(.72, Math.min(W / 1440, H / 900)));
   const dpr = Math.min(sharp, devicePixelRatio || 1); canvas.width = W * dpr; canvas.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   const color = (name) => { probe.style.color = 'var(' + name + ')'; return getComputedStyle(probe).color; };
-  C = {}; for (const part of ['stage', 'field', 'dog', 'off', 'sheet', 'mark', 'bezel', 'deck', 'key', 'pad', 'shadow']) C[part] = color('--r-' + part);
+  C = {}; for (const part of ['stage', 'field', 'dog', 'off', 'sheet', 'mark', 'bezel', 'deck', 'well', 'key', 'lit', 'edge', 'edge-top', 'edge-low', 'lip', 'shadow']) C[part] = color('--r-' + part);
   // The laptop at rest, worked back from where it should sit on screen, and the frame the camera ends on.
-  const ar = small ? .985 : .62, w = small ? 430 : 640, h = w * ar, hinge = 500, deck = small ? 210 : 300, F = 1800 * S;
-  const wide = small ? W * .84 : Math.min(W * .47, H * .78), z1 = F * w / wide, hy = H * (small ? .56 : .565), high = small ? 620 : 480;
-  const tw = Math.round(small ? W * .92 : Math.min(W * .84, (H - 120) / ar)), z2 = F * w / tw, cy = small ? H * .47 : 60 + tw * ar / 2, bz = small ? 3 : 5;
-  L = { w, h, hinge, deck, F, z1, z2, high, cy1: hy - wide * ar / 2, cy2: cy, bz: bz * w / tw, aw: tw - 2 * bz };
+  const rows = 40 + 5 + 9 + 72 * Math.max(2, Math.round((W * .84 * .86 - 54) / 72));      // on a phone the screen is as high as its top bar, its frame and whole rows of the list
+  const ar = small ? rows / Math.round(W * .84) : .645, w = 640, h = w * ar, hinge = 500, deck = small ? 200 : 230, thick = small ? 24 : 21, F = 1800 * S;
+  const wide = small ? W * .8 : Math.min(W * .47, H * .76), z1 = F * w / wide, hy = H * (small ? .54 : .56), high = small ? 760 : 560;
+  const tw = Math.round(small ? W * .84 : Math.min(W * .74, (H - 176) / ar)), z2 = F * w / tw, base = thick * F / (z2 - deck), cy = (H - base) / 2 - (small ? H * .03 : 6), px = w / tw;      // px: a pixel of the last frame
+  L = { w, h, hinge, deck, thick, F, z1, z2, high, cy1: hy - wide * ar / 2, cy2: cy, bz: (small ? 5 : 9) * px, chin: (small ? 9 : 20) * px, round: (small ? 13 : 20) * px, aw: tw - 2 * (small ? 5 : 9) };
 
   // The film's run, worked out ahead.
   const n = Math.ceil(T.end / STEP) + 2, run = { now: 0, phase: 0, dist: 0, speed: 0, lands: LANDS = [] }; PH = new Float32Array(n); DS = new Float32Array(n);
@@ -100,12 +101,12 @@ function project(X, d, h) {
   return [W / 2 + X * k, cam.y - (a * cam.s + b * cam.c) * k, k];
 }
 // A sheet lies on the ground, then bends up by `turn` along an arc of radius r that ends at `hinge`. s is the way along it.
-function sheet(hinge, r, turn) {
+function sheet(hinge, r, turn, lift = 0) {
   const g = hinge - r, sn = Math.sin(turn), cs = Math.cos(turn), arc = r * turn;
   const at = (s) => { if (s <= g || turn < 1e-4) return [s, 0]; const e = s - g; if (e < arc) { const a = e / r; return [g + r * Math.sin(a), r * (1 - Math.cos(a))]; } const o = e - arc; return [g + r * sn + o * cs, r * (1 - cs) + o * sn]; };
   // Straight in space is straight on screen, so a line needs points only at its ends and along the arc.
   const steps = (from, to) => { const o = [from]; if (turn > 1e-4) for (let i = 0; i <= 18; i++) { const s = g + arc * i / 18; if (s > from && s < to) o.push(s); } o.push(to); return o; };
-  return { at, steps, g, up: g + arc, on: (X, s) => { const p = at(s); return project(X, p[0], p[1]); } };
+  return { at, steps, g, up: g + arc, on: (X, s) => { const p = at(s); return project(X, p[0], p[1] + lift); } };
 }
 function edge(sh, want, lo, hi) { for (let i = 0; i < 26; i++) { const m = (lo + hi) / 2; sh.on(0, m)[1] > want ? (lo = m) : (hi = m); } return (lo + hi) / 2; }    // the s at which the sheet crosses a height on screen
 function ribbon(sh, from, to, x, w, path) {
@@ -114,6 +115,17 @@ function ribbon(sh, from, to, x, w, path) {
   for (let i = ss.length - 1; i >= 0; i--) { const p = sh.on(X(ss[i]) + w / 2, ss[i]); path.lineTo(p[0], p[1]); }
   path.closePath();
 }
+// A plate on a sheet: a strip with its far and near corners rounded.
+function plate(sh, from, to, w, far, near, path, x = 0) {
+  const o = [], arc = (cx, cs, r, a) => { for (let i = 0; i <= 8; i++) { const e = a + i / 8 * Math.PI / 2; o.push([x + cx + r * Math.cos(e), cs + r * Math.sin(e)]); } }, h = w / 2;
+  arc(h - far, to - far, far, 0); arc(-h + far, to - far, far, Math.PI / 2);
+  for (const s of sh.steps(from, to).reverse()) if (s < to - far && s > from + near) o.push([x - h, s]);
+  arc(-h + near, from + near, near, Math.PI); arc(h - near, from + near, near, Math.PI * 1.5);
+  for (const s of sh.steps(from, to)) if (s < to - far && s > from + near) o.push([x + h, s]);
+  o.forEach(([X, s], i) => { const p = sh.on(X, s); i ? path.lineTo(p[0], p[1]) : path.moveTo(p[0], p[1]); }); path.closePath();
+}
+// The keys, row by row from the hinge: how wide each is, in keys.
+const KEYS = [[1.2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1.8], [1.6, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1.4], [1.9, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2.1], [2.4, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2.6], [1.1, 1.1, 1.1, 1.4, 5.6, 1.4, 1.1, 1.1, 1.1]];
 function disc(sh, X, s, r, stretch, path, hole) {      // a circle on the sheet, drawn out along it by speed
   const c = sh.on(X, s); if (c[1] < -40 || c[1] > H + 60 || c[0] < -40 || c[0] > W + 40) return;
   const a = sh.on(X + r, s), b = sh.on(X, s + r), ax = a[0] - c[0], ay = a[1] - c[1], bx = b[0] - c[0], by = b[1] - c[1], n = c[2] * r > 5 ? 32 : 16, dir = hole ? -1 : 1;
@@ -121,6 +133,14 @@ function disc(sh, X, s, r, stretch, path, hole) {      // a circle on the sheet,
   path.closePath();
 }
 const fill = (path, color, alpha = 1, rule) => { if (alpha <= 0) return; ctx.globalAlpha = alpha; ctx.fillStyle = color; ctx.fill(path, rule || 'nonzero'); ctx.globalAlpha = 1; };
+
+// The cut for a finger: straight at the top, round at the bottom.
+function slabAt(at, w, top, bottom, r) {
+  const p = new Path2D(), o = [at(-w, top), at(w, top)];
+  for (let i = 0; i <= 8; i++) { const e = i / 8 * Math.PI / 2; o.push(at(w - r + r * Math.cos(e), bottom + r - r * Math.sin(e))); }
+  for (let i = 0; i <= 8; i++) { const e = i / 8 * Math.PI / 2; o.push(at(-w + r - r * Math.sin(e), bottom + r - r * Math.cos(e))); }
+  o.forEach((q, i) => i ? p.lineTo(q[0], q[1]) : p.moveTo(q[0], q[1])); p.closePath(); return p;
+}
 
 function draw(t, run = film(t)) {
   const { now, speed } = run, dist = run.dist % LOOP, p = run.phase % 1;
@@ -130,9 +150,9 @@ function draw(t, run = film(t)) {
 
   // The camera: straight above; down in front of the dog, low; back and up for the laptop, looking level so that the
   // screen stands square; and in, until the screen is the frame.
-  const be = inout(unit(b, [.12, .9])), zl = 1 / mix(1 / L.z1, 1 / L.z2, ze), high = mix(L.high, L.h * .62, ze), cy = mix(L.cy1, L.cy2, ze);
+  const be = inout(unit(b, [.12, .9])), zl = 1 / mix(1 / L.z1, 1 / L.z2, ze), high = mix(L.high, L.thick * 1.25, ze), cy = mix(L.cy1, L.cy2, ze);
   const A = { th: 90, dist: 1000, F: 1000 * S * mix(1.12, .92, lag), high: 0, y: H * mix(small ? .3 : .4, .6, lag) }, B = { th: mix(13, 11, grow), dist: mix(560, 440, grow), F: 900 * S, high: 0, y: H * mix(.7, .77, grow) },
-    E = { th: 0, dist: zl - L.hinge, F: L.F, high, y: cy + L.F * (L.h / 2 - high) / zl };
+    E = { th: 0, dist: zl - L.hinge, F: L.F, high, y: cy + L.F * (L.thick + L.h / 2 - high) / zl };
   const c = {}; for (const k in A) c[k] = mix(mix(A[k], B[k], k === 'th' ? u : inout(unit(v, [.05, 1]))), E[k], be); camera(c);
 
   ctx.fillStyle = C.stage; ctx.fillRect(0, 0, W, H);
@@ -141,7 +161,7 @@ function draw(t, run = film(t)) {
   const fold = inout(unit(v, [.12, 1])) * 90 * RAD, field = sheet(COVE.hinge, COVE.r, fold), low = edge(field, H + 60, cam.near, 60), top = Math.min(6500, field.up + 5200);
   const wider = b > 0 ? 1 : inout(unit(v, [.18, .95])), broad = 1.06 * W / field.on(0, low)[2];
   const wide = mix(mix(ROAD, small ? 370 : Math.min(broad, 520), wider), L.w, inout(unit(b, [.3, .85])));
-  const quiet = mix(1, .42, inout(unit(b, [0, .6]))) * mix(1, .6, ze), stretch = Math.max(0, speed - .35) * 34, half = mix(wide / 2, L.w * .32, inout(unit(b, [0, .6]))) + GAP;
+  const quiet = mix(1, .42, inout(unit(b, [0, .6]))) * mix(1, .5, ze), stretch = Math.max(0, speed - .35) * 34, half = mix(wide / 2, L.w * .32, inout(unit(b, [0, .6]))) + GAP;
   const buckets = new Map(), edge0 = u < .02 ? (H * .7) / cam.F * cam.dist + 40 : field.up + 1400;
   for (const lane of lanes) {
     const late = T.field[0] + 46 * lane.c, come = ease(unit(t, [late, late + 1500])); if (come <= 0) continue;      // they come after the dog in a wedge, the nearest first, and run on past it
@@ -168,9 +188,9 @@ function draw(t, run = film(t)) {
   // The dog's lane: a broad stripe from above, and once the camera is down a sheet that fills the bottom of the frame. It lets go of the field and
   // comes forward; its far end runs in to the height of a screen, its near end to the depth of a keyboard: a bent
   // sheet, which is the laptop.
-  const pull = inout(unit(b, [.02, .62])), own = sheet(mix(COVE.hinge, L.hinge, pull), mix(COVE.r, .5, pull), fold);
-  const tip = own.up + mix(5200, L.h, b > 0 ? back(unit(b, [.05, .55])) : 0), near = mix(low, own.g - L.deck, inout(unit(b, [.42, .95]))), skin = unit(b, [.8, 1]);
-  const lane = new Path2D(); ribbon(own, near, tip, 0, wide, lane); if (skin < 1) fill(lane, C.sheet);
+  const pull = inout(unit(b, [.02, .62])), lift = L.thick * ease(unit(b, [.72, 1])), own = sheet(mix(COVE.hinge, L.hinge, pull), mix(COVE.r, .5, pull), fold, lift);
+  const tip = own.up + mix(5200, L.h, b > 0 ? back(unit(b, [.05, .55])) : 0), near = mix(low, own.g - L.deck, inout(unit(b, [.42, .95]))), skin = unit(b, [.8, 1]), round = L.round * ease(unit(b, [.5, .85]));
+  const lane = new Path2D(); if (b > 0) plate(own, near, tip, wide, Math.max(.01, round), Math.max(.01, round * .7), lane); else ribbon(own, near, tip, 0, wide, lane); if (skin < 1) fill(lane, C.sheet);
   // Each landing is a commit on it: it pops, and one ring leaves it.
   const marks = new Path2D(), rings = new Path2D(), fade = 1 - unit(b, [.05, .3]);
   for (const l of run.lands) {
@@ -180,13 +200,32 @@ function draw(t, run = film(t)) {
     if (r < 1) { disc(own, 0, s, base * mix(1, 4.4, r), 0, rings); disc(own, 0, s, base * mix(1, 4.4, r) - mix(5, .3, r), 0, rings, true); }
   }
   fill(marks, C.mark, fade); fill(rings, C.mark, fade);
-  // The laptop's own parts: a frame round the screen, the lower half, a block of keys and a trackpad.
-  if (skin > 0) {
-    const face = new Path2D(), base = new Path2D(), keys = new Path2D(), pad = new Path2D(), D = L.deck;
-    ribbon(own, own.g, own.up + L.h, 0, L.w, face); { const m = [own.on(-L.w / 2 + L.bz, own.up + L.bz), own.on(L.w / 2 - L.bz, own.up + L.h - L.bz)]; face.rect(m[0][0], m[1][1], m[1][0] - m[0][0], m[0][1] - m[1][1]); }
-    ribbon(own, own.g - D, own.g, 0, L.w, base); ribbon(own, own.g - D * .56, own.g - D * .1, 0, L.w * .88, keys); ribbon(own, own.g - D * .94, own.g - D * .64, 0, L.w * .3, pad);
-    if (skin === 1) { const glass = new Path2D(), m = [own.on(-L.w / 2 + L.bz / 2, own.up + L.bz / 2), own.on(L.w / 2 - L.bz / 2, own.up + L.h - L.bz / 2)]; glass.rect(m[0][0], m[1][1], m[1][0] - m[0][0], m[0][1] - m[1][1]); fill(glass, pa > .5 ? C.bezel : C.sheet); }
-    fill(face, C.bezel, skin, 'evenodd'); fill(base, C.deck, skin); fill(keys, C.key, skin); fill(pad, C.pad, skin);
+  // The laptop's own parts. It stands on the ground: the sheet has been lifted by the thickness of the base, and the
+  // base has a front edge, with a cut for a finger in the middle, two feet and a flat shadow.
+  if (lift > 0) {
+    const zf = own.g - L.deck, hw = L.w / 2, at = (x, h, z = zf) => project(x, z, h), poly = (...ps) => { const p = new Path2D(); ps.forEach((o, i) => i ? p.lineTo(o[0], o[1]) : p.moveTo(o[0], o[1])); p.closePath(); return p; };
+    const slab = (...a) => slabAt(at, ...a);
+    const foot = lift * .1, tall = lift - foot;
+    fill(poly(at(-hw + 8, 0, zf + 70), at(hw - 8, 0, zf + 70), at(hw - 8, 0), at(hw + 34, 0, zf - 60), at(-hw + 34, 0, zf - 60), at(-hw + 8, 0)), C.shadow, .5 * skin);
+    for (const x of [-hw * .86, hw * .86]) fill(poly(at(x - 26, foot), at(x + 26, foot), at(x + 21, 0), at(x - 21, 0)), C.bezel, skin);
+    if (skin > 0) {
+      const face = new Path2D(), base = new Path2D(), well = new Path2D(), keys = new Path2D(), pad = new Path2D(), D = L.deck, lit = [];
+      plate(own, own.g - D, own.g, L.w, .01, L.round * .7, base); fill(base, C.deck, skin);
+      // The keyboard: every key by itself. When the dog lands, the light of the screen runs out over them.
+      const kw = L.w * .84, far = own.g - D * .07, deep = D * .56, row = deep / KEYS.length, glow = unit(t, [T.jump[0] + (T.jump[1] - T.jump[0]) * FLY, T.jump[1] + 1100]);
+      plate(own, far - deep - 2, far + 2, kw + 5, 4, 4, well); fill(well, C.well, skin);
+      KEYS.forEach((ks, n) => { const all = ks.reduce((m, k) => m + k, 0); let x = -kw / 2; ks.forEach((k) => {
+        const kx = kw * k / all, c = x + kx / 2, s1 = far - row * n - 1.3, s0 = s1 - row + 2.6; x += kx; plate(own, s0, s1, kx - 2.8, 2, 2, keys, c);
+        if (glow > 0 && glow < 1) { const d = Math.hypot(c / (kw / 2), (n + 1) / KEYS.length * .8), g = Math.max(0, 1 - Math.abs(glow * 1.75 - d) / .34) * (1 - glow * .7), l = Math.round(g * 6); if (l) plate(own, s0, s1, kx - 2.8, 2, 2, lit[l] = lit[l] || new Path2D(), c); }
+      }); });
+      fill(keys, C.key, skin); lit.forEach((p, l) => fill(p, C.lit, l / 6));
+      plate(own, own.g - D * .95, own.g - D * .69, L.w * .3, 5, 5, pad); fill(pad, C.key, skin * .55);
+      plate(own, own.up, own.up + L.h, L.w, L.round, .01, face); fill(face, C.bezel, skin);
+      const m = [own.on(-hw + L.bz, own.up + L.h - L.bz), own.on(hw - L.bz, own.up + L.chin)], glass = new Path2D(); glass.roundRect(m[0][0], m[0][1], m[1][0] - m[0][0], m[1][1] - m[0][1], [L.round * .55 * m[0][2], L.round * .55 * m[0][2], 0, 0]); fill(glass, C.sheet, skin);
+    }
+    fill(slab(hw, lift, foot, Math.min(tall * .62, 13)), C.edge, skin); fill(slab(hw - 5, foot + tall * .24, foot, Math.min(tall * .24, 5)), C['edge-low'], skin);
+    fill(poly(at(-hw, lift), at(hw, lift), at(hw, lift - tall * .07), at(-hw, lift - tall * .07)), C['edge-top'], skin);
+    const lw = L.w * .076; fill(slab(lw, lift, lift - tall * .34, tall * .3), C.lip, skin);
   }
 
   // The dog. Which drawing: the camera's drop swaps frames only through its middle.
@@ -198,11 +237,11 @@ function draw(t, run = film(t)) {
     : v2 >= 1 ? 'dog-front-' + Math.floor(p * 12) % 12
     : v2 > 0 ? 'dog-turn-' + Math.min(TURN_FRAMES - 1, Math.floor(v2 * TURN_FRAMES))
     : (sprint ? 'dog-sprint-' : 'dog-top-') + Math.floor(p * 8) % 8;
-  // The turn is a real circle on the ground: away first, round to the right and back. The jump is a bend with a step back, a take-off
+  // The turn is run on the free ground in front of the laptop: away first, round to the right and back. The jump is a bend with a step back, a take-off
   // that is fastest at the start, and an arc into the middle of the screen.
   const th = 2 * Math.PI * sp, kd = L.F / (L.z1 - L.hinge), r = Math.min(150, (W / 2 / kd - DOG * .55) / 2), hop = sp > 0 && sp < 1 ? HOP[Math.round(sp * SPIN_FRAMES) % 4] : 0;
   const jj = 1 - Math.pow(1 - f, 2.6), into = L.h * .5, size = mix(mix(DOG * 1.18, DOG, u), into, jj), bow = Math.sin(Math.PI * unit(j, [0, BEND + .04]));
-  const X = r * (1 - Math.cos(th)), at = mix(r * .95 * Math.sin(th), L.hinge - 6, jj) - 46 * bow * (1 - jj), up = f > 0 ? mix(0, L.h / 2 - into * (FEET - .5), jj) + 4 * f * (1 - f) * L.h * .34 : 7 * hop;
+  const X = r * (1 - Math.cos(th)), at = mix(r * .42 * Math.sin(th) - (small ? 96 : 62) * be, L.hinge - 6, jj) - 46 * bow * (1 - jj), up = f > 0 ? mix(0, L.thick + L.h / 2 - into * (FEET - .5), jj) + 4 * f * (1 - f) * L.h * .34 : 7 * hop;
   const o = project(X, at, up), k = o[2] * size / 512, foot = mix(.5, FEET, inout(unit(v, [.1, .9])));
   if (land < .5) {
     if (u > .3 && f < 1) {        // the light comes from the wall, so a long flat shadow runs ahead of the dog
@@ -217,7 +256,7 @@ function draw(t, run = film(t)) {
   }
 
   // The screen: rings run out over it as the dog lands.
-  const g0 = own.on(-L.w / 2 + L.bz, own.up + L.h - L.bz), g1 = own.on(L.w / 2 - L.bz, own.up + L.bz), gw = g1[0] - g0[0], gh = g1[1] - g0[1], show = j > 0;
+  const g0 = own.on(-L.w / 2 + L.bz, own.up + L.h - L.bz), g1 = own.on(L.w / 2 - L.bz, own.up + L.chin), gw = g1[0] - g0[0], gh = g1[1] - g0[1], show = j > 0;
   const hit = T.jump[0] + (T.jump[1] - T.jump[0]) * FLY, wave = unit(t, [hit, hit + 900]);
   if (wave > 0 && wave < 1) {
     ctx.save(); ctx.beginPath(); ctx.rect(g0[0], g0[1], gw, gh); ctx.clip(); ctx.strokeStyle = C.mark;
@@ -227,12 +266,12 @@ function draw(t, run = film(t)) {
   // On the screen itself, in HTML: the logo, and the product. A white disc opens from the dog's middle and turns it from
   // white on black to black on white: the logo. The disc goes on opening and is the product's page, while the logo goes up to its place in the top bar.
   const ak = gw / L.aw, ah = gh / ak, big = ah * .62, slot = small ? 24 : 28, bs = mix(big, slot, pm);
-  lid.style.cssText = 'left:' + g0[0] + 'px;top:' + g0[1] + 'px;width:' + L.aw + 'px;height:' + ah + 'px;transform:scale(' + ak + ');visibility:' + (show ? 'visible' : 'hidden');
+  lid.style.cssText = 'left:' + g0[0] + 'px;top:' + g0[1] + 'px;width:' + L.aw + 'px;height:' + ah + 'px;border-radius:' + L.round * .55 * L.aw / (L.w - 2 * L.bz) + 'px ' + L.round * .55 * L.aw / (L.w - 2 * L.bz) + 'px 0 0;transform:scale(' + ak + ');visibility:' + (show ? 'visible' : 'hidden');
   const open = land < .62 ? mix(0, 54, out(land / .62)) : mix(54, 50, ease((land - .62) / .38));
   badge.style.cssText = 'width:' + bs + 'px;height:' + bs + 'px;left:' + mix((L.aw - big) / 2, small ? 12 : 24, pm) + 'px;top:' + (mix((ah - big) / 2, small ? 8 : 12, pm) - Math.sin(Math.PI * pm) * ah * .05) + 'px;clip-path:circle(' + open + '%)';
   badge.dataset.pose = land < .55 ? 'jump' : 'sit'; badge.lastElementChild.style.transform = 'scale(' + (land < .55 ? 1 : 1 + .06 * Math.sin(Math.PI * unit(t, [hit + 80, hit + 420])) ) + ')';
   const iris = mix(big / 2 - 1, Math.hypot(L.aw, ah) / 2 + 4, inout(unit(pa, [0, .5])));
   app.style.clipPath = 'circle(' + iris + 'px at 50% 50%)'; app.style.visibility = pa > 0 ? 'inherit' : 'hidden';
-  bar.style.transform = 'translateY(' + -100 * (1 - out(unit(pa, [.27, .47]))) + '%)'; body.style.opacity = unit(pa, [.36, .5]);
+  bar.style.transform = 'translateY(' + -100 * (1 - out(unit(pa, [.27, .47]))) + '%)'; body.style.opacity = unit(pa, [.36, .5]); app.style.backgroundColor = pa < .5 ? '' : 'transparent';      // no paper behind the top bar, or it shines through the round corners
   stag.forEach((e, n) => { const a = out(unit(pa, [.42 + n * .018, .7 + n * .018])); e.style.opacity = a; e.style.transform = 'translateY(' + 16 * (1 - a) + 'px)'; });
 }
