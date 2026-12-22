@@ -176,7 +176,7 @@ were made from frame sheets of the whole piece. What changed in `run.html`:
   runs the bend is far behind it, so a long stretch of ground comes toward the
   viewer; it is drawn in to where the laptop will stand, and that bend is what
   becomes the laptop.
-- **The lane becomes the laptop in four beats:** the far end runs in and stops
+- **The lane becomes the laptop in three beats:** the far end runs in and stops
   at the height of a screen, both halves
   widen from the middle, and the lane's color drains to an ink outline. The dog
   stands on the lane until the hinge has moved.
