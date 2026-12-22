@@ -241,13 +241,8 @@ shadow. It now has one color:
   sparser, with main and the other branch set well clear of the dog.
 - The contact shadow is a faint ellipse, only once the camera is down.
 
-## A second drawing of the dog
+## A second drawing of the dog, tried and dropped
 
-The first drawing is kept and is still the default. `run.html?dog=2` shows a
-second one from the same volume model with other proportions: a larger, rounder
-head, a shorter muzzle, long ears that hang to the jaw and lift on a landing, a
-shorter body and heavier paws. It replaces the front, turn, look, brake, circle
-and jump frames (`dog2-spin.svg`, `dog2-front.svg`, `dog2-turn.svg`); the
-top-view walk and sprint frames are shared. `run/dog-1-and-2.png` shows the
-same moments in both (first drawing above, second below), and
-`run/run-dog2-*.webm` are recordings of the second.
+A second drawing from the same model (larger head, long hanging ears) was
+tried next to the first. The owner kept the first, so the second was removed;
+it is in the branch history at 4b1b005.
