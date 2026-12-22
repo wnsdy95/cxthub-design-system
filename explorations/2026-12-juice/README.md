@@ -156,6 +156,20 @@ to stay as they were, so only what the brief named changed:
 
 Everything below that is not in the product is marked **proposal**.
 
+### Since design system v2.5
+
+- **App.** The line between the panes is back for good and the gap is gone. The context
+  pane has its left padding again. The list's thumb stands beside the line. The wheel over
+  the divider scrolls the pane it is over. A page view (no commits, an error) scrolls over
+  the whole width, so its thumb is at the window's edge.
+- **Scrollbar and divider.** Drawn again, with a picture of what the pointer gets.
+- **Landing.** The headline's box is as wide as its words. It was as wide as the page and
+  then stretched, which made the page scroll sideways.
+- **Legal.** Both documents have the note with "Read the Korean original". The Korean page
+  is not drawn: this repository is in English.
+- **Entry.** On a phone the consent text scrolls from edge to edge of the band, with its
+  padding inside.
+
 ### Since design system v2.4
 
 - **The language menu is gone** from entry, account, organization, app, repository,

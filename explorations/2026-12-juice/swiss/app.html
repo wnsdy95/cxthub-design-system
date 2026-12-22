@@ -246,13 +246,10 @@ body:has(input[name="cmp"]:checked:not(#cmp-none)) .compare-bar { display: flex;
 .scrim, .menu-close { display: none; }
 .stage { min-width: 0; min-height: 0; display: flex; justify-content: center; container: stage / inline-size; }
 .work { --split: var(--layout-split-default); flex: 1 1 auto; width: 100%; max-width: var(--layout-max-width); min-width: 0; min-height: 0; display: grid;
-  grid-template-columns: clamp(var(--graph-column-min-width), calc(var(--split) * 1%), calc(100% - var(--layout-pane-min-width) - var(--divider-grab-width))) var(--divider-grab-width) minmax(var(--layout-pane-min-width), 1fr); grid-template-rows: minmax(0, 1fr); }
+  grid-template-columns: clamp(var(--graph-column-min-width), calc(var(--split) * 1%), calc(100% - var(--layout-pane-min-width) - var(--border-width-hairline))) var(--border-width-hairline) minmax(var(--layout-pane-min-width), 1fr); grid-template-rows: minmax(0, 1fr); }
 @container stage (min-width: 1441px) { .work { border-left: var(--border-width-hairline) solid var(--color-ink); border-right: var(--border-width-hairline) solid var(--color-ink); } }
 /* A pane, the menu and a view are frames (.scroll-area); the box inside scrolls. See swiss.css. */
 .pane { min-height: 0; background-color: var(--color-paper); }
-/* No line parts the panes at rest: the list's rules end at the gap, and the commit's begin where its text begins.
-   The box reaches one step into the gap, so that a focus ring at its left edge is not cut off. */
-.pane-detail > .scroll-box { height: 100%; margin-left: calc(var(--space-1) * -1); padding-left: var(--space-1); }
 
 /* ---------- The menu (the old left sidebar) ---------- */
 .menu { min-height: 0; background-color: var(--color-paper); border-right: var(--border-width-hairline) solid var(--color-ink); }
@@ -365,7 +362,7 @@ a.commit-row:is(body:has(#c-4e19c07ab2:target) [data-sha="4e19c07ab2"], body:has
 .history-footer { position: relative; padding: var(--space-4) var(--space-5) var(--space-6) var(--space-11); }
 
 /* ---------- The open commit ---------- */
-.detail-header { padding: var(--space-4) var(--space-6) var(--space-4) 0; border-bottom: var(--border-width-hairline) solid var(--color-ink); }
+.detail-header { padding: var(--space-4) var(--space-6); border-bottom: var(--border-width-hairline) solid var(--color-ink); }
 .detail-title { font-size: var(--font-size-20); line-height: var(--line-height-20); font-weight: var(--font-weight-bold); letter-spacing: var(--letter-spacing-title); }
 .detail-meta-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-3); margin-top: var(--space-2); font-size: var(--font-size-13); line-height: var(--line-height-13); color: var(--color-ink-soft); }
 .detail-meta-row .mono { font-size: var(--font-size-12); color: var(--color-ink); }
@@ -378,7 +375,7 @@ a.commit-row:is(body:has(#c-4e19c07ab2:target) [data-sha="4e19c07ab2"], body:has
 .fork-in { margin-top: var(--space-2); padding: var(--space-3) var(--space-4); border: var(--border-width-hairline) solid var(--color-ink); font-size: var(--font-size-13); line-height: var(--line-height-13); }
 .fork-in p + pre, .fork-in pre + p { margin-top: var(--space-2); }
 .fork-in pre { padding: var(--space-2) var(--space-3); background-color: var(--color-panel); font-size: var(--font-size-12); line-height: var(--line-height-12-read); white-space: pre-wrap; overflow-wrap: anywhere; }
-.summary-block { padding: var(--space-4) var(--space-6) var(--space-5) 0; border-bottom: var(--border-width-hairline) solid var(--color-ink); }
+.summary-block { padding: var(--space-4) var(--space-6) var(--space-5); border-bottom: var(--border-width-hairline) solid var(--color-ink); }
 .sess + .sess { margin-top: var(--space-5); padding-top: var(--space-4); border-top: var(--border-width-hairline) solid var(--color-hairline); }
 .sess-line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); font-family: var(--font-mono); font-size: var(--font-size-12); line-height: var(--line-height-12); font-weight: var(--font-weight-bold); }
 .sess-link { margin-bottom: var(--space-2); font-size: var(--font-size-14); line-height: var(--line-height-14); }
@@ -395,7 +392,7 @@ a.commit-row:is(body:has(#c-4e19c07ab2:target) [data-sha="4e19c07ab2"], body:has
 .summary-block > .sess-line + .sess { margin-top: var(--space-3); }
 
 /* ---------- Segments at this commit (the switcher is swiss.css .segsw-*) ---------- */
-.segs { padding: var(--space-4) var(--space-6) var(--space-4) 0; border-bottom: var(--border-width-hairline) solid var(--color-ink); }
+.segs { padding: var(--space-4) var(--space-6); border-bottom: var(--border-width-hairline) solid var(--color-ink); }
 .pseg { display: none; }
 .pseg:is(body:has(#c-b7d20f6e91-s1:target) [data-seg="b7d20f6e91-s1"], body:has(#c-b7d20f6e91-s2:target) [data-seg="b7d20f6e91-s2"], body:has(#c-b7d20f6e91-s3:target) [data-seg="b7d20f6e91-s3"], body:has(#c-b7d20f6e91:target) [data-seg="b7d20f6e91-s1"], body:not(:has(.tgt:target)) [data-seg="b7d20f6e91-s1"], body:has(#c-93ab5c1f7e-s1:target) [data-seg="93ab5c1f7e-s1"], body:has(#c-93ab5c1f7e-s2:target) [data-seg="93ab5c1f7e-s2"], body:has(#c-93ab5c1f7e:target) [data-seg="93ab5c1f7e-s1"], body:has(#c-0a7be1c934-s1:target) [data-seg="0a7be1c934-s1"], body:has(#c-0a7be1c934-s2:target) [data-seg="0a7be1c934-s2"], body:has(#c-0a7be1c934-s3:target) [data-seg="0a7be1c934-s3"], body:has(#c-0a7be1c934-s4:target) [data-seg="0a7be1c934-s4"], body:has(#c-0a7be1c934-s5:target) [data-seg="0a7be1c934-s5"], body:has(#c-0a7be1c934-s6:target) [data-seg="0a7be1c934-s6"], body:has(#c-0a7be1c934:target) [data-seg="0a7be1c934-s1"]) { display: contents; }
 .js .segsw-list:not(.all) .segsw-extra { display: none; }
@@ -421,7 +418,7 @@ html:not(.js) .segsw-more { display: none; }
 .merge-row code { font-size: var(--font-size-11); color: var(--color-ink-soft); }
 .merge-meta { font-family: var(--font-mono); font-size: var(--font-size-11); line-height: var(--line-height-label); }
 .merge-meta > .ag { margin-left: var(--space-3); }
-.notes { padding: var(--space-4) var(--space-6) var(--space-6) 0; border-top: var(--border-width-hairline) solid var(--color-ink); }
+.notes { padding: var(--space-4) var(--space-6) var(--space-6); border-top: var(--border-width-hairline) solid var(--color-ink); }
 .notes .hint { margin: var(--space-2) 0 var(--space-3); }
 .note-write > summary { list-style: none; width: max-content; }
 .note-write > summary::-webkit-details-marker { display: none; }
@@ -435,7 +432,7 @@ html:not(.js) .segsw-more { display: none; }
 .note-card em { font-style: normal; font-weight: var(--font-weight-bold); color: var(--color-ink); }
 .note-card p { margin-top: var(--space-2); font-size: var(--font-size-14); line-height: var(--line-height-14); }
 .back-link { display: none; }
-.pane-state { display: none; padding: var(--space-4) var(--space-6) var(--space-4) 0; }
+.pane-state { display: none; padding: var(--space-4) var(--space-6); }
 .pane-state p { font-size: var(--font-size-14); line-height: var(--line-height-14-read); }
 .pane-state .skel { margin-top: var(--space-3); }
 .pane-state .note { max-width: var(--layout-width-4); }
@@ -443,7 +440,7 @@ body:has(#sv-seg-loading:checked) #ps-loading, body:has(#sv-seg-error:checked) #
 body:has(:is(#sv-seg-loading, #sv-seg-error, #sv-seg-denied):checked) .pane-detail :is(.segs, .conv, .notes) { display: none; }
 
 /* ---------- The session ---------- */
-.conv-toolbar { position: sticky; top: 0; z-index: var(--z-sticky); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-2) var(--space-6) var(--space-2) 0; border-bottom: var(--border-width-hairline) solid var(--color-ink); background-color: var(--color-paper); }
+.conv-toolbar { position: sticky; top: 0; z-index: var(--z-sticky); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-2) var(--space-6); border-bottom: var(--border-width-hairline) solid var(--color-ink); background-color: var(--color-paper); }
 .conv-toolbar-label { font-family: var(--font-mono); font-size: var(--font-size-11); line-height: var(--line-height-label); font-weight: var(--font-weight-bold); letter-spacing: var(--letter-spacing-label); text-transform: uppercase; }
 :is(body:has(#c-6f3a9c2e17:target), body:has(#c-e08d4a62c3:target), body:has(#c-5d6e29f0b8:target)) .conv { display: none; }
 .seg-group { display: inline-flex; border: var(--border-width-hairline) solid var(--color-ink); }
@@ -451,7 +448,7 @@ body:has(:is(#sv-seg-loading, #sv-seg-error, #sv-seg-denied):checked) .pane-deta
 .seg-btn:last-child { border-right: none; }
 .seg-btn:has(> input:checked) { background-color: var(--color-ink); color: var(--color-paper); font-weight: var(--font-weight-bold); }
 .seg-btn:has(> input:focus-visible) { outline-offset: var(--focus-offset); }
-.conv-stream { padding: var(--space-3) var(--space-6) var(--space-9) 0; }
+.conv-stream { padding: var(--space-3) var(--space-6) var(--space-9); }
 .session-edge-link { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-5); padding: var(--space-2) var(--space-3); border: var(--border-width-hairline) var(--border-style-pending) var(--color-ink); font-size: var(--font-size-13); line-height: var(--line-height-13); }
 .session-edge-link:not(.bottom) { margin-bottom: var(--space-3); }
 .session-edge-link a, a.session-edge-link b { text-decoration: underline; }
@@ -481,15 +478,16 @@ body:has(#md-prompts:checked) .conv-stream .turn:not(.t-user) { display: none; }
 .commit-cut-meta { margin-top: var(--space-1); font-family: var(--font-mono); font-size: var(--font-size-11); line-height: var(--line-height-label); color: var(--color-ink-soft); }
 
 /* A code block in a conversation: it scrolls sideways inside itself. */
-.code-block { max-width: var(--layout-measure); margin-top: var(--space-3); }
-.code-block > .scroll-box { padding: var(--space-3); border: var(--border-width-hairline) solid var(--color-hairline); font-size: var(--font-size-12); line-height: var(--line-height-12-read); }
+.code-block { max-width: var(--layout-measure); margin-top: var(--space-3); border: var(--border-width-hairline) solid var(--color-hairline); }
+.code-block > .scroll-box { padding: var(--space-3); font-size: var(--font-size-12); line-height: var(--line-height-12-read); }
 
 /* ---------- Narrower than 1200: the menu becomes a drawer over the page ---------- */
 /* Mock-up states: loading, a new repository, a failed load, no access. CSS only; the switch sits at the end of the side list. */
 .sv-opt { display: flex; align-items: center; gap: var(--space-2); min-height: var(--size-control); font-size: var(--font-size-13); line-height: var(--line-height-13); cursor: pointer; }
 .sv-opt input { width: var(--size-icon); height: var(--size-icon); margin: 0; accent-color: var(--color-ink); }
-.state-view { display: none; flex: 1 1 auto; width: 100%; max-width: var(--layout-max-width); min-width: 0; min-height: 0; background-color: var(--color-paper); }
-.state-view > .scroll-box { padding: var(--space-7) var(--space-7) var(--space-9); }
+.state-view { display: none; flex: 1 1 auto; width: 100%; min-width: 0; min-height: 0; background-color: var(--color-paper); }
+/* It scrolls over the whole width, so that the thumb is at the window's edge; the content keeps to the page's width. */
+.state-view > .scroll-box { padding: var(--space-7) max(var(--space-7), calc((100% - var(--layout-max-width)) / 2 + var(--space-7))) var(--space-9); }
 .state-view > .scroll-box > * + * { margin-top: var(--space-4); }
 .state-view section > * + * { margin-top: var(--space-3); }
 .state-view h2 + p, .state-view h2 + .state-note { margin-top: var(--space-3); }
@@ -552,7 +550,6 @@ body:has(#sv-denied:checked) .menu .side-section:not(.sv-section), body:has(#sv-
   .body, .stage, .work { display: block; }
   .split { display: none; }
   .pane > .scroll-box, .state-view > .scroll-box { height: auto; overflow: visible; }
-  .pane-detail > .scroll-box { margin-left: 0; padding-left: 0; }
   body:not(:has(.tgt:target)) .pane-detail { display: none; }
   body:has(.tgt:target) .pane-graph { display: none; }
   .back-link { display: flex; align-items: center; gap: var(--space-2); min-height: var(--layout-row-min-height); padding: 0 var(--space-4); border-bottom: var(--border-width-hairline) solid var(--color-ink); font-size: var(--font-size-14); line-height: var(--line-height-14); text-decoration: underline; text-underline-offset: var(--font-underline-offset); }
@@ -713,7 +710,7 @@ if (seen.rowCount === 0) return skip(event);</pre></div></article><div class="co
   if (isNaN(want)) want = DEF;
   function limits() {
     var w = work.getBoundingClientRect().width || 1;
-    var lo = Math.ceil(token('--graph-column-min-width') / w * 100), hi = Math.floor((w - token('--layout-pane-min-width') - token('--divider-grab-width')) / w * 100);
+    var lo = Math.ceil(token('--graph-column-min-width') / w * 100), hi = Math.floor((w - token('--layout-pane-min-width') - token('--border-width-hairline')) / w * 100);
     return hi < lo ? [lo, lo] : [lo, hi];
   }
   function show(v) {
@@ -759,7 +756,7 @@ if (seen.rowCount === 0) return skip(event);</pre></div></article><div class="co
   function own() { return fine.matches && !forced.matches; }
   function measure() {
     T = { width: token('--scrollbar-width'), length: token('--scrollbar-length'), inset: token('--scrollbar-inset'), halo: token('--scrollbar-halo-width'), linger: token('--scrollbar-hide-delay'),
-      gap: token('--divider-grab-width'), handleWidth: token('--divider-handle-width'), handleLength: token('--divider-handle-length'), handleHalo: token('--divider-halo-width'), intent: token('--divider-show-delay'),
+      handleWidth: token('--divider-handle-width'), handleLength: token('--divider-handle-length'), handleHalo: token('--divider-halo-width'), intent: token('--divider-show-delay'),
       line: token('--border-width-hairline'), out: token('--duration-slow'), back: token('--duration-base'), ease: getComputedStyle(root).getPropertyValue('--easing-in-out').trim() };
     root.classList.toggle('own-bars', own());
   }
@@ -814,28 +811,32 @@ if (seen.rowCount === 0) return skip(event);</pre></div></article><div class="co
       el.addEventListener('pointermove', move); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
     });
     // The thumb is no part of the box that scrolls, so the wheel over it is handed on.
-    if (!page) wheel(holder === sep ? sep : el, b, x);
+    if (!page && holder !== sep) wheel(el, function () { return b; }, x);
     return b;
   }
-  function wheel(el, b, x) {
+  function wheel(el, which, x) {
     el.addEventListener('wheel', function (e) {
       var d = x ? e.deltaX : e.deltaY;
       if (e.ctrlKey || !d) return;
-      e.preventDefault(); b.by(d, e.deltaMode);
+      e.preventDefault(); which(e).by(d, e.deltaMode);
     }, { passive: false });
   }
-  var list = bar(document.querySelector('.pane-graph > .scroll-box'), sep, false);
-  Array.prototype.forEach.call(document.querySelectorAll('.scroll-area:not(.pane-graph) > .scroll-box'), function (box) { bar(box, box.parentNode, box.classList.contains('scroll-box-x')); });
+  var list = bar(document.querySelector('.pane-graph > .scroll-box'), sep, false), detail = document.querySelector('.pane-detail');
+  var open = bar(detail.querySelector('.scroll-box'), detail, false);
+  // What can be grabbed lies over both panes, so the wheel there goes to the one it is over.
+  wheel(sep, function (e) { return e.clientX < sep.getBoundingClientRect().left ? list : open; }, false);
+  Array.prototype.forEach.call(document.querySelectorAll('.scroll-area:not(.pane) > .scroll-box'), function (box) { bar(box, box.parentNode, box.classList.contains('scroll-box-x')); });
   bar(document.scrollingElement, document.body, false);
 
-  // ---- The divider (SPEC section 23). Its handle is the list's thumb: `go` brings it to the middle of the gap and back.
+  // ---- The divider (SPEC section 23). The line is always there. Its handle is the list's thumb:
+  // `go` brings it from the list's edge to the middle of the line and back.
   // The new place is set at once and an animation starts from where the piece was, so it can turn around half-way, and a
-  // list that scrolls meanwhile does not disturb it. The line and the piece leave together, when the piece is back.
+  // list that scrolls meanwhile does not disturb it. When the piece is back it fades alone; nothing touches the line.
   var halo = list.el.firstChild, core = list.el.lastChild, running = [], handle = false, moving = false, waiting = 0;
   function pair(v) { var p = v === 'none' ? [] : v.split(' '); return [parseFloat(p[0]) || 0, parseFloat(p.length > 1 ? p[1] : 0) || 0]; }
   function scaleOf(el) { var v = getComputedStyle(el).scale, p = v === 'none' ? ['1'] : v.split(' '); return p[0] + ' ' + (p[1] || p[0]); }
   function sized(part, w, l, rim) { return (w + 2 * rim) / (T.width + (part === halo ? 2 * T.halo : 0)) + ' ' + (l ? (l + 2 * rim) / (T.length + (part === halo ? 2 * T.halo : 0)) : 0); }
-  function middle() { list.put(sharp(T.gap / 2 + T.inset + T.width / 2), sharp((sep.clientHeight - T.length) / 2)); }
+  function middle() { list.put(sharp(T.line / 2 + T.inset + T.width / 2), sharp((sep.clientHeight - T.length) / 2)); }
   // Its size at rest where it has no place to come from: nothing, out of the line; without hover, the quiet handle.
   function small() { return fine.matches ? [sized(halo, T.line, 0, 0), sized(core, T.line, 0, 0)] : ['1 1', '1 1']; }
   function go(on, time) {
@@ -846,7 +847,7 @@ if (seen.rowCount === 0) return skip(event);</pre></div></article><div class="co
     x = list.x + was[0]; y = list.y + was[1];
     running.forEach(function (a) { a.cancel(); }); running = [];
     handle = on; moving = true; list.kept = true; list.away = on || grows;
-    list.el.classList.remove('quiet'); list.el.classList.add('away'); sep.classList.add('on');
+    list.el.classList.remove('quiet'); list.el.classList.add('away');
     if (list.away) middle(); else list.place();
     var to = on ? [sized(halo, T.handleWidth, T.handleLength, T.handleHalo), sized(core, T.handleWidth, T.handleLength, 0)] : grows ? small() : ['1 1', '1 1'];
     halo.style.scale = to[0]; core.style.scale = to[1];
@@ -859,14 +860,14 @@ if (seen.rowCount === 0) return skip(event);</pre></div></article><div class="co
   function arrived() {
     running = []; moving = false;
     if (handle) return;
-    list.away = list.kept = false; list.el.classList.remove('away'); sep.classList.remove('on');
+    list.away = list.kept = false; list.el.classList.remove('away');
     if (!fine.matches) quiet(); else if (!list.scrolls()) list.el.classList.remove('on'); else if (!list.busy()) list.rest(0);
   }
-  // No hover: the handle stays, quiet, in the middle of the gap, as large as the thumb.
+  // No hover: the handle stays, quiet, in the middle of the line, as large as the thumb.
   function quiet() { list.away = true; list.el.classList.add('on', 'away', 'quiet'); halo.style.scale = core.style.scale = ''; middle(); }
   function settle() {
     running.forEach(function (a) { a.cancel(); }); running = []; clearTimeout(waiting); waiting = 0; measure(); handle = moving = list.away = list.kept = false;
-    list.el.classList.remove('on', 'away', 'quiet'); sep.classList.remove('on'); halo.style.scale = core.style.scale = '';
+    list.el.classList.remove('on', 'away', 'quiet'); halo.style.scale = core.style.scale = '';
     if (!fine.matches) quiet();
   }
   settle();
@@ -876,7 +877,7 @@ if (seen.rowCount === 0) return skip(event);</pre></div></article><div class="co
   function off() { clearTimeout(waiting); waiting = 0; if (handle && !sep.classList.contains('drag') && !focused()) go(false, T.back); }
   sep.addEventListener('pointerover', function (e) {
     if (e.pointerType === 'touch') return;
-    // A thumb that shows because the list scrolls keeps the pointer; the rest of the gap is the divider.
+    // A thumb that shows because the list scrolls keeps the pointer while it is on it; everywhere else it is the divider.
     if (list.el.contains(e.target)) { clearTimeout(waiting); waiting = 0; return; }
     if (handle || waiting) return;
     if (moving) go(true, T.out); else waiting = setTimeout(function () { go(true, T.out); }, T.intent);
@@ -888,7 +889,7 @@ if (seen.rowCount === 0) return skip(event);</pre></div></article><div class="co
   sep.addEventListener('pointerdown', function (e) {
     if (e.button !== 0) return;
     e.preventDefault(); sep.setPointerCapture(e.pointerId); sep.classList.add('drag'); if (!handle) go(true, T.out);
-    // It moves by as much as the pointer does, wherever in the gap the pointer took hold.
+    // It moves by as much as the pointer does, wherever the pointer took hold.
     var r = work.getBoundingClientRect(), hold = e.clientX - sep.getBoundingClientRect().left;
     function move(ev) { want = show((ev.clientX - hold - r.left) / r.width * 100); }
     function up(ev) {

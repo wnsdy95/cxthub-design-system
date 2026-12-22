@@ -454,7 +454,7 @@
   --scrollbar-color:             var(--color-ink);
   --scrollbar-halo-color:        var(--color-paper);
   --scrollbar-hide-delay:        var(--delay-linger);
-  --divider-grab-width:          var(--layout-target-min);  /* the gap between the panes; all of it can be grabbed */
+  --divider-grab-width:          var(--layout-target-min);  /* lies over the line and takes no room */
   --divider-handle-width:        var(--size-mark-small);
   --divider-handle-length:       var(--space-9);
   --divider-halo-width:          var(--border-width-strong);

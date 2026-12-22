@@ -68,7 +68,7 @@ notices, page states) apply to every row and are not repeated.
 | App error | in place of a screen that broke | [notfound.html](../explorations/2026-12-juice/swiss/notfound.html) | 51 |
 | Back from GitHub, in the other tab | after choosing repositories on GitHub | [account.html#github](../explorations/2026-12-juice/swiss/account.html#github) | 47 |
 | Scrollbar | everything that scrolls, except rows of tabs and chips | [app.html](../explorations/2026-12-juice/swiss/app.html) (moving), [scrolling.html](../explorations/2026-12-juice/swiss/scrolling.html) (every state) | 57 |
-| Divider | between the commit list and the open commit, wider than 960px | [app.html](../explorations/2026-12-juice/swiss/app.html) (moving), [scrolling.html](../explorations/2026-12-juice/swiss/scrolling.html) (every state) | 23 |
+| Divider: the line and its handle | between the commit list and the open commit, wider than 960px | [app.html](../explorations/2026-12-juice/swiss/app.html) (moving), [scrolling.html](../explorations/2026-12-juice/swiss/scrolling.html) (every state) | 23 |
 | Sheet | the checkout, cancelling a subscription, and any question that needs one | [billing.html](../explorations/2026-12-juice/swiss/billing.html) | 26, 27 |
 
 ## Keeping it true

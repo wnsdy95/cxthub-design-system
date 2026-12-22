@@ -14,6 +14,22 @@ This repository decides how that product looks and feels.
 [`components/COVERAGE.md`](components/COVERAGE.md) maps every cxthub screen to the
 page that shows it.
 
+**v2.5** brings the line between the panes back and puts every scrollbar at the right end
+of its own area. It replaces what v2.3 says below about the divider: hiding the line was a
+mistake in the brief.
+
+- **Divider** (section 23). The line is always there; only the handle comes and goes. The
+  gap is gone: the list ends at the line and the context pane begins at it. What can be
+  grabbed lies over both and takes no room.
+- **Scrollbar** (section 57). It stands beside the edge a person sees: a line, a border or
+  the window. The commit list's is beside the line, and section 23 says when the pointer
+  gets the scrollbar and when the divider.
+- **Legal pages** (section 53). The note at the top links to the Korean original, which
+  governs, and the Korean page links back.
+- **Landing page.** The headline no longer makes the page scroll sideways between 801 and
+  1333px. Its words, size and line breaks are the same.
+- **Tokens.** None added, changed, renamed or removed.
+
 **v2.4** takes the choice of language off every page. CXTHub follows the browser's language:
 Korean for a browser that has Korean first, English for every other. This was the owner's
 decision, and it replaces what v2.1 and v2.2 say below about the language switcher.

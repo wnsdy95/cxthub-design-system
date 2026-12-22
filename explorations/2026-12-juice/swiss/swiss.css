@@ -125,23 +125,23 @@
 .on-slab > .thumb i { background: var(--color-on-slab); }
 .on-slab > .thumb i:first-child { background: var(--color-slab); }
 
-/* ---- Divider: the gap between the panes. All of it can be grabbed. At rest it is empty paper. Its handle is the thumb of
-   the list before it (.thumb inside .split), which the script brings here and back. ---- */
-.split { position: relative; z-index: var(--z-sticky); touch-action: none; user-select: none; }
+/* ---- Divider: the line between the panes. It is always there and never changes. What can be grabbed (::after) lies over it
+   and takes no room: a little of the list, the rest in the padding of the pane after the line. Its handle is the thumb of
+   the list (.thumb inside .split), which the script brings here and back. ---- */
+.split { position: relative; z-index: var(--z-sticky); background: var(--color-ink); touch-action: none; user-select: none; }
 .js .split { cursor: col-resize; }
-.split::after { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: var(--border-width-hairline); background: var(--color-ink); opacity: 0; transition: opacity var(--duration-base) var(--easing-out); }
-.split.on::after { opacity: 1; transition: none; }
+.split::after { content: ""; position: absolute; top: 0; bottom: 0; left: calc(var(--space-2) * -1); width: var(--divider-grab-width); }
 .split > .thumb { right: 100%; }
 /* While it is the handle, or on its way, the pointer belongs to the divider. */
 .split > .thumb.away { pointer-events: none; }
 .split:focus-visible { outline: none; }
-.split:focus-visible::before { content: ""; position: absolute; top: 50%; left: 50%; width: var(--divider-handle-width); height: var(--divider-handle-length); transform: translate(-50%, -50%); outline: var(--focus-width) solid var(--color-focus); outline-offset: var(--focus-offset); }
+.split:focus-visible::before { content: ""; position: absolute; top: calc(50% - var(--divider-handle-length) / 2); left: calc(50% - var(--divider-handle-width) / 2); width: var(--divider-handle-width); height: var(--divider-handle-length); outline: var(--focus-width) solid var(--color-focus); outline-offset: var(--focus-offset); }
 /* Without hover nobody could find it: a quiet handle stays, as large as the thumb. */
 .split > .thumb.quiet i { background: var(--color-ink-muted); }
 .split > .thumb.quiet i:first-child { background: var(--color-paper); }
 /* High contrast: the system's own scrollbars, and system colors for the line and the handle, which are backgrounds. */
 @media (forced-colors: active) {
-  .split::after, .thumb i, .split > .thumb.quiet i { forced-color-adjust: none; background: CanvasText; }
+  .split, .thumb i, .split > .thumb.quiet i { forced-color-adjust: none; background: CanvasText; }
   .thumb i:first-child, .split > .thumb.quiet i:first-child { background: Canvas; }
 }
 

@@ -1,4 +1,4 @@
-# CXTHub component spec, v2.4
+# CXTHub component spec, v2.5
 
 This is the contract for every component the reference screens use. cxthub
 copies this file and `tokens/tokens.css` at a pinned commit of this
@@ -183,7 +183,8 @@ Reading text never runs wider than `--layout-measure`.
 CXTHub follows the browser's language. Someone whose browser has Korean as its first
 language gets Korean; everyone else gets English, whatever their language is. There is no
 setting for it and nothing is remembered: a change in the browser shows at the next load.
-So no page draws a choice of language.
+So no page draws a choice of language. The one link between the two is on the legal pages,
+because the Korean version governs there (section 53).
 
 Every page works in both:
 
@@ -1150,66 +1151,78 @@ setup address"); the result is announced through `role="status"`.
 Reference: `app.html` (`.split`) for the movement, `scrolling.html` for every state
 standing still.
 
-**Anatomy.** A gap of paper, `--divider-grab-width` wide, between the commit list and
-the context pane. All of it can be grabbed. In its middle, only when it is wanted: a
-hairline ink line from top to bottom, and an ink handle on it, `--divider-handle-width`
-by `--divider-handle-length`, with a paper halo of `--divider-halo-width`. The handle is
-not a part of its own: it is the thumb of the commit list's scrollbar (section 57), which
-comes here and goes back.
+**Anatomy.** A hairline ink line between the commit list and the context pane, from top
+to bottom. It is always there, on every screen that has the two side by side, and it never
+fades, moves or changes its color or width. On it, only when it is wanted, an ink handle,
+`--divider-handle-width` by `--divider-handle-length`, with a paper halo of
+`--divider-halo-width`. The handle is not a part of its own: it is the thumb of the commit
+list's scrollbar (section 57), which comes here and goes back.
 
-The graph column never gets narrower than `--graph-column-min-width`; the context pane
-never narrower than `--layout-pane-min-width`. The split starts at
-`--layout-split-default` percent. The panes stand on whole pixels, so the handle stays
-sharp.
-
-**Two panes without a line.** The gap parts them. The list's rules and the selected row's
-ink run to the gap and end there. In the context pane every rule begins where the text
-begins, at the gap's other side, so the pane has no padding of its own at the left. No
-other line is added.
+- The list ends at the line: its rules, the rule under its head and the selected row's ink
+  run up to it. The context pane begins at the line; its rules start there, and its text
+  keeps `--space-6` from it.
+- What can be grabbed lies over the line and takes no room. It is `--divider-grab-width`
+  wide: `--space-2` of it over the list, the rest over the context pane's padding, where
+  there is nothing to click.
+- The graph column never gets narrower than `--graph-column-min-width`; the context pane
+  never narrower than `--layout-pane-min-width`. The split starts at
+  `--layout-split-default` percent. The panes stand on whole pixels, so the line and the
+  handle stay sharp.
 
 **States.**
 
 | State | Line | Handle |
 |---|---|---|
-| at rest | hidden | hidden |
-| pointer over the gap for `--divider-show-delay` | shows | comes out of the scrollbar |
-| dragging, also when the pointer leaves the gap | shows | shows |
+| at rest | shows | hidden |
+| pointer over the grab area for `--divider-show-delay` | shows | comes out of the scrollbar |
+| dragging, also when the pointer leaves the area | shows | shows |
 | focused from the keyboard | shows | shows at once, with the ring round it at `--focus-offset` |
-| a screen without hover, wider than 960px | hidden until a finger holds the gap | always there, quiet: as large as the thumb, `--color-ink-muted`; under a finger it grows to the handle |
+| a screen without hover, wider than 960px | shows | always there, quiet: as large as the thumb, `--color-ink-muted`; under a finger it grows to the handle |
 
-- A pointer that only crosses the gap starts nothing. A press does not wait: the handle
-  can be grabbed from the first moment, wherever in the gap the pointer is, and it moves
+- A pointer that only crosses the line starts nothing. A press does not wait: the handle
+  can be grabbed from the first moment, wherever in the area the pointer is, and it moves
   by as much as the pointer does.
-- double-click: back to the default split;
-- the wheel over the gap scrolls the commit list;
-- the thumb and the gap do not overlap: the thumb stands inside the list, at its edge.
-  A thumb that shows because the list scrolls keeps the pointer while it is on it.
+- double-click: back to the default split.
+
+**Scrollbar or divider.** The list's thumb stands beside the line, inside the grab area.
+What the pointer gets there:
+
+| The pointer is | It gets |
+|---|---|
+| on the thumb, while the thumb shows because the list scrolls | the scrollbar: the arrow, and a drag scrolls |
+| anywhere else in the grab area | the divider: `col-resize`, and a drag resizes |
+| anywhere in the grab area while no thumb shows, or while it is the handle | the divider |
+
+- The thumb keeps the pointer as long as the pointer is on it: it does not leave for the
+  line under someone's hand.
+- The wheel scrolls the pane it is over: left of the line the list, right of it the
+  context pane.
 
 **From scrollbar to handle.** One piece that changes, not two that fade.
 
-1. The line shows at once. The thumb is where the list's scroll position puts it, or
-   appears there at once.
-2. It moves to the middle of the gap and grows into the handle on the way, over
-   `--duration-slow` with `--easing-in-out`, whatever the distance.
+1. The thumb is where the list's scroll position puts it, or appears there at once.
+2. It leaves the list's edge, moves to the middle of the line and grows into the handle on
+   the way, over `--duration-slow` with `--easing-in-out`, whatever the distance.
 3. The pointer leaves: it goes back to where the list stands now, over `--duration-base`.
-   Then the line and the piece fade together, over `--duration-base`. If the list has just
-   been scrolled, the thumb stays for its own wait.
+   Then it fades, over `--duration-base`. If the list has just been scrolled, the thumb
+   stays for its own wait. When the handle goes, only the handle goes.
 
 - A list too short to scroll has no thumb. The handle then grows out of the line in its
   place, in the same time, and shrinks back into it.
 - The pointer comes back, or leaves, half-way: the piece turns around from where it is.
 - While the piece is the handle, the list has no thumb.
-- Less motion: no way and no growing. The line and the handle are there at once and gone
-  at once; the wait before them stays.
+- Less motion: no way and no growing. The handle is there at once and gone at once; the
+  wait before it stays.
 - Only position, scale and opacity change. To let the piece turn around and the list
   scroll meanwhile, set the new place at once and animate the distance to it down to
   nothing.
 - High contrast mode: the list has the system's scrollbar, so the handle grows in its
   place; the line and the handle take the system's text color.
 
-**Tokens.** `--divider-grab-width`, `--divider-handle-width`, `--divider-handle-length`,
-`--divider-halo-width`, `--divider-show-delay`, `--duration-slow`, `--duration-base`,
-`--easing-in-out`, `--color-ink`, `--color-ink-muted`, `--color-paper`, `--color-focus`,
+**Tokens.** `--border-width-hairline`, `--divider-grab-width`, `--divider-handle-width`,
+`--divider-handle-length`, `--divider-halo-width`, `--divider-show-delay`,
+`--duration-slow`, `--duration-base`, `--easing-in-out`, `--color-ink`,
+`--color-ink-muted`, `--color-paper`, `--color-focus`, `--space-2`, `--space-6`,
 `--graph-column-min-width`, `--layout-pane-min-width`, `--layout-split-default`.
 
 **Keyboard and screen reader.**
@@ -1220,8 +1233,8 @@ other line is added.
 - Left and Right move it 2 percent (10 with Shift); Home and End go to the
   limits; Enter goes back to the default.
 - The label says what it resizes ("Resize the commits and the session").
-- The line and the handle are drawings: the separator is there for a screen reader and in
-  the tab order also while nothing shows.
+- The handle is a drawing: the separator is there for a screen reader and in the tab order
+  also while no handle shows.
 
 **Breakpoints.** At 960px and below there is no divider: the list and the
 commit are two views, with a back link (section 7) in the commit view.
@@ -2522,8 +2535,24 @@ Reference: `legal.html` (`.doc`, `.toc`).
 **Anatomy.** At the left, on this page: the articles as links. At the right, at
 most `--layout-measure` wide: the title in the display size
 (`--font-size-43`), the date it takes effect, a lead paragraph, a note on which
-language governs, the operator as a `<dl>` in a box, then the articles: a heading,
+version governs, the operator as a `<dl>` in a box, then the articles: a heading,
 paragraphs, square-marked lists. `--space-7` between articles.
+
+*The version that governs.* The Korean version of these documents is the original, so
+everyone must be able to open it, whatever their browser's language. Every document that
+has a Korean original begins with a note, and the note ends with a plain text link:
+
+| Shown | The note says | Its link |
+|---|---|---|
+| in English | "This English version is a translation. The Korean version is the original and governs if the two differ." | "Read the Korean original" |
+| in Korean, by the link or because the browser is Korean | in Korean, that this is the original and governs | "Read the English translation", in English and with `lang="en"`, because it is there for someone who reads English |
+
+- The link opens the same document in the other language, at an address of its own that
+  names the language, so a reload or a link sent to someone shows the same version.
+- It changes nothing else: every other page still follows the browser (section 1), and
+  nothing is remembered.
+- The page's `lang` is that of the version shown; the link says where it leads with
+  `hreflang`.
 
 **States.** The article a link leads to is not marked, only scrolled to. A
 document that is not set up on this server is the not-found page.
@@ -2659,7 +2688,9 @@ Reference: `app.html` for the movement, `scrolling.html` for every state standin
 **Anatomy.** Only a thumb: no track, no arrows, and no room kept for it, so nothing
 shifts when it appears. It lies over the content at the right edge of the area that
 scrolls, or at the lower edge when the area scrolls sideways, `--scrollbar-inset` from
-that edge.
+that edge. The edge is the one a person sees: a line, a border or the window. The commit
+list's thumb stands beside the line between the panes, a sheet's beside its border, a
+page's at the window's edge.
 
 - It is `--scrollbar-width` thin and `--scrollbar-length` long, the same however long the
   content is. Its place says how far down you are: at the start and at the end it stands
@@ -2695,6 +2726,9 @@ the text of the consent band, and a page that scrolls as a whole. Except:
 - a row of tabs or chips (sections 3, 11 and 13) has none: the thumb would lie on the
   words. The item cut off at the edge says that there is more, and the current one is
   scrolled into view;
+- the consent band beside its buttons (wider than 800px, in a low window): the text's
+  column has no line at its right, so the thumb stands at the end of the column. Over the
+  buttons the text scrolls from edge to edge of the band;
 - a text area and an open select are the browser's, with the browser's bar;
 - a screen without hover, and high contrast mode (`forced-colors`): the system's own bar.
 
@@ -2702,11 +2736,14 @@ the text of the consent band, and a page that scrolls as a whole. Except:
 
 - Two boxes: a frame that keeps its place, and in it the box that scrolls. The thumb is a
   child of the frame, after the box, so it does not scroll away and is not cut off. For
-  the commit list the divider is the frame.
+  the commit list the divider is the frame, and the thumb stands to the left of its line.
 - The browser's bar is hidden (`scrollbar-width: none`) only where the thumb is drawn. Set
   the class that hides it before the first paint, as the theme is, or the page moves
   sideways when the bar goes. Without the script the browser's bar stays.
 - The thumb is outside of the box, so hand the wheel over it on to the box.
+- The border goes on the frame and the padding into the box, so that neither pushes the
+  thumb away from the edge. An area whose content keeps to a measure (a view on a wide
+  window) scrolls over the whole width all the same.
 - Follow the scroll event and set a transform, nothing else. Do not measure or change
   anything in the list.
 
