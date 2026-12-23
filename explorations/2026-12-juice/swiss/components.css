@@ -450,7 +450,7 @@ mark { background: var(--color-mark); color: var(--color-on-mark); }
   .cols, .sec-2, .panes { grid-template-columns: minmax(0, 1fr); }
   .cols > nav, .cols > aside { padding: var(--space-6) 0 0; border-right: 0; }
   .cols > main, .cols > div { padding-left: 0; }
-  .cols > nav:has(> .nav-fold) { padding-top: var(--space-2); }
+  .cols > .nav-pages + main { padding-top: var(--space-4); }
   /* The head on every tab but the first: one line (SPEC section 48). */
   .cols > .is-short { padding-top: var(--space-3); }
   .is-short > .stack { display: flex; align-items: center; gap: var(--space-3); }

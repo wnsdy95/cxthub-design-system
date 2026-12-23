@@ -82,8 +82,8 @@
       "missing": "Never missing."
     },
     "paid_until": {
-      "holds": "the end of the period already paid for: in B1 the last day a restore brings the plan back, in F2 the day the plan ends",
-      "missing": "In B1, when no plan can come back, send `deletion-deleted`. It has neither this row nor the paragraph about payments, and is the same otherwise. In F2 never missing."
+      "holds": "the end of the period already paid for: in B1 a restore before that day brings the plan back, in F2 the plan ends on that day",
+      "missing": "In B1, when a restore cannot let the plan go on, send `deletion-deleted`. It has neither this row nor the paragraph about the plan, and is the same otherwise. In F2 never missing."
     },
     "plan": {
       "holds": "Basic, Pro or Enterprise",
@@ -352,7 +352,7 @@
       "heading": "{{name}} was deleted",
       "body": [
         "Nobody can reach the {{kind}} any more, but nothing is lost yet: you can restore it.",
-        "Its payments are paused. If you restore it by {{paid_until}}, its {{plan}} plan and the automatic payment go on. After that the plan ends."
+        "Its {{plan}} plan is paused, and nothing is charged while it is deleted. If you restore it before {{paid_until}}, the plan goes on. The person who pays for it now then keeps paying, unless they have no access any more. After that day the plan does not come back, and the payments are cancelled."
       ],
       "facts": [
         [
@@ -690,7 +690,7 @@
       "preheader": "The next payment is on {{next_payment}}.",
       "heading": "The plan of {{name}} goes on",
       "body": [
-        "The {{kind}} {{name}} was restored, so its plan and the automatic payment by PayPal go on.",
+        "The {{kind}} {{name}} was restored, so its plan goes on. You pay for it by PayPal, as before the deletion.",
         "Nothing was charged while it was deleted."
       ],
       "facts": [
@@ -711,7 +711,7 @@
         "Open billing",
         "{{link}}"
       ],
-      "note": "To stop the payments, cancel the plan there or in your PayPal account.",
+      "note": "The plan can be used until the day of the next payment, and that payment renews it. If you do not want to pay any more, cancel the plan there or in your PayPal account before that day. It then ends on that day.",
       "why": "You receive this because you pay for {{name}}.",
       "sample": {
         "kind": "repository",
@@ -730,8 +730,8 @@
       "preheader": "Nothing more will be charged.",
       "heading": "The plan of {{name}} is not renewed",
       "body": [
-        "The {{kind}} {{name}} was restored. It keeps its plan until the end of the period already paid for.",
-        "The automatic payment by PayPal is cancelled, and nothing more will be charged."
+        "The {{kind}} {{name}} was restored, but your automatic payment by PayPal did not go on. It is cancelled, and nothing more will be charged.",
+        "Nobody pays for the plan now. It is paid for until {{paid_until}} and is not renewed after that."
       ],
       "facts": [
         [
@@ -743,10 +743,48 @@
           "{{restored}}"
         ],
         [
-          "Plan ends",
+          "Paid until",
           "{{paid_until}}"
         ]
       ],
+      "note": "You do not have to do anything. To keep a plan, an owner of the {{kind}} can subscribe again under Settings > Billing. The new subscription is paid for from the day it is bought. Without a plan everything stays readable, but above the limits of Free it takes no new uploads.",
+      "why": "You receive this because you paid for {{name}}.",
+      "sample": {
+        "kind": "repository",
+        "name": "acme-labs/checkout",
+        "plan": "Basic",
+        "restored": "December 22, 2026",
+        "paid_until": "January 14, 2027"
+      }
+    },
+    {
+      "id": "F2",
+      "title": "Payments stopped",
+      "variant": "the reader has no access any more",
+      "file": "payments-stopped-no-access",
+      "subject": "Payments stopped for a restored {{kind}}",
+      "preheader": "Nothing more will be charged.",
+      "heading": "The plan of {{name}} is not renewed",
+      "body": [
+        "The {{kind}} {{name}} was restored, but your automatic payment by PayPal did not go on. It is cancelled, and nothing more will be charged.",
+        "You no longer have access to it, so your payment does not go on.",
+        "Nobody pays for the plan now. It is paid for until {{paid_until}} and is not renewed after that."
+      ],
+      "facts": [
+        [
+          "Plan",
+          "{{plan}}"
+        ],
+        [
+          "Restored",
+          "{{restored}}"
+        ],
+        [
+          "Paid until",
+          "{{paid_until}}"
+        ]
+      ],
+      "note": "You do not have to do anything. To keep a plan, an owner of the {{kind}} can subscribe again under Settings > Billing. The new subscription is paid for from the day it is bought. Without a plan everything stays readable, but above the limits of Free it takes no new uploads.",
       "why": "You receive this because you paid for {{name}}.",
       "sample": {
         "kind": "repository",

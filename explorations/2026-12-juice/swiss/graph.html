@@ -87,6 +87,9 @@ footer { max-width: var(--layout-width-6); margin: 0 auto; padding: var(--space-
 .eg-m { font-size: var(--font-size-12); line-height: var(--line-height-12); color: var(--color-ink-soft); }
 .eg-t { display: inline-flex; flex-wrap: wrap; gap: var(--space-1); }
 .eg .cg-rel { white-space: normal; }
+.rel-eg { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); margin-top: var(--space-2); }
+.rel-eg-s { max-width: var(--layout-menu-width); }
+.rel-eg code { font: inherit; }
 /* end v2 */
 @media (max-width: 800px) {
   .sheets { grid-template-columns: minmax(0, 1fr); }
@@ -147,6 +150,7 @@ footer { max-width: var(--layout-width-6); margin: 0 auto; padding: var(--space-
 <li>The drawing is decorative to screen readers: the graph column is <code>aria-hidden</code>, and the row&rsquo;s text carries everything it shows.</li>
 <li>Solid is a Git parent or a merge; a pull request merged by squash or rebase counts, and its line leads to the branch&rsquo;s newest commit, where that lane ends. Dashed leads to a copy&rsquo;s earlier version or a cherry-pick&rsquo;s source. Dotted, only at the bottom, says the lane goes on below the commits shown.</li>
 <li>A line that passes a row can change from dashed to solid there, when its commit is also merged. A relation adds one line of text to its row; the node stays level with the first line.</li>
+<li>A label that names several commits goes on in a new line inside its box and is never wider than its row. A commit is not broken, and a comma stays with the commit before it.<div class="rel-eg"><p><span class="cg-rel cg-rel-link"><span>Cherry-picked as</span><span class="cg-rel-to"><a href="app.html"><code>b8801de</code></a>,</span> <span class="cg-rel-to"><a href="app.html"><code>5c92e07</code></a>,</span> <span class="cg-rel-to"><a href="app.html"><code>e13a4f6</code></a>,</span> <span class="cg-rel-to"><a href="app.html"><code>07bd52c</code></a></span></span></p><p class="rel-eg-s"><span class="cg-rel cg-rel-link"><span>Cherry-picked as</span><span class="cg-rel-to"><a href="app.html"><code>b8801de</code></a>,</span> <span class="cg-rel-to"><a href="app.html"><code>5c92e07</code></a>,</span> <span class="cg-rel-to"><a href="app.html"><code>e13a4f6</code></a>,</span> <span class="cg-rel-to"><a href="app.html"><code>07bd52c</code></a></span></span></p></div></li>
 <li>A node&rsquo;s shape says what it is; its fill says its state. Selected grows a little, on the inverted row; highlighted has a thin ring on a pale mark row, and the row says &ldquo;same segment&rdquo;.</li>
 <li>Lanes are given in order, main first. Past eight, cxthub reuses them from lane 1; the branch label in the row tells them apart.</li>
 <li>Many lanes stand closer together, evenly, but the first eight never closer than the least distance. A row&rsquo;s text begins beside the lanes that this row draws, a line that only passes it included, so a busy stretch does not push the other rows away from their graph.</li>

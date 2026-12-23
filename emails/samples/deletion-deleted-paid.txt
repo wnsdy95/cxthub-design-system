@@ -2,7 +2,7 @@ acme-labs/checkout was deleted
 
 Nobody can reach the repository any more, but nothing is lost yet: you can restore it.
 
-Its payments are paused. If you restore it by January 14, 2027, its Basic plan and the automatic payment go on. After that the plan ends.
+Its Basic plan is paused, and nothing is charged while it is deleted. If you restore it before January 14, 2027, the plan goes on. The person who pays for it now then keeps paying, unless they have no access any more. After that day the plan does not come back, and the payments are cancelled.
 
 Deleted: December 17, 2026
 Paid until: January 14, 2027

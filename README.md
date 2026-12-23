@@ -14,6 +14,20 @@ This repository decides how that product looks and feels.
 [`components/COVERAGE.md`](components/COVERAGE.md) maps every cxthub screen to the
 page that shows it.
 
+**v2.15** brings five details in line with the web app and takes over the words of four e-mails.
+
+- **Account pages** (section 48). The list of pages stands beside the page, or not at all: at
+  960px and below the account menu leads to the same pages. The closed line of v2.12 is gone.
+- **Menus of the bar** (section 9). The account menu holds Deleted too. When a page is chosen
+  and the bar stays, the focus goes to the menu's button.
+- **A relation that names several commits** (section 29) goes on in a new line inside its box.
+- **On Hold** (section 4) has no hint in the side menu; its page says it.
+- **After a deletion** (section 48) the app opens Deleted, with a note over the list.
+- **E-mails** (`emails/`). `deletion-deleted-paid`, `payments-continue` and `payments-stopped`
+  have the words approved for a paused plan, and `payments-stopped-no-access` is new.
+- **Tokens.** None added, renamed or removed. **Breaking:** the class `.nav-fold` is gone;
+  `.nav-pages` is the list itself, and `.cg-rel-to` is one commit in a relation label.
+
 **v2.14** draws the last page that had no reference and brings deleting in line with the web app.
 
 - **Deleted** (section 48, `deletions.html`). What can still be restored and until when: every
@@ -199,7 +213,7 @@ What v2 changed since v1 (`188e75c`):
 - **Merged values.** Near-duplicate neutrals now share one step: soft and muted
   text, panel, hairline, the dark slab, the mark tint, the warning ground and lane 7
   moved by an amount that is hard or impossible to see.
-- **Commit graph.** It matches cxthub at `2112bcf`: merged work is a ring around a
+- **Commit graph.** It matches cxthub at `ae9b270`: merged work is a ring around a
   dot, a squash or rebase merge adds a small mark, and the dashed line joins earlier
   versions and picked commits.
 - **Checks.** `scripts/layers.mjs` keeps raw values and primitives out of the pages

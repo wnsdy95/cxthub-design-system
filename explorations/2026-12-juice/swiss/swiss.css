@@ -88,15 +88,8 @@ details[open] > summary:not(.btn, .icon-btn, .user-pill)::before { rotate: 90deg
 [data-fade="both"]:not(.is-pinned) { mask-image: linear-gradient(to right, transparent, currentColor var(--space-6), currentColor calc(100% - var(--space-6)), transparent); }
 /* The ring would fade with the edge. */
 [data-fade]:focus-visible { mask-image: none; }
-/* The list of pages beside the content: at 960px and below one closed line that names it (SPEC section 48). */
-.nav-fold { display: none; }
-.nav-fold svg { flex: none; width: var(--size-icon-small); height: var(--size-icon-small); fill: none; stroke: currentColor; }
-@media (max-width: 960px) {
-  .nav-fold:not([hidden]) { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); width: 100%; min-height: var(--button-height-large); padding: var(--space-2) 0; border: 0; border-bottom: var(--border-width-hairline) solid var(--color-ink); border-radius: var(--radius-none); background: none; color: var(--color-ink); font-family: var(--font-sans); font-size: var(--font-size-13); line-height: var(--line-height-13); font-weight: var(--font-weight-bold); text-align: left; cursor: pointer; }
-  .nav-fold[aria-expanded="true"] svg { transform: scaleY(-1); }
-  .nav-fold:not([hidden]) + ul { border-top: 0; }
-  .nav-fold[aria-expanded="false"]:not([hidden]) + ul { display: none; }
-}
+/* The list of pages of the account area: only where it stands beside the page. Below that the account menu leads to the same pages (SPEC section 48). */
+@media (max-width: 960px) { .nav-pages { display: none; } }
 .vh { position: absolute !important; width: var(--border-width-hairline); height: var(--border-width-hairline); overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .ag::before { content: ""; display: inline-block; width: var(--size-mark-small); height: var(--size-mark-small); margin-right: var(--space-2); vertical-align: var(--space-hair); background-color: var(--agent-claude); }
 .ag-codex::before { background-color: var(--agent-codex); }
@@ -179,6 +172,9 @@ details[open] > summary:not(.btn, .icon-btn, .user-pill)::before { rotate: 90deg
 .cg-branch.cg-head { background: var(--color-ink); color: var(--color-paper); --lane-main: var(--lane-main-on-ink); --lane-1: var(--lane-1-on-ink); --lane-2: var(--lane-2-on-ink); --lane-3: var(--lane-3-on-ink); --lane-4: var(--lane-4-on-ink); --lane-5: var(--lane-5-on-ink); --lane-6: var(--lane-6-on-ink); --lane-7: var(--lane-7-on-ink); }
 .cg-rel { display: inline-flex; align-items: center; padding: var(--graph-label-padding-y) var(--graph-label-padding-x); border: var(--graph-label-border-width) solid var(--color-ink); background: var(--color-paper); color: var(--color-ink); font-family: var(--font-mono); font-size: var(--graph-label-font-size); line-height: var(--line-height-label); white-space: nowrap; }
 .cg-rel.cg-rel-link { border-style: var(--graph-label-link-border-style); }
+/* Several commits in one label: each is a piece of its own, with the comma after it. The box goes on in a new line and is never wider than its row. */
+.cg-rel:has(> .cg-rel-to) { flex-wrap: wrap; gap: 0 var(--space-1); max-width: 100%; }
+.cg-rel-to a { display: inline-block; min-height: var(--layout-target-min); line-height: var(--layout-target-min); }
 
 /* ---- Segment switcher (see graph.html). The rows are tabs; the details below are the tab panel. ---- */
 .segsw-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-3); }

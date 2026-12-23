@@ -229,16 +229,14 @@
 
     @media (max-width: 960px) {
       .wordmark-t { position: absolute; width: var(--border-width-hairline); height: var(--border-width-hairline); overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-    .workspace { grid-template-columns: var(--layout-width-1) minmax(0, 1fr); }
+    .workspace { display: block; }
+    main { padding: var(--space-4) 0 var(--space-9); }
     .total { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
     .total > div:nth-child(2) { border-right: none; }
     .total > div:nth-child(-n+2) { border-bottom: var(--border-width-hairline) solid var(--color-ink); }
     .total > div:nth-child(3) { padding-left: 0; }
     }
     @media (max-width: 800px) { .topbar { padding: 0 var(--space-4); }
-    .workspace { display: block; }
-    .side { border-right: none; padding: var(--space-2) 0 0; }
-    main { padding: var(--space-6) 0 var(--space-9); }
     .total { grid-template-columns: minmax(0, 1fr); }
     .total > div { padding: var(--space-3) 0 !important; border-right: none; border-bottom: var(--border-width-hairline) solid var(--color-ink); }
     .total > div:last-child { border-bottom: none; }
@@ -262,12 +260,12 @@
       <div class="user-area">
         <fieldset class="theme"><legend>Theme</legend><label title="Auto"><input type="radio" name="theme" id="t-auto" checked><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M8 2.5a5.5 5.5 0 0 1 0 11z" fill="currentColor"/></svg><span>Auto</span></label><label title="Light"><input type="radio" name="theme" id="t-light"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.5 1.5M11.5 11.5 13 13M13 3l-1.5 1.5M4.5 11.5 3 13"/></svg><span>Light</span></label><label title="Dark"><input type="radio" name="theme" id="t-dark"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1z"/></svg><span>Dark</span></label></fieldset>
         <details class="dd"><summary class="icon-btn"><span aria-hidden="true">+</span><span class="vh">Create new</span></summary><ul class="dd-menu"><li><a href="repository.html">New repository</a></li><li><a href="organization.html#create">New organization</a></li><li><a href="organization.html#create">New enterprise</a></li></ul></details>
-        <details class="dd"><summary class="user-pill"><span class="user-sq" aria-hidden="true"></span>alex<span class="vh">, Profile menu</span></summary><ul class="dd-menu"><li><a href="profile.html">@alex</a></li><li><a href="profile.html">My profile</a></li><li><a href="organization.html#create">My organizations</a></li><li><a href="organization.html#enterprise">My enterprises</a></li><li><a href="account.html#github">GitHub connections</a></li><li><a href="billing.html">Billing</a></li><li><a href="account.html">Account settings</a></li><li><a href="landing.html">Sign out</a></li><li class="theme-row" id="theme-row" hidden></li></ul></details>
+        <details class="dd"><summary class="user-pill"><span class="user-sq" aria-hidden="true"></span>alex<span class="vh">, Profile menu</span></summary><ul class="dd-menu"><li><a href="profile.html">@alex</a></li><li><a href="profile.html">My profile</a></li><li><a href="organization.html#create">My organizations</a></li><li><a href="organization.html#enterprise">My enterprises</a></li><li><a href="account.html#github">GitHub connections</a></li><li><a href="billing.html">Billing</a></li><li><a href="account.html">Account settings</a></li><li><a href="deletions.html">Deleted</a></li><li><a href="landing.html">Sign out</a></li><li class="theme-row" id="theme-row" hidden></li></ul></details>
       </div>
     </div>
   </header>
   <div class="workspace">
-    <nav class="side" aria-label="Personal navigation"><button type="button" class="nav-fold" aria-expanded="false" aria-controls="acct-pages" hidden>All account pages<svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></button><ul id="acct-pages"><li><a href="profile.html">My profile</a></li><li><a href="organization.html#create">My organizations</a></li><li><a href="organization.html#enterprise">My enterprises</a></li><li><a href="billing.html" aria-current="page">Billing</a></li><li><a href="account.html#github">GitHub connections</a></li><li><a href="account.html">Account settings</a></li><li><a href="deletions.html">Deleted</a></li></ul></nav>
+    <nav class="side nav-pages" aria-label="Personal navigation"><ul><li><a href="profile.html">My profile</a></li><li><a href="organization.html#create">My organizations</a></li><li><a href="organization.html#enterprise">My enterprises</a></li><li><a href="account.html#github">GitHub connections</a></li><li><a href="billing.html" aria-current="page">Billing</a></li><li><a href="account.html">Account settings</a></li><li><a href="deletions.html">Deleted</a></li></ul></nav>
     <main id="main">
 <div class="content">
 <div class="page-head"><h1 class="section-heading">Billing</h1><p class="body-text">Plans and storage of the personal space, organizations, repositories and enterprises you manage.</p></div>
@@ -387,15 +385,6 @@
   var theme = document.querySelector('.theme'), bar = theme.parentNode, row = document.getElementById('theme-row'), phone = window.matchMedia('(max-width: 600px)');
   function place() { row.hidden = !phone.matches; if (phone.matches) row.append(theme); else bar.prepend(theme); }
   phone.addEventListener('change', place); place();
-})();
-</script>
-<script>
-(function () {
-  // The list of pages is one closed line at 960px and below (SPEC section 48).
-  var line = document.querySelector('.nav-fold');
-  line.hidden = false;
-  line.addEventListener('click', function () { line.setAttribute('aria-expanded', line.getAttribute('aria-expanded') !== 'true'); });
-  line.parentNode.addEventListener('keydown', function (e) { if (e.key === 'Escape' && line.getAttribute('aria-expanded') === 'true') { line.setAttribute('aria-expanded', 'false'); line.focus(); } });
 })();
 </script>
 </body>

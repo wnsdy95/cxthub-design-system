@@ -1,7 +1,7 @@
 # Coverage: every cxthub screen and its reference
 
 At least one row for each route kind in cxthub's `frontend/web/src/route.ts` at
-commit `2112bcf`, and one for the landing page. The pages are in
+commit `ae9b270`, and one for the landing page. The pages are in
 `explorations/2026-12-juice/swiss/`; the numbers are sections of
 [SPEC.md](SPEC.md). Coverage is done when no cell is empty.
 
