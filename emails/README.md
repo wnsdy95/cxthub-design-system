@@ -3,7 +3,7 @@
 One frame, and every e-mail built from it. An e-mail looks like a page of CXTHub: soft
 white, the logo's black, square corners, hairlines, everything at the left.
 
-All fourteen e-mails are here, in twenty templates: A1, B1 and B2 have two versions, and E1
+All fifteen e-mails are here, in 21 templates: A1, B1 and B2 have two versions, and E1
 has one for each number of changes.
 
 | Where | What |
@@ -43,6 +43,7 @@ written by the script, from `emails.json`.
 | D4 Your address was changed | `email-changed` | Your CXTHub e-mail address was changed | If this was not you, undo it now. | `{{new_email}}` mina at mail.example.com<br>`{{link}}` https://cxthub.io/auth/action?mode=recoverEmail&... (329 characters)<br>`{{contact}}` legal at example.com |
 | E1 General notice | `notice-1` to `notice-4`, by the number of changes | {{title}} | {{preheader}} | `{{title}}` Our terms change on January 1, 2027<br>`{{preheader}}` What changes, and from when.<br>`{{intro}}` We changed our terms of service. Until January 1, 2027 the current terms apply.<br>`{{change_1}}` Article 3 now says how early we announce a change.<br>`{{change_2}}` Article 6 now names the currency of every price.<br>`{{change_3}}` Articles 4 and 5 are in simpler words. They mean the same.<br>`{{change_4}}` Refunds have a policy of their own, linked from the terms.<br>`{{date_label}}` Takes effect<br>`{{date}}` January 1, 2027<br>`{{action}}` Read the new terms<br>`{{link}}` https://cxthub.io/legal/terms<br>`{{contact}}` legal at example.com |
 | F1 Payments continue | `payments-continue` | Payments continue for a restored {{kind}} | The next payment is on {{next_payment}}. | `{{kind}}` repository<br>`{{next_payment}}` January 14, 2027<br>`{{name}}` acme-labs/checkout<br>`{{plan}}` Basic<br>`{{restored}}` December 22, 2026<br>`{{link}}` https://cxthub.io/settings/billing<br>`{{contact}}` legal at example.com |
+| F2 Payments stopped | `payments-stopped` | Payments stopped for a restored {{kind}} | Nothing more will be charged. | `{{kind}}` repository<br>`{{name}}` acme-labs/checkout<br>`{{plan}}` Basic<br>`{{restored}}` December 22, 2026<br>`{{paid_until}}` January 14, 2027<br>`{{contact}}` legal at example.com |
 
 | Value | What it holds | When it is missing |
 |---|---|---|
@@ -65,8 +66,8 @@ written by the script, from `emails.json`.
 | `{{from}}` | the first day it can be deleted for good | Never missing. |
 | `{{date}}` | the day it is deleted for good by itself; in E1 the day the notice is about | Never missing. |
 | `{{reason}}` | one of the four sentences below | Never missing. |
-| `{{paid_until}}` | the last day a restore brings the plan back: the end of the period already paid for | When no plan can come back, send `deletion-deleted`. It has neither this row nor the paragraph about payments, and is the same otherwise. |
-| `{{plan}}` | Basic, Pro or Enterprise | In B1 as for `{{paid_until}}`. In F1 never missing. |
+| `{{paid_until}}` | the end of the period already paid for: in B1 the last day a restore brings the plan back, in F2 the day the plan ends | In B1, when no plan can come back, send `deletion-deleted`. It has neither this row nor the paragraph about payments, and is the same otherwise. In F2 never missing. |
+| `{{plan}}` | Basic, Pro or Enterprise | In B1 as for `{{paid_until}}`. In F1 and F2 never missing. |
 | `{{restored}}` | the day it was restored | Never missing. |
 | `{{next_payment}}` | the day of the next payment | Never missing: it is in the preheader too. |
 | `{{enterprise}}` | the enterprise's name | Never missing. |
@@ -101,7 +102,10 @@ case, and the server picks one:
 - B1: `deletion-deleted-paid` when a paid plan can still come back, or `deletion-deleted`;
 - B2: `deletion-decide-repository` for a repository, with the sentence about storage;
   `deletion-decide` for an organization or an enterprise;
-- E1: `notice-1` to `notice-4`, by the number of changes.
+- E1: `notice-1` to `notice-4`, by the number of changes;
+- after a restore: `payments-continue` when the payments go on, or `payments-stopped` when
+  they do not. The second one gives no reason, because it is sent in more than one case, and
+  it has no button, because the reader may have no access any more.
 
 **No value is escaped in a template.** The server does it:
 

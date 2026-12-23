@@ -14,6 +14,10 @@ This repository decides how that product looks and feels.
 [`components/COVERAGE.md`](components/COVERAGE.md) maps every cxthub screen to the
 page that shows it.
 
+**v2.11** adds one more e-mail (section 58): `payments-stopped`, for the person who paid,
+when something was restored but its payments do not go on. That makes fifteen, in 21
+templates. The other files did not change. No token was added, changed, renamed or removed.
+
 **v2.10** adds what people see while the server is down: `maintenance.html`.
 
 - **Countdown** (section 59): large for a page, small for a band. The digits have one width,

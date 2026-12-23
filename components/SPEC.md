@@ -1,4 +1,4 @@
-# CXTHub component spec, v2.10
+# CXTHub component spec, v2.11
 
 This is the contract for every component the reference screens use. cxthub
 copies this file and `tokens/tokens.css` at a pinned commit of this
@@ -2871,7 +2871,8 @@ window on `--color-paper`. No card and no box: an e-mail is a page. From the top
 
 **Variants.** *The date leads*: when a date is the message (the last notice before something
 is deleted for good), it stands first in the heading, regular, `--font-size-40`. *No
-action*: without the button and its address, when nothing can be done any more.
+action*: without the button and its address, when nothing can be done any more or the
+reader may have no access any more.
 
 **Words.**
 

@@ -1,0 +1,17 @@
+The plan of acme-labs/checkout is not renewed
+
+The repository acme-labs/checkout was restored. It keeps its plan until the end of the period already paid for.
+
+The automatic payment by PayPal is cancelled, and nothing more will be charged.
+
+Plan: Basic
+Restored: December 22, 2026
+Plan ends: January 14, 2027
+
+You receive this because you paid for acme-labs/checkout.
+
+This address does not receive replies. Write to legal at example.com.
+
+CXTHub: https://cxthub.io
+Terms: https://cxthub.io/legal/terms
+Refunds: https://cxthub.io/legal/refund

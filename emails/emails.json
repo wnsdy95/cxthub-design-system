@@ -82,12 +82,12 @@
       "missing": "Never missing."
     },
     "paid_until": {
-      "holds": "the last day a restore brings the plan back: the end of the period already paid for",
-      "missing": "When no plan can come back, send `deletion-deleted`. It has neither this row nor the paragraph about payments, and is the same otherwise."
+      "holds": "the end of the period already paid for: in B1 the last day a restore brings the plan back, in F2 the day the plan ends",
+      "missing": "In B1, when no plan can come back, send `deletion-deleted`. It has neither this row nor the paragraph about payments, and is the same otherwise. In F2 never missing."
     },
     "plan": {
       "holds": "Basic, Pro or Enterprise",
-      "missing": "In B1 as for `{{paid_until}}`. In F1 never missing."
+      "missing": "In B1 as for `{{paid_until}}`. In F1 and F2 never missing."
     },
     "restored": {
       "holds": "the day it was restored",
@@ -720,6 +720,40 @@
         "restored": "December 22, 2026",
         "next_payment": "January 14, 2027",
         "link": "https://cxthub.io/settings/billing"
+      }
+    },
+    {
+      "id": "F2",
+      "title": "Payments stopped",
+      "file": "payments-stopped",
+      "subject": "Payments stopped for a restored {{kind}}",
+      "preheader": "Nothing more will be charged.",
+      "heading": "The plan of {{name}} is not renewed",
+      "body": [
+        "The {{kind}} {{name}} was restored. It keeps its plan until the end of the period already paid for.",
+        "The automatic payment by PayPal is cancelled, and nothing more will be charged."
+      ],
+      "facts": [
+        [
+          "Plan",
+          "{{plan}}"
+        ],
+        [
+          "Restored",
+          "{{restored}}"
+        ],
+        [
+          "Plan ends",
+          "{{paid_until}}"
+        ]
+      ],
+      "why": "You receive this because you paid for {{name}}.",
+      "sample": {
+        "kind": "repository",
+        "name": "acme-labs/checkout",
+        "plan": "Basic",
+        "restored": "December 22, 2026",
+        "paid_until": "January 14, 2027"
       }
     }
   ]

@@ -1,0 +1,17 @@
+The plan of {{name}} is not renewed
+
+The {{kind}} {{name}} was restored. It keeps its plan until the end of the period already paid for.
+
+The automatic payment by PayPal is cancelled, and nothing more will be charged.
+
+Plan: {{plan}}
+Restored: {{restored}}
+Plan ends: {{paid_until}}
+
+You receive this because you paid for {{name}}.
+
+This address does not receive replies. Write to {{contact}}.
+
+CXTHub: https://cxthub.io
+Terms: https://cxthub.io/legal/terms
+Refunds: https://cxthub.io/legal/refund
