@@ -17,14 +17,15 @@
 <nav aria-label="Breadcrumb">
 <ol class="crumb">
 <li><a href="organization.html">Acme Labs</a></li></ol></nav><fieldset class="theme"><legend>Theme</legend><label title="Auto"><input type="radio" name="theme" id="t-auto" checked><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M8 2.5a5.5 5.5 0 0 1 0 11z" fill="currentColor"/></svg><span>Auto</span></label><label title="Light"><input type="radio" name="theme" id="t-light"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.5 1.5M11.5 11.5 13 13M13 3l-1.5 1.5M4.5 11.5 3 13"/></svg><span>Light</span></label><label title="Dark"><input type="radio" name="theme" id="t-dark"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1z"/></svg><span>Dark</span></label></fieldset><a class="bar-user" href="profile.html"><span class="av" aria-hidden="true">A</span>alex<span class="vh">, profile</span></a></div></header>
-<div class="wrap cols"><aside aria-label="Acme Labs">
+<div class="wrap cols"><aside class="is-short" aria-label="Acme Labs">
 <div class="stack"><span class="av av-l av-space" aria-hidden="true">A</span>
 <div>
 <h1>Acme Labs</h1>
 <p class="mono soft">acme-labs</p></div>
 <p class="row"><span class="b">Organization</span></p>
 <p class="meta">Organization role &middot; Owner</p>
-<p class="small">Payments and the tools around them.</p></div></aside>
+<p class="small">Payments and the tools around them.</p>
+<p class="head-role"><span class="b">Owner</span></p></div></aside>
 <main>
 <div class="stack stack-l wide">
 <nav aria-label="Organization administration">
@@ -375,13 +376,13 @@
 <div class="spec">
 <p class="cap">Provisioned identities (3)</p>
 <div class="stack wide">
-<div class="tbl-box" role="region" tabindex="0" aria-label="Provisioned identities (3)">
+<div class="wide-box"><p class="wide-more" aria-hidden="true">More columns &rarr;</p><div class="tbl-box" role="region" tabindex="0" aria-label="Provisioned identities (3)">
 <table class="tbl"><caption class="vh">Provisioned identities (3)</caption><thead>
 <tr><th scope="col">User name</th><th scope="col">State</th><th scope="col">Linked account</th><th scope="col">Updated</th></tr></thead><tbody>
 <tr><th scope="row">priya</th><td><span class="b b-ok">Linked</span></td><td>priya</td><td>12-17 10:20</td></tr>
 <tr><th scope="row">jonas</th><td><span class="b b-info">Waiting for sign-in</span></td><td><span class="soft">Not linked</span></td><td>12-16 08:02</td></tr>
 <tr><th scope="row">mina</th><td><span class="b b-warn">Deactivated</span>
-<p class="small">Still the creator of ledger-core: transfer it to remove this access.</p></td><td>mina</td><td>12-12 17:31</td></tr></tbody></table></div>
+<p class="small">Still the creator of ledger-core: transfer it to remove this access.</p></td><td>mina</td><td>12-12 17:31</td></tr></tbody></table></div></div>
 <p class="meta">Showing the first 3 of 41.</p></div></div>
 <div class="spec">
 <p class="cap">Tokens</p>
@@ -606,5 +607,18 @@
 <li><a href="graph.html">Graph rules</a></li>
 <li><a href="scrolling.html">Scrollbar and divider</a></li>
 <li><a href="dropdown.html">Drop-down</a></li></ul></nav></div></footer>
+<script>
+(function () {
+  // A wide table says that it goes on (SPEC section 41): which edge hides more of it stands on its box, and the styles do the rest.
+  document.querySelectorAll('.wide-more + *').forEach(function (box) {
+    function set() {
+      var left = box.scrollLeft > 1, right = box.scrollLeft + box.clientWidth < box.scrollWidth - 1;
+      if (left || right) box.dataset.fade = left && right ? 'both' : right ? 'right' : 'left'; else delete box.dataset.fade;
+    }
+    var watch = new ResizeObserver(set); watch.observe(box); watch.observe(box.firstElementChild);
+    box.addEventListener('scroll', set, { passive: true });
+  });
+})();
+</script>
 </body>
 </html>

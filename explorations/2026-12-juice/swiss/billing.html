@@ -44,7 +44,7 @@
     .seg input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
     .seg label:has(:checked) { background-color: var(--color-ink); color: var(--color-paper); }
     .seg label:has(:focus-visible) { outline: var(--focus-width) solid var(--color-focus); outline-offset: var(--focus-offset); }
-    .band-footer { max-width: var(--layout-max-width-public); margin: 0 auto; padding: var(--space-7) var(--gutter) var(--space-8); display: grid; grid-template-columns: 3fr 1fr 1fr; align-items: start; }
+    .band-footer { max-width: var(--layout-max-width-public); margin: 0 auto; padding: var(--space-7) var(--gutter) var(--space-8); display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
     .band-footer > div { padding-right: var(--space-7); border-top: var(--border-width-hairline) solid var(--color-ink); padding-top: var(--space-7); }
     .band-footer > div:last-child { padding-right: 0; }
     .footer-mark { width: var(--size-media-large); height: var(--size-media-large); display: block; }
@@ -59,7 +59,7 @@
     @media (max-width: 800px) { :root { --gutter: var(--space-4); }
     .section-heading { font-size: var(--font-size-22); line-height: var(--line-height-22); }
     .body-text, .spec-list li { font-size: var(--font-size-15); line-height: var(--line-height-15); }
-    .band-footer { grid-template-columns: 1fr; gap: var(--space-6); }
+    .band-footer { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
     .band-footer > div { padding-right: 0; }
     .band-footer > div + div { border-top: none; padding-top: 0; }
     .footer-mark { width: var(--size-media); height: var(--size-media); }
@@ -82,7 +82,7 @@
     .side a[aria-current] { background-color: var(--color-ink); color: var(--color-paper); font-weight: var(--font-weight-bold); }
     main { padding: var(--space-6) 0 var(--space-9) var(--space-7); min-width: 0; }
     h1.section-heading { margin-bottom: var(--space-5); }
-    .total { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; border-top: var(--border-width-hairline) solid var(--color-ink); border-bottom: var(--border-width-hairline) solid var(--color-ink); }
+    .total { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); border-top: var(--border-width-hairline) solid var(--color-ink); border-bottom: var(--border-width-hairline) solid var(--color-ink); }
     .total > div { padding: var(--space-4) var(--space-5); border-right: var(--border-width-hairline) solid var(--color-ink); }
     .total > div:first-child { padding-left: 0; }
     .total > div:last-child { border-right: none; padding-right: 0; }
@@ -96,7 +96,7 @@
     .space > header p { margin-top: var(--space-2); }
     .sumline { display: flex; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap; padding: var(--space-4) 0; border-top: var(--border-width-hairline) solid var(--color-ink); border-bottom: var(--border-width-hairline) solid var(--color-ink); font-size: var(--font-size-14); line-height: var(--line-height-14-tight); }
     .sumline span { font-family: var(--font-mono); font-size: var(--font-size-14); }
-    .row { display: grid; grid-template-columns: 1fr 3fr; gap: var(--space-7); padding: var(--space-5) 0; border-bottom: var(--border-width-hairline) solid var(--color-ink); }
+    .row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: var(--space-7); padding: var(--space-5) 0; border-bottom: var(--border-width-hairline) solid var(--color-ink); }
     .row h3 { font-size: var(--font-size-14); font-weight: var(--font-weight-bold); letter-spacing: var(--letter-spacing-text); }
     .seatrow { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-6); }
     .cap { max-width: var(--layout-width-3); }
@@ -230,24 +230,21 @@
     @media (max-width: 960px) {
       .wordmark-t { position: absolute; width: var(--border-width-hairline); height: var(--border-width-hairline); overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     .workspace { grid-template-columns: var(--layout-width-1) minmax(0, 1fr); }
-    .total { grid-template-columns: 1fr 1fr; }
+    .total { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
     .total > div:nth-child(2) { border-right: none; }
     .total > div:nth-child(-n+2) { border-bottom: var(--border-width-hairline) solid var(--color-ink); }
     .total > div:nth-child(3) { padding-left: 0; }
     }
     @media (max-width: 800px) { .topbar { padding: 0 var(--space-4); }
     .workspace { display: block; }
-    .side { border-right: none; padding: var(--space-4) 0 0; }
-    .side ul { display: flex; flex-wrap: wrap; border-top: none; }
-    .side li { flex: 1 1 auto; }
-    .side a { border: var(--border-width-hairline) solid var(--color-ink); margin: 0 calc(var(--space-hair) * -1) calc(var(--space-hair) * -1) 0; }
+    .side { border-right: none; padding: var(--space-2) 0 0; }
     main { padding: var(--space-6) 0 var(--space-9); }
-    .total { grid-template-columns: 1fr; }
+    .total { grid-template-columns: minmax(0, 1fr); }
     .total > div { padding: var(--space-3) 0 !important; border-right: none; border-bottom: var(--border-width-hairline) solid var(--color-ink); }
     .total > div:last-child { border-bottom: none; }
     .total .due:not(.is-date) { font-size: var(--font-size-43); line-height: var(--line-height-43); letter-spacing: var(--letter-spacing-display-small); }
-    .row { grid-template-columns: 1fr; gap: var(--space-3); }
-    details.compare ul { grid-template-columns: 1fr; }
+    .row { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+    details.compare ul { grid-template-columns: minmax(0, 1fr); }
     details.compare li { border-right: none; border-bottom: var(--border-width-hairline) solid var(--color-ink); }
     details.compare li:last-child { border-bottom: none; }
     .slip { padding: var(--space-6) var(--space-4); }
@@ -270,7 +267,7 @@
     </div>
   </header>
   <div class="workspace">
-    <nav class="side" aria-label="Personal navigation"><ul><li><a href="profile.html">My profile</a></li><li><a href="organization.html#create">My organizations</a></li><li><a href="organization.html#enterprise">My enterprises</a></li><li><a href="billing.html" aria-current="page">Billing</a></li><li><a href="account.html">Account settings</a></li></ul></nav>
+    <nav class="side" aria-label="Personal navigation"><button type="button" class="nav-fold" aria-expanded="false" aria-controls="acct-pages" hidden>All account pages<svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></button><ul id="acct-pages"><li><a href="profile.html">My profile</a></li><li><a href="organization.html#create">My organizations</a></li><li><a href="organization.html#enterprise">My enterprises</a></li><li><a href="billing.html" aria-current="page">Billing</a></li><li><a href="account.html">Account settings</a></li></ul></nav>
     <main id="main">
 <div class="content">
 <div class="page-head"><h1 class="section-heading">Billing</h1><p class="body-text">Plans and storage of the personal space, organizations, repositories and enterprises you manage.</p></div>
@@ -375,6 +372,15 @@
   var theme = document.querySelector('.theme'), bar = theme.parentNode, row = document.getElementById('theme-row'), phone = window.matchMedia('(max-width: 600px)');
   function place() { row.hidden = !phone.matches; if (phone.matches) row.append(theme); else bar.prepend(theme); }
   phone.addEventListener('change', place); place();
+})();
+</script>
+<script>
+(function () {
+  // The list of pages is one closed line at 960px and below (SPEC section 48).
+  var line = document.querySelector('.nav-fold');
+  line.hidden = false;
+  line.addEventListener('click', function () { line.setAttribute('aria-expanded', line.getAttribute('aria-expanded') !== 'true'); });
+  line.parentNode.addEventListener('keydown', function (e) { if (e.key === 'Escape' && line.getAttribute('aria-expanded') === 'true') { line.setAttribute('aria-expanded', 'false'); line.focus(); } });
 })();
 </script>
 </body>

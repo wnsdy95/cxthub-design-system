@@ -97,6 +97,85 @@
 <div class="note" role="status"><b>Stopped</b>
 <div>
 <p>Sign-in was cancelled.</p></div></div></div></div></div></section>
+<section class="part" aria-labelledby="part-mail">
+<header class="part-head">
+<h2 id="part-mail">A link from an account e-mail</h2>
+<p class="soft read">The page that the link in four e-mails opens: confirm your address, confirm another address, reset your password, and your address was changed. When the card changes in place, the focus goes to its new title, without a frame.</p></header>
+<div class="specs">
+<div class="spec">
+<p class="cap">Checking the link</p>
+<div class="entry">
+<p class="entry-logo"><svg aria-hidden="true"><use href="#cxt-logo"/></svg>CXTHub</p>
+<h3 class="h2">Checking the link from your email</h3>
+<p class="soft" role="status">Loading&hellip;</p></div></div>
+<div class="spec">
+<p class="cap">A new password</p>
+<div class="entry">
+<p class="entry-logo"><svg aria-hidden="true"><use href="#cxt-logo"/></svg>CXTHub</p>
+<h3 class="h2 focus-quiet" tabindex="-1">Choose a new password</h3>
+<div class="field"><label for="m1-email">Email</label><input class="input" id="m1-email" value="mina at example.com" autocomplete="username" readonly></div>
+<div class="field"><label for="m1-pw">New password</label>
+<div class="with-btn"><input class="input" id="m1-pw" type="password" value="retry-queue-7" autocomplete="new-password" aria-describedby="m1-h"><button type="button" class="btn" aria-pressed="false">Show<span class="vh"> password</span></button></div>
+<p class="hint" id="m1-h">At least 6 characters.</p></div><button type="button" class="btn btn-1 btn-l">Change password</button></div></div>
+<div class="spec">
+<p class="cap">Changing: the button waits and keeps the focus</p>
+<div class="entry">
+<p class="entry-logo"><svg aria-hidden="true"><use href="#cxt-logo"/></svg>CXTHub</p>
+<h3 class="h2 focus-quiet" tabindex="-1">Choose a new password</h3>
+<div class="field"><label for="m2-email">Email</label><input class="input" id="m2-email" value="mina at example.com" autocomplete="username" readonly></div>
+<div class="field"><label for="m2-pw">New password</label>
+<div class="with-btn"><input class="input" id="m2-pw" type="password" value="retry-queue-7" autocomplete="new-password" aria-describedby="m2-h"><button type="button" class="btn" aria-pressed="false">Show<span class="vh"> password</span></button></div>
+<p class="hint" id="m2-h">At least 6 characters.</p></div><button type="button" class="btn btn-1 btn-l" aria-busy="true">Changing&hellip;</button></div></div>
+<div class="spec">
+<p class="cap">Changed. The second sentence stands there only when the server did it</p>
+<div class="entry">
+<p class="entry-logo"><svg aria-hidden="true"><use href="#cxt-logo"/></svg>CXTHub</p>
+<h3 class="h2 focus-quiet" tabindex="-1">Your password is changed</h3>
+<p>You are signed in with the new one. Every other browser that was signed in to this account is signed out.</p>
+<p class="meta">cxt on your computers and the apps you connected stay connected. You can see and disconnect them in your account settings.</p><a class="btn btn-1 btn-l" href="profile.html">My repositories</a><a class="btn btn-l" href="account.html">Account settings</a></div></div>
+<div class="spec">
+<p class="cap">Changed, and the other browsers were left alone</p>
+<div class="entry">
+<p class="entry-logo"><svg aria-hidden="true"><use href="#cxt-logo"/></svg>CXTHub</p>
+<h3 class="h2 focus-quiet" tabindex="-1">Your password is changed</h3>
+<p>You are signed in with the new one. Other browsers may still be signed in. Sign them out in your account settings.</p>
+<p class="meta">cxt on your computers and the apps you connected stay connected. You can see and disconnect them in your account settings.</p><a class="btn btn-1 btn-l" href="profile.html">My repositories</a><a class="btn btn-l" href="account.html">Account settings</a></div></div>
+<div class="spec">
+<p class="cap">Changed, but signing in did not work</p>
+<div class="entry">
+<p class="entry-logo"><svg aria-hidden="true"><use href="#cxt-logo"/></svg>CXTHub</p>
+<h3 class="h2 focus-quiet" tabindex="-1">Your password is changed</h3>
+<p>Sign in with the new one from now on.</p><button type="button" class="btn btn-1 btn-l">Sign in</button></div></div>
+<div class="spec">
+<p class="cap">An address is confirmed</p>
+<div class="entry">
+<p class="entry-logo"><svg aria-hidden="true"><use href="#cxt-logo"/></svg>CXTHub</p>
+<h3 class="h2 focus-quiet" tabindex="-1">Your email address is verified</h3>
+<p>You can now sign in as mina at example.com.</p><button type="button" class="btn btn-1 btn-l">Sign in</button></div></div>
+<div class="spec">
+<p class="cap">A change of address is undone</p>
+<div class="entry">
+<p class="entry-logo"><svg aria-hidden="true"><use href="#cxt-logo"/></svg>CXTHub</p>
+<h3 class="h2 focus-quiet" tabindex="-1">Your email address is back</h3>
+<p>You sign in as mina at example.com again. If you did not ask for the change, somebody else may have been in your account: change your password too.</p><button type="button" class="btn btn-1 btn-l">Change the password</button><button type="button" class="btn btn-l">Sign in</button></div></div>
+<div class="spec">
+<p class="cap">Used up or too old, for a password</p>
+<div class="entry">
+<p class="entry-logo"><svg aria-hidden="true"><use href="#cxt-logo"/></svg>CXTHub</p>
+<h3 class="h2 focus-quiet" tabindex="-1">This link no longer works</h3>
+<p>It has expired or was used already. If you have changed your password, sign in. If not, get a new link.</p><button type="button" class="btn btn-1 btn-l">Get a new link</button><button type="button" class="btn btn-l">Sign in</button></div></div>
+<div class="spec">
+<p class="cap">Used up or too old, for an address</p>
+<div class="entry">
+<p class="entry-logo"><svg aria-hidden="true"><use href="#cxt-logo"/></svg>CXTHub</p>
+<h3 class="h2 focus-quiet" tabindex="-1">This link no longer works</h3>
+<p>It has expired or was used already. If you have verified your address, sign in. If not, we send you a new email when you sign in.</p><button type="button" class="btn btn-1 btn-l">Sign in</button></div></div>
+<div class="spec">
+<p class="cap">A part of the address is missing, for an address</p>
+<div class="entry">
+<p class="entry-logo"><svg aria-hidden="true"><use href="#cxt-logo"/></svg>CXTHub</p>
+<h3 class="h2 focus-quiet" tabindex="-1">This link no longer works</h3>
+<p>A part of the address is missing. Click the link in the email again, or copy the whole of it.</p><button type="button" class="btn btn-1 btn-l">Sign in</button></div></div></div></section>
 <section class="part" aria-labelledby="part-3">
 <header class="part-head">
 <h2 id="part-3">Approve a device</h2>
@@ -279,22 +358,42 @@
 <div class="consent-acts"><button type="button" class="btn btn-1 btn-l">Accept</button><button type="button" class="btn btn-l">Decline</button></div></section></div></div></div></section>
 <section class="part" aria-labelledby="part-above">
 <header class="part-head">
-<h2 id="part-above">A notice above the page</h2>
-<p class="soft read">What everybody has to know and what is not about this page. It is the first thing in the page, over the bar. It pushes the page down, covers nothing, and goes for good when it is closed.</p></header>
+<h2 id="part-above">Notices above a page</h2>
+<p class="soft read">What everybody has to know and what is not about the page below. One component with three uses: the band while the server is down, a planned maintenance, and a change of the terms. It pushes the page down and covers nothing. The band has a page of its own: <a href="maintenance.html#part-band">Maintenance</a>.</p></header>
 <div class="stack stack-l wide">
 <div class="spec">
-<p class="cap">New terms, for people who are signed in</p>
+<p class="cap">A planned maintenance, for everybody, from a week before its start to its planned end</p>
 <div class="top">
-<section class="above" aria-labelledby="ab-1">
-<p><b id="ab-1">The terms of service change on January 1, 2027.</b> They now say how long deleted content is kept, and what becomes of its plan.</p>
+<section class="above above-row" aria-labelledby="ab-1">
+<p><b id="ab-1">Planned maintenance: Tue, Dec 29, 10:00 &ndash; 10:30 PM GMT+9.</b> CXTHub cannot be reached meanwhile.</p>
+<button type="button" class="btn btn-s">Close</button></section>
+<div class="bar" aria-hidden="true"><div class="bar-row"><span class="bar-logo"><svg aria-hidden="true"><use href="#cxt-logo"/></svg><span>CXTHub</span></span></div></div></div></div>
+<div class="spec">
+<p class="cap">A change of the terms, for people who are signed in: one sentence with the date, the links, Close</p>
+<div class="top">
+<section class="above" aria-labelledby="ab-2">
+<p id="ab-2"><b>The terms of service change on March 1, 2027.</b></p>
 <p class="row"><a class="link" href="legal.html">Terms of service</a><a class="link" href="legal.html#refund">Refund and automatic renewal</a><button type="button" class="btn btn-s">Close</button></p></section>
 <div class="bar" aria-hidden="true"><div class="bar-row"><span class="bar-logo"><svg aria-hidden="true"><use href="#cxt-logo"/></svg><span>CXTHub</span></span></div></div></div></div>
 <div class="spec">
-<p class="cap">A maintenance that is planned for the coming days, for everybody</p>
+<p class="cap">Both at once: the maintenance first, then the terms. The band would stand above them</p>
 <div class="top">
-<section class="above above-row" aria-labelledby="ab-2">
-<p><b id="ab-2">Planned maintenance: Tue, Dec 29, 1:00 PM &ndash; 1:30 PM UTC.</b> CXTHub cannot be reached meanwhile. What cxt records on your computer is sent afterwards.</p>
+<section class="above above-row" aria-labelledby="ab-3">
+<p><b id="ab-3">Planned maintenance: Tue, Dec 29, 10:00 &ndash; 10:30 PM GMT+9.</b> CXTHub cannot be reached meanwhile.</p>
 <button type="button" class="btn btn-s">Close</button></section>
+<section class="above" aria-labelledby="ab-4">
+<p id="ab-4"><b>The terms of service change on March 1, 2027.</b></p>
+<p class="row"><a class="link" href="legal.html">Terms of service</a><a class="link" href="legal.html#refund">Refund and automatic renewal</a><button type="button" class="btn btn-s">Close</button></p></section>
+<div class="bar" aria-hidden="true"><div class="bar-row"><span class="bar-logo"><svg aria-hidden="true"><use href="#cxt-logo"/></svg><span>CXTHub</span></span></div></div></div></div>
+<div class="spec">
+<p class="cap">On a phone: Close keeps its place at the right end, and the text wraps beside it</p>
+<div class="top top-phone">
+<section class="above above-row" aria-labelledby="ab-5">
+<p><b id="ab-5">Planned maintenance: Tue, Dec 29, 10:00 &ndash; 10:30 PM GMT+9.</b> CXTHub cannot be reached meanwhile.</p>
+<button type="button" class="btn btn-s">Close</button></section>
+<section class="above" aria-labelledby="ab-6">
+<p id="ab-6"><b>The terms of service change on March 1, 2027.</b></p>
+<p class="row"><a class="link" href="legal.html">Terms of service</a><a class="link" href="legal.html#refund">Refund and automatic renewal</a><button type="button" class="btn btn-s">Close</button></p></section>
 <div class="bar" aria-hidden="true"><div class="bar-row"><span class="bar-logo"><svg aria-hidden="true"><use href="#cxt-logo"/></svg><span>CXTHub</span></span></div></div></div></div></div></section></main>
 <footer class="foot">
 <div class="foot-in">

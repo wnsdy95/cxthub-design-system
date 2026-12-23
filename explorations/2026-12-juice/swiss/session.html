@@ -222,11 +222,11 @@
  WHERE id = :id AND state = 'waiting';</code></pre><blockquote>
 <p>Keep the old column for one release.</p></blockquote>
 <h6>Timing</h6>
-<div class="tbl-box" role="region" tabindex="0" aria-label="Timing">
+<div class="wide-box"><p class="wide-more" aria-hidden="true">More columns &rarr;</p><div class="tbl-box" role="region" tabindex="0" aria-label="Timing">
 <table class="tbl"><thead>
 <tr><th scope="col">Step</th><th scope="col" class="num">Before</th><th scope="col" class="num">After</th></tr></thead><tbody>
 <tr><td>Take</td><td class="num">4.1 ms</td><td class="num">2.6 ms</td></tr>
-<tr><td>Finish</td><td class="num">3.0 ms</td><td class="num">1.9 ms</td></tr></tbody></table></div></div></div></div></div></div></section></div>
+<tr><td>Finish</td><td class="num">3.0 ms</td><td class="num">1.9 ms</td></tr></tbody></table></div></div></div></div></div></div></div></section></div>
 <div id="exchanges">
 <section class="part" aria-labelledby="part-3">
 <header class="part-head">
@@ -346,5 +346,18 @@
 <li><a href="graph.html">Graph rules</a></li>
 <li><a href="scrolling.html">Scrollbar and divider</a></li>
 <li><a href="dropdown.html">Drop-down</a></li></ul></nav></div></footer>
+<script>
+(function () {
+  // A wide table says that it goes on (SPEC section 41): which edge hides more of it stands on its box, and the styles do the rest.
+  document.querySelectorAll('.wide-more + *').forEach(function (box) {
+    function set() {
+      var left = box.scrollLeft > 1, right = box.scrollLeft + box.clientWidth < box.scrollWidth - 1;
+      if (left || right) box.dataset.fade = left && right ? 'both' : right ? 'right' : 'left'; else delete box.dataset.fade;
+    }
+    var watch = new ResizeObserver(set); watch.observe(box); watch.observe(box.firstElementChild);
+    box.addEventListener('scroll', set, { passive: true });
+  });
+})();
+</script>
 </body>
 </html>

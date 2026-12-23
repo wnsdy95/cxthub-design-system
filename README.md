@@ -14,6 +14,30 @@ This repository decides how that product looks and feels.
 [`components/COVERAGE.md`](components/COVERAGE.md) maps every cxthub screen to the
 page that shows it.
 
+**v2.12** brings the documents in line with what the web app changed after v2.11, and adds one
+sign and one page.
+
+- **Notices above a page** (section 21). The band, a planned maintenance and a change of the
+  terms are one component now, with one place for Close and one order.
+- **Hangul and signs** (section 1). Pretendard, Noto Sans Math and Noto Sans Symbols 2 stand
+  under both typefaces, so every device shows the same page.
+- **Form controls** (sections 8, 20 and 44). The triangle of a fold, the slider, number fields
+  and the search field are drawn by the system and not by the browser.
+- **Commit graph** (section 29). The first eight lanes keep their distance, and a row's text
+  begins beside the lanes that this row draws.
+- **On a phone** (sections 41, 48 and 56). The head of a space is one line on every tab but the
+  first, the list of account pages is one closed line, and the roles are a list.
+- **Wide tables** (section 41). One sign for every table that goes on to the right: the edge
+  fades and "More columns →" stands above it.
+- **Links in account e-mails** (section 33). The page they open, in every state.
+- **Answers.** The ring on the chosen theme, the whole search hit as one link, "CXTHub is
+  back." and the rule for the next terms notice (sections 10, 55, 60 and 21).
+- **Tokens.** Added: `--graph-lane-min-width` (12px) and `--graph-lanes-max-width` (200px).
+  `--font-sans` and `--font-mono` name the three typefaces at their ends. None renamed or
+  removed.
+- **Fixed.** `pricing.html` had taken the look of the maintenance band since v2.10, because both
+  used one class name.
+
 **v2.11** adds one more e-mail (section 58): `payments-stopped`, for the person who paid,
 when something was restored but its payments do not go on. That makes fifteen, in 21
 templates. The other files did not change. No token was added, changed, renamed or removed.
@@ -144,7 +168,7 @@ What v2 changed since v1 (`188e75c`):
 - **Merged values.** Near-duplicate neutrals now share one step: soft and muted
   text, panel, hairline, the dark slab, the mark tint, the warning ground and lane 7
   moved by an amount that is hard or impossible to see.
-- **Commit graph.** It matches cxthub at `cc6c1f1`: merged work is a ring around a
+- **Commit graph.** It matches cxthub at `16340f8`: merged work is a ring around a
   dot, a squash or rebase merge adds a small mark, and the dashed line joins earlier
   versions and picked commits.
 - **Checks.** `scripts/layers.mjs` keeps raw values and primitives out of the pages

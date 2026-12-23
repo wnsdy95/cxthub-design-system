@@ -18,8 +18,8 @@
 <ol class="crumb">
 <li><a href="account.html">Account settings</a></li></ol></nav><fieldset class="theme"><legend>Theme</legend><label title="Auto"><input type="radio" name="theme" id="t-auto" checked><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M8 2.5a5.5 5.5 0 0 1 0 11z" fill="currentColor"/></svg><span>Auto</span></label><label title="Light"><input type="radio" name="theme" id="t-light"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.5 1.5M11.5 11.5 13 13M13 3l-1.5 1.5M4.5 11.5 3 13"/></svg><span>Light</span></label><label title="Dark"><input type="radio" name="theme" id="t-dark"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1z"/></svg><span>Dark</span></label></fieldset><a class="bar-user" href="profile.html"><span class="av" aria-hidden="true">A</span>alex<span class="vh">, profile</span></a></div></header>
 <div class="wrap cols">
-<nav aria-label="Personal navigation">
-<ul class="nav-list">
+<nav aria-label="Personal navigation"><button type="button" class="nav-fold" aria-expanded="false" aria-controls="acct-pages" hidden>All account pages<svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></button>
+<ul class="nav-list" id="acct-pages">
 <li><a href="profile.html">My profile</a></li>
 <li><a href="organization.html">My organizations</a></li>
 <li><a href="organization.html#enterprise">My enterprises</a></li>
@@ -29,7 +29,15 @@
 <main>
 <h1>Account settings</h1>
 <p class="soft" style="margin: var(--space-2) 0 var(--space-6)">Your profile, preferences, and connected tools — in one place.</p>
-<section class="sec sec-2" aria-labelledby="sec-1">
+<nav aria-label="On this page">
+<ul class="sec-links">
+<li><a href="#profile">Public profile</a></li>
+<li><a href="#preferences">Preferences</a></li>
+<li><a href="#connections">Connections &amp; access</a></li>
+<li><a href="#upload-tokens">Upload tokens</a></li>
+<li><a href="#mcp">Connected MCP applications</a></li>
+<li><a href="#analytics">Product analytics</a></li></ul></nav>
+<section class="sec sec-2" id="profile" aria-labelledby="sec-1">
 <header>
 <h2 id="sec-1">Public profile</h2>
 <p class="meta">How you appear to your team.</p></header>
@@ -46,14 +54,14 @@
 <div>
 <p>Changing the username breaks existing links and teammates&rsquo; CLI remotes.</p></div></div>
 <div class="savebar is-dirty"><span role="status">Unsaved changes</span><button type="button" class="btn btn-1">Save</button></div></div></section>
-<section class="sec sec-2" aria-labelledby="sec-2">
+<section class="sec sec-2" id="preferences" aria-labelledby="sec-2">
 <header>
 <h2 id="sec-2">Preferences</h2>
 <p class="meta">Make CXTHub fit the way you work.</p></header>
 <div class="stack wide">
 <div class="switch-row"><span id="pr1">Show my token activity to others</span><button type="button" class="switch" role="switch" aria-checked="true" aria-labelledby="pr1"><span aria-hidden="true">On</span><i aria-hidden="true"></i></button><span class="hint">Your profile shows the output tokens your sessions used each day. When this is off, only you see it. Changes immediately.</span></div>
 <div class="switch-row"><span id="pr2">Show my computer's name on my sessions</span><button type="button" class="switch" role="switch" aria-checked="false" aria-labelledby="pr2"><span aria-hidden="true">Off</span><i aria-hidden="true"></i></button><span class="hint">Shows your computers&rsquo; names to everyone who can read your sessions.</span></div></div></section>
-<section class="sec sec-2" aria-labelledby="sec-3">
+<section class="sec sec-2" id="connections" aria-labelledby="sec-3">
 <header>
 <h2 id="sec-3">Connections &amp; access</h2>
 <p class="meta">Manage connected tools and signed-in devices.</p></header>
@@ -86,7 +94,7 @@
 <p class="meta">Issued 2026-10-02 &middot; expires 2027-10-02</p></div>
 <div class="acts"><button type="button" class="btn btn-s">Revoke</button></div></li></ul>
 <p><button type="button" class="btn">Issue token</button></p></div></div></section>
-<section class="sec sec-2" aria-labelledby="sec-4">
+<section class="sec sec-2" id="upload-tokens" aria-labelledby="sec-4">
 <header>
 <h2 id="sec-4">Upload tokens</h2>
 <p class="meta">For a computer where nobody can sign in, such as a CI job. cxt there uses the token only to upload.</p></header>
@@ -104,7 +112,7 @@
 <p class="row"><span class="name">Nightly job <code>&hellip;41d0</code></span></p>
 <p class="meta">Made 2026-12-10 &middot; not used yet</p></div>
 <div class="acts"><button type="button" class="btn btn-s">Revoke</button></div></li></ul></div></section>
-<section class="sec sec-2" aria-labelledby="sec-5">
+<section class="sec sec-2" id="mcp" aria-labelledby="sec-5">
 <header>
 <h2 id="sec-5">Connected MCP applications</h2>
 <p class="meta">Claude Code, Codex and other agents can read your repositories’ sessions through CXTHub’s MCP server. They read only what you may read, and never change anything.</p></header>
@@ -119,7 +127,7 @@
 <p class="row"><span class="name">Codex</span><span class="b">Read-only</span></p>
 <p class="meta">Connected 2026-12-11 &middot; last read 12-17 16:20</p></div>
 <div class="acts"><button type="button" class="btn btn-s">Disconnect application</button></div></li></ul></section>
-<section class="sec sec-2" aria-labelledby="sec-6">
+<section class="sec sec-2" id="analytics" aria-labelledby="sec-6">
 <header>
 <h2 id="sec-6">Product analytics</h2></header>
 <div class="stack">
@@ -366,5 +374,14 @@
 <li><a href="graph.html">Graph rules</a></li>
 <li><a href="scrolling.html">Scrollbar and divider</a></li>
 <li><a href="dropdown.html">Drop-down</a></li></ul></nav></div></footer>
+<script>
+(function () {
+  // The list of pages is one closed line at 960px and below (SPEC section 48).
+  var line = document.querySelector('.nav-fold');
+  line.hidden = false;
+  line.addEventListener('click', function () { line.setAttribute('aria-expanded', line.getAttribute('aria-expanded') !== 'true'); });
+  line.parentNode.addEventListener('keydown', function (e) { if (e.key === 'Escape' && line.getAttribute('aria-expanded') === 'true') { line.setAttribute('aria-expanded', 'false'); line.focus(); } });
+})();
+</script>
 </body>
 </html>

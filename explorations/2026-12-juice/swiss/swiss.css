@@ -3,6 +3,17 @@
    several pages share. */
 @import url("../../../tokens/tokens.css");
 
+/* ---- Signs: arrows from Noto Sans Math, keys and marks from Noto Sans Symbols 2, cut to what is drawn and declared
+   under both typefaces, as the app does it (SPEC section 1). One weight serves for regular and bold. ---- */
+@font-face { font-family: 'Arimo'; font-weight: normal; font-display: swap; src: url("https://fonts.gstatic.com/l/font?kit=7Aump_cpkSecTWaHRlH2hyV5UHkD-Vs48d-6JPYTRbTq4HLG26PeDq_9&skey=27a26f5b3f2d5ea1&v=v19") format("woff2"); unicode-range: U+2190, U+2192, U+2197, U+21B3, U+21C6; }
+@font-face { font-family: 'Arimo'; font-weight: bold; font-display: swap; src: url("https://fonts.gstatic.com/l/font?kit=7Aump_cpkSecTWaHRlH2hyV5UHkD-Vs48d-6JPYTRbTq4HLG26PeDq_9&skey=27a26f5b3f2d5ea1&v=v19") format("woff2"); unicode-range: U+2190, U+2192, U+2197, U+21B3, U+21C6; }
+@font-face { font-family: 'Roboto Mono'; font-weight: normal; font-display: swap; src: url("https://fonts.gstatic.com/l/font?kit=7Aump_cpkSecTWaHRlH2hyV5UHkD-Vs48d-6JPYTRbTq4HLG26PeDq_9&skey=27a26f5b3f2d5ea1&v=v19") format("woff2"); unicode-range: U+2190, U+2192, U+2197, U+21B3, U+21C6; }
+@font-face { font-family: 'Roboto Mono'; font-weight: bold; font-display: swap; src: url("https://fonts.gstatic.com/l/font?kit=7Aump_cpkSecTWaHRlH2hyV5UHkD-Vs48d-6JPYTRbTq4HLG26PeDq_9&skey=27a26f5b3f2d5ea1&v=v19") format("woff2"); unicode-range: U+2190, U+2192, U+2197, U+21B3, U+21C6; }
+@font-face { font-family: 'Arimo'; font-weight: normal; font-display: swap; src: url("https://fonts.gstatic.com/l/font?kit=I_uyMoGduATTei9eI8daxVHDyfisHr71ypbqe3700hb6ltOtWDX2K2W9liMp5zHV7-jZqF8&skey=5cf84917987cc637&v=v25") format("woff2"); unicode-range: U+2318, U+2442, U+25AA, U+25B8, U+25BE, U+25C8, U+2713; }
+@font-face { font-family: 'Arimo'; font-weight: bold; font-display: swap; src: url("https://fonts.gstatic.com/l/font?kit=I_uyMoGduATTei9eI8daxVHDyfisHr71ypbqe3700hb6ltOtWDX2K2W9liMp5zHV7-jZqF8&skey=5cf84917987cc637&v=v25") format("woff2"); unicode-range: U+2318, U+2442, U+25AA, U+25B8, U+25BE, U+25C8, U+2713; }
+@font-face { font-family: 'Roboto Mono'; font-weight: normal; font-display: swap; src: url("https://fonts.gstatic.com/l/font?kit=I_uyMoGduATTei9eI8daxVHDyfisHr71ypbqe3700hb6ltOtWDX2K2W9liMp5zHV7-jZqF8&skey=5cf84917987cc637&v=v25") format("woff2"); unicode-range: U+2318, U+2442, U+25AA, U+25B8, U+25BE, U+25C8, U+2713; }
+@font-face { font-family: 'Roboto Mono'; font-weight: bold; font-display: swap; src: url("https://fonts.gstatic.com/l/font?kit=I_uyMoGduATTei9eI8daxVHDyfisHr71ypbqe3700hb6ltOtWDX2K2W9liMp5zHV7-jZqF8&skey=5cf84917987cc637&v=v25") format("woff2"); unicode-range: U+2318, U+2442, U+25AA, U+25B8, U+25BE, U+25C8, U+2713; }
+
 /* ---- Theme: Auto follows the viewer that shows the page (claude.ai sets data-theme on the root), else the system.
    Light and Dark pin it. #light and #dark in the address pin it too. The id rules below outrank data-theme. ---- */
 :root[data-theme=light] { color-scheme: light; }
@@ -17,9 +28,15 @@
 .theme legend, .theme label > span { position: absolute; width: var(--border-width-hairline); height: var(--border-width-hairline); overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .theme input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .theme label:has(:checked) { background: var(--color-on-slab); color: var(--color-slab); }
-.theme label:has(:focus-visible) { outline: var(--focus-width) solid var(--color-mark); outline-offset: var(--focus-offset-inset); }
-/* High contrast draws every background alike, so the chosen one takes the system's color for what is chosen. */
-@media (forced-colors: active) { .theme label:has(:checked) { background: Highlight; color: HighlightText; forced-color-adjust: none; } }
+/* The ring stands a ring's width inside: at the edge it would run into the slab around it and only make the choice look smaller. */
+.theme label:has(:focus-visible) { outline: var(--focus-width) solid var(--color-slab); outline-offset: calc(var(--focus-width) * -2); }
+/* High contrast draws every background alike, so the chosen one takes the system's colors for what is chosen, its ring
+   too. In a menu the ring stands outside, on the page. */
+@media (forced-colors: active) {
+  .theme label:has(:checked) { background: Highlight; color: HighlightText; forced-color-adjust: none; }
+  .theme label:has(:focus-visible) { outline-color: HighlightText; }
+  .theme-row .theme label:has(:focus-visible) { outline-color: CanvasText; }
+}
 @media (max-width: 960px) { .theme label { min-height: calc(var(--size-control) - var(--border-width-hairline) * 2); } }
 /* On a phone it is the last row of the account menu, on paper, each choice with its word. */
 .theme-row { padding: var(--space-3) var(--space-4); border-top: var(--border-width-hairline) solid var(--color-hairline); }
@@ -33,13 +50,59 @@
 .bar-btn { display: inline-flex; flex: none; align-items: center; min-height: var(--size-control); padding: 0 var(--space-3); box-shadow: inset 0 0 0 var(--border-width-hairline) var(--color-on-slab-muted); color: var(--color-on-slab); font-family: var(--font-sans); font-size: var(--font-size-13); line-height: var(--line-height-13); letter-spacing: var(--letter-spacing-ui); text-decoration: none; white-space: nowrap; }
 .bar-btn:hover { background: var(--color-on-slab); color: var(--color-slab); }
 
+/* ---- What the browser would draw, drawn here: no tint under a finger, no cross in a search, no arrows in a number, the
+   triangle of a fold, the slider. Under a finger a field's text is larger: a phone zooms into a field with small text. ---- */
+body { -webkit-tap-highlight-color: transparent; }
+[type="search"]::-webkit-search-cancel-button { display: none; }
+[type="number"] { appearance: textfield; }
+[type="number"]::-webkit-inner-spin-button, [type="number"]::-webkit-outer-spin-button { appearance: none; margin: 0; }
+@media (pointer: coarse) { body :is(textarea, select, input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], .stepper > *)) { font-size: var(--font-size-16); line-height: var(--line-height-16); } }
+summary { list-style: none; cursor: pointer; }
+summary::-webkit-details-marker { display: none; }
+summary:not(.btn, .icon-btn, .user-pill)::before { content: ""; display: inline-block; width: var(--size-mark); height: var(--size-mark); margin-right: var(--space-1); background: currentColor; clip-path: polygon(12.5% 0, 87.5% 50%, 12.5% 100%); transition: rotate var(--duration-base) var(--easing-out); }
+details[open] > summary:not(.btn, .icon-btn, .user-pill)::before { rotate: 90deg; }
+[type="range"] { appearance: none; height: var(--size-control); margin: 0; background: none; color: var(--color-ink); cursor: pointer; }
+[type="range"]:disabled { color: var(--color-ink-muted); cursor: not-allowed; }
+[type="range"]::-webkit-slider-runnable-track { height: var(--border-width-strong); background: currentColor; }
+[type="range"]::-moz-range-track { height: var(--border-width-strong); background: currentColor; }
+[type="range"]::-webkit-slider-thumb { appearance: none; width: var(--size-icon); height: var(--size-icon); margin-top: calc((var(--border-width-strong) - var(--size-icon)) / 2); background: currentColor; }
+[type="range"]::-moz-range-thumb { width: var(--size-icon); height: var(--size-icon); border: 0; border-radius: var(--radius-none); background: currentColor; }
+@media (forced-colors: active) {
+  summary:not(.btn, .icon-btn, .user-pill)::before { forced-color-adjust: none; background: CanvasText; }
+  [type="range"]::-webkit-slider-runnable-track, [type="range"]::-webkit-slider-thumb { background: ButtonText; }
+  [type="range"]::-moz-range-track { background: ButtonText; }
+  [type="range"]::-moz-range-thumb { background: ButtonText; }
+}
+
 /* ---- Shared pieces ---- */
+/* A heading a script moves the reader to: the focus is there, and no frame is drawn around it. */
+.focus-quiet:focus { outline: none; }
+/* A table wider than its box (SPEC section 41): the edge that hides more fades, and a line above says that it goes on. The
+   script of the page sets data-fade to right, both, left or, when the table fits, to nothing. */
+.wide-box { width: 100%; min-width: 0; }
+.wide-more { display: none; margin-bottom: var(--space-1); font-size: var(--font-size-12); line-height: var(--line-height-12); text-align: right; color: var(--color-ink-soft); }
+.wide-more:has(+ [data-fade]) { display: block; }
+.wide-more:has(+ [data-fade="left"]) { visibility: hidden; }
+[data-fade="right"], [data-fade="both"].is-pinned { mask-image: linear-gradient(to right, currentColor calc(100% - var(--space-6)), transparent); }
+[data-fade="left"]:not(.is-pinned) { mask-image: linear-gradient(to right, transparent, currentColor var(--space-6)); }
+[data-fade="both"]:not(.is-pinned) { mask-image: linear-gradient(to right, transparent, currentColor var(--space-6), currentColor calc(100% - var(--space-6)), transparent); }
+/* The ring would fade with the edge. */
+[data-fade]:focus-visible { mask-image: none; }
+/* The list of pages beside the content: at 960px and below one closed line that names it (SPEC section 48). */
+.nav-fold { display: none; }
+.nav-fold svg { flex: none; width: var(--size-icon-small); height: var(--size-icon-small); fill: none; stroke: currentColor; }
+@media (max-width: 960px) {
+  .nav-fold:not([hidden]) { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); width: 100%; min-height: var(--button-height-large); padding: var(--space-2) 0; border: 0; border-bottom: var(--border-width-hairline) solid var(--color-ink); border-radius: var(--radius-none); background: none; color: var(--color-ink); font-family: var(--font-sans); font-size: var(--font-size-13); line-height: var(--line-height-13); font-weight: var(--font-weight-bold); text-align: left; cursor: pointer; }
+  .nav-fold[aria-expanded="true"] svg { transform: scaleY(-1); }
+  .nav-fold:not([hidden]) + ul { border-top: 0; }
+  .nav-fold[aria-expanded="false"]:not([hidden]) + ul { display: none; }
+}
 .vh { position: absolute !important; width: var(--border-width-hairline); height: var(--border-width-hairline); overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .ag::before { content: ""; display: inline-block; width: var(--size-mark-small); height: var(--size-mark-small); margin-right: var(--space-2); vertical-align: var(--space-hair); background-color: var(--agent-claude); }
 .ag-codex::before { background-color: var(--agent-codex); }
 
 /* ---- Countdown (SPEC section 59): how long something still takes. Large on a page, small in a band. ---- */
-.countdown { display: grid; gap: var(--space-1); justify-items: start; }
+.countdown { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-1); justify-items: start; }
 .cd-label { font-size: var(--font-size-14); line-height: var(--line-height-14); }
 .cd-time { display: flex; font-size: var(--font-size-72); line-height: var(--line-height-72); letter-spacing: var(--letter-spacing-display); font-variant-numeric: tabular-nums; }
 .cd-part { display: grid; grid-template-columns: auto auto; justify-content: start; }
@@ -59,10 +122,12 @@
 .band[hidden] { display: none; }
 .band b { font-weight: var(--font-weight-bold); }
 @media (max-width: 960px) { .band { padding: var(--space-3) var(--space-4); } }
-@media (max-width: 600px) { .band { display: grid; justify-items: start; } }
+@media (max-width: 600px) { .band { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; } }
 
 /* Badges: visibility, role, plan, status, agent. Square, mono only where Git prints it. */
 .b { display: inline-flex; align-items: center; gap: var(--space-1); padding: var(--badge-padding-y) var(--badge-padding-x); border: var(--border-width-hairline) solid var(--color-ink); font-family: var(--font-sans); font-size: var(--font-size-12); line-height: var(--line-height-12); color: var(--color-ink); background: var(--color-paper); white-space: nowrap; }
+/* A badge with a name in it wraps; fixed words stay on one line. */
+.b-name { min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
 .b-mark { background: var(--color-mark); color: var(--color-on-mark); border-color: var(--color-on-mark); font-weight: var(--font-weight-bold); }
 .b-info { color: var(--status-info-text); background: var(--status-info-bg); border-color: var(--status-info-edge); }
 .b-ok { color: var(--status-ok-text); background: var(--status-ok-bg); border-color: var(--status-ok-edge); }
@@ -98,7 +163,7 @@
 .segsw-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-3); }
 .segsw-title { font-family: var(--font-mono); font-size: var(--font-size-11); line-height: var(--line-height-label); font-weight: var(--font-weight-bold); letter-spacing: var(--letter-spacing-label); text-transform: uppercase; color: var(--color-ink); }
 .segsw-title .n { font-weight: var(--font-weight-regular); }
-.segsw-list { display: grid; margin-top: var(--space-3); border-top: var(--border-width-hairline) solid var(--color-hairline); }
+.segsw-list { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: var(--space-3); border-top: var(--border-width-hairline) solid var(--color-hairline); }
 .segsw-row { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-4); min-height: var(--layout-row-min-height); padding: var(--space-2) var(--space-3) var(--space-2) var(--space-4);
   border-bottom: var(--border-width-hairline) solid var(--color-hairline); color: var(--color-ink); text-decoration: none; cursor: pointer; }
 .segsw-head { flex: 1 1 auto; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-half) var(--space-3); }
@@ -181,7 +246,7 @@
 }
 
 /* Notices: four levels, each with a word, never color alone. */
-.note { display: grid; grid-template-columns: auto 1fr; gap: var(--space-1) var(--space-3); padding: var(--space-3) var(--space-4); border: var(--border-width-hairline) solid var(--color-ink); border-left-width: var(--border-width-bar); background: var(--color-paper); color: var(--color-ink); font-size: var(--font-size-14); line-height: var(--line-height-14); }
+.note { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-1) var(--space-3); padding: var(--space-3) var(--space-4); border: var(--border-width-hairline) solid var(--color-ink); border-left-width: var(--border-width-bar); background: var(--color-paper); color: var(--color-ink); font-size: var(--font-size-14); line-height: var(--line-height-14); }
 .note > b:first-child { font-weight: var(--font-weight-bold); }
 .note-info { border-color: var(--status-info-edge); background: var(--status-info-bg); }
 .note-info > b:first-child { color: var(--status-info-text); }

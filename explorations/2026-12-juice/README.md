@@ -236,7 +236,7 @@ Answers to the open points from building the web app (cxthub pull request 780).
 - **Tokens only.** The pages hold no raw color, size or duration any more;
   `scripts/layers.mjs` checks it. Paddings between two steps of the 4px scale moved
   to a step, and the breakpoints are the same four everywhere (1199, 960, 800, 600).
-- **The graph** follows cxthub at `cc6c1f1`: a merge is a ring around a dot, a
+- **The graph** follows cxthub at `16340f8`: a merge is a ring around a dot, a
   squash or rebase merge adds a small mark, dashed (4 3) joins an earlier version or a
   picked commit, dotted (2 3) means that the lane goes on. Where the sections below say
   otherwise, they describe the exploration as it was.

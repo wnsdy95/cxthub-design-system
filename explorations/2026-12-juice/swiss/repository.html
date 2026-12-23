@@ -23,7 +23,16 @@
 <main class="wrap page-main" id="settings">
 <h1>Repository settings</h1>
 <div style="margin-top: var(--space-6)">
-<section class="sec sec-2" aria-labelledby="sec-1">
+<nav aria-label="On this page">
+<ul class="sec-links">
+<li><a href="#visibility">Visibility</a></li>
+<li><a href="#github">GitHub</a></li>
+<li><a href="#permissions">Permissions</a></li>
+<li><a href="#passphrase">Team passphrase</a></li>
+<li><a href="#notifications">Notification delivery</a></li>
+<li><a href="#storage">Storage</a></li>
+<li><a href="#danger">Danger zone</a></li></ul></nav>
+<section class="sec sec-2" id="visibility" aria-labelledby="sec-1">
 <header>
 <h2 id="sec-1">Visibility</h2></header>
 <div class="form">
@@ -32,13 +41,13 @@
 <div class="field"><label for="nm">Default non-member role</label><span class="sel"><select class="input" id="nm"><option selected>viewer — web view only</option><option>puller — view + pull</option></select><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></span></div>
 <div class="switch-row"><span id="sw-gh">Sync with GitHub repo visibility</span><button type="button" class="switch" role="switch" aria-checked="false" aria-labelledby="sw-gh"><span aria-hidden="true">Off</span><i aria-hidden="true"></i></button><span class="hint">Public <b>only when all</b> connected GitHub repos are public (unreachable or non-GitHub remotes count as private).</span></div>
 <div class="savebar is-dirty"><span role="status">Unsaved changes</span><button type="button" class="btn btn-1">Save</button></div></div></section>
-<section class="sec sec-2" aria-labelledby="sec-2">
+<section class="sec sec-2" id="github" aria-labelledby="sec-2">
 <header>
 <h2 id="sec-2">GitHub</h2></header>
 <div class="stack wide">
 <p class="soft read">Whether the server reads this repository&rsquo;s pushed commits on GitHub. Sessions appear under commits only once it is paired.</p>
 <p>Paired with acme-labs/checkout-service &middot; Connected by /acme-labs</p></div></section>
-<section class="sec sec-2" aria-labelledby="sec-3">
+<section class="sec sec-2" id="permissions" aria-labelledby="sec-3">
 <header>
 <h2 id="sec-3">Permissions</h2></header>
 <div class="form">
@@ -49,13 +58,13 @@
 <div class="field"><label for="rt">Keep replaced session reports</label><input class="input" id="rt" value="400" inputmode="numeric" aria-invalid="true" aria-describedby="rt-e">
 <p class="err" id="rt-e">Enter a whole number of days from 1 to 365, or leave it empty to keep them with no time limit.</p></div>
 <div class="savebar is-dirty"><span role="status">Unsaved changes</span><button type="button" class="btn btn-1">Save</button></div></div></section>
-<section class="sec sec-2" aria-labelledby="sec-4">
+<section class="sec sec-2" id="passphrase" aria-labelledby="sec-4">
 <header>
 <h2 id="sec-4">Team passphrase</h2></header>
 <div class="stack wide">
 <p class="soft read">Members share secrets with the same passphrase. Set or rotate it with <code>cxt secrets</code>.</p>
 <p>Set &middot; key <code>a1b2c3</code> &middot; updated by mina</p></div></section>
-<section class="sec sec-2" aria-labelledby="sec-5">
+<section class="sec sec-2" id="notifications" aria-labelledby="sec-5">
 <header>
 <h2 id="sec-5">Notification delivery</h2></header>
 <div class="stack wide">
@@ -72,14 +81,14 @@
 <p class="small">Reason: Receiver rejected the request</p></article>
 <div class="acts"><button type="button" class="btn btn-s">Retry with current webhook</button></div></li></ul>
 <p class="meta">Retry uses the webhook currently saved in repository settings.</p></div></section>
-<section class="sec sec-2" aria-labelledby="sec-6">
+<section class="sec sec-2" id="storage" aria-labelledby="sec-6">
 <header>
 <h2 id="sec-6">Storage</h2></header>
 <div class="stack wide">
 <p>21.4 GiB of 60 GiB used <span class="soft">&middot; Pro plan</span></p>
 <div class="meter" role="meter" aria-label="Storage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="36" aria-valuetext="21.4 GiB of 60 GiB"><i style="width: 36%"></i></div>
 <p class="meta read">This limit is shared by all repositories in this repository's space, and the amount above is what they hold together. This repository holds 6.2 GiB of it.</p></div></section>
-<section class="sec sec-2" aria-labelledby="sec-7">
+<section class="sec sec-2" id="danger" aria-labelledby="sec-7">
 <header>
 <h2 id="sec-7">Danger zone</h2>
 <p class="meta">Each of these applies at once, without Save.</p></header>
@@ -228,18 +237,34 @@
 <div class="empty">
 <p class="soft">No pending invites — pick a role above and create a link.</p></div></div></div>
 <div class="spec" style="margin-top: var(--space-7)">
-<p class="cap">Role capabilities: the last thing on Members, where every member can read it</p>
+<p class="cap">Role capabilities: the last thing on Members, where every member can read it. At 800px and below it is a list</p>
 <h3>Role capabilities</h3>
+<p class="meta">Cumulative from lower to higher access</p>
 <div class="stack wide">
-<div class="tbl-box" role="region" tabindex="0" aria-label="Repository capabilities by role">
+<div class="stack wide role-table">
+<div class="wide-box"><p class="wide-more" aria-hidden="true">More columns &rarr;</p><div class="tbl-box" role="region" tabindex="0" aria-label="Repository capabilities by role">
 <table class="tbl"><caption class="vh">Repository capabilities by role</caption><thead>
 <tr><th scope="col">Capability</th><th scope="col">viewer</th><th scope="col">puller</th><th scope="col">member</th><th scope="col">maintainer</th><th scope="col">owner</th></tr></thead><tbody>
 <tr><th scope="row">Read sessions on the web</th><td><svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 6 3 3 5-6"/></svg><span class="vh">viewer: Read sessions on the web allowed</span></td><td><svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 6 3 3 5-6"/></svg><span class="vh">puller: Read sessions on the web allowed</span></td><td><svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 6 3 3 5-6"/></svg><span class="vh">member: Read sessions on the web allowed</span></td><td><svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 6 3 3 5-6"/></svg><span class="vh">maintainer: Read sessions on the web allowed</span></td><td><svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 6 3 3 5-6"/></svg><span class="vh">owner: Read sessions on the web allowed</span></td></tr>
 <tr><th scope="row">Download team settings and secrets</th><td><span class="no" aria-hidden="true">&minus;</span><span class="vh">viewer: Download team settings and secrets not allowed</span></td><td><svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 6 3 3 5-6"/></svg><span class="vh">puller: Download team settings and secrets allowed</span></td><td><svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 6 3 3 5-6"/></svg><span class="vh">member: Download team settings and secrets allowed</span></td><td><svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 6 3 3 5-6"/></svg><span class="vh">maintainer: Download team settings and secrets allowed</span></td><td><svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 6 3 3 5-6"/></svg><span class="vh">owner: Download team settings and secrets allowed</span></td></tr>
 <tr><th scope="row">Upload sessions</th><td><span class="no" aria-hidden="true">&minus;</span><span class="vh">viewer: Upload sessions not allowed</span></td><td><span class="no" aria-hidden="true">&minus;</span><span class="vh">puller: Upload sessions not allowed</span></td><td><svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 6 3 3 5-6"/></svg><span class="vh">member: Upload sessions allowed</span></td><td><svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 6 3 3 5-6"/></svg><span class="vh">maintainer: Upload sessions allowed</span></td><td><svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 6 3 3 5-6"/></svg><span class="vh">owner: Upload sessions allowed</span></td></tr>
 <tr><th scope="row">Manage secrets &middot; team settings</th><td><span class="no" aria-hidden="true">&minus;</span><span class="vh">viewer: Manage secrets &middot; team settings not allowed</span></td><td><span class="no" aria-hidden="true">&minus;</span><span class="vh">puller: Manage secrets &middot; team settings not allowed</span></td><td><span class="no" aria-hidden="true">&minus;</span><span class="vh">member: Manage secrets &middot; team settings not allowed</span></td><td><svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 6 3 3 5-6"/></svg><span class="vh">maintainer: Manage secrets &middot; team settings allowed</span></td><td><svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 6 3 3 5-6"/></svg><span class="vh">owner: Manage secrets &middot; team settings allowed</span></td></tr>
-<tr><th scope="row">Administer repository</th><td><span class="no" aria-hidden="true">&minus;</span><span class="vh">viewer: Administer repository not allowed</span></td><td><span class="no" aria-hidden="true">&minus;</span><span class="vh">puller: Administer repository not allowed</span></td><td><span class="no" aria-hidden="true">&minus;</span><span class="vh">member: Administer repository not allowed</span></td><td><span class="no" aria-hidden="true">&minus;</span><span class="vh">maintainer: Administer repository not allowed</span></td><td><svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 6 3 3 5-6"/></svg><span class="vh">owner: Administer repository allowed</span></td></tr></tbody></table></div>
-<p class="meta">Cumulative from lower to higher access. Every role includes the capabilities to its left. Policies in Repository Settings can narrow maintainer team-asset writes to Owner only, but can never grant access below the baseline role.</p></div></div></section></div>
+<tr><th scope="row">Administer repository</th><td><span class="no" aria-hidden="true">&minus;</span><span class="vh">viewer: Administer repository not allowed</span></td><td><span class="no" aria-hidden="true">&minus;</span><span class="vh">puller: Administer repository not allowed</span></td><td><span class="no" aria-hidden="true">&minus;</span><span class="vh">member: Administer repository not allowed</span></td><td><span class="no" aria-hidden="true">&minus;</span><span class="vh">maintainer: Administer repository not allowed</span></td><td><svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 6 3 3 5-6"/></svg><span class="vh">owner: Administer repository allowed</span></td></tr></tbody></table></div></div>
+<p class="meta">Every role includes the capabilities to its left.</p></div>
+<div class="stack wide role-list">
+<p class="meta">Every role also includes what the roles above it can do.</p>
+<ul class="rows">
+<li>
+<p class="row"><b>viewer</b><span>Read sessions on the web</span></p></li>
+<li>
+<p class="row"><b>puller</b><span>Download team settings and secrets</span></p></li>
+<li>
+<p class="row"><b>member</b><span>Upload sessions</span></p></li>
+<li>
+<p class="row"><b>maintainer</b><span>Manage secrets &middot; team settings</span></p></li>
+<li>
+<p class="row"><b>owner</b><span>Administer repository</span></p></li></ul></div>
+<p class="meta">Policies in Repository Settings can narrow maintainer team-asset writes to Owner only, but can never grant access below the baseline role.</p></div></div></section></div>
 <div id="connections">
 <section class="part" aria-labelledby="part-8">
 <header class="part-head">
@@ -434,5 +459,18 @@
 <li><a href="graph.html">Graph rules</a></li>
 <li><a href="scrolling.html">Scrollbar and divider</a></li>
 <li><a href="dropdown.html">Drop-down</a></li></ul></nav></div></footer>
+<script>
+(function () {
+  // A wide table says that it goes on (SPEC section 41): which edge hides more of it stands on its box, and the styles do the rest.
+  document.querySelectorAll('.wide-more + *').forEach(function (box) {
+    function set() {
+      var left = box.scrollLeft > 1, right = box.scrollLeft + box.clientWidth < box.scrollWidth - 1;
+      if (left || right) box.dataset.fade = left && right ? 'both' : right ? 'right' : 'left'; else delete box.dataset.fade;
+    }
+    var watch = new ResizeObserver(set); watch.observe(box); watch.observe(box.firstElementChild);
+    box.addEventListener('scroll', set, { passive: true });
+  });
+})();
+</script>
 </body>
 </html>
