@@ -35,7 +35,7 @@ h3, .h3 { font-size: var(--font-size-14); line-height: var(--line-height-14); fo
 
 /* ---- Top bar ---- */
 .bar { background: var(--color-slab); color: var(--color-on-slab); }
-.bar :focus-visible, .bar label:has(:focus-visible) { outline-color: var(--color-focus-on-slab); }
+.bar :focus-visible { outline-color: var(--color-focus-on-slab); }
 .bar-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); max-width: var(--layout-max-width); min-height: var(--layout-top-bar-height); margin: 0 auto; padding: var(--space-2) var(--space-6); }
 .bar-logo { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--layout-target-min); font-size: var(--font-size-18); line-height: var(--line-height-18); letter-spacing: var(--letter-spacing-text); text-decoration: none; }
 .bar-logo svg { width: var(--size-icon-large); height: var(--size-icon-large); }
@@ -67,9 +67,12 @@ h3, .h3 { font-size: var(--font-size-14); line-height: var(--line-height-14); fo
 .bar-phone .sq { display: inline-grid; place-content: center; flex: none; width: var(--size-control); height: var(--size-control); box-shadow: inset 0 0 0 var(--border-width-hairline) var(--color-on-slab-muted); }
 .bar-phone .end { margin-left: auto; }
 .av-dot { width: var(--size-mark); height: var(--size-mark); background: var(--color-on-slab); }
-.theme-pic { display: inline-flex; flex: none; border: var(--border-width-hairline) solid var(--color-on-slab-soft); font-family: var(--font-mono); font-size: var(--font-size-12); line-height: var(--line-height-12); letter-spacing: 0; }
-.theme-pic span { padding: var(--space-1) var(--space-2); }
-.theme-pic span:first-child { background: var(--color-on-slab); color: var(--color-slab); font-weight: var(--font-weight-bold); }
+.theme-pic { display: inline-flex; flex: none; border: var(--border-width-hairline) solid var(--color-on-slab-soft); }
+.theme-pic span { display: inline-flex; align-items: center; justify-content: center; width: var(--size-control); height: calc(var(--size-control) - var(--border-width-hairline) * 2); }
+.theme-pic span:first-child { background: var(--color-on-slab); color: var(--color-slab); }
+.theme-row .theme-pic { border-color: var(--color-ink); }
+.theme-row .theme-pic span { gap: var(--space-2); width: auto; height: var(--size-control); padding: 0 var(--space-3); }
+.theme-row .theme-pic span:first-child { background: var(--color-ink); color: var(--color-paper); }
 
 /* ---- Work area ---- */
 .wrap { max-width: var(--layout-max-width); margin: 0 auto; padding: 0 var(--space-6); }
@@ -223,8 +226,10 @@ a.card:hover .name { text-decoration: underline; }
 .stats dt { font-size: var(--font-size-12); line-height: var(--line-height-12); color: var(--color-ink-soft); }
 .stats dd { font-size: var(--font-size-18); line-height: var(--line-height-18); letter-spacing: var(--letter-spacing-text); }
 .steps { counter-reset: step; display: grid; gap: var(--space-4); width: 100%; }
-.steps > li { counter-increment: step; display: grid; grid-template-columns: var(--space-6) minmax(0, 1fr); gap: 0; }
-.steps > li::before { content: counter(step); font-family: var(--font-mono); font-size: var(--font-size-12); line-height: var(--line-height-14); font-weight: var(--font-weight-bold); }
+/* A step may hold several parts: all of them stand beside the number. */
+.steps > li { counter-increment: step; display: grid; grid-template-columns: var(--space-6) minmax(0, 1fr); gap: var(--space-2) 0; }
+.steps > li > * { grid-column: 2; min-width: 0; }
+.steps > li::before { content: counter(step); grid-column: 1; grid-row: 1; font-family: var(--font-mono); font-size: var(--font-size-12); line-height: var(--line-height-14); font-weight: var(--font-weight-bold); }
 .cmd { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-3); width: 100%; max-width: var(--layout-width-5); padding: var(--space-2) var(--space-3); border: var(--border-width-hairline) solid var(--color-ink); }
 .cmd code { min-width: 0; padding: var(--space-1) 0; font-size: var(--font-size-12); line-height: var(--line-height-12-read); white-space: pre-wrap; overflow-wrap: anywhere; }
 .count { font-family: var(--font-mono); font-size: var(--font-size-11); line-height: var(--line-height-11); font-weight: var(--font-weight-regular); letter-spacing: 0; }
@@ -313,6 +318,16 @@ a.card:hover .name { text-decoration: underline; }
 .phone .consent-text { margin-inline: calc(var(--space-4) * -1); padding: 0 var(--space-4) var(--space-3); border-bottom: var(--border-width-hairline) solid var(--color-ink); }
 .consent-text:focus-visible { outline-offset: var(--focus-offset-inset); }
 .phone .btn-l { min-height: var(--button-height-touch); }
+/* A sheet, drawn in the page. The real one is a modal dialog: billing.html. */
+.sheet { display: grid; gap: var(--space-5); width: 100%; max-width: var(--sheet-width); padding: var(--sheet-padding); border: var(--border-width-hairline) solid var(--color-ink); background: var(--color-paper); }
+/* A notice above the page: the first thing in it, over the bar. */
+.above { display: grid; gap: var(--space-2); padding: var(--space-3) var(--space-6); border-bottom: var(--border-width-hairline) solid var(--color-ink); background: var(--color-panel); }
+.above-row { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--space-4); }
+/* The top of a page, drawn in a specimen. */
+.top { border: var(--border-width-hairline) solid var(--color-ink); }
+.top .bar-row { padding-inline: var(--space-6); }
+/* The server is asked again: one quiet line. */
+.checking { margin: var(--space-8) auto; padding: 0 var(--space-4); color: var(--color-ink-soft); text-align: center; }
 .stage { display: grid; place-items: center; gap: var(--space-6); padding: var(--space-9) var(--space-6); border: var(--border-width-hairline) solid var(--color-hairline); background: var(--color-panel); }
 
 /* ---- Two panes of the sessions tab, in a specimen ---- */
@@ -422,6 +437,7 @@ summary { cursor: pointer; }
   .cols > nav, .cols > aside { padding: var(--space-6) 0 0; border-right: 0; }
   .cols > main, .cols > div { padding-left: 0; }
   .panes > * + * { border-left: 0; border-top: var(--border-width-hairline) solid var(--color-ink); }
+  .above { padding: var(--space-3) var(--space-4); }
   .crumb-owner { display: none; }
   .tabs { gap: var(--space-5); }
   .bar-end { gap: var(--space-3); }
@@ -437,13 +453,15 @@ summary { cursor: pointer; }
   .consent { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
   .consent-text { margin-inline: calc(var(--space-6) * -1); padding: 0 var(--space-6) var(--space-3); border-bottom: var(--border-width-hairline) solid var(--color-ink); }
   .btn-l { min-height: var(--button-height-touch); }
+  .sheet { padding: var(--space-6) var(--space-4); }
   .foot-in { grid-template-columns: minmax(0, 1fr); }
   .big { font-size: var(--font-size-43); line-height: var(--line-height-43); letter-spacing: var(--letter-spacing-display-small); }
 }
 @media (max-width: 600px) {
   .wrap, .bar-row, .tabs { padding-left: var(--space-4); padding-right: var(--space-4); }
   .foot-in { padding: var(--space-5) var(--space-4); }
-  /* With a name in the bar the theme stands alone at the end of the second row; without one it stays in the first. */
+  /* With a name in the bar the theme stands alone at the end of the second row; without one it stays in the first.
+     In the app it is in the account menu instead (app.html, billing.html); these pages have a plain link in its place. */
   .bar-row:has(.bar-user > .av) > nav { flex: 1 1 55%; }
   .bar-row:has(.bar-user > .av):has(.crumb) .theme { order: 1; }
   .bar-row:has(.bar-end) > .b { position: absolute; width: var(--border-width-hairline); height: var(--border-width-hairline); padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

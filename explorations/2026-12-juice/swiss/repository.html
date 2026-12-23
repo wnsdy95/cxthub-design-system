@@ -17,7 +17,7 @@
 <nav aria-label="Breadcrumb">
 <ol class="crumb">
 <li class="crumb-owner"><a href="organization.html">acme-labs</a><span aria-hidden="true">/</span></li>
-<li><button type="button" class="crumb-btn" aria-haspopup="dialog" aria-expanded="false">checkout-service<svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg><span class="vh">, Switch repository</span></button></li></ol></nav><fieldset class="theme"><legend>Theme</legend><label><input type="radio" name="theme" id="t-auto" checked>Auto</label><label><input type="radio" name="theme" id="t-light">Light</label><label><input type="radio" name="theme" id="t-dark">Dark</label></fieldset><a class="bar-user" href="profile.html"><span class="av" aria-hidden="true">A</span>alex<span class="vh">, profile</span></a></div>
+<li><button type="button" class="crumb-btn" aria-haspopup="dialog" aria-expanded="false">checkout-service<svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg><span class="vh">, Switch repository</span></button></li></ol></nav><fieldset class="theme"><legend>Theme</legend><label title="Auto"><input type="radio" name="theme" id="t-auto" checked><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M8 2.5a5.5 5.5 0 0 1 0 11z" fill="currentColor"/></svg><span>Auto</span></label><label title="Light"><input type="radio" name="theme" id="t-light"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.5 1.5M11.5 11.5 13 13M13 3l-1.5 1.5M4.5 11.5 3 13"/></svg><span>Light</span></label><label title="Dark"><input type="radio" name="theme" id="t-dark"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1z"/></svg><span>Dark</span></label></fieldset><a class="bar-user" href="profile.html"><span class="av" aria-hidden="true">A</span>alex<span class="vh">, profile</span></a></div>
 <nav aria-label="Repository">
 <div class="tabs"><a href="app.html">Sessions</a><a href="#connections">Code repositories <span class="count">1</span></a><a href="#members">Members <span class="count">4</span></a><a href="#settings" aria-current="page">Settings</a></div></nav></header>
 <main class="wrap page-main" id="settings">
@@ -123,6 +123,12 @@
 <div class="note note-bad" role="alert"><b>Error</b>
 <div>
 <p>The settings could not be saved. Try again.</p></div></div></div></div>
+<div class="spec spec-2">
+<p class="cap">Leaving with unsaved changes, by a link, a tab, Back or Forward: a sheet asks</p>
+<div class="sheet" role="group" aria-labelledby="leave-h">
+<h3 class="h1" id="leave-h">Leave without saving?</h3>
+<p class="read">What you changed on this page is lost.</p>
+<div class="row"><button type="button" class="btn btn-l">Leave without saving</button><button type="button" class="btn btn-1 btn-l is-focus">Stay here</button></div></div></div>
 <div class="spec">
 <p class="cap">Switch: off, on, focused, unavailable, failed</p>
 <div class="switch-row"><span id="s1">Off</span><button type="button" class="switch" role="switch" aria-checked="false" aria-labelledby="s1"><span aria-hidden="true">Off</span><i aria-hidden="true"></i></button><span class="hint">A hint says what it does.</span></div>
@@ -315,24 +321,38 @@
 <p class="cap">Profile menu</p>
 <nav class="menu" aria-label="Personal navigation">
 <p class="meta" style="padding: var(--space-2) var(--space-3)">@alex</p><a href="profile.html">My profile</a><a href="organization.html">My organizations</a><a href="organization.html">My enterprises</a><a href="account.html">GitHub connections</a><a href="billing.html">Billing</a><a href="account.html">Account settings</a>
-<div class="rule"></div><a href="entry.html">Sign out</a></nav></div></div></section>
+<div class="rule"></div><a href="entry.html">Sign out</a></nav></div>
+<div class="spec">
+<p class="cap">Profile menu on a phone: the theme is its last row</p>
+<div class="menu" aria-hidden="true">
+<p class="meta" style="padding: var(--space-2) var(--space-3)">&hellip;</p>
+<p style="padding: var(--space-2) var(--space-3)">Account settings</p>
+<div class="rule"></div>
+<p style="padding: var(--space-2) var(--space-3)">Sign out</p>
+<div class="theme-row"><span class="theme-pic"><span><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M8 2.5a5.5 5.5 0 0 1 0 11z" fill="currentColor"/></svg>Auto</span><span><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.5 1.5M11.5 11.5 13 13M13 3l-1.5 1.5M4.5 11.5 3 13"/></svg>Light</span><span><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1z"/></svg>Dark</span></span></div></div></div></div></section>
 <section class="part" aria-labelledby="part-12">
 <header class="part-head">
 <h2 id="part-12">The bar on a phone</h2>
-<p class="soft read">A name decides. With a name in the bar the first row is the name&rsquo;s, and the theme goes to the end of the second row, beside the search field where there is one. Without a name the theme stays in the first row. On every page of the app the word CXTHub is hidden, and still read.</p></header>
+<p class="soft read">Signed in, the theme is not in the bar: it is the last row of the account menu, so it takes no row of a small screen. Signed out it stays in the bar, and a name decides where: in the second row beside the search field, alone in the second row where there is none, and in the first row without a name. On every page of the app the word CXTHub is hidden, and still read.</p></header>
 <div class="specs">
 <div class="spec">
-<p class="cap">Sessions: a name and a search field</p>
-<div class="bar bar-phone" aria-hidden="true"><div><span class="sq"><svg class="icon" viewBox="0 0 16 16"><path d="M2 4.5h12M2 8h12M2 11.5h12"/></svg></span><span class="bar-logo"><svg aria-hidden="true"><use href="#cxt-logo"/></svg></span><span class="crumb-btn">checkout-service<svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></span><span class="sq end">+</span><span class="sq"><i class="av-dot"></i></span></div><div><span class="find">Search commits, branches, conversations</span><span class="theme-pic "><span>Auto</span><span>Light</span><span>Dark</span></span></div></div></div>
+<p class="cap">Signed in, a name and a search field: Sessions</p>
+<div class="bar bar-phone" aria-hidden="true"><div><span class="sq"><svg class="icon" viewBox="0 0 16 16"><path d="M2 4.5h12M2 8h12M2 11.5h12"/></svg></span><span class="bar-logo"><svg aria-hidden="true"><use href="#cxt-logo"/></svg></span><span class="crumb-btn">checkout-service<svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></span><span class="sq end">+</span><span class="sq"><i class="av-dot"></i></span></div><div><span class="find">Search commits, branches, conversations</span></div></div></div>
 <div class="spec">
-<p class="cap">A name, no search field: repository settings, for example</p>
-<div class="bar bar-phone" aria-hidden="true"><div><span class="bar-logo"><svg aria-hidden="true"><use href="#cxt-logo"/></svg></span><span class="crumb-btn">checkout-service<svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></span><span class="sq end">+</span><span class="sq"><i class="av-dot"></i></span></div><div><span class="theme-pic end"><span>Auto</span><span>Light</span><span>Dark</span></span></div></div></div>
+<p class="cap">Signed in, a name and no search field</p>
+<div class="bar bar-phone" aria-hidden="true"><div><span class="bar-logo"><svg aria-hidden="true"><use href="#cxt-logo"/></svg></span><span class="crumb-btn">checkout-service<svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></span><span class="sq end">+</span><span class="sq"><i class="av-dot"></i></span></div></div></div>
 <div class="spec">
-<p class="cap">No name: the logo stands alone</p>
-<div class="bar bar-phone" aria-hidden="true"><div><span class="bar-logo"><svg aria-hidden="true"><use href="#cxt-logo"/></svg></span><span class="theme-pic end"><span>Auto</span><span>Light</span><span>Dark</span></span><span class="sq">+</span><span class="sq"><i class="av-dot"></i></span></div></div></div>
+<p class="cap">Signed in, no name: the logo stands alone</p>
+<div class="bar bar-phone" aria-hidden="true"><div><span class="bar-logo"><svg aria-hidden="true"><use href="#cxt-logo"/></svg></span><span class="sq end">+</span><span class="sq"><i class="av-dot"></i></span></div></div></div>
 <div class="spec">
-<p class="cap">A public page or an entry card: the word stays</p>
-<div class="bar bar-phone" aria-hidden="true"><div><span class="bar-logo"><svg aria-hidden="true"><use href="#cxt-logo"/></svg><span>CXTHub</span></span><span class="theme-pic end"><span>Auto</span><span>Light</span><span>Dark</span></span></div></div></div>
+<p class="cap">Signed out, a name and a search field</p>
+<div class="bar bar-phone" aria-hidden="true"><div><span class="sq"><svg class="icon" viewBox="0 0 16 16"><path d="M2 4.5h12M2 8h12M2 11.5h12"/></svg></span><span class="bar-logo"><svg aria-hidden="true"><use href="#cxt-logo"/></svg></span><span class="crumb-btn">checkout-service<svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></span><span class="bar-btn end">Sign in</span></div><div><span class="find">Search commits, branches, conversations</span><span class="theme-pic"><span><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M8 2.5a5.5 5.5 0 0 1 0 11z" fill="currentColor"/></svg></span><span><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.5 1.5M11.5 11.5 13 13M13 3l-1.5 1.5M4.5 11.5 3 13"/></svg></span><span><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1z"/></svg></span></span></div></div></div>
+<div class="spec">
+<p class="cap">Signed out, a name and no search field</p>
+<div class="bar bar-phone" aria-hidden="true"><div><span class="bar-logo"><svg aria-hidden="true"><use href="#cxt-logo"/></svg></span><span class="crumb-btn">checkout-service<svg class="icon icon-s" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></span><span class="bar-btn end">Sign in</span></div><div><span class="theme-pic end"><span><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M8 2.5a5.5 5.5 0 0 1 0 11z" fill="currentColor"/></svg></span><span><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.5 1.5M11.5 11.5 13 13M13 3l-1.5 1.5M4.5 11.5 3 13"/></svg></span><span><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1z"/></svg></span></span></div></div></div>
+<div class="spec">
+<p class="cap">Signed out, a public page or an entry card: the word stays</p>
+<div class="bar bar-phone" aria-hidden="true"><div><span class="bar-logo"><svg aria-hidden="true"><use href="#cxt-logo"/></svg><span>CXTHub</span></span><span class="theme-pic end"><span><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M8 2.5a5.5 5.5 0 0 1 0 11z" fill="currentColor"/></svg></span><span><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.5 1.5M11.5 11.5 13 13M13 3l-1.5 1.5M4.5 11.5 3 13"/></svg></span><span><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1z"/></svg></span></span></div></div></div>
 </div></section>
 <section class="part" aria-labelledby="part-10">
 <header class="part-head">

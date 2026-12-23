@@ -191,6 +191,8 @@
     .repo-list .plan-name { font-weight: var(--font-weight-bold); font-size: var(--font-size-13); }
     .repo-list .meter { grid-column: 1 / -1; margin: var(--space-1) 0 0; max-width: var(--layout-width-3); }
     .meter i { background-color: var(--color-ink); }
+    /* The page behind a sheet does not scroll, and keeps the room of its scrollbar. */
+    html:has(dialog:popover-open) { overflow: hidden; scrollbar-gutter: stable; }
     .slip::backdrop { background-color: var(--color-scrim); }
     .links a, .fine a { text-decoration: underline; text-underline-offset: var(--font-underline-offset); }
     .more { margin-top: var(--space-4); }
@@ -261,9 +263,9 @@
     <div class="topbar-row">
       <a href="app.html" class="wordmark"><svg aria-hidden="true" viewBox="0 0 100 100"><use href="#cxt-logo-d" width="100" height="100"/></svg><span class="wordmark-t">CXTHub</span><span class="vh"> home</span></a>
       <div class="user-area">
-        <fieldset class="theme"><legend>Theme</legend><label><input type="radio" name="theme" id="t-auto" checked>Auto</label><label><input type="radio" name="theme" id="t-light">Light</label><label><input type="radio" name="theme" id="t-dark">Dark</label></fieldset>
+        <fieldset class="theme"><legend>Theme</legend><label title="Auto"><input type="radio" name="theme" id="t-auto" checked><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M8 2.5a5.5 5.5 0 0 1 0 11z" fill="currentColor"/></svg><span>Auto</span></label><label title="Light"><input type="radio" name="theme" id="t-light"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.5 1.5M11.5 11.5 13 13M13 3l-1.5 1.5M4.5 11.5 3 13"/></svg><span>Light</span></label><label title="Dark"><input type="radio" name="theme" id="t-dark"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1z"/></svg><span>Dark</span></label></fieldset>
         <details class="dd"><summary class="icon-btn"><span aria-hidden="true">+</span><span class="vh">Create new</span></summary><ul class="dd-menu"><li><a href="repository.html">New repository</a></li><li><a href="organization.html#create">New organization</a></li><li><a href="organization.html#create">New enterprise</a></li></ul></details>
-        <details class="dd"><summary class="user-pill"><span class="user-sq" aria-hidden="true"></span>alex<span class="vh">, Profile menu</span></summary><ul class="dd-menu"><li><a href="profile.html">@alex</a></li><li><a href="profile.html">My profile</a></li><li><a href="organization.html#create">My organizations</a></li><li><a href="organization.html#enterprise">My enterprises</a></li><li><a href="account.html#github">GitHub connections</a></li><li><a href="billing.html">Billing</a></li><li><a href="account.html">Account settings</a></li><li><a href="landing.html">Sign out</a></li></ul></details>
+        <details class="dd"><summary class="user-pill"><span class="user-sq" aria-hidden="true"></span>alex<span class="vh">, Profile menu</span></summary><ul class="dd-menu"><li><a href="profile.html">@alex</a></li><li><a href="profile.html">My profile</a></li><li><a href="organization.html#create">My organizations</a></li><li><a href="organization.html#enterprise">My enterprises</a></li><li><a href="account.html#github">GitHub connections</a></li><li><a href="billing.html">Billing</a></li><li><a href="account.html">Account settings</a></li><li><a href="landing.html">Sign out</a></li><li class="theme-row" id="theme-row" hidden></li></ul></details>
       </div>
     </div>
   </header>
@@ -367,5 +369,13 @@
       <li><a href="entry.html">Analytics choice</a></li>
     </ul></div>
   </footer>
+<script>
+// On a phone the theme is the last row of the account menu (SPEC section 3).
+(function () {
+  var theme = document.querySelector('.theme'), bar = theme.parentNode, row = document.getElementById('theme-row'), phone = window.matchMedia('(max-width: 600px)');
+  function place() { row.hidden = !phone.matches; if (phone.matches) row.append(theme); else bar.prepend(theme); }
+  phone.addEventListener('change', place); place();
+})();
+</script>
 </body>
 </html>

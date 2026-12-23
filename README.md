@@ -14,6 +14,20 @@ This repository decides how that product looks and feels.
 [`components/COVERAGE.md`](components/COVERAGE.md) maps every cxthub screen to the
 page that shows it.
 
+**v2.9** brings the documents and the pages in line with the web app, which runs the system
+on every screen now. Where a picture and the app's functions differed, the function won.
+
+- **Theme toggle** (sections 3, 9 and 10). Three icons in place of the words, which stay for
+  screen readers. On a phone, signed in, it is the last row of the account menu. In high
+  contrast mode the chosen one takes the system's colors.
+- **Sheet** (section 27). One rule for every question before something that cannot be
+  undone, in place of a rule per screen. The page behind a sheet does not scroll. Leaving a
+  page with unsaved changes asks in a sheet too (section 40).
+- **Notice above the page** (section 21), a silent server that is asked again (section 28),
+  numbered steps with several parts (section 22), and a search hit that is one link
+  (section 55).
+- **Tokens.** None added, changed, renamed or removed.
+
 **v2.8** adds two e-mails about payments (section 58): the one that says something was
 deleted, for something whose paid plan can still come back, and one that tells the person
 who pays that the payments of a restored plan go on. That makes fourteen, in twenty
@@ -206,6 +220,10 @@ cxthub copies `tokens/tokens.css` and `components/SPEC.md` into its tree at a
 pinned commit of this repository, and its CI checks that the copies are in sync
 with that commit. Changing the design is therefore two steps: change it here,
 then bump the pinned commit in cxthub and let the sync check pass.
+
+A script that reads a time from the style sheet has to expect both units. A production build
+shortens `800ms` to `.8s`; read without its unit, that is 0.8 ms, and what should have
+stayed for a moment is gone before anybody sees it.
 
 ## Contributing
 

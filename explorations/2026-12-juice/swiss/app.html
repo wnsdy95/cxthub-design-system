@@ -195,7 +195,7 @@ body:has(#cmp-0a7be1c934:checked):not(:has(.tgt:target)) .cp[data-p="0a7be1c934-
 /* ---------- Shell ---------- */
 .app-shell { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
 .top-bar { flex: none; padding: 0 var(--space-6); background-color: var(--color-slab); color: var(--color-on-slab); }
-.top-bar :focus-visible, .top-bar label:has(> input:focus-visible) { outline-color: var(--color-on-slab); }
+.top-bar :focus-visible { outline-color: var(--color-on-slab); }
 .top-bar-row { display: flex; align-items: center; gap: var(--space-5); min-height: var(--layout-top-bar-height); }
 .menu-btn { display: inline-flex; align-items: center; gap: var(--space-2); height: var(--size-control); padding: 0 var(--space-3); box-shadow: inset 0 0 0 var(--border-width-hairline) var(--color-on-slab-muted); color: var(--color-on-slab); font-size: var(--font-size-13); line-height: var(--line-height-13); }
 .menu-btn:hover { background-color: var(--color-on-slab); color: var(--color-slab); }
@@ -539,9 +539,9 @@ body:has(#sv-denied:checked) .menu .side-section:not(.sv-section), body:has(#sv-
   .top-bar-row { position: relative; display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; gap: var(--space-3); padding: var(--space-2) 0; }
   .menu-btn { width: var(--size-control); padding: 0; justify-content: center; }
   .menu-btn-t, .wordmark-t, .repo-owner, .slash { position: absolute; width: var(--border-width-hairline); height: var(--border-width-hairline); overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .search-wrap { grid-column: 1 / -1; order: 5; min-width: 0; max-width: none; margin-left: 0; padding-right: calc(var(--space-11) + var(--space-9) + var(--space-2)); }
-  .theme { position: absolute; right: 0; bottom: var(--space-2); height: var(--size-control); }
-  .theme label { display: inline-flex; align-items: center; }
+  .search-wrap { grid-column: 1 / -1; order: 5; min-width: 0; max-width: none; margin-left: 0; padding-right: calc(var(--size-control) * 3 + var(--border-width-hairline) * 2 + var(--space-3)); }
+  .user-area .theme { position: absolute; right: 0; bottom: var(--space-2); }
+  .user-area .theme-row .theme { position: static; }
   .user-area { gap: var(--space-3); }
   .user-pill { width: var(--size-control); justify-content: center; gap: 0; font-size: 0; box-shadow: inset 0 0 0 var(--border-width-hairline) var(--color-on-slab-muted); }
   .user-pill .user-sq { width: var(--size-mark); height: var(--size-mark); }
@@ -564,6 +564,8 @@ body:has(#sv-denied:checked) .menu .side-section:not(.sv-section), body:has(#sv-
   .seg-btn { padding: var(--space-1) var(--space-2); }
 }
 @media (max-width: 600px) {
+  /* The theme is in the account menu: the search field has the second row to itself. */
+  body:has(.theme-row .theme) .search-wrap { padding-right: 0; }
   .repo-visibility { position: absolute; width: var(--border-width-hairline); height: var(--border-width-hairline); padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .segd-m { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-half) var(--space-2); }
   .js .segsw-list:not(.all) .segsw-extra { display: flex; }
@@ -583,9 +585,9 @@ body:has(#sv-denied:checked) .menu .side-section:not(.sv-section), body:has(#sv-
 <h1 class="repo-crumb"><a class="repo-owner" href="organization.html">acme-labs</a><span class="slash" aria-hidden="true">/</span><a class="repo-name" href="app.html">checkout-service</a><span class="repo-visibility">Public</span></h1>
 <form class="search-wrap" role="search" action="#" onsubmit="return false"><label class="vh" for="q">Search</label><input class="search-input" id="q" type="search" placeholder="Search commits, branches, conversations"></form>
 <div class="user-area">
-<fieldset class="theme"><legend>Theme</legend><label><input type="radio" name="theme" id="t-auto" checked>Auto</label><label><input type="radio" name="theme" id="t-light">Light</label><label><input type="radio" name="theme" id="t-dark">Dark</label></fieldset>
+<fieldset class="theme"><legend>Theme</legend><label title="Auto"><input type="radio" name="theme" id="t-auto" checked><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M8 2.5a5.5 5.5 0 0 1 0 11z" fill="currentColor"/></svg><span>Auto</span></label><label title="Light"><input type="radio" name="theme" id="t-light"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.5 1.5M11.5 11.5 13 13M13 3l-1.5 1.5M4.5 11.5 3 13"/></svg><span>Light</span></label><label title="Dark"><input type="radio" name="theme" id="t-dark"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1z"/></svg><span>Dark</span></label></fieldset>
 <details class="dd in-only"><summary class="icon-btn"><span aria-hidden="true">+</span><span class="vh">Create new</span></summary><ul class="dd-menu dd-r"><li><a href="repository.html">New repository</a></li><li><a href="organization.html#create">New organization</a></li><li><a href="organization.html#create">New enterprise</a></li></ul></details>
-<details class="dd in-only"><summary class="user-pill"><span class="user-sq" aria-hidden="true"></span>alex<span class="vh">, Profile menu</span></summary><ul class="dd-menu dd-r"><li><a href="profile.html">@alex</a></li><li><a href="profile.html">My profile</a></li><li><a href="organization.html#create">My organizations</a></li><li><a href="organization.html#enterprise">My enterprises</a></li><li><a href="account.html#github">GitHub connections</a></li><li><a href="billing.html">Billing</a></li><li><a href="account.html">Account settings</a></li><li><a href="landing.html">Sign out</a></li></ul></details>
+<details class="dd in-only"><summary class="user-pill"><span class="user-sq" aria-hidden="true"></span>alex<span class="vh">, Profile menu</span></summary><ul class="dd-menu dd-r"><li><a href="profile.html">@alex</a></li><li><a href="profile.html">My profile</a></li><li><a href="organization.html#create">My organizations</a></li><li><a href="organization.html#enterprise">My enterprises</a></li><li><a href="account.html#github">GitHub connections</a></li><li><a href="billing.html">Billing</a></li><li><a href="account.html">Account settings</a></li><li><a href="landing.html">Sign out</a></li><li class="theme-row" id="theme-row" hidden></li></ul></details>
 <a class="bar-btn out-only" href="entry.html">Sign in</a>
 </div>
 </div>
@@ -701,8 +703,16 @@ if (seen.rowCount === 0) return skip(event);</pre></div></article><div class="co
     get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
     set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   };
-  // A token as a number: px of a size, ms of a duration (0 under reduced motion).
-  function token(name) { return parseFloat(getComputedStyle(root).getPropertyValue(name)) || 0; }
+  // A token as a number: px of a size, ms of a duration (0 under reduced motion). A build may have written 800ms as .8s.
+  function token(name) { var v = getComputedStyle(root).getPropertyValue(name).trim(), n = parseFloat(v) || 0; return /[\d.]s$/.test(v) ? n * 1000 : n; }
+  // On a phone, signed in, the theme is the last row of the account menu (SPEC section 3).
+  var theme = document.querySelector('.theme'), themeBar = theme.parentNode, themeRow = document.getElementById('theme-row'), phone = window.matchMedia('(max-width: 600px)');
+  function placeTheme() {
+    var inMenu = phone.matches && !document.getElementById('sv-visitor').checked;
+    themeRow.hidden = !inMenu;
+    if (inMenu) themeRow.append(theme); else themeBar.prepend(theme);
+  }
+  phone.addEventListener('change', placeTheme); document.addEventListener('change', placeTheme); placeTheme();
   var shell = document.querySelector('.app-shell'), btn = document.getElementById('menu-btn'), menu = document.getElementById('menu');
   var wide = window.matchMedia('(min-width: 1200px)');
   var work = document.querySelector('.work'), sep = document.getElementById('split');

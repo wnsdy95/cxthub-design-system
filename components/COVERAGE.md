@@ -69,7 +69,10 @@ notices, page states) apply to every row and are not repeated.
 | Back from GitHub, in the other tab | after choosing repositories on GitHub | [account.html#github](../explorations/2026-12-juice/swiss/account.html#github) | 47 |
 | Scrollbar | everything that scrolls, except rows of tabs and chips | [app.html](../explorations/2026-12-juice/swiss/app.html) (moving), [scrolling.html](../explorations/2026-12-juice/swiss/scrolling.html) (every state) | 57 |
 | Divider: the line and its handle | between the commit list and the open commit, wider than 960px | [app.html](../explorations/2026-12-juice/swiss/app.html) (moving), [scrolling.html](../explorations/2026-12-juice/swiss/scrolling.html) (every state) | 23 |
-| Sheet | the checkout, cancelling a subscription, and any question that needs one | [billing.html](../explorations/2026-12-juice/swiss/billing.html) | 26, 27 |
+| Sheet | the checkout, cancelling a subscription, leaving with unsaved changes, and every question before something that cannot be undone | [billing.html](../explorations/2026-12-juice/swiss/billing.html), [repository.html](../explorations/2026-12-juice/swiss/repository.html) (leaving) | 26, 27, 40 |
+| Notice above the page | every page: new terms, for people who are signed in; a planned maintenance, for everybody | [entry.html](../explorations/2026-12-juice/swiss/entry.html) | 21 |
+| Asking a silent server again | in place of the page, before it is clear what is wrong | [notfound.html](../explorations/2026-12-juice/swiss/notfound.html) | 28 |
+| Theme toggle in the account menu | the app on a phone, signed in | [app.html](../explorations/2026-12-juice/swiss/app.html), [repository.html](../explorations/2026-12-juice/swiss/repository.html) | 3, 9, 10 |
 | E-mails: invitation, setting change request, the four about a deletion, audit log delivery stopped, lost access, the four about an account's address and password, general notice, payments continue after a restore | sent by the server; the four about an account come from the sign-in service for now | [emails/README.md](../emails/README.md), [layout.html](../emails/layout.html) | 58 |
 
 ## Keeping it true
