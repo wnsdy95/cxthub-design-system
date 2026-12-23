@@ -180,8 +180,11 @@
 <div class="spec">
 <p class="cap">Storage: loading, could not load, not measured</p>
 <div class="stack wide">
-<p role="status">Loading storage&hellip;</p>
-<div class="sk" aria-hidden="true"><i></i><i></i></div>
+<p class="vh" role="status">Loading storage&hellip;</p>
+<div class="stack wide" aria-busy="true">
+<div class="stack wide sk" aria-hidden="true">
+<p><i class="sk-line">21.4 GiB of 60 GiB used</i></p>
+<div class="meter sk-box"></div></div></div>
 <div class="note note-bad" role="alert"><b>Error</b>
 <div>
 <p>Storage could not be loaded.</p><button type="button" class="btn btn-s">Try again</button></div></div>
@@ -458,7 +461,8 @@
 <li><a href="maintenance.html">Maintenance</a></li>
 <li><a href="graph.html">Graph rules</a></li>
 <li><a href="scrolling.html">Scrollbar and divider</a></li>
-<li><a href="dropdown.html">Drop-down</a></li></ul></nav></div></footer>
+<li><a href="dropdown.html">Drop-down</a></li>
+<li><a href="loading.html">Loading</a></li></ul></nav></div></footer>
 <script>
 (function () {
   // A wide table says that it goes on (SPEC section 41): which edge hides more of it stands on its box, and the styles do the rest.

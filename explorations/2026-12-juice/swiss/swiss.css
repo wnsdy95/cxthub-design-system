@@ -117,6 +117,27 @@ details[open] > summary:not(.btn, .icon-btn, .user-pill)::before { rotate: 90deg
 .countdown [hidden] { display: none; }
 .countdown-s .cd-unit { position: absolute; width: var(--border-width-hairline); height: var(--border-width-hairline); overflow: hidden; clip-path: inset(50%); }
 
+/* ---- What is still being read: pieces in the shape of what comes (SPEC section 28, loading.html). ----
+   A skeleton (.sk) is the content's own element with pieces in place of the words, so it takes the content's room, and
+   follows when a size of the content changes. .sk-line stands for a line of words: as wide as the words it holds, which are
+   not seen, or as --w. .sk-box stands for what has an edge or is a picture: put it beside the part's own class (.b, .btn, .input);
+   .sk-full fills it, for what is filled in the content (.av). .sk-text gives each line of running text its own row. Nothing is seen before --delay-loading, but the room is kept. */
+.sk { animation: sk-in 0s var(--delay-loading) both; pointer-events: none; user-select: none; }
+@keyframes sk-in { from { visibility: hidden; } to { visibility: visible; } }
+:is(.sk, .sk *).sk-line { position: relative; display: inline-block; width: var(--w, auto); max-width: 100%; font-style: normal; color: transparent; }
+:is(.sk, .sk *).sk-line::before { content: "\200b"; }
+:is(.sk, .sk *).sk-line::after { content: ""; position: absolute; inset: 25% 0; background: var(--sk-color, var(--color-hairline)); }
+.sk .sk-text .sk-line { display: block; }
+:is(.sk, .sk *).sk-box.sk-box { border-color: var(--sk-color, var(--color-hairline)); background: none; box-shadow: none; color: transparent; }
+:is(.sk, .sk *).sk-box.sk-box.sk-full { background: var(--sk-color, var(--color-hairline)); }
+/* A region with something under it keeps the skeleton's room when less comes: both lie in one cell, and the skeleton is no longer seen. */
+.sk-room { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; }
+.sk-room > * { grid-area: 1 / 1; min-width: 0; }
+.sk-room > .sk.is-done { visibility: hidden; animation: none; }
+@media (forced-colors: active) {
+  :is(.sk, .sk *):is(.sk-line, .sk-box) { --sk-color: GrayText; forced-color-adjust: none; }
+}
+
 /* ---- The band above an open page while the server is down (SPEC section 60). ---- */
 .band { position: sticky; z-index: var(--z-menu); top: 0; display: flex; flex: none; align-items: baseline; justify-content: space-between; gap: var(--space-1) var(--space-6); padding: var(--space-3) var(--space-6); border-bottom: var(--border-width-hairline) solid var(--color-ink); background: var(--color-panel); color: var(--color-ink); font-size: var(--font-size-13); line-height: var(--line-height-13); letter-spacing: var(--letter-spacing-ui); }
 .band[hidden] { display: none; }

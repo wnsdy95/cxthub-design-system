@@ -22,6 +22,7 @@ and 375px:
 | Maintenance | [`maintenance.html`](../explorations/2026-12-juice/swiss/maintenance.html) | the page in place of the app while the server is down, in every state; the countdown, large and small; the band above a page that was open |
 | Scrollbar and divider | [`scrolling.html`](../explorations/2026-12-juice/swiss/scrolling.html) | every state of both, standing still, and the way from one to the other |
 | Drop-down | [`dropdown.html`](../explorations/2026-12-juice/swiss/dropdown.html) | the drop-down on paper and on the slab, in every state |
+| Loading | [`loading.html`](../explorations/2026-12-juice/swiss/loading.html) | the pieces of a skeleton, every shape beside its content, fewer and more rows than were drawn, one line instead |
 | Graph rules | [`graph.html`](../explorations/2026-12-juice/swiss/graph.html) | the commit graph and the segment switcher: rules and specimen sheets |
 
 Which page shows which cxthub screen is in

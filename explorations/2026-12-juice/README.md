@@ -180,6 +180,9 @@ Everything below that is not in the product is marked **proposal**.
 - **Account.** Preferences holds the two switches.
 - **Landing.** The footer had a fixed least height, which left an empty field under the last
   list. It is now as high as its content, like the other footers.
+- **Loading**, `swiss/loading.html`: a new page with the pieces of a skeleton and every shape
+  beside its content. `swiss/app.html` has the repository page in three states: everything is
+  read, only the commits are there, nothing is there yet.
 - **Drop-down**, `swiss/dropdown.html`: a new page with both looks of the component, on
   paper and on the slab, in every state.
 
@@ -236,7 +239,7 @@ Answers to the open points from building the web app (cxthub pull request 780).
 - **Tokens only.** The pages hold no raw color, size or duration any more;
   `scripts/layers.mjs` checks it. Paddings between two steps of the 4px scale moved
   to a step, and the breakpoints are the same four everywhere (1199, 960, 800, 600).
-- **The graph** follows cxthub at `16340f8`: a merge is a ring around a dot, a
+- **The graph** follows cxthub at `2112bcf`: a merge is a ring around a dot, a
   squash or rebase merge adds a small mark, dashed (4 3) joins an earlier version or a
   picked commit, dotted (2 3) means that the lane goes on. Where the sections below say
   otherwise, they describe the exploration as it was.
@@ -369,7 +372,7 @@ underlines its subject instead, and a hovered card gets a 2px edge.
 | Edge of a segment: "Segment 2 &middot; Show from the beginning"; at the end, the next segment, or "Segment 3 &middot; not pushed yet, so not shown" | The same links | Kept. |
 | Masked secret: `{this is deleted by security policy}` | cxt's exact text | Kept. |
 | A commit card closing each segment (subject, SHA, time) | The product has no commit card, file counts or diff | Juice's "4 files, +118 −4" and "Open the diff" removed; the card itself is a **proposal**. |
-| States (Show this page, at the end of the side list): Loading, A new repository, Could not load, No access; and for the open commit's segments: Segments loading, Segments could not load (with Retry), Segments not open to you | "Loading sessions", the empty setup steps, "The sessions could not be loaded. Nothing is lost; try again in a moment." with Retry and "What the server said", "Access denied" with "Sign in with another account" | Added; they were missing. The server message is sample text. "My repositories" on the no-access state comes from the product's 404 page. |
+| States (Show this page, at the end of the side list): Only the commits are there, Nothing is there yet, A new repository, Could not load, No access; and for the open commit's segments: Segments could not load (with Retry), Segments not open to you | "Loading sessions", the empty setup steps, "The sessions could not be loaded. Nothing is lost; try again in a moment." with Retry and "What the server said", "Access denied" with "Sign in with another account" | Added; they were missing. The server message is sample text. "My repositories" on the no-access state comes from the product's 404 page. |
 
 ### Segments at a commit
 

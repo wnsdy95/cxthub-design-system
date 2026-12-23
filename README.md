@@ -14,6 +14,26 @@ This repository decides how that product looks and feels.
 [`components/COVERAGE.md`](components/COVERAGE.md) maps every cxthub screen to the
 page that shows it.
 
+**v2.13** designs loading, in the shape of what comes, and takes one answer back.
+
+- **Skeletons** (section 28, `loading.html`). A small set of pieces put into the content's own
+  markup: a line, running text, a frame, a filled frame. Shapes for commit rows, session rows, settings rows,
+  people, a conversation, a table, cards, a form section, heads, numbers and token activity.
+- **Rules for loading** (section 28). When a skeleton and when one line; nothing before
+  `--delay-loading`; how many rows; what happens when fewer or more come; what stays in its
+  place when a part comes late; one status for the page. With a skeleton the words are for
+  screen readers only.
+- **The app page** (`app.html`). Three states under Show this page: everything is read, only the
+  commits are there, nothing is there yet, and a button that plays them in order.
+- **Commit rows** (section 17). The sessions of a commit never take a second line, and on a
+  phone always have one of their own, so a row keeps its height when they come late.
+- **Which page takes which** is a new table in `components/COVERAGE.md`.
+- **Search hit** (section 55). Only the title is the link again; the excerpt is plain text that
+  can be selected and copied.
+- **Tokens.** Added: `--delay-loading` (300ms). None renamed or removed.
+- **Breaking:** `.sk` no longer draws two bars from empty `<i>` elements. It is the holder of the
+  pieces; use the shape of the content instead.
+
 **v2.12** brings the documents in line with what the web app changed after v2.11, and adds one
 sign and one page.
 
@@ -168,7 +188,7 @@ What v2 changed since v1 (`188e75c`):
 - **Merged values.** Near-duplicate neutrals now share one step: soft and muted
   text, panel, hairline, the dark slab, the mark tint, the warning ground and lane 7
   moved by an amount that is hard or impossible to see.
-- **Commit graph.** It matches cxthub at `16340f8`: merged work is a ring around a
+- **Commit graph.** It matches cxthub at `2112bcf`: merged work is a ring around a
   dot, a squash or rebase merge adds a small mark, and the dashed line joins earlier
   versions and picked commits.
 - **Checks.** `scripts/layers.mjs` keeps raw values and primitives out of the pages

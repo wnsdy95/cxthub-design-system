@@ -329,7 +329,22 @@
 <div class="kind"><p class="cap2">The server gives no amount: the date takes its place</p><div class="total"><div><p class="label">Next payment</p><p class="due is-date">January 14, 2027</p></div><div><p class="label">For</p><p class="v">acme-labs: Pro</p><p class="hint">6 seats &middot; Monthly</p></div></div><p class="sumline"><b>Next payment January 14, 2027</b><span>6 seats</span></p><p>The new count is charged from the next payment. PayPal shows the amount before you approve it. Nothing is charged today.</p></div>
 </div></section>
 </div>
-<div class="state state-loading"><p aria-live="polite">Loading billing&#8230;</p></div>
+<div class="state state-loading"><p class="vh" role="status">Loading billing&#8230;</p>
+<div class="page-head"><h1 class="section-heading">Billing</h1><p class="body-text">Plans and storage of the personal space, organizations, repositories and enterprises you manage.</p></div>
+<div aria-busy="true">
+<section class="total" aria-label="Next payment">
+  <div><h2 class="label">Next payment</h2><p class="due"><span class="sk" aria-hidden="true"><i class="sk-line">$48</i></span></p><p class="v"><span class="sk" aria-hidden="true"><i class="sk-line">January 14, 2027</i></span></p></div>
+  <div><p class="label">For</p><p class="v"><span class="sk" aria-hidden="true"><i class="sk-line">acme-labs: Pro</i></span></p><p class="hint"><span class="sk" aria-hidden="true"><i class="sk-line">6 seats Monthly</i></span></p></div>
+  <div><p class="label">Paid with</p><p class="v"><span class="sk" aria-hidden="true"><i class="sk-line">PayPal</i></span></p></div>
+  <div><p class="label">Receipts</p><p class="v">PayPal sends the receipts.</p></div>
+</section>
+<div class="space sk" aria-hidden="true">
+  <header><div><p class="hint"><i class="sk-line">Organization acme-labs</i></p><p class="section-heading"><i class="sk-line">acme-labs: Pro</i></p>
+    <p class="status"><span class="b sk-box">Active</span><span><i class="sk-line">Monthly</i></span></p></div></header>
+  <p class="sumline"><b><i class="sk-line">Next payment January 14, 2027</i></b><span><i class="sk-line">6 seats at $8/mo</i></span></p>
+  <div class="row"><h3><i class="sk-line">Seats</i></h3><div><p class="body-text"><i class="sk-line" style="--w: 70%"></i></p></div></div>
+  <div class="row"><h3><i class="sk-line">Storage</i></h3><div><p class="body-text"><i class="sk-line">21.4 GiB / 60 GiB</i></p><div class="meter sk-box"></div></div></div>
+</div></div></div>
 <div class="state state-error"><div class="empty"><p>Billing is not available on this server.</p><button class="btn-line" type="button">Try again</button></div></div>
 <div class="state state-denied"><div class="empty"><p>You don’t have permission to see or change this.</p><a class="btn-line" href="app.html">Go to my repositories</a></div></div>
 </main>

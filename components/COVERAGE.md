@@ -1,7 +1,7 @@
 # Coverage: every cxthub screen and its reference
 
 At least one row for each route kind in cxthub's `frontend/web/src/route.ts` at
-commit `16340f8`, and one for the landing page. The pages are in
+commit `2112bcf`, and one for the landing page. The pages are in
 `explorations/2026-12-juice/swiss/`; the numbers are sections of
 [SPEC.md](SPEC.md). Coverage is done when no cell is empty.
 
@@ -78,9 +78,41 @@ until when it can be restored.
 | Notices above a page | every page: the band while the server is down, a planned maintenance, a change of the terms | [entry.html](../explorations/2026-12-juice/swiss/entry.html), [maintenance.html](../explorations/2026-12-juice/swiss/maintenance.html) (the band) | 21, 60 |
 | Maintenance page | in place of the app while the server is down | [maintenance.html](../explorations/2026-12-juice/swiss/maintenance.html) | 59, 60 |
 | Maintenance band | above every page that was open when the server went down | [maintenance.html](../explorations/2026-12-juice/swiss/maintenance.html), [app.html](../explorations/2026-12-juice/swiss/app.html) (above a page) | 59, 60 |
+| Loading: the pieces and the shapes | wherever something is read, see the table below | [loading.html](../explorations/2026-12-juice/swiss/loading.html), [app.html](../explorations/2026-12-juice/swiss/app.html) (a page whose parts arrive one after another) | 28 |
 | Asking a silent server again | in place of the page, before it is clear what is wrong | [notfound.html](../explorations/2026-12-juice/swiss/notfound.html) | 28 |
 | Theme toggle in the account menu | the app on a phone, signed in | [app.html](../explorations/2026-12-juice/swiss/app.html), [repository.html](../explorations/2026-12-juice/swiss/repository.html) | 3, 9, 10 |
 | E-mails: invitation, setting change request, the four about a deletion, audit log delivery stopped, lost access, the four about an account's address and password, general notice, payments continue or stopped after a restore | sent by the server; the four about an account come from the sign-in service for now | [emails/README.md](../emails/README.md), [layout.html](../emails/layout.html) | 58 |
+
+## What stands in for what is still being read
+
+The rules are in section 28 of the spec, every shape is on
+[loading.html](../explorations/2026-12-juice/swiss/loading.html). "Component" is the file in
+cxthub's `frontend/web/src/components/`.
+
+| Place | Component | What it gets | Rows |
+|---|---|---|---|
+| The repository page, as a member and as a visitor | `Dashboard`, `PublicBrowse`, `AnchoredView` | the whole page as in [app.html](../explorations/2026-12-juice/swiss/app.html), Nothing is there yet | each part as below |
+| Side menu | `AnchoredMenu` | numbers; rows of worktrees, branches and pull requests | 2, 4, 3 |
+| The tabs' numbers | `AppBar` | numbers | none |
+| Commit list | `AnchoredGraph` | commit rows | 8 |
+| Sessions of a commit in the list | `AnchoredGraph` | one line in the row that is there | none |
+| Open commit | `AnchoredCommitPane`, `EventStream` | one segment, then the conversation | 1 |
+| A whole session | `AnchoredSessionView` | the title and its line, then the conversation | none |
+| All sessions, waiting, archived | `AnchoredView` | session rows | 8, or the number in the menu |
+| Search | `AnchoredView` | session rows | 3 |
+| A profile, an organization, an enterprise | `UserProfile`, `OrganizationProfile`, `EnterpriseFrame` | the head | none |
+| Repositories of a person or a space | `UserProfile` | cards | 3 |
+| People | `OrganizationProfile`, `EnterpriseProfile` | people | 3, or the tab's number |
+| Teams, organizations of an enterprise, connected applications, domains, group rules, sign-in assurances, account pages, GitHub connections | `OrganizationTeams`, `EnterpriseProfile`, `MCPApplications`, `EnterpriseDomains`, `EnterpriseGroups`, `EnterpriseCredentialAssurances`, `AccountPages`, `GitHubConnections` | rows of a settings page | 3 |
+| Signed-in browsers, CLI tokens, upload tokens | `Settings`, `UploadTokens` | rows of a settings page | 3 |
+| Deletions, notification history, audit log: the list ends the page | `Deletions`, `NotificationHistory`, `SpaceParts` | rows of a settings page, without the button where there is none | 8 |
+| Settings of an organization and of an enterprise's sign-in, access, retention and recovery | `OrganizationProfile`, `EnterpriseSAML`, `EnterpriseIdentity`, `EnterpriseAccessPolicy`, `EnterpriseAuditSink`, `EnterpriseIPAllowlist`, `EnterpriseRetention`, `EnterpriseOwnerRecovery` | a form section | none |
+| Provisioned identities | `EnterpriseSCIM` | a form section, then the table | 3 |
+| Storage of a space and of a repository | `StorageUsage`, `RepositoryStorage` | numbers; a line and an empty track | none |
+| Billing | `BillingWaiting` | [billing.html](../explorations/2026-12-juice/swiss/billing.html), Loading: the next payment and one subscription | 1 |
+| Token activity | `TokenActivity` | token activity | none |
+| The page before the first answer, a link in an account e-mail, invitations, joining an enterprise, a setting change request, a connection request | `App`, `AccountEmail`, `CollaborationInvitations`, `EnterpriseJoin`, `SettingChangeRequest`, `MCPConsent` | one line | none |
+| Load more, a call between agents that is opened | `AnchoredEvents`, `AgentExchangeRow` | the button, or one line in place of it | none |
 
 ## Keeping it true
 

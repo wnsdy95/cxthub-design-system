@@ -288,10 +288,10 @@
 <h2 id="part-4">The page itself: other states</h2></header>
 <div class="specs">
 <div class="spec">
-<p class="cap">Loading, and loading more</p>
+<p class="cap">Loading, and loading more (the button)</p>
 <div class="stack wide">
-<p role="status">Loading conversation&hellip;</p>
-<div class="sk" aria-hidden="true"><i></i><i></i><i></i></div>
+<p class="vh" role="status">Loading conversation&hellip;</p>
+<div aria-busy="true"><div class="sk conv" aria-hidden="true"><div class="turn"><p class="who"><span class="who-user sk-box sk-full">user</span></p><div class="text sk-text"><i class="sk-line" style="--w: 90%"></i><i class="sk-line" style="--w: 40%"></i></div></div><div class="turn"><p class="who"><span class="mono"><i class="sk-line">Claude Code</i></span></p><div class="text sk-text"><i class="sk-line" style="--w: 100%"></i><i class="sk-line" style="--w: 95%"></i><i class="sk-line" style="--w: 60%"></i></div></div></div></div>
 <p><button type="button" class="btn" aria-busy="true">Loading&hellip;</button></p></div></div>
 <div class="spec">
 <p class="cap">Could not load</p>
@@ -345,7 +345,8 @@
 <li><a href="maintenance.html">Maintenance</a></li>
 <li><a href="graph.html">Graph rules</a></li>
 <li><a href="scrolling.html">Scrollbar and divider</a></li>
-<li><a href="dropdown.html">Drop-down</a></li></ul></nav></div></footer>
+<li><a href="dropdown.html">Drop-down</a></li>
+<li><a href="loading.html">Loading</a></li></ul></nav></div></footer>
 <script>
 (function () {
   // A wide table says that it goes on (SPEC section 41): which edge hides more of it stands on its box, and the styles do the rest.
