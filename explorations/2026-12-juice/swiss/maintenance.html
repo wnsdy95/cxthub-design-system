@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maintenance &middot; Swiss &middot; CXTHub design system</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="components.css">
+<style>
+/* The strip above the page belongs to the mock-up. */
+.mock { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-6); background: var(--color-panel); }
+.mock label[for] { flex: none; font-size: var(--font-size-13); line-height: var(--line-height-13); color: var(--color-ink-soft); }
+.mock .sel { min-width: 0; }
+.mock select { min-width: 0; max-width: 100%; }
+.mock .theme { margin-left: auto; border-color: var(--color-ink); }
+.mock .theme label { color: var(--color-ink); }
+.mock .theme label:has(:checked) { background: var(--color-ink); color: var(--color-paper); }
+.mock .theme label:has(:focus-visible) { outline-color: var(--color-focus); outline-offset: var(--focus-offset); }
+.outage .countdown { margin: var(--space-2) 0; }
+.outage > .read { max-width: min(100%, var(--layout-measure)); }
+.top .outage { padding: var(--space-6); }
+.top .band { position: static; }
+[hidden] { display: none !important; }
+@media (max-width: 600px) { .mock { padding: var(--space-2) var(--space-4); } .top .outage { padding: var(--space-5) var(--space-4); } }
+</style>
+</head>
+<body>
+<i id="light" hidden></i><i id="dark" hidden></i>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="cxt-logo" viewBox="59.33 51.8 905.58 905.58"><path fill="currentColor" d="M 562.50 953.95 C533.55,957.30 495.44,957.38 468.50,954.15 C463.55,953.56 455.65,952.61 450.94,952.05 C435.11,950.15 402.55,942.69 379.50,935.67 C358.82,929.37 320.94,913.25 299.50,901.62 C269.00,885.08 234.93,860.78 211.04,838.52 C207.49,835.21 202.64,830.70 200.27,828.50 C192.82,821.58 169.12,795.51 162.84,787.34 C140.91,758.77 136.12,751.79 123.01,729.29 C115.85,717.00 103.46,692.08 97.86,678.70 C93.55,668.39 82.45,635.92 80.02,626.50 C69.27,584.87 65.28,557.29 64.30,518.00 C63.04,467.28 69.34,420.67 83.97,372.47 C97.45,328.07 119.54,283.50 148.38,242.50 C174.10,205.95 216.55,163.21 251.49,138.69 C278.40,119.81 310.48,101.81 331.84,93.60 C336.98,91.62 342.61,89.36 344.34,88.57 C346.08,87.78 352.90,85.33 359.50,83.12 C432.21,58.85 509.31,51.80 579.81,62.99 C591.97,64.92 598.27,66.04 617.00,69.62 C626.39,71.41 657.55,80.48 668.50,84.61 C672.35,86.06 679.10,88.61 683.50,90.28 C695.94,94.99 727.13,110.48 741.50,119.09 C779.90,142.09 803.44,161.00 837.50,196.17 C856.56,215.85 867.63,229.81 885.36,256.50 C898.30,275.98 902.70,283.61 913.94,306.11 C945.27,368.83 961.19,436.32 961.20,506.50 C961.21,541.60 958.60,567.10 951.39,602.50 C939.40,661.32 912.96,722.05 878.68,769.52 C864.89,788.62 860.78,793.70 844.72,811.52 C837.07,820.00 813.47,841.70 805.97,847.14 C798.53,852.54 784.69,861.00 783.30,861.00 C781.27,861.00 781.77,858.14 784.25,855.64 C795.59,844.19 813.29,816.72 825.49,791.61 C852.23,736.60 856.04,676.90 835.86,629.08 C822.55,597.54 807.21,579.36 786.63,570.71 C775.67,566.10 762.00,566.91 762.00,572.16 C762.00,573.38 763.95,576.88 766.32,579.94 C771.47,586.55 780.17,603.90 782.92,613.00 C795.98,656.27 789.63,709.31 767.24,744.00 C759.15,756.53 740.87,774.00 735.85,774.00 C733.60,774.00 733.54,772.57 735.54,766.88 C736.39,764.48 738.26,756.89 739.69,750.01 C741.95,739.16 742.30,734.98 742.34,718.50 C742.39,697.16 741.29,689.48 735.34,669.56 C725.07,635.19 706.13,604.74 678.38,577.98 C666.64,566.66 644.89,548.20 640.18,545.56 C639.26,545.05 634.01,541.34 628.51,537.33 C613.27,526.23 610.51,524.26 597.63,515.37 C571.50,497.32 557.61,480.39 553.07,461.07 C547.54,437.50 552.65,418.77 568.79,403.55 C572.13,400.40 572.27,400.05 570.47,399.43 C565.06,397.57 558.00,394.00 558.00,393.12 C558.00,391.91 559.89,391.35 566.94,390.45 C574.48,389.49 581.57,386.89 588.03,382.73 C599.75,375.17 605.06,366.69 610.68,346.58 C611.34,344.22 612.45,343.35 616.50,342.01 C621.15,340.46 621.72,339.89 624.66,333.94 C630.34,322.43 631.30,311.91 628.09,296.36 C623.56,274.44 607.69,251.96 589.00,241.02 C578.82,235.06 577.94,233.00 585.56,233.00 C593.11,233.00 591.16,230.91 575.97,222.69 C565.68,217.12 550.08,213.00 539.31,213.00 C535.35,213.00 531.88,212.61 531.58,212.13 C530.09,209.72 543.09,203.62 552.10,202.50 C557.51,201.83 560.94,200.59 559.97,199.65 C559.71,199.40 555.24,197.53 550.03,195.50 C541.34,192.12 539.51,191.77 527.53,191.27 C516.20,190.80 513.39,191.02 506.00,192.93 C496.62,195.36 483.95,201.64 477.81,206.90 L 473.83 210.30 L 465.43 209.05 C453.54,207.28 425.51,207.47 414.91,209.39 C406.09,211.00 388.49,216.69 381.78,220.11 C351.35,235.64 330.37,265.91 325.02,302.00 C324.41,306.12 323.24,310.17 322.42,311.00 C321.16,312.27 316.13,312.50 289.71,312.50 C259.57,312.50 258.36,312.57 254.43,314.68 C249.22,317.47 248.43,318.48 245.89,325.61 C243.07,333.54 242.81,359.30 245.43,371.50 C251.19,398.39 268.38,424.12 290.44,438.89 C309.57,451.69 340.18,460.85 372.86,463.54 C385.39,464.57 386.38,466.12 383.51,480.18 C380.86,493.20 377.59,502.54 370.47,517.50 C364.97,529.06 361.34,540.02 357.33,557.13 C353.92,571.68 353.48,594.46 356.36,607.80 C361.06,629.57 368.55,644.44 381.29,657.29 L 387.44 663.50 L 387.61 730.46 C387.71,767.29 387.42,798.39 386.98,799.56 C386.22,801.54 385.23,801.75 373.83,802.29 C359.70,802.97 350.37,804.75 344.02,807.99 C337.44,811.35 328.41,820.45 325.28,826.90 C322.89,831.83 322.56,833.69 322.53,842.50 C322.50,851.62 322.76,853.01 325.45,858.32 C331.27,869.81 339.87,874.60 357.20,876.03 C363.64,876.55 453.24,876.97 565.42,876.98 C673.73,876.99 762.60,877.27 762.92,877.59 C766.24,880.91 705.70,914.49 676.50,925.52 C673.20,926.76 667.35,928.98 663.50,930.43 C642.48,938.40 610.90,946.88 589.00,950.44 C583.78,951.29 571.85,952.87 562.50,953.95 ZM 492.79 852.42 C492.04,853.76 489.48,854.00 476.03,854.00 C464.23,854.00 460.06,853.68 459.74,852.75 C459.51,852.06 460.62,848.44 462.21,844.70 C468.28,830.39 477.63,789.22 480.99,762.00 C483.07,745.13 483.23,745.02 491.03,754.63 C497.68,762.82 507.89,771.70 518.46,778.46 C527.73,784.39 533.42,787.00 547.91,791.95 C558.79,795.66 561.62,797.83 558.98,800.42 C557.93,801.45 554.08,802.03 545.79,802.42 C532.58,803.05 527.96,803.90 518.37,807.51 C510.60,810.44 502.11,817.23 498.58,823.33 C494.43,830.53 491.99,840.17 492.89,845.86 C493.32,848.59 493.28,851.54 492.79,852.42 Z"/></symbol></svg>
+<aside class="mock" aria-label="Mock-up">
+<label for="st">State</label><span class="sel sel-s"><select class="input" id="st"><option value="1800" selected>Half an hour left</option><option value="3605">Just over an hour left</option><option value="8">The last seconds</option><option value="late">The time is up</option><option value="lost">Not planned</option><option value="ask">Asking again</option></select><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></span><fieldset class="theme"><legend>Theme</legend><label title="Auto"><input type="radio" name="theme" id="t-auto" checked><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M8 2.5a5.5 5.5 0 0 1 0 11z" fill="currentColor"/></svg><span>Auto</span></label><label title="Light"><input type="radio" name="theme" id="t-light"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.5 1.5M11.5 11.5 13 13M13 3l-1.5 1.5M4.5 11.5 3 13"/></svg><span>Light</span></label><label title="Dark"><input type="radio" name="theme" id="t-dark"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1z"/></svg><span>Dark</span></label></fieldset></aside>
+<header class="bar">
+<div class="bar-row"><a class="bar-logo" href="landing.html"><svg aria-hidden="true"><use href="#cxt-logo"/></svg><span>CXTHub</span></a></div></header>
+<main class="wrap page-main">
+<p class="checking" id="ask" role="status" hidden></p>
+<section class="stack outage" id="outage">
+<h1 id="title">CXTHub is down for maintenance</h1>
+<p class="read" id="say" role="status">It is planned to be back by Dec 29, 1:30 PM UTC.</p>
+<p class="countdown" id="count"><span class="cd-label">Time left</span> <time class="cd-time" role="timer" aria-live="off" datetime="PT30M0S"><span class="cd-part" hidden><span class="cd-n">0</span><span aria-hidden="true">:</span><span class="cd-unit"> h </span></span><span class="cd-part"><span class="cd-n">30</span><span aria-hidden="true">:</span><span class="cd-unit"> min </span></span><span class="cd-part"><span class="cd-n">00</span><span class="cd-unit"> s</span></span></time></p>
+<p class="read">You do not need to reload. The page you wanted opens by itself when the server is back.</p>
+<p class="soft read">What cxt records on your computer stays there. cxt sends it the next time it runs after the server is back, for example at your next commit. A cloud session that ends before then may not be sent.</p></section>
+<section class="part" aria-labelledby="part-states">
+<header class="part-head">
+<h2 id="part-states">Every state of the page</h2>
+<p class="soft read">The title and the sentence keep their place. The countdown is there only while there is a time to count to. When the server is back there is no state: the page the reader wanted opens by itself.</p></header>
+<div class="specs">
+<div class="spec">
+<p class="cap">Planned, time left</p>
+<div class="top">
+<div class="bar" aria-hidden="true"><div class="bar-row"><span class="bar-logo"><svg aria-hidden="true"><use href="#cxt-logo"/></svg><span>CXTHub</span></span></div></div>
+<div class="stack outage">
+<h3 class="h1">CXTHub is down for maintenance</h3>
+<p class="read">It is planned to be back by Dec 29, 1:30 PM UTC.</p>
+<p class="countdown" data-run="872"><span class="cd-label">Time left</span> <time class="cd-time" role="timer" aria-live="off" datetime="PT14M32S"><span class="cd-part" hidden><span class="cd-n">0</span><span aria-hidden="true">:</span><span class="cd-unit"> h </span></span><span class="cd-part"><span class="cd-n">14</span><span aria-hidden="true">:</span><span class="cd-unit"> min </span></span><span class="cd-part"><span class="cd-n">32</span><span class="cd-unit"> s</span></span></time></p>
+<p class="read">You do not need to reload. The page you wanted opens by itself when the server is back.</p>
+<p class="soft read">What cxt records on your computer stays there. cxt sends it the next time it runs after the server is back, for example at your next commit. A cloud session that ends before then may not be sent.</p></div></div></div>
+<div class="spec">
+<p class="cap">Planned, the time is up</p>
+<div class="top">
+<div class="bar" aria-hidden="true"><div class="bar-row"><span class="bar-logo"><svg aria-hidden="true"><use href="#cxt-logo"/></svg><span>CXTHub</span></span></div></div>
+<div class="stack outage">
+<h3 class="h1">CXTHub is down for maintenance</h3>
+<p class="read">It is taking a little longer than planned.</p>
+<p class="read">You do not need to reload. The page you wanted opens by itself when the server is back.</p>
+<p class="soft read">What cxt records on your computer stays there. cxt sends it the next time it runs after the server is back, for example at your next commit. A cloud session that ends before then may not be sent.</p></div></div></div>
+<div class="spec">
+<p class="cap">Not planned</p>
+<div class="top">
+<div class="bar" aria-hidden="true"><div class="bar-row"><span class="bar-logo"><svg aria-hidden="true"><use href="#cxt-logo"/></svg><span>CXTHub</span></span></div></div>
+<div class="stack outage">
+<h3 class="h1">CXTHub cannot be reached right now</h3>
+<p class="read">This was not planned, so there is no time to give yet.</p>
+<p class="read">You do not need to reload. The page you wanted opens by itself when the server is back.</p>
+<p class="soft read">What cxt records on your computer stays there. cxt sends it the next time it runs after the server is back, for example at your next commit. A cloud session that ends before then may not be sent.</p></div></div></div>
+<div class="spec">
+<p class="cap">Before it is clear what is wrong: one quiet line</p>
+<div class="top">
+<div class="bar" aria-hidden="true"><div class="bar-row"><span class="bar-logo"><svg aria-hidden="true"><use href="#cxt-logo"/></svg><span>CXTHub</span></span></div></div>
+<p class="checking">CXTHub is not answering. Trying again&hellip;</p></div></div>
+</div></section>
+<section class="part" aria-labelledby="part-count">
+<header class="part-head">
+<h2 id="part-count">The countdown</h2>
+<p class="soft read">A label says that it is a time that is left, and each number has its unit, so 14:32 is not read as a clock time. The digits all have one width. Hours are there only while there are any.</p></header>
+<div class="specs">
+<div class="spec">
+<p class="cap">Large, for a page: under an hour</p>
+<p class="countdown" data-run="3599"><span class="cd-label">Time left</span> <time class="cd-time" role="timer" aria-live="off" datetime="PT59M59S"><span class="cd-part" hidden><span class="cd-n">0</span><span aria-hidden="true">:</span><span class="cd-unit"> h </span></span><span class="cd-part"><span class="cd-n">59</span><span aria-hidden="true">:</span><span class="cd-unit"> min </span></span><span class="cd-part"><span class="cd-n">59</span><span class="cd-unit"> s</span></span></time></p></div>
+<div class="spec">
+<p class="cap">Large, with hours: the longest is a day</p>
+<p class="countdown" data-run="86399"><span class="cd-label">Time left</span> <time class="cd-time" role="timer" aria-live="off" datetime="PT23H59M59S"><span class="cd-part"><span class="cd-n">23</span><span aria-hidden="true">:</span><span class="cd-unit"> h </span></span><span class="cd-part"><span class="cd-n">59</span><span aria-hidden="true">:</span><span class="cd-unit"> min </span></span><span class="cd-part"><span class="cd-n">59</span><span class="cd-unit"> s</span></span></time></p></div>
+<div class="spec">
+<p class="cap">Large: the last minute</p>
+<p class="countdown" data-run="42"><span class="cd-label">Time left</span> <time class="cd-time" role="timer" aria-live="off" datetime="PT0M42S"><span class="cd-part" hidden><span class="cd-n">0</span><span aria-hidden="true">:</span><span class="cd-unit"> h </span></span><span class="cd-part"><span class="cd-n">0</span><span aria-hidden="true">:</span><span class="cd-unit"> min </span></span><span class="cd-part"><span class="cd-n">42</span><span class="cd-unit"> s</span></span></time></p></div>
+<div class="spec">
+<p class="cap">Small, for a band: with hours, and under an hour</p>
+<div class="stack stack-s">
+<p class="countdown countdown-s" data-run="3845" data-room="0:00:00"><span class="cd-label">Time left</span> <time class="cd-time" role="timer" aria-live="off" datetime="PT1H4M5S"><span class="cd-part"><span class="cd-n">1</span><span aria-hidden="true">:</span><span class="cd-unit"> h </span></span><span class="cd-part"><span class="cd-n">04</span><span aria-hidden="true">:</span><span class="cd-unit"> min </span></span><span class="cd-part"><span class="cd-n">05</span><span class="cd-unit"> s</span></span></time></p>
+<p class="countdown countdown-s" data-run="872" data-room="00:00"><span class="cd-label">Time left</span> <time class="cd-time" role="timer" aria-live="off" datetime="PT14M32S"><span class="cd-part" hidden><span class="cd-n">0</span><span aria-hidden="true">:</span><span class="cd-unit"> h </span></span><span class="cd-part"><span class="cd-n">14</span><span aria-hidden="true">:</span><span class="cd-unit"> min </span></span><span class="cd-part"><span class="cd-n">32</span><span class="cd-unit"> s</span></span></time></p></div></div></div></section>
+<section class="part" aria-labelledby="part-band">
+<header class="part-head">
+<h2 id="part-band">The band above a page that was open</h2>
+<p class="soft read">It is the first thing in the page and stays in sight. It pushes the page down and covers nothing. The page below stays as it is. <a href="app.html?down">See it above the app</a>.</p></header>
+<div class="stack stack-l wide">
+<div class="spec">
+<p class="cap">Planned, above a page of the app</p>
+<div class="top">
+<div class="band"><p><b>CXTHub is down for maintenance.</b> It is planned to be back by Dec 29, 1:30 PM UTC. This page stays as it is and goes on by itself when the server is back.</p><p class="countdown countdown-s" data-run="872" data-room="00:00"><span class="cd-label">Time left</span> <time class="cd-time" role="timer" aria-live="off" datetime="PT14M32S"><span class="cd-part" hidden><span class="cd-n">0</span><span aria-hidden="true">:</span><span class="cd-unit"> h </span></span><span class="cd-part"><span class="cd-n">14</span><span aria-hidden="true">:</span><span class="cd-unit"> min </span></span><span class="cd-part"><span class="cd-n">32</span><span class="cd-unit"> s</span></span></time></p></div>
+<div class="bar" aria-hidden="true"><div class="bar-row"><span class="bar-logo"><svg aria-hidden="true"><use href="#cxt-logo"/></svg><span>CXTHub</span></span></div></div></div></div>
+<div class="spec">
+<p class="cap">Planned, above a page that can be read without the server: the landing page, the prices, the legal pages</p>
+<div class="top">
+<div class="band"><p><b>CXTHub is down for maintenance.</b> It is planned to be back by Dec 29, 1:30 PM UTC. You can read this page meanwhile. What needs the server works again by itself when it is back.</p><p class="countdown countdown-s" data-run="3845" data-room="0:00:00"><span class="cd-label">Time left</span> <time class="cd-time" role="timer" aria-live="off" datetime="PT1H4M5S"><span class="cd-part"><span class="cd-n">1</span><span aria-hidden="true">:</span><span class="cd-unit"> h </span></span><span class="cd-part"><span class="cd-n">04</span><span aria-hidden="true">:</span><span class="cd-unit"> min </span></span><span class="cd-part"><span class="cd-n">05</span><span class="cd-unit"> s</span></span></time></p></div>
+<div class="bar" aria-hidden="true"><div class="bar-row"><span class="bar-logo"><svg aria-hidden="true"><use href="#cxt-logo"/></svg><span>CXTHub</span></span></div></div></div></div>
+<div class="spec">
+<p class="cap">Planned, the time is up</p>
+<div class="top">
+<div class="band"><p><b>CXTHub is down for maintenance.</b> It is taking a little longer than planned. This page stays as it is and goes on by itself when the server is back.</p></div>
+<div class="bar" aria-hidden="true"><div class="bar-row"><span class="bar-logo"><svg aria-hidden="true"><use href="#cxt-logo"/></svg><span>CXTHub</span></span></div></div></div></div>
+<div class="spec">
+<p class="cap">Not planned</p>
+<div class="top">
+<div class="band"><p><b>CXTHub cannot be reached right now.</b> This was not planned, so there is no time to give yet. This page stays as it is and goes on by itself when the server is back.</p></div>
+<div class="bar" aria-hidden="true"><div class="bar-row"><span class="bar-logo"><svg aria-hidden="true"><use href="#cxt-logo"/></svg><span>CXTHub</span></span></div></div></div></div>
+</div></section></main>
+<footer class="foot">
+<div class="foot-in">
+<p class="soft">CXTHub design system, Swiss. A mock-up: the names and data are invented.</p>
+<nav aria-label="Reference pages">
+<ul>
+<li><a href="landing.html">Landing</a></li>
+<li><a href="pricing.html">Pricing</a></li>
+<li><a href="billing.html">Billing</a></li>
+<li><a href="app.html">App</a></li>
+<li><a href="views.html">Session views</a></li>
+<li><a href="session.html">Session</a></li>
+<li><a href="repository.html">Repository</a></li>
+<li><a href="profile.html">Profile</a></li>
+<li><a href="account.html">Account</a></li>
+<li><a href="organization.html">Organization and enterprise</a></li>
+<li><a href="entry.html">Sign in and approve</a></li>
+<li><a href="legal.html">Terms and refund</a></li>
+<li><a href="notfound.html">Not found and failures</a></li>
+<li><a href="maintenance.html" aria-current="page">Maintenance</a></li>
+<li><a href="graph.html">Graph rules</a></li>
+<li><a href="scrolling.html">Scrollbar and divider</a></li>
+<li><a href="dropdown.html">Drop-down</a></li></ul></nav></div></footer>
+<script>
+(function () {
+  // A countdown to `seconds` from now (SPEC section 59). The app takes the end from the server's time, not from this clock.
+  function two(n) { return (n < 10 ? '0' : '') + n; }
+  function countDown(el, seconds, over) {
+    var end = Date.now() + seconds * 1000, part = el.querySelectorAll('.cd-part'), time = el.querySelector('time');
+    clearTimeout(el.clock); el.hidden = false; el.removeAttribute('data-room');
+    (function tick() {
+      var rest = end - Date.now(), left = Math.ceil(rest / 1000), h = Math.floor(left / 3600), m = Math.floor(left / 60) % 60, s = left % 60;
+      if (left <= 0) { el.hidden = true; if (over) over(); return; }
+      part[0].hidden = !h; part[0].firstChild.textContent = h;
+      part[1].firstChild.textContent = h ? two(m) : m; part[2].firstChild.textContent = two(s);
+      time.dateTime = 'PT' + (h ? h + 'H' : '') + m + 'M' + s + 'S';
+      if (!el.dataset.room) el.dataset.room = ((h ? h + ':' + two(m) : m) + ':' + two(s)).replace(/\d/g, '0');
+      el.clock = setTimeout(tick, rest % 1000 || 1000);
+    })();
+    return new Intl.DateTimeFormat('en', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }).format(end);
+  }
+  var by = function (id) { return document.getElementById(id); }, st = by('st');
+  function show(v) {
+    var ask = v === 'ask', lost = v === 'lost';
+    clearTimeout(by('count').clock);
+    by('ask').hidden = !ask; by('outage').hidden = ask; by('ask').textContent = ask ? 'CXTHub is not answering. Trying again\u2026' : '';
+    by('title').textContent = lost ? 'CXTHub cannot be reached right now' : 'CXTHub is down for maintenance';
+    if (+v) by('say').textContent = 'It is planned to be back by ' + countDown(by('count'), +v, function () { st.value = 'late'; show('late'); }) + '.';
+    else { by('count').hidden = true; by('say').textContent = lost ? 'This was not planned, so there is no time to give yet.' : 'It is taking a little longer than planned.'; }
+  }
+  st.addEventListener('change', function () { show(st.value); }); show(st.value);
+  document.querySelectorAll('[data-run]').forEach(function (el) { (function again() { countDown(el, +el.dataset.run, again); })(); });
+})();
+</script>
+</body>
+</html>

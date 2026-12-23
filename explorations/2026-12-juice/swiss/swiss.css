@@ -38,6 +38,29 @@
 .ag::before { content: ""; display: inline-block; width: var(--size-mark-small); height: var(--size-mark-small); margin-right: var(--space-2); vertical-align: var(--space-hair); background-color: var(--agent-claude); }
 .ag-codex::before { background-color: var(--agent-codex); }
 
+/* ---- Countdown (SPEC section 59): how long something still takes. Large on a page, small in a band. ---- */
+.countdown { display: grid; gap: var(--space-1); justify-items: start; }
+.cd-label { font-size: var(--font-size-14); line-height: var(--line-height-14); }
+.cd-time { display: flex; font-size: var(--font-size-72); line-height: var(--line-height-72); letter-spacing: var(--letter-spacing-display); font-variant-numeric: tabular-nums; }
+.cd-part { display: grid; grid-template-columns: auto auto; justify-content: start; }
+.cd-unit { grid-column: 1 / -1; font-size: var(--font-size-13); line-height: var(--line-height-13); letter-spacing: var(--letter-spacing-ui); color: var(--color-ink-soft); }
+/* Small: one line. Its room is that of the longest time it has shown, drawn with zeros, so what stands beside it stays. */
+.countdown-s { display: inline-grid; grid-template-columns: auto auto; gap: 0 var(--space-1); flex: none; align-items: baseline; white-space: nowrap; }
+.countdown-s .cd-label, .countdown-s .cd-time, .countdown-s::after { font-size: var(--font-size-13); line-height: var(--line-height-13); letter-spacing: var(--letter-spacing-ui); }
+.countdown-s .cd-time, .countdown-s::after { grid-area: 1 / 2; font-weight: var(--font-weight-bold); font-variant-numeric: tabular-nums; }
+.countdown-s .cd-time { position: relative; display: block; }
+.countdown-s::after { content: attr(data-room); visibility: hidden; }
+.countdown-s .cd-part { display: inline; }
+.countdown [hidden] { display: none; }
+.countdown-s .cd-unit { position: absolute; width: var(--border-width-hairline); height: var(--border-width-hairline); overflow: hidden; clip-path: inset(50%); }
+
+/* ---- The band above an open page while the server is down (SPEC section 60). ---- */
+.band { position: sticky; z-index: var(--z-menu); top: 0; display: flex; flex: none; align-items: baseline; justify-content: space-between; gap: var(--space-1) var(--space-6); padding: var(--space-3) var(--space-6); border-bottom: var(--border-width-hairline) solid var(--color-ink); background: var(--color-panel); color: var(--color-ink); font-size: var(--font-size-13); line-height: var(--line-height-13); letter-spacing: var(--letter-spacing-ui); }
+.band[hidden] { display: none; }
+.band b { font-weight: var(--font-weight-bold); }
+@media (max-width: 960px) { .band { padding: var(--space-3) var(--space-4); } }
+@media (max-width: 600px) { .band { display: grid; justify-items: start; } }
+
 /* Badges: visibility, role, plan, status, agent. Square, mono only where Git prints it. */
 .b { display: inline-flex; align-items: center; gap: var(--space-1); padding: var(--badge-padding-y) var(--badge-padding-x); border: var(--border-width-hairline) solid var(--color-ink); font-family: var(--font-sans); font-size: var(--font-size-12); line-height: var(--line-height-12); color: var(--color-ink); background: var(--color-paper); white-space: nowrap; }
 .b-mark { background: var(--color-mark); color: var(--color-on-mark); border-color: var(--color-on-mark); font-weight: var(--font-weight-bold); }

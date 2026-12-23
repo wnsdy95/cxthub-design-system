@@ -19,6 +19,7 @@ and 375px:
 | Entry | [`entry.html`](../explorations/2026-12-juice/swiss/entry.html) | the sign-in card, device approval, MCP consent, invitations, the analytics choice, also with a toast; a notice above the page |
 | Legal | [`legal.html`](../explorations/2026-12-juice/swiss/legal.html) | long documents |
 | Not found | [`notfound.html`](../explorations/2026-12-juice/swiss/notfound.html) | 404, the app error, a silent server asked again, private or missing |
+| Maintenance | [`maintenance.html`](../explorations/2026-12-juice/swiss/maintenance.html) | the page in place of the app while the server is down, in every state; the countdown, large and small; the band above a page that was open |
 | Scrollbar and divider | [`scrolling.html`](../explorations/2026-12-juice/swiss/scrolling.html) | every state of both, standing still, and the way from one to the other |
 | Drop-down | [`dropdown.html`](../explorations/2026-12-juice/swiss/dropdown.html) | the drop-down on paper and on the slab, in every state |
 | Graph rules | [`graph.html`](../explorations/2026-12-juice/swiss/graph.html) | the commit graph and the segment switcher: rules and specimen sheets |

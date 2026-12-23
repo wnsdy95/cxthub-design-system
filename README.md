@@ -14,6 +14,15 @@ This repository decides how that product looks and feels.
 [`components/COVERAGE.md`](components/COVERAGE.md) maps every cxthub screen to the
 page that shows it.
 
+**v2.10** adds what people see while the server is down: `maintenance.html`.
+
+- **Countdown** (section 59): large for a page, small for a band. The digits have one width,
+  and nothing beside them moves when the hours go.
+- **Maintenance** (section 60): the page in place of the app, and the band above a page that
+  was open. `app.html` shows the band under "Show this page".
+- **Section numbers.** "Left to cxthub on purpose" is now 61 and the token index 62.
+- **Tokens.** None added, changed, renamed or removed.
+
 **v2.9** brings the documents and the pages in line with the web app, which runs the system
 on every screen now. Where a picture and the app's functions differed, the function won.
 

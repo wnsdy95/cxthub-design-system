@@ -1,4 +1,4 @@
-# CXTHub component spec, v2.9
+# CXTHub component spec, v2.10
 
 This is the contract for every component the reference screens use. cxthub
 copies this file and `tokens/tokens.css` at a pinned commit of this
@@ -78,8 +78,10 @@ Contents
 56. [Forms: how they are put together](#56-forms-how-they-are-put-together)
 57. [Scrollbar](#57-scrollbar)
 58. [E-mail](#58-e-mail)
-59. [Left to cxthub on purpose](#59-left-to-cxthub-on-purpose)
-60. [Token index](#60-token-index)
+59. [Countdown](#59-countdown)
+60. [Maintenance](#60-maintenance)
+61. [Left to cxthub on purpose](#61-left-to-cxthub-on-purpose)
+62. [Token index](#62-token-index)
 
 ---
 
@@ -1553,6 +1555,7 @@ a card) and keeps the region's heading, so the person knows where they are.
   "CXTHub is not answering. Trying again&hellip;", in `--color-ink-soft`, `--space-8` below
   the bar, `role="status"`.
 - No button, no spinning icon and no count of the tries.
+- When the server stays silent, the maintenance page follows (section 60).
 
 **Empty**
 
@@ -1647,7 +1650,7 @@ switcher's states are on the rules page:
   the screen.
 
 This matches cxthub's own graph at `cc6c1f1`. What cxthub decides is in
-section 59.
+section 61.
 
 ---
 
@@ -2912,7 +2915,122 @@ Nothing stacks or hides.
 
 ---
 
-## 59. Left to cxthub on purpose
+## 59. Countdown
+
+Reference: `maintenance.html` (`.countdown`), `app.html` with "Server down for maintenance"
+(`.countdown-s`). How long something still takes, to the second. Only for a time that is
+known: without an end there is no countdown.
+
+**Anatomy.** A label and the time. The label, "Time left", is always there, so that 14:32 is
+not read as a clock time.
+
+- *Large*, for a page whose one question is "how long?". The label at `--font-size-14`;
+  under it the digits, regular, at `--font-size-72` on every width; under each number its
+  unit, "h", "min" or "s", at `--font-size-13` in `--color-ink-soft`. All at the left. It is
+  the largest thing on its page, and there is one.
+- *Small*, for a band or a line. Label and digits in one line at `--font-size-13`,
+  `--space-1` apart, the digits bold. The units are there for a screen reader only.
+
+**The digits.**
+
+- 14:32, 9:05, 0:42. With an hour or more 1:09:05. The first number has no leading zero, the
+  others always have two digits.
+- All digits have one width (`font-variant-numeric: tabular-nums`).
+- They start at the same place whatever they say. When the hours go, the room they had stays
+  empty at the end, so nothing beside the countdown moves. The small one keeps the room of
+  the longest time it has shown, drawn with zeros and invisible.
+- A second that has started counts whole, so 0:01 is the last thing shown.
+- They change without an effect: no motion, no color that warns, no progress bar.
+
+**States.** *Running*. *Over*: the countdown goes, and a sentence says what is true now. It
+never stands at 0:00 and never counts below it.
+
+**Tokens.** `--font-size-72`, `--line-height-72`, `--letter-spacing-display`,
+`--font-size-14`, `--line-height-14`, `--font-size-13`, `--line-height-13`,
+`--letter-spacing-ui`, `--font-weight-bold`, `--color-ink`, `--color-ink-soft`, `--space-1`.
+
+**Keyboard and screen reader.** `<time role="timer" aria-live="off">`: it is read when a
+person goes there, as "Time left 14 min 32 s", and never by itself. The colons are hidden
+from a screen reader. It stands outside every live region, because a change inside one would
+be read each second. The time at which it ends is always written out near it as well.
+
+**Breakpoints.** None. The longest large one, 23:59:59, fits the narrowest phone.
+
+---
+
+## 60. Maintenance
+
+Reference: `maintenance.html`; the band above a page, `app.html` with "Server down for
+maintenance". What people see while the server is down. When it appears, and how the server
+is asked, is cxthub's.
+
+**Two forms.**
+
+- *The page* stands in place of the app when somebody opens CXTHub, or goes to another
+  screen, meanwhile. It is of the family of section 51.
+- *The band* stands above a page that was open already. The page below stays as it is and
+  can be read.
+
+Neither knows anything about the reader: no account menu, no avatar, no tabs, no search.
+
+**Anatomy of the page.** The bar with the logo alone. Then on paper, at the left and at most
+`--layout-measure` wide:
+
+1. the title;
+2. one sentence: when it is planned to be back, or why that is not said;
+3. the large countdown (section 59), only while there is a time to count to;
+4. "You do not need to reload. The page you wanted opens by itself when the server is back.";
+5. in `--color-ink-soft`, what becomes of what cxt records, and that a cloud session that ends
+   before then may not be sent.
+
+The title and the sentence keep their place in every state. There is no button, because
+nothing is left to do, and no drawing.
+
+**Anatomy of the band.** The first thing in the page, over everything else in it, notices
+included (section 21). `--color-panel` ground, a hairline ink rule below, `--space-3` by
+`--space-6` around it, text at `--font-size-13`. The title in bold, the sentence, and what
+becomes of this page; at the right end the small countdown. In a window
+1280 wide or wider it is one line.
+
+- It pushes the page down and covers nothing of it. It stays in sight when the page scrolls,
+  and what else sticks to the top stands below it.
+- It has no Close: it goes by itself when the server is back.
+- What the page says depends on whether it needs the server: "This page stays as it is and
+  goes on by itself when the server is back." or, on the landing page, the prices and the
+  legal pages, "You can read this page meanwhile. What needs the server works again by itself
+  when it is back."
+
+**States.**
+
+| State | Title | Sentence | Countdown |
+|---|---|---|---|
+| Planned, time left | CXTHub is down for maintenance | It is planned to be back by Dec 29, 1:30 PM UTC. | yes |
+| Planned, the time is up | CXTHub is down for maintenance | It is taking a little longer than planned. | no |
+| Not planned | CXTHub cannot be reached right now | This was not planned, so there is no time to give yet. | no |
+| Back | none | the page the reader wanted opens by itself; the band goes | no |
+
+The end is in the reader's own time zone, which is named. Before it is clear that the server
+is down, the page shows the quiet line of section 28. While the server is down the analytics
+banner is not shown (section 36). A press on something that needs the server is answered in
+its own place, in a note that says nothing was sent (section 21).
+
+**Tokens.** `--color-panel`, `--color-ink`, `--color-ink-soft`, `--border-width-hairline`,
+`--layout-measure`, `--font-size-13`, `--line-height-13`, `--font-size-24`, `--space-2`,
+`--space-3`, `--space-4`, `--space-6`, `--z-menu`, and those of section 59.
+
+**Keyboard and screen reader.** On the page the title is the `<h1>`, and the browser's tab
+says the title, without the time. The sentence is `role="status"`; in the band the whole text
+is, and the countdown stands outside it. So a change of state is announced once and the
+seconds never are. A status is announced only when it was in the page before its words, so
+the element comes first and the words follow. The band takes no focus.
+
+**Breakpoints.** At 960px and below the band has `--space-4` at its sides. At 600px and below
+the countdown is a line of its own under the text. On a phone the title, the end and the
+countdown of the page are visible without scrolling.
+
+---
+
+## 61. Left to cxthub on purpose
 
 The design system does not decide these:
 
@@ -2937,12 +3055,14 @@ The design system does not decide these:
   ink and lines) do not collide with the token names, so both can live side by side
   while screens move over.
 - **Cutting an uploaded picture to a square** (section 31): how, and how large.
+- **When a maintenance is said** (section 60): how the server is asked, how long a silence
+  is waited out, and where the planned times come from.
 - **When to announce** changes that arrive while a page is open (sections 44, 46,
   47): the reference draws the states, not the timing.
 
 ---
 
-## 60. Token index
+## 62. Token index
 
 Every semantic and component token. Primitives are not listed: nothing outside
 `tokens/tokens.css` names them. The values, and what each token points at, are in
