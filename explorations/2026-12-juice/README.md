@@ -181,7 +181,8 @@ Everything below that is not in the product is marked **proposal**.
 - **Landing.** The footer had a fixed least height, which left an empty field under the last
   list. It is now as high as its content, like the other footers.
 - **Account pages**, `swiss/account.html`, `swiss/billing.html` and `swiss/deletions.html`: the
-  list of pages is there only beside the page. On a phone the account menu leads to them.
+  list of pages is there only beside the page. On a phone the account menu leads to them. All
+  three have that menu in the bar, with the open page in bold.
 - **Deleted**, `swiss/deletions.html`: a new page of the account area, made of parts that were
   there. Deleting a repository or an organization is a sheet now, without a name to type.
 - **Loading**, `swiss/loading.html`: a new page with the pieces of a skeleton and every shape

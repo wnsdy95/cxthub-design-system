@@ -54,7 +54,8 @@ function text(mail, sample) {
   if (mail.list) blocks.push(mail.list.map((item) => `- ${t(item)}`).join('\n'));
   if (mail.facts) blocks.push(mail.facts.map(([label, value]) => `${t(label)}: ${t(value)}`).join('\n'));
   if (mail.button) blocks.push(`${t(mail.button[0])}:\n${t(mail.button[1])}`);
-  if (mail.note) blocks.push(t(mail.note));
+  // A note that is only a link is written as the button is: its words, and the address below.
+  if (mail.note) blocks.push(mail.note.replace(LINK, '') ? t(mail.note) : put(mail.note, sample).replace(LINK, (_, label, path) => `${label}:\n${address(path)}`));
   if (mail.why) blocks.push(t(mail.why));
   blocks.push(`This address does not receive replies. Write to ${sample ? site.contact : '{{contact}}'}.`);
   blocks.push(`CXTHub: ${ORIGIN}\nTerms: ${ORIGIN}/legal/terms\nRefunds: ${ORIGIN}/legal/refund`);
@@ -103,7 +104,7 @@ if (!check) {
 
 // ---- What an e-mail program does not allow, and what a subject must not hold ----
 const FORBIDDEN = [[/var\(|light-dark\(|calc\(|@import|@font-face/, 'CSS that e-mail programs drop'], [/\d(?:rem|em|vw|vh)\b/, 'a unit other than px'], [/display:\s*(?:flex|grid)|position:|float:/, 'a layout other than tables'], [/box-shadow|border-radius|gradient|background-image|text-transform/, 'a style the design does not have'], [/<(?:script|form|input|svg|video|iframe|link)\b/i, 'an element e-mail programs drop']];
-const CHOSEN = ['space', 'name', 'inviter', 'requester', 'enterprise', 'group', 'target', 'email', 'new_email'];
+const CHOSEN = ['space', 'name', 'inviter', 'requester', 'enterprise', 'organization', 'group', 'team', 'target', 'email', 'new_email'];
 for (const mail of emails) for (const name of CHOSEN) if (mail.subject.includes(`{{${name}}}`)) problems.push(`${mail.file}: the subject holds {{${name}}}, which a person chose`);
 for (const [name, content] of files) {
   if (!name.endsWith('.html')) continue;

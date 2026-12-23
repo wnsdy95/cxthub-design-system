@@ -16,7 +16,18 @@
 <div class="bar-row"><a class="bar-logo" href="landing.html"><svg aria-hidden="true"><use href="#cxt-logo"/></svg><span>CXTHub</span></a>
 <nav aria-label="Breadcrumb">
 <ol class="crumb">
-<li><a href="deletions.html">Deleted</a></li></ol></nav><fieldset class="theme"><legend>Theme</legend><label title="Auto"><input type="radio" name="theme" id="t-auto" checked><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M8 2.5a5.5 5.5 0 0 1 0 11z" fill="currentColor"/></svg><span>Auto</span></label><label title="Light"><input type="radio" name="theme" id="t-light"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.5 1.5M11.5 11.5 13 13M13 3l-1.5 1.5M4.5 11.5 3 13"/></svg><span>Light</span></label><label title="Dark"><input type="radio" name="theme" id="t-dark"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1z"/></svg><span>Dark</span></label></fieldset><a class="bar-user" href="profile.html"><span class="av" aria-hidden="true">A</span>alex<span class="vh">, profile</span></a></div></header>
+<li><a href="deletions.html">Deleted</a></li></ol></nav><fieldset class="theme"><legend>Theme</legend><label title="Auto"><input type="radio" name="theme" id="t-auto" checked><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M8 2.5a5.5 5.5 0 0 1 0 11z" fill="currentColor"/></svg><span>Auto</span></label><label title="Light"><input type="radio" name="theme" id="t-light"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.5 1.5M11.5 11.5 13 13M13 3l-1.5 1.5M4.5 11.5 3 13"/></svg><span>Light</span></label><label title="Dark"><input type="radio" name="theme" id="t-dark"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1z"/></svg><span>Dark</span></label></fieldset><details class="dd"><summary class="bar-user"><span class="av" aria-hidden="true">A</span>alex<span class="vh">, Profile menu</span></summary>
+<ul class="dd-menu">
+<li><a href="profile.html">@alex</a></li>
+<li><a href="profile.html">My profile</a></li>
+<li><a href="organization.html">My organizations</a></li>
+<li><a href="organization.html#enterprise">My enterprises</a></li>
+<li><a href="account.html#github">GitHub connections</a></li>
+<li><a href="billing.html">Billing</a></li>
+<li><a href="account.html">Account settings</a></li>
+<li><a href="deletions.html" aria-current="page">Deleted</a></li>
+<li><a href="landing.html">Sign out</a></li>
+<li class="theme-row" id="theme-row" hidden></li></ul></details></div></header>
 <div class="wrap cols">
 <nav class="nav-pages" aria-label="Personal navigation">
 <ul class="nav-list">
@@ -37,8 +48,9 @@
 <p class="meta">Repository &middot; Deleted on Dec 3, 2026. It does not count toward storage.</p>
 <p class="small read" id="dl-r1">Can be deleted for good from Mar 3, 2027, 10:20 AM.</p>
 <p class="small read">If nobody decides, it is deleted for good on Dec 3, 2027.</p>
+<p class="small read">Its paid plan comes back if it is restored before Jan 2, 2027, 4:43 PM.</p>
 <details class="small fold-line"><summary>3 people get access back</summary>
-<ul class="subs"><li>mina <span class="soft">@mina &middot; owner</span></li><li>alex <span class="soft">@alex &middot; member</span></li><li>priya <span class="soft">@priya &middot; member</span></li></ul></details>
+<ul class="subs"><li>mina <span class="soft">@mina &middot; owner</span></li><li>alex <span class="soft">@alex &middot; owner</span></li><li>priya <span class="soft">@priya &middot; member</span></li></ul></details>
 </div>
 <div class="acts"><button type="button" class="btn btn-1 btn-s">Restore<span class="vh"> acme-labs/webhook-lab</span></button><button type="button" class="btn btn-s" disabled aria-describedby="dl-r1">Delete for good<span class="vh"> acme-labs/webhook-lab</span></button></div></li>
 <li>
@@ -81,16 +93,16 @@
 <section class="part" aria-labelledby="part-1">
 <header class="part-head">
 <h2 id="part-1">What else a row can say</h2>
-<p class="soft read">Under the name stands one reason at most, the one that lasts longest, then the day it goes by itself. A button that cannot be used now is off and points to its reason.</p></header>
+<p class="soft read">Under the name stands one reason at most, the one that lasts longest, then the day it goes by itself, and until when its paid plan comes back. A button that cannot be used now is off and points to its reason.</p></header>
 <div class="specs specs-wide">
 <div class="spec">
-<p class="cap">Not an owner</p>
+<p class="cap">The reader may restore it, but not delete it for good</p>
 <ul class="rows rows-top">
 <li>
 <div>
 <h3 class="h3 any">acme-labs/webhook-lab</h3>
 <p class="meta">Repository &middot; Deleted on Dec 3, 2026. It does not count toward storage.</p>
-<p class="small read" id="dl-r6">Only an owner can delete it for good.</p>
+<p class="small read" id="dl-r6">You cannot delete it for good, but you can restore it.</p>
 <p class="small read">If nobody decides, it is deleted for good on Dec 3, 2027.</p>
 </div>
 <div class="acts"><button type="button" class="btn btn-1 btn-s">Restore<span class="vh"> acme-labs/webhook-lab</span></button><button type="button" class="btn btn-s" disabled aria-describedby="dl-r6">Delete for good<span class="vh"> acme-labs/webhook-lab</span></button></div></li>
@@ -121,6 +133,23 @@
 <div class="acts"><button type="button" class="btn btn-1 btn-s">Restore<span class="vh"> alex/first-try</span></button><button type="button" class="btn btn-s" disabled aria-describedby="dl-r8">Delete for good<span class="vh"> alex/first-try</span></button></div></li>
 </ul></div>
 <div class="spec">
+<p class="cap">Several paid plans, its own and those inside it: the day the first of them ends</p>
+<ul class="rows rows-top">
+<li>
+<div>
+<h3 class="h3 any">harbor-web</h3>
+<p class="meta">Organization &middot; Deleted on Dec 9, 2026.</p>
+<p class="small read" id="dl-r10">Can be deleted for good from Mar 9, 2027, 2:30 PM.</p>
+<p class="small read">If nobody decides, it is deleted for good on Dec 9, 2027.</p>
+<p class="small read">Its 2 paid plans come back if it is restored before Jan 9, 2027, 11:05 AM.</p>
+<details class="small fold-line"><summary>Comes back with it: 1 item</summary>
+<ul class="subs"><li><code>harbor-web/shop</code> <span class="soft">Repository</span></li></ul></details>
+<details class="small fold-line"><summary>2 people get access back</summary>
+<ul class="subs"><li>jonas <span class="soft">@jonas &middot; owner</span></li><li>priya <span class="soft">@priya &middot; member</span></li></ul></details>
+</div>
+<div class="acts"><button type="button" class="btn btn-1 btn-s">Restore<span class="vh"> harbor-web</span></button><button type="button" class="btn btn-s" disabled aria-describedby="dl-r10">Delete for good<span class="vh"> harbor-web</span></button></div></li>
+</ul></div>
+<div class="spec">
 <p class="cap">Releasing the hold failed: the error stands in its row</p>
 <ul class="rows rows-top">
 <li>
@@ -146,15 +175,56 @@
 <h3 class="h1 any" id="dl-s10">Restore harbor-tools</h3>
 <p class="read">Its content and settings come back, and so does the access of these people. Untick anyone who should not get access back.</p>
 <fieldset class="choices" aria-label="4 people get access back"><label class="check"><input type="checkbox" checked><span>mina</span><span class="hint">@mina &middot; owner</span></label><label class="check"><input type="checkbox" checked><span>alex</span><span class="hint">@alex &middot; member</span></label><label class="check"><input type="checkbox" checked><span>priya</span><span class="hint">@priya &middot; member</span></label><label class="check"><input type="checkbox"><span>jonas</span><span class="hint">@jonas &middot; member</span></label></fieldset>
-<p class="small read">It comes back without a paid plan, and nothing is charged. Above the Free limits it stays readable but takes no new uploads. Invitations, join requests and SCIM tokens do not come back.</p>
+<p class="small read">It comes back without a paid plan, and nothing is charged. Above the Free limits it stays readable but takes no new uploads.</p>
+<p class="small read">Invitations, join requests and SCIM tokens do not come back.</p>
 <div class="row"><button type="button" class="btn btn-l btn-1">Restore</button><button type="button" class="btn btn-l">Cancel</button></div></div></div>
+<div class="spec">
+<p class="cap">With a paid plan: what becomes of it, and a hint under the person who pays</p>
+<div class="sheet" role="group" aria-labelledby="dl-s22">
+<h3 class="h1 any" id="dl-s22">Restore acme-labs/webhook-lab</h3>
+<p class="read">Its content and settings come back, and so does the access of these people. Untick anyone who should not get access back.</p>
+<fieldset class="choices" aria-label="3 people get access back"><label class="check"><input type="checkbox" checked><span>mina</span><span class="hint">@mina &middot; owner<br>Pays for the plan. Without this person it is not renewed.</span></label><label class="check"><input type="checkbox" checked><span>alex</span><span class="hint">@alex &middot; owner</span></label><label class="check"><input type="checkbox" checked><span>priya</span><span class="hint">@priya &middot; member</span></label></fieldset>
+<div class="stack stack-s" aria-live="polite">
+<p class="read">Its plan goes on: Basic until Jan 2, 2027, then it renews automatically by PayPal.</p></div>
+<p class="small read">Invitations, join requests and SCIM tokens do not come back.</p>
+<div class="row"><button type="button" class="btn btn-l btn-1">Restore</button><button type="button" class="btn btn-l">Cancel</button></div></div></div>
+<div class="spec">
+<p class="cap">The person who pays is unticked: the line about the plan changes at once</p>
+<div class="sheet" role="group" aria-labelledby="dl-s23">
+<h3 class="h1 any" id="dl-s23">Restore acme-labs/webhook-lab</h3>
+<p class="read">Its content and settings come back, and so does the access of these people. Untick anyone who should not get access back.</p>
+<fieldset class="choices" aria-label="3 people get access back"><label class="check"><input type="checkbox"><span>mina</span><span class="hint">@mina &middot; owner<br>Pays for the plan. Without this person it is not renewed.</span></label><label class="check"><input type="checkbox" checked><span>alex</span><span class="hint">@alex &middot; owner</span></label><label class="check"><input type="checkbox" checked><span>priya</span><span class="hint">@priya &middot; member</span></label></fieldset>
+<div class="stack stack-s" aria-live="polite">
+<p class="read">Its plan goes on: Basic until Jan 2, 2027. It is not renewed, because mina pays for it and does not get access back.</p></div>
+<p class="small read">Invitations, join requests and SCIM tokens do not come back.</p>
+<div class="row"><button type="button" class="btn btn-l btn-1">Restore</button><button type="button" class="btn btn-l">Cancel</button></div></div></div>
+<div class="spec">
+<p class="cap">Several plans: one line for each</p>
+<div class="sheet" role="group" aria-labelledby="dl-s24">
+<h3 class="h1 any" id="dl-s24">Restore harbor-web</h3>
+<p class="read">Its content and settings come back, and so does the access of these people. Untick anyone who should not get access back.</p>
+<fieldset class="choices" aria-label="2 people get access back"><label class="check"><input type="checkbox" checked><span>jonas</span><span class="hint">@jonas &middot; owner<br>Pays for the plan. Without this person it is not renewed.</span></label><label class="check"><input type="checkbox" checked><span>priya</span><span class="hint">@priya &middot; member</span></label></fieldset>
+<div class="stack stack-s" aria-live="polite">
+<p class="read">Its plan goes on: Pro until Jan 20, 2027, then it renews automatically by PayPal.</p>
+<p class="read">The plan of harbor-web/shop goes on: Basic until Jan 9, 2027. It is not renewed automatically.</p></div>
+<p class="small read">Invitations, join requests and SCIM tokens do not come back.</p>
+<div class="row"><button type="button" class="btn btn-l btn-1">Restore</button><button type="button" class="btn btn-l">Cancel</button></div></div></div>
+<div class="spec">
+<p class="cap">The other lines about a plan: who pays has no access any more; a plan without an end; a plan only inside it</p>
+<div class="stack">
+<p class="read">Its plan goes on: Basic until Jan 2, 2027. It is not renewed, because the person who pays no longer has access.</p>
+<p class="read">Its plan goes on: Enterprise.</p>
+<div class="stack stack-s">
+<p class="read">The plan of harbor-web/shop goes on: Basic until Jan 9, 2027. It is not renewed automatically.</p>
+<p class="small read">Everything else comes back without a paid plan.</p></div></div></div>
 <div class="spec">
 <p class="cap">Another took the name meanwhile: a new one, and the error at its field</p>
 <div class="sheet" role="group" aria-labelledby="dl-s12">
 <h3 class="h1 any" id="dl-s12">Restore harbor-tools</h3>
 <div class="field"><label for="dl-f11">&ldquo;harbor-tools&rdquo; is taken. Enter a new name.</label><input class="input is-focus" id="dl-f11" value="harbor" autocomplete="off" spellcheck="false" aria-invalid="true" aria-describedby="dl-f11-e"><p class="err" id="dl-f11-e">A name is taken. Enter another.</p></div>
 <p class="read">Its content and settings come back.</p>
-<p class="small read">It comes back without a paid plan, and nothing is charged. Above the Free limits it stays readable but takes no new uploads. Invitations, join requests and SCIM tokens do not come back.</p>
+<p class="small read">It comes back without a paid plan, and nothing is charged. Above the Free limits it stays readable but takes no new uploads.</p>
+<p class="small read">Invitations, join requests and SCIM tokens do not come back.</p>
 <div class="row"><button type="button" class="btn btn-l btn-1">Restore</button><button type="button" class="btn btn-l">Cancel</button></div></div></div>
 <div class="spec">
 <p class="cap">Nobody left who owns it</p>
@@ -163,7 +233,8 @@
 <p class="read">Its content and settings come back, and so does the access of these people. Untick anyone who should not get access back.</p>
 <fieldset class="choices" aria-label="4 people get access back"><label class="check"><input type="checkbox"><span>mina</span><span class="hint">@mina &middot; owner</span></label><label class="check"><input type="checkbox" checked><span>alex</span><span class="hint">@alex &middot; member</span></label><label class="check"><input type="checkbox" checked><span>priya</span><span class="hint">@priya &middot; member</span></label><label class="check"><input type="checkbox" checked><span>jonas</span><span class="hint">@jonas &middot; member</span></label></fieldset>
 <p class="err" role="alert">At least one owner has to come back.</p>
-<p class="small read">It comes back without a paid plan, and nothing is charged. Above the Free limits it stays readable but takes no new uploads. Invitations, join requests and SCIM tokens do not come back.</p>
+<p class="small read">It comes back without a paid plan, and nothing is charged. Above the Free limits it stays readable but takes no new uploads.</p>
+<p class="small read">Invitations, join requests and SCIM tokens do not come back.</p>
 <div class="row"><button type="button" class="btn btn-l btn-1" disabled>Restore</button><button type="button" class="btn btn-l">Cancel</button></div></div></div>
 <div class="spec">
 <p class="cap">While it is restored: nothing can be changed, and the sheet stays</p>
@@ -171,7 +242,8 @@
 <h3 class="h1 any" id="dl-s14">Restore harbor-tools</h3>
 <p class="read">Its content and settings come back, and so does the access of these people. Untick anyone who should not get access back.</p>
 <fieldset class="choices" aria-label="4 people get access back" disabled><label class="check"><input type="checkbox" checked><span>mina</span><span class="hint">@mina &middot; owner</span></label><label class="check"><input type="checkbox" checked><span>alex</span><span class="hint">@alex &middot; member</span></label><label class="check"><input type="checkbox" checked><span>priya</span><span class="hint">@priya &middot; member</span></label><label class="check"><input type="checkbox" checked><span>jonas</span><span class="hint">@jonas &middot; member</span></label></fieldset>
-<p class="small read">It comes back without a paid plan, and nothing is charged. Above the Free limits it stays readable but takes no new uploads. Invitations, join requests and SCIM tokens do not come back.</p>
+<p class="small read">It comes back without a paid plan, and nothing is charged. Above the Free limits it stays readable but takes no new uploads.</p>
+<p class="small read">Invitations, join requests and SCIM tokens do not come back.</p>
 <div class="row"><button type="button" class="btn btn-l btn-1" disabled aria-busy="true">Restoring&hellip;</button><button type="button" class="btn btn-l" disabled>Cancel</button></div></div></div>
 <div class="spec">
 <p class="cap">Delete for good: the name is typed, and the focus begins in the field</p>
@@ -210,24 +282,24 @@
 <p class="soft read">What an action did is said over the list, because its row may be gone.</p></header>
 <div class="specs specs-wide">
 <div class="spec">
-<p class="cap">Just deleted, wherever that was: this page opens, and the focus is on the note over the list</p>
-<div class="note note-ok is-focus" role="status" tabindex="-1"><b>Note</b>
+<p class="cap">Just deleted, wherever that was: this page opens, and the focus is on the note over the list. No frame is drawn there</p>
+<div class="note note-ok" role="status" tabindex="-1"><b>Note</b>
 <div>
 <p>acme-labs/webhook-lab is deleted. You can restore it here.</p></div></div></div>
 <div class="spec">
 <p class="cap">Restored: a note over the list, and the focus is on it</p>
-<div class="note note-ok" role="status"><b>Note</b>
+<div class="note note-ok" role="status" tabindex="-1"><b>Note</b>
 <div>
 <p>harbor-tools is restored.</p></div></div></div>
 <div class="spec">
 <p class="cap">Restored, and something was left out that nobody asked to leave out</p>
-<div class="note note-warn" role="status"><b>Note</b>
+<div class="note note-warn" role="status" tabindex="-1"><b>Note</b>
 <div>
 <p>harbor-tools is restored.</p>
 <p>Some things did not come back. Check its members and connections.</p></div></div></div>
 <div class="spec">
 <p class="cap">Deleting for good has begun</p>
-<div class="note note-ok" role="status"><b>Note</b>
+<div class="note note-ok" role="status" tabindex="-1"><b>Note</b>
 <div>
 <p>harbor-tools is being deleted for good. The owners get an e-mail.</p></div></div></div>
 <div class="spec">
@@ -268,5 +340,16 @@
 <li><a href="scrolling.html">Scrollbar and divider</a></li>
 <li><a href="dropdown.html">Drop-down</a></li>
 <li><a href="loading.html">Loading</a></li></ul></nav></div></footer>
+<script>
+// The account menu closes on Escape and when a page is chosen, and its button has the focus then. On a phone the theme is its last row (SPEC sections 9 and 10).
+(function () {
+  var menu = document.querySelector('.bar .dd'), button = menu.querySelector('summary'), theme = document.querySelector('.bar .theme'), row = document.getElementById('theme-row'), phone = window.matchMedia('(max-width: 600px)');
+  function close() { menu.open = false; button.focus(); }
+  function place() { row.hidden = !phone.matches; if (phone.matches) row.append(theme); else menu.before(theme); }
+  menu.addEventListener('keydown', function (event) { if (event.key === 'Escape' && menu.open) close(); });
+  menu.addEventListener('click', function (event) { if (event.target.closest('a')) close(); });
+  phone.addEventListener('change', place); place();
+})();
+</script>
 </body>
 </html>

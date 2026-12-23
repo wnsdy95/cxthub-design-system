@@ -1,0 +1,22 @@
+Acme Labs was deleted
+
+Nobody can reach the organization any more, but nothing is lost yet: you can restore it.
+
+At least one repository in it has a paid plan of its own. Every such plan is paused, and nothing is charged for it while the organization is deleted. Each can go on if you restore the organization before the day its paid time ends. Settings > Deleted says until when.
+
+Deleted: December 17, 2026
+Can be deleted for good from: March 17, 2027
+Deleted for good by itself on: December 17, 2027
+
+Restore the organization:
+https://cxthub.io/settings/deletions
+
+To have it deleted for good earlier, write to the contact address in our terms (https://cxthub.io/legal/terms). It is done after an online meeting that confirms who is asking.
+
+You receive this because you are an owner of Acme Labs.
+
+This address does not receive replies. Write to legal at example.com.
+
+CXTHub: https://cxthub.io
+Terms: https://cxthub.io/legal/terms
+Refunds: https://cxthub.io/legal/refund

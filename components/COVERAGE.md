@@ -78,8 +78,8 @@ notices, page states) apply to every row and are not repeated.
 | Maintenance band | above every page that was open when the server went down | [maintenance.html](../explorations/2026-12-juice/swiss/maintenance.html), [app.html](../explorations/2026-12-juice/swiss/app.html) (above a page) | 59, 60 |
 | Loading: the pieces and the shapes | wherever something is read, see the table below | [loading.html](../explorations/2026-12-juice/swiss/loading.html), [app.html](../explorations/2026-12-juice/swiss/app.html) (a page whose parts arrive one after another) | 28 |
 | Asking a silent server again | in place of the page, before it is clear what is wrong | [notfound.html](../explorations/2026-12-juice/swiss/notfound.html) | 28 |
-| Theme toggle in the account menu | the app on a phone, signed in | [app.html](../explorations/2026-12-juice/swiss/app.html), [repository.html](../explorations/2026-12-juice/swiss/repository.html) | 3, 9, 10 |
-| E-mails: invitation, setting change request, the four about a deletion, audit log delivery stopped, lost access, the four about an account's address and password, general notice, payments continue or stopped after a restore | sent by the server; the four about an account come from the sign-in service for now | [emails/README.md](../emails/README.md), [layout.html](../emails/layout.html) | 58 |
+| Theme toggle in the account menu | the app on a phone, signed in | [app.html](../explorations/2026-12-juice/swiss/app.html), [account.html](../explorations/2026-12-juice/swiss/account.html), [repository.html](../explorations/2026-12-juice/swiss/repository.html) | 3, 9, 10 |
+| E-mails: invitation, setting change request, added by a GitHub team, the four about a deletion, audit log delivery stopped, lost access, GitHub teams that cannot be read, the four about an account's address and password, general notice, payments continue or stopped after a restore | sent by the server; the four about an account come from the sign-in service for now | [emails/README.md](../emails/README.md), [layout.html](../emails/layout.html) | 58 |
 
 ## What stands in for what is still being read
 

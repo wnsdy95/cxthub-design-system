@@ -261,7 +261,11 @@ a.card:hover .name { text-decoration: underline; }
 .menu { width: 100%; max-width: var(--layout-width-2); min-width: var(--menu-min-width); border: var(--border-width-hairline) solid var(--color-ink); background: var(--color-paper); color: var(--color-ink); font-size: var(--font-size-13); line-height: var(--line-height-13); }
 .menu a, .menu [role="option"], .menu [role="menuitemradio"] { display: grid; grid-template-columns: var(--size-icon) minmax(0, 1fr) auto; gap: var(--space-2); align-items: center; min-height: var(--button-height-large); padding: var(--space-1) var(--space-3); text-decoration: none; cursor: pointer; }
 .menu a { grid-template-columns: minmax(0, 1fr); }
-.menu .is-active, .menu a:hover, .menu a:focus-visible { background: var(--color-ink); color: var(--color-paper); }
+/* A note the focus is moved to after something was done has no frame: nobody can act on it. */
+.note[tabindex="-1"]:focus { outline: none; }
+.menu a[aria-current] { font-weight: var(--font-weight-bold); }
+.menu a:focus-visible { outline-offset: var(--focus-offset-inset); }
+.menu .is-active, .menu a:hover { background: var(--color-ink); color: var(--color-paper); }
 .menu .is-active .meta { color: var(--color-on-ink-soft); }
 .menu hr, .menu .rule { border: 0; border-top: var(--border-width-hairline) solid var(--color-hairline); }
 .menu-find { padding: var(--space-2); border-bottom: var(--border-width-hairline) solid var(--color-ink); }
@@ -487,7 +491,7 @@ mark { background: var(--color-mark); color: var(--color-on-mark); }
   .foot-in { padding: var(--space-5) var(--space-4); }
   .top .bar-row { padding-inline: var(--space-4); }
   /* With a name in the bar the theme stands alone at the end of the second row; without one it stays in the first.
-     In the app it is in the account menu instead (app.html, billing.html); these pages have a plain link in its place. */
+     Where the account menu is drawn, the theme is its last row instead (app, billing, account, deletions). */
   .bar-row:has(.bar-user > .av) > nav { flex: 1 1 55%; }
   .bar-row:has(.bar-user > .av):has(.crumb) .theme { order: 1; }
   .bar-row:has(.bar-end) > .b { position: absolute; width: var(--border-width-hairline); height: var(--border-width-hairline); padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

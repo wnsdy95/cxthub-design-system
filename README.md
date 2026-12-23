@@ -14,6 +14,25 @@ This repository decides how that product looks and feels.
 [`components/COVERAGE.md`](components/COVERAGE.md) maps every cxthub screen to the
 page that shows it.
 
+**v2.16** has the words for paid plans that are paused, and five more e-mail templates.
+
+- **Deleting and restoring** (section 48). A deletion pauses a paid plan and no longer cancels
+  it. The delete sheets say so, a row on Deleted says until when the plan comes back, and the
+  restore sheet has a line for each plan and a hint under the person who pays. Whoever could
+  delete something can also delete it for good.
+- **Account menu** (section 9). The page that is open is bold and has `aria-current="page"`.
+  `account.html` and `deletions.html` have the menu in their bar now.
+- **E-mails** (`emails/`). New: `github-team-joined`, `github-teams-unreadable` and
+  `access-lost-github`; and `deletion-deleted-inner` and `deletion-deleted-paid-inner`, for when
+  something inside what was deleted has a paid plan. A note that is only a link has its address
+  below it in the plain text.
+- **Focus** (section 1). Where the app moves the focus to a note or a heading because something
+  was done, no frame is drawn.
+- **A change of the terms** (section 21). A text that is out changes only with a new edition of
+  the notice, which everybody sees once more.
+- **Tokens.** None added, renamed or removed. The classes `.dd` and `.dd-menu` moved from the
+  pages to `swiss.css`, and `.dd-r` is gone: a menu of the bar always ends where its button ends.
+
 **v2.15** brings five details in line with the web app and takes over the words of four e-mails.
 
 - **Account pages** (section 48). The list of pages stands beside the page, or not at all: at

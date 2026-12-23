@@ -1,0 +1,22 @@
+You are now a member of Acme Labs
+
+Your GitHub account is in the GitHub team Checkout, and that team gives access to Acme Labs on CXTHub. You agreed that GitHub teams may add you without an invitation.
+
+If you do not want this, you can leave. The team does not add you again unless you accept an invitation or choose to come back.
+
+Organization: Acme Labs
+GitHub team: Checkout
+
+Open your organizations:
+https://cxthub.io/settings/organizations
+
+Leave this organization:
+https://cxthub.io/settings/organizations?leave=org_5d2f8a1c7e9b4036
+
+You receive this because a GitHub team made you a member of Acme Labs.
+
+This address does not receive replies. Write to legal at example.com.
+
+CXTHub: https://cxthub.io
+Terms: https://cxthub.io/legal/terms
+Refunds: https://cxthub.io/legal/refund

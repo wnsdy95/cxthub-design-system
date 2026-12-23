@@ -21,6 +21,10 @@
       "holds": "repository, organization or enterprise",
       "missing": "Never missing."
     },
+    "inner": {
+      "holds": "what in it has a paid plan of its own: repository, organization, or \"organization or repository\"",
+      "missing": "When nothing in it has one that can still go on, send the file without `-inner`."
+    },
     "inviter": {
       "holds": "the inviter's handle, without the @; never the display name",
       "missing": "When the account is gone, send `invitation-no-inviter`. It says \"You are invited to ...\" and is the same otherwise."
@@ -61,6 +65,14 @@
       "holds": "date and time",
       "missing": "Never missing."
     },
+    "organization": {
+      "holds": "the organization's name",
+      "missing": "Never missing."
+    },
+    "team": {
+      "holds": "the GitHub team's name, as GitHub shows it",
+      "missing": "For a team without a name, write its address part."
+    },
     "name": {
       "holds": "the name of what was deleted or restored; a repository as owner/repository",
       "missing": "Never missing."
@@ -78,12 +90,12 @@
       "missing": "Never missing."
     },
     "reason": {
-      "holds": "one of the four sentences below",
+      "holds": "in B4 one of the four texts below, in C3 one of the five",
       "missing": "Never missing."
     },
     "paid_until": {
       "holds": "the end of the period already paid for: in B1 a restore before that day brings the plan back, in F2 the plan ends on that day",
-      "missing": "In B1, when a restore cannot let the plan go on, send `deletion-deleted`. It has neither this row nor the paragraph about the plan, and is the same otherwise. In F2 never missing."
+      "missing": "In B1, when a restore cannot let the plan go on, send the file without `-paid`. It has neither this row nor the paragraph about the plan, and is the same otherwise. In F2 never missing."
     },
     "plan": {
       "holds": "Basic, Pro or Enterprise",
@@ -131,6 +143,18 @@
     },
     "change": {
       "holds": "the change's id",
+      "missing": "Never missing."
+    },
+    "since": {
+      "holds": "date and time of the first read that failed",
+      "missing": "Never missing."
+    },
+    "ends": {
+      "holds": "date and time, seven days after that",
+      "missing": "Never missing."
+    },
+    "comeback": {
+      "holds": "one of the two texts below",
       "missing": "Never missing."
     },
     "link": {
@@ -304,6 +328,39 @@
       }
     },
     {
+      "id": "A3",
+      "title": "Added by a GitHub team",
+      "file": "github-team-joined",
+      "subject": "You are now a member of an organization",
+      "preheader": "You can leave it if you do not want this.",
+      "heading": "You are now a member of {{organization}}",
+      "body": [
+        "Your GitHub account is in the GitHub team {{team}}, and that team gives access to {{organization}} on CXTHub. You agreed that GitHub teams may add you without an invitation.",
+        "If you do not want this, you can leave. The team does not add you again unless you accept an invitation or choose to come back."
+      ],
+      "facts": [
+        [
+          "Organization",
+          "{{organization}}"
+        ],
+        [
+          "GitHub team",
+          "{{team}}"
+        ]
+      ],
+      "button": [
+        "Open your organizations",
+        "https://cxthub.io/settings/organizations"
+      ],
+      "note": "[Leave this organization](/settings/organizations?leave={{id}})",
+      "why": "You receive this because a GitHub team made you a member of {{organization}}.",
+      "sample": {
+        "organization": "Acme Labs",
+        "team": "Checkout",
+        "id": "org_5d2f8a1c7e9b4036"
+      }
+    },
+    {
       "id": "B1",
       "title": "Deleted",
       "file": "deletion-deleted",
@@ -337,6 +394,48 @@
         "kind": "repository",
         "name": "acme-labs/checkout",
         "a_kind_capital": "A repository",
+        "deleted": "December 17, 2026",
+        "from": "March 17, 2027",
+        "date": "December 17, 2027"
+      }
+    },
+    {
+      "id": "B1",
+      "title": "Deleted",
+      "variant": "with a paid plan inside it",
+      "file": "deletion-deleted-inner",
+      "subject": "{{a_kind_capital}} was deleted on CXTHub",
+      "preheader": "You can still restore it.",
+      "heading": "{{name}} was deleted",
+      "body": [
+        "Nobody can reach the {{kind}} any more, but nothing is lost yet: you can restore it.",
+        "At least one {{inner}} in it has a paid plan of its own. Every such plan is paused, and nothing is charged for it while the {{kind}} is deleted. Each can go on if you restore the {{kind}} before the day its paid time ends. Settings > Deleted says until when."
+      ],
+      "facts": [
+        [
+          "Deleted",
+          "{{deleted}}"
+        ],
+        [
+          "Can be deleted for good from",
+          "{{from}}"
+        ],
+        [
+          "Deleted for good by itself on",
+          "{{date}}"
+        ]
+      ],
+      "button": [
+        "Restore the {{kind}}",
+        "https://cxthub.io/settings/deletions"
+      ],
+      "note": "To have it deleted for good earlier, write to the contact address in [our terms](/legal/terms). It is done after an online meeting that confirms who is asking.",
+      "why": "You receive this because you are an owner of {{name}}.",
+      "sample": {
+        "kind": "organization",
+        "inner": "repository",
+        "name": "Acme Labs",
+        "a_kind_capital": "An organization",
         "deleted": "December 17, 2026",
         "from": "March 17, 2027",
         "date": "December 17, 2027"
@@ -387,6 +486,55 @@
         "date": "December 17, 2027",
         "paid_until": "January 14, 2027",
         "plan": "Basic"
+      }
+    },
+    {
+      "id": "B1",
+      "title": "Deleted",
+      "variant": "with a paid plan of its own and one inside it",
+      "file": "deletion-deleted-paid-inner",
+      "subject": "{{a_kind_capital}} was deleted on CXTHub",
+      "preheader": "You can still restore it.",
+      "heading": "{{name}} was deleted",
+      "body": [
+        "Nobody can reach the {{kind}} any more, but nothing is lost yet: you can restore it.",
+        "Its {{plan}} plan is paused, and nothing is charged while it is deleted. If you restore it before {{paid_until}}, the plan goes on. The person who pays for it now then keeps paying, unless they have no access any more. After that day the plan does not come back, and the payments are cancelled.",
+        "At least one {{inner}} in it has a paid plan of its own. Every such plan is paused, and nothing is charged for it while the {{kind}} is deleted. Each can go on if you restore the {{kind}} before the day its paid time ends. Settings > Deleted says until when."
+      ],
+      "facts": [
+        [
+          "Deleted",
+          "{{deleted}}"
+        ],
+        [
+          "Paid until",
+          "{{paid_until}}"
+        ],
+        [
+          "Can be deleted for good from",
+          "{{from}}"
+        ],
+        [
+          "Deleted for good by itself on",
+          "{{date}}"
+        ]
+      ],
+      "button": [
+        "Restore the {{kind}}",
+        "https://cxthub.io/settings/deletions"
+      ],
+      "note": "To have it deleted for good earlier, write to the contact address in [our terms](/legal/terms). It is done after an online meeting that confirms who is asking.",
+      "why": "You receive this because you are an owner of {{name}}.",
+      "sample": {
+        "kind": "organization",
+        "inner": "repository",
+        "name": "Acme Labs",
+        "a_kind_capital": "An organization",
+        "deleted": "December 17, 2026",
+        "from": "March 17, 2027",
+        "date": "December 17, 2027",
+        "paid_until": "January 14, 2027",
+        "plan": "Pro"
       }
     },
     {
@@ -561,6 +709,97 @@
         "count": "24",
         "started": "December 22, 2026, 4:43 PM UTC",
         "change": "idgchg_5b0e7a91c4d2f638",
+        "slug": "acme-group"
+      }
+    },
+    {
+      "id": "C2",
+      "title": "Many people lost access",
+      "variant": "through a GitHub team",
+      "file": "access-lost-github",
+      "subject": "People lost access in your enterprise",
+      "preheader": "An enterprise owner can give it back within 30 days.",
+      "heading": "At least {{count}} people lost access",
+      "body": [
+        "They had access in {{enterprise}} through the GitHub team {{team}}, and a change ended it.",
+        "If this was a mistake, an enterprise owner can give the access back within 30 days."
+      ],
+      "facts": [
+        [
+          "GitHub team",
+          "{{team}}"
+        ],
+        [
+          "People",
+          "at least {{count}}"
+        ],
+        [
+          "Started",
+          "{{started}}"
+        ],
+        [
+          "Change",
+          "{{change}}",
+          "mono"
+        ]
+      ],
+      "button": [
+        "Review the change",
+        "https://cxthub.io/enterprises/{{slug}}?tab=settings#group-changes"
+      ],
+      "note": "If more people follow, that is another change with its own e-mail.",
+      "why": "You receive this because you are an owner or admin of {{enterprise}}.",
+      "sample": {
+        "enterprise": "Acme Group",
+        "team": "Platform",
+        "count": "24",
+        "started": "December 22, 2026, 4:43 PM UTC",
+        "change": "idgchg_5b0e7a91c4d2f638",
+        "slug": "acme-group"
+      }
+    },
+    {
+      "id": "C3",
+      "title": "GitHub teams cannot be read",
+      "file": "github-teams-unreadable",
+      "subject": "GitHub teams cannot be read",
+      "preheader": "Nobody has lost access yet.",
+      "heading": "We cannot read the GitHub teams of {{organization}}",
+      "body": [
+        "{{reason}} Nobody has lost access yet.",
+        "If this is not solved by {{ends}}, the access that only these teams give ends. {{comeback}}"
+      ],
+      "facts": [
+        [
+          "Enterprise",
+          "{{enterprise}}"
+        ],
+        [
+          "Organization",
+          "{{organization}}"
+        ],
+        [
+          "Since",
+          "{{since}}"
+        ],
+        [
+          "Access ends",
+          "{{ends}}"
+        ]
+      ],
+      "button": [
+        "Open GitHub connections",
+        "https://cxthub.io/connect/github"
+      ],
+      "note": "[See the groups of the enterprise](/enterprises/{{slug}}?tab=settings#group-changes)",
+      "why": "You receive this because you are an owner or admin of {{enterprise}}.",
+      "sample": {
+        "organization": "Acme Labs",
+        "reason": "The CXTHub App is suspended on GitHub. Unsuspend it there.",
+        "ends": "December 29, 2026, 4:43 PM UTC",
+        "comeback": "It comes back when we can read the teams again, and an enterprise owner can undo the change within 30 days.",
+        "enterprise": "Acme Group",
+        "since": "December 22, 2026, 4:43 PM UTC",
         "slug": "acme-group"
       }
     },
