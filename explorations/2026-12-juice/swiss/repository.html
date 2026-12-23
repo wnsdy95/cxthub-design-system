@@ -116,8 +116,8 @@
 <li>
 <div>
 <p class="name">Delete this repository</p>
-<p class="meta read">Its sessions, notes, members and settings are deleted. This cannot be undone.</p></div>
-<div class="acts"><button type="button" class="btn">Delete permanently</button></div></li></ul></section></div>
+<p class="meta read">Once deleted, nobody can see it. It is kept for at least three months and can be restored.</p></div>
+<div class="acts"><button type="button" class="btn" aria-haspopup="dialog">Delete</button></div></li></ul></section></div>
 <section class="part" aria-labelledby="part-6">
 <header class="part-head">
 <h2 id="part-6">Controls in a form</h2>
@@ -163,13 +163,13 @@
 <div class="field"><label for="f3">Setup address</label><input class="input" id="f3" value="https://cxthub.io/acme-labs/checkout-service" readonly></div>
 <div class="field"><label for="f4">Website</label><input class="input" id="f4" value="example.com" disabled></div></div></div>
 <div class="spec">
-<p class="cap">Delete, after the person asks for it</p>
-<div class="box wide">
-<h3>Delete this repository</h3>
-<p class="small">Its sessions, notes, members and settings are deleted. This cannot be undone.</p>
-<p class="small">Paid plans are cancelled at once, and the rest of the paid period is not refunded.</p>
-<div class="field"><label for="dl">Type "checkout-service" to confirm</label><input class="input" id="dl" autocomplete="off"></div>
-<div class="row"><button type="button" class="btn" disabled>Delete permanently</button><button type="button" class="btn btn-1">Cancel</button></div></div></div>
+<p class="cap">Delete: a sheet says what stays and until when, and asks to agree. No name is typed, because it can be <a href="deletions.html">restored</a></p>
+<div class="sheet" role="group" aria-labelledby="del-h">
+<h3 class="h1 any" id="del-h">Delete acme-labs/checkout-service?</h3>
+<p class="read">Once deleted, nobody can see this repository. Its sessions, notes, members and settings are kept, and it can be restored under Settings &gt; Deleted until it is deleted for good. For the first three months it does not count toward storage; after that it counts again.</p>
+<p class="read">It is kept for at least three months. After that an owner can delete it for good. If nobody decides, that happens a year after the deletion, and the owners get an e-mail a month before.</p>
+<p class="small read">Paid plans are cancelled at once, and the rest of the paid period is not refunded. The name can be used again right away.</p>
+<div class="row"><button type="button" class="btn btn-l">I agree</button><button type="button" class="btn btn-1 btn-l is-focus">Cancel</button></div></div></div>
 <div class="spec">
 <p class="cap">Storage: at the limit</p>
 <div class="stack wide">
@@ -454,6 +454,7 @@
 <li><a href="repository.html" aria-current="page">Repository</a></li>
 <li><a href="profile.html">Profile</a></li>
 <li><a href="account.html">Account</a></li>
+<li><a href="deletions.html">Deleted</a></li>
 <li><a href="organization.html">Organization and enterprise</a></li>
 <li><a href="entry.html">Sign in and approve</a></li>
 <li><a href="legal.html">Terms and refund</a></li>

@@ -244,18 +244,26 @@
 <div>
 <p>Storage reporting is unavailable on this server.</p><button type="button" class="btn btn-s">Reload usage</button></div></div></div></div>
 <div class="spec">
-<p class="cap">Delete this organization</p>
-<div class="box wide">
-<p class="h3">Delete this organization</p>
-<p class="small">Its members, teams and settings are deleted, and so are the repositories below, with their sessions and notes. This cannot be undone.</p>
-<p class="small">Repositories deleted with it: 3</p>
-<ul class="small mono">
-<li>checkout-service</li>
-<li>ledger-core</li>
-<li>infra</li></ul>
-<p class="small">Paid plans are cancelled at once, and the rest of the paid period is not refunded.</p>
-<div class="field"><label for="dc">Type "acme-labs" to confirm</label><input class="input" id="dc" value="acme-labs" autocomplete="off"></div>
-<div class="row"><button type="button" class="btn">Delete permanently</button><button type="button" class="btn btn-1">Cancel</button></div></div></div>
+<p class="cap">Delete this organization: a row, and the sheet it opens. What goes with it is listed, five names at most</p>
+<div class="stack wide">
+<ul class="rows">
+<li>
+<div>
+<p class="name">Delete this organization</p>
+<p class="meta read">Once deleted, nobody can see it. It is kept for at least three months and can be restored.</p></div>
+<div class="acts"><button type="button" class="btn" aria-haspopup="dialog">Delete</button></div></li></ul>
+<div class="sheet" role="group" aria-labelledby="del-h">
+<h3 class="h1 any" id="del-h">Delete acme-labs?</h3>
+<p class="read">Once deleted, nobody can see this organization or the repositories below. Their sessions, notes, members, teams and settings are kept, and it can all be restored under Settings &gt; Deleted until it is deleted for good.</p>
+<p class="read">It is kept for at least three months. After that an owner can delete it for good. If nobody decides, that happens a year after the deletion, and the owners get an e-mail a month before.</p>
+<div class="stack stack-s small">
+<p>Repositories deleted with it: 3</p>
+<ul class="subs">
+<li><code>checkout-service</code></li>
+<li><code>ledger-core</code></li>
+<li><code>infra</code></li></ul></div>
+<p class="small read">Paid plans are cancelled at once, and the rest of the paid period is not refunded. The name can be used again right away.</p>
+<div class="row"><button type="button" class="btn btn-l">I agree</button><button type="button" class="btn btn-1 btn-l is-focus">Cancel</button></div></div></div></div>
 <div class="spec">
 <p class="cap">Empty tabs</p>
 <div class="stack">
@@ -599,6 +607,7 @@
 <li><a href="repository.html">Repository</a></li>
 <li><a href="profile.html">Profile</a></li>
 <li><a href="account.html">Account</a></li>
+<li><a href="deletions.html">Deleted</a></li>
 <li><a href="organization.html" aria-current="page">Organization and enterprise</a></li>
 <li><a href="entry.html">Sign in and approve</a></li>
 <li><a href="legal.html">Terms and refund</a></li>

@@ -180,6 +180,8 @@ Everything below that is not in the product is marked **proposal**.
 - **Account.** Preferences holds the two switches.
 - **Landing.** The footer had a fixed least height, which left an empty field under the last
   list. It is now as high as its content, like the other footers.
+- **Deleted**, `swiss/deletions.html`: a new page of the account area, made of parts that were
+  there. Deleting a repository or an organization is a sheet now, without a name to type.
 - **Loading**, `swiss/loading.html`: a new page with the pieces of a skeleton and every shape
   beside its content. `swiss/app.html` has the repository page in three states: everything is
   read, only the commits are there, nothing is there yet.

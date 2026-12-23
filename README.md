@@ -14,6 +14,17 @@ This repository decides how that product looks and feels.
 [`components/COVERAGE.md`](components/COVERAGE.md) maps every cxthub screen to the
 page that shows it.
 
+**v2.14** draws the last page that had no reference and brings deleting in line with the web app.
+
+- **Deleted** (section 48, `deletions.html`). What can still be restored and until when: every
+  state of a row, and the sheets that restore it, delete it for good or release a legal hold.
+- **Deleting** (sections 27, 48 and 52). What can be restored is agreed to in a sheet, without
+  typing a name. `repository.html` and `organization.html` still said that it cannot be undone.
+- **Planned maintenance** (section 21). To people who are signed in the notice says one thing
+  more, the cloud session that may not be sent, and fits one line from 1280px on.
+- **Tokens.** None added, renamed or removed. One class is new, `.rows-top`: rows with a fold
+  keep their buttons at the top.
+
 **v2.13** designs loading, in the shape of what comes, and takes one answer back.
 
 - **Skeletons** (section 28, `loading.html`). A small set of pieces put into the content's own

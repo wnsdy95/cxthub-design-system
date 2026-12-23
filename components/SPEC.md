@@ -1234,7 +1234,10 @@ away with it.
 **A planned maintenance** is one line: "**Planned maintenance: Tue, Dec 29, 10:00 &ndash;
 10:30 PM GMT+9.** CXTHub cannot be reached meanwhile." The time is in the reader's own time
 zone, which is named; the day and the zone are written once. To people who are signed in it
-also says what becomes of what cxt records.
+says one thing more: "A cloud session that ends meanwhile may not be sent." That helps only
+before the maintenance, when they can still wait with it. What becomes of the rest that cxt
+records is not said here: the maintenance page says it (section 60). So the notice is one line
+on a laptop, Close included.
 
 **A change of the terms** is one sentence with its date, then the links to the documents, then
 Close: "The terms of service change on March 1, 2027." What changes is said on the page the
@@ -1582,6 +1585,9 @@ such question. The section of a screen says when it asks; how it asks is said he
 - The first button does it, in the words of the button that led here. It is a line button.
 - The second button is the safe answer, filled, and it has the focus. It says what stays,
   not only "Cancel": "Keep Pro", "Keep the invitation", "Keep the link", "Stay here".
+- *Deleting for good* also wants the name typed. Then the focus begins in that field and not
+  on the safe answer: the first button is off until the name matches, so nothing can happen by
+  accident. What can be restored needs no typing (section 48).
 - Escape, a press beside the sheet and Enter right after it opened all leave everything as
   it is.
 - A row of a list may ask in place, in a box inside the row (section 45): the same words,
@@ -2651,9 +2657,12 @@ the button stays disabled.
 - *Removing a person* opens in their row: what happens to their access as a
   select that starts empty, a hint, Remove (disabled until chosen) and Cancel.
 - *The last owner*: the select and Remove are off, and a line says why.
-- *Deleting a space*: a box that lists what goes with it, then "Type
-  &quot;acme-labs&quot; to confirm"; Delete permanently is off until it matches.
-  The way out is the primary button.
+- *Deleting a space* or a repository: the row says "Once deleted, nobody can see it. It is
+  kept for at least three months and can be restored.", and its button, Delete, opens a sheet.
+  The sheet says what is kept, until when, and what becomes of a paid plan, and lists what goes
+  with it, five names at most ("and 3 more"). Its buttons are "I agree" and Cancel; Cancel is
+  the primary one and has the focus. No name is typed, because this can be undone: see Deleted,
+  below.
 - *A change that could lock you out* needs its own checkbox that says so.
 - Emergency access: a warning note over the whole page for as long as it lasts.
 - Empty tabs: one line each. No access: the tab is not there.
@@ -2684,6 +2693,66 @@ screen of a phone:
   It closes when it is pressed again, on Escape, and when another page is there; each time the
   focus is on the line, not lost. It is a `<button>` with `aria-expanded` and
   `aria-controls`. The bar and the page's title name the page that is open.
+
+### Deleted: what can still be restored
+
+Reference: `deletions.html`. The last page of the account area, and where the e-mails about a
+deletion lead (section 58). It lists the repositories, organizations and enterprises that the
+reader could have deleted and that are still kept.
+
+**Anatomy.** The title, one line on what the page is for, then rows (`.rows` with
+`.rows-top`). In a row, from the top:
+
+1. the name, a heading;
+2. what it is and when it was deleted, for a repository also whether it counts toward storage;
+3. *one* reason why something cannot be done now, the one that lasts longest;
+4. the day it is deleted for good if nobody decides; not under a legal hold, and not when it
+   cannot be restored now;
+5. where it is so: that only its content comes back, and that an e-mail was refused;
+6. two folds (section 20), closed: what comes back with it, and who gets access back.
+
+At the right **Restore** (primary) and **Delete for good** (secondary), and under a legal hold,
+for those who may, **Release the legal hold**. The buttons stand at the top of the row, so they
+do not move when a fold opens.
+
+| It is so | The reason | Restore | Delete for good |
+|---|---|---|---|
+| less than three months ago | Can be deleted for good from, with day and time | on | off |
+| more than three months ago | none | on | on |
+| the reader is not an owner | Only an owner can delete it for good. | on | off |
+| a legal hold | Kept by a legal hold, and that it can still be restored | on | off |
+| what it belongs to is deleted too | Restore that first. | off | off |
+| the enterprise's access policy refuses | says so, and that it is this sign-in or this network | off | off |
+| already being deleted for good | Being deleted for good. It cannot be restored. | not there | not there |
+
+**The sheets** (section 27).
+
+- *Restore* brings something back, so its button is the primary one and Cancel the secondary.
+  Everybody who had access is ticked; who should not get it back is unticked (`.choices`,
+  section 37). An organization or enterprise needs an owner: without one the button is off and a
+  line says "At least one owner has to come back." A name that somebody took meanwhile has a field for a new one, first in the
+  sheet. Last, small, what does not come back: a paid plan, invitations, join requests.
+- *Delete for good* takes something away: the name is typed, the first button is a line button,
+  and the primary one says "Keep it".
+- *Release the legal hold* asks the same way, without typing: "Keep the legal hold".
+- While one runs, everything in it is off, the button says so ("Restoring&hellip;"), and the sheet
+  does not close.
+
+**States.** Loading: rows in this shape, eight (section 28). Nothing there: "Nothing is
+deleted." Could not load: a note with "Try again". Done: a note over the list, ok, or warn when
+something did not come back that nobody left out. An error stands where the action was: in the
+sheet over its buttons, at the field, or in the row.
+
+**Tokens.** Those of the rows, the sheet and the notes; `--layout-target-min` for the words of
+a fold.
+
+**Keyboard and screen reader.** The buttons of a row name the thing ("Restore harbor-tools"). A
+button that is off points to its reason with `aria-describedby`. After Restore the row is gone
+with its button, so the focus goes to the note over the list (`tabindex="-1"`); after Delete
+for good, which leaves the row without buttons, too. After the hold is released its button is
+gone, and the focus goes to Restore in the same row. After Cancel it goes back to the button.
+
+**Breakpoints.** At 600px and below the buttons go under the row's text, and wrap.
 
 ---
 
@@ -2847,7 +2916,7 @@ sentence, "Sign in with another account".
 
 *Settings.* Links to the sections under the title (section 56), then the sections with the
 name at the left and the form at the right, in this order: first what is set, then what only
-reports, last what cannot be undone.
+reports, last the danger zone.
 
 | Section | Holds |
 |---|---|
@@ -2998,7 +3067,8 @@ list or anywhere else. Opened, its only part is called "Whole sub-session".
 *A search hit* holds one link: where it is (a sha, a branch, the session and its segment) and
 its title, in one. The badge stands before the link; the time, the person and the excerpt stand
 after or under it. The excerpt is plain text and never part of the link: a link stretched over
-the whole hit was tried, and nobody could select a line of the excerpt to copy it.
+the whole hit was tried, and nobody could select a line of the excerpt to copy it. The ring
+stands around the link as on any other, not around the hit.
 
 **States.** Loading; empty, one line each; could not load, with "What the server
 said" in a disclosure; a search that is too short; not set up yet: two numbered

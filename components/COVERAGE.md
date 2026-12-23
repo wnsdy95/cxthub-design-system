@@ -13,9 +13,6 @@ notices, page states) apply to every row and are not repeated.
 
 ## Pages
 
-One page of the account area has no reference yet: section `deletions`, what was deleted and
-until when it can be restored.
-
 | Route kind | Screen | Reference page | SPEC sections | Same layout as |
 |---|---|---|---|---|
 | none (the address `/`) | Landing, signed in or not | [landing.html](../explorations/2026-12-juice/swiss/landing.html) | 2, 9, 10, 20, 22, 25, 29, 36, 50 | its own; signed in, only the header's actions differ |
@@ -27,6 +24,7 @@ until when it can be restored.
 | `account`, section `billing` | Billing | [billing.html](../explorations/2026-12-juice/swiss/billing.html) | 3, 12, 26, 27 | its own |
 | `account`, section `organizations` | Your organizations; create one | [organization.html#create](../explorations/2026-12-juice/swiss/organization.html#create) | 31, 48, 56 | the account area, with a list of spaces |
 | `account`, section `enterprises` | Your enterprises; create one | [organization.html#create](../explorations/2026-12-juice/swiss/organization.html#create) | 31, 48, 56 | `account`, section `organizations`, with other words |
+| `account`, section `deletions` | Deleted: what can still be restored, and until when | [deletions.html](../explorations/2026-12-juice/swiss/deletions.html) | 20, 27, 28, 37, 48 | the account area, with a list |
 | `githubConnections` | GitHub connections | [account.html#github](../explorations/2026-12-juice/swiss/account.html#github) | 9, 22, 37, 47 | the account area |
 | `enterprise` | Enterprise: organizations, people, policies, identity, audit log, settings | [organization.html#enterprise](../explorations/2026-12-juice/swiss/organization.html#enterprise), [#identity](../explorations/2026-12-juice/swiss/organization.html#identity) | 11, 31, 37, 39, 40, 41, 45, 48, 49, 56 | the profile layout, as an organization |
 | `enterpriseJoin` | Join an enterprise | [organization.html#join](../explorations/2026-12-juice/swiss/organization.html#join) | 33, 48 | the entry card |
