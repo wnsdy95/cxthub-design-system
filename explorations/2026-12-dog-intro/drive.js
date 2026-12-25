@@ -5,10 +5,11 @@
 const root = document.documentElement, intro = $('intro'), hero = $('hero'), title = $('title'), actor = $('actor'), hold = $('pause');
 const live = root.classList.contains('is-live'), at = q.get('t'), play = q.has('play'), manual = q.has('manual');
 
-// How far down the pinned part, as a share of it, and the moment of the story there. Between two of these it is even.
-const MAP = [[0, 600], [.05, 900], [.25, 3300], [.3, 3500], [.45, 5200], [.55, 7000], [.58, 7450], [.6, 7750], [.735, 9750], [.755, 9950], [.83, 10900], [.845, 11050], [.905, 12050], [.92, 12700], [.985, 15100], [1, 15100]];
+// How far down the pinned part, in hundredths of a screen (run.css has the same 430; a phone has fewer), and the
+// moment of the story there. Between two of these it is even.
+const MAP = [[0, 600], [19, 900], [95, 3300], [114, 3500], [171, 5200], [209, 7000], [220, 7450], [226, 7500], [240, 8150], [301, 10750], [308, 10950], [380, 14000], [388, 14550], [422, 17050], [430, 17050]].map(([v, ms]) => [v / 430, ms]);
 // Actions that are played to their end; the walk, the sprint and the run to the front can go on for ever.
-const ACTS = [T.turn, T.stop, T.back, [T.spin[0], T.jump[1]], [T.app[0], T.zoom[1]]];
+const ACTS = [T.turn, T.stop, [T.line[0], T.back[1]], [T.spin[0], T.jump[1]], [T.move[0], T.zoom[1]]];
 const FIRST = MAP[0][1], LAST = MAP[MAP.length - 1][1];
 
 function story(share) {
@@ -17,7 +18,7 @@ function story(share) {
 }
 const share = () => Math.min(1, Math.max(0, (scrollY - intro.offsetTop) / (intro.offsetHeight - pin.offsetHeight)));
 
-const run = { now: 0, phase: 0, dist: 0, speed: 0, lands: [] };
+const run = { now: 0, phase: 0, dist: 0, speed: 0, lands: [], seed: null };
 let t = FIRST, goal = FIRST, rest = null, way = 1, wanted = FIRST, quiet = 1e4, touching = false, paused = false, seen = true, drawn = -1;
 
 function scrolled() {
@@ -36,6 +37,7 @@ function step(ms) {
   t += (goal - t) * (1 - Math.exp(-ms / 90)); if (Math.abs(goal - t) < .5) t = goal;
   const runs = !paused && t < T.stop[1];
   if (runs) { stride(run, t, ms); while (run.lands.length > 60) run.lands.shift(); } else { run.speed = 0; run.now += ms; }
+  if (t < T.field[0]) run.seed = null; else if (!run.seed && t > T.ramp[1]) run.seed = { t: run.now - 4000, d: run.dist - 5000 };      // the page was opened further down, or thrown there
   const rings = run.lands.length && run.now - run.lands[run.lands.length - 1].t < 460;
   if (runs || rings || t !== drawn) { draw(t, run); drawn = t; follow(); }
 }

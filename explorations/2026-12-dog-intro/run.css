@@ -64,7 +64,7 @@ a:focus-visible, button:focus-visible, .cmd:focus-visible { outline: var(--focus
 .tools { display: none; }
 
 @media screen {
-  .is-live .intro { height: calc(100lvh + 380vh); }
+  .is-live .intro { height: calc(100lvh + 430vh); }
   .is-live .pin { position: sticky; top: 0; }
   .is-live .over { position: sticky; }
   .is-live .hero { position: absolute; top: 0; left: 0; right: 0; }
@@ -95,8 +95,10 @@ a:focus-visible, button:focus-visible, .cmd:focus-visible { outline: var(--focus
 .badge use { fill: currentColor; }
 .badge[data-pose=jump] .as-sit, .badge[data-pose=sit] .as-jump { display: none; }
 
+.rim { position: absolute; border-radius: 50%; box-shadow: 0 0 0 var(--border-width-strong) var(--color-on-slab); }      /* the edge of the disc as it opens over the screen */
+
 /* The product: a top bar on the slab, the commit list with its graph, and the session behind the selected commit. */
-#app { position: absolute; inset: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); background: var(--color-paper); color: var(--color-ink); text-align: left; }
+#app { position: absolute; inset: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); color: var(--color-ink); text-align: left; }
 .a-top { padding: 0 var(--space-6); background: var(--color-slab); color: var(--color-on-slab); }
 .a-bar { display: flex; align-items: center; gap: var(--space-3); min-height: calc(var(--space-9) + var(--space-1)); }
 .a-slot { flex: none; width: var(--space-6); height: var(--space-6); margin-right: var(--space-1); }      /* the logo's place */
@@ -151,7 +153,7 @@ a:focus-visible, button:focus-visible, .cmd:focus-visible { outline: var(--focus
   .go { display: flex; justify-content: center; }
   .start { grid-template-columns: minmax(0, 1fr); padding: var(--space-10) var(--space-4); }
   .start h2 { font-size: var(--font-size-43); line-height: var(--line-height-43); }
-  .is-live .intro { height: calc(100lvh + 320vh); }
+  .is-live .intro { height: calc(100lvh + 365vh); }
   .a-top { padding: 0 var(--space-3); }
   .a-bar { min-height: var(--space-8); gap: var(--space-2); }
   .a-word { font-size: var(--font-size-18); line-height: var(--line-height-18); }

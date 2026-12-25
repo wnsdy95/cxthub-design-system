@@ -6,22 +6,28 @@ const $ = (id) => document.getElementById(id), q = new URLSearchParams(location.
 if ($('t-' + q.get('theme'))) $('t-' + q.get('theme')).checked = true;      // ?theme=light|dark pins it, like the radios
 
 // The timeline, in ms.
-const T = { ramp: [1300, 3100], field: [900, 3300], turn: [3500, 5200], grow: [5200, 7000], stop: [7000, 7450], back: [7750, 9750], look: [8300, 9500],
-  spin: [9950, 10900], jump: [11050, 12050], move: [12960, 13660], app: [12700, 14500], zoom: [12850, 15100], end: 17000 };
+const T = { ramp: [1300, 3100], field: [900, 3300], turn: [3500, 5200], grow: [5200, 7000], stop: [7000, 7450], line: [7500, 8000], back: [8150, 10750], look: [8850, 10850],
+  spin: [10950, 11900], glance: [11900, 13000], jump: [13000, 14000], move: [14550, 15250], app: [15110, 16210], zoom: [14850, 17050], end: 18950 };
 const WALK = 440, SPRINT = 250, FRONT = 360;        // ms per stride
 const HOP = [0, 0, 1, .15];                         // how far off the ground each of the four frames of a bound is
 const FEET = .88;                                   // where the paws touch the ground in a front-view frame, as a share of its height
 const BEND = .306, FLY = .837;                      // the jump: it bends until BEND, flies until FLY, then lands
 const TURN_FRAMES = 10, SPIN_FRAMES = 12, RAD = Math.PI / 180, STEP = 4;
+const SEED = 18;                                    // the first commit, in world units: the dot that comes back as the logo's disc
 const DOG = 132, COVE = { hinge: 1060, r: 700 };     // world units: the dog's frame; where the field has become a wall, and the radius of its bend
 const PITCH = 26, GAP = 40, ROAD = 112, LOOP = 12000;                         // from one lane to the next; from the dog's lane to the first of them; the dog's lane, seen from above; the length after which the graph repeats
 
 const pin = $('pin'), canvas = $('stage'), ctx = canvas.getContext('2d'), lid = $('lid'), app = $('app'), badge = $('badge'), probe = $('probe');
-const bar = app.querySelector('.a-top'), body = app.querySelector('.a-body');
-const stag = [...app.querySelectorAll('[data-r]')];
+const rim = $('rim');
 const unit = (t, [a, b]) => Math.min(1, Math.max(0, (t - a) / (b - a))), mix = (a, b, k) => a + (b - a) * k;
 const ease = (x) => x * x * (3 - 2 * x), inout = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2, out = (x) => 1 - Math.pow(1 - x, 3),
   back = (x) => 1 + 2.1 * Math.pow(x - 1, 3) + 1.1 * Math.pow(x - 1, 2), push = (x) => x < .5 ? 16 * Math.pow(x, 5) : 1 - Math.pow(-2 * x + 2, 5) / 2;
+// A smooth way through a row of values, with no overshoot.
+function through(x, X, Y) {
+  const n = X.length - 1, k = X.slice(1).map((e, i) => (Y[i + 1] - Y[i]) / (e - X[i])), m = X.map((e, i) => i === 0 ? 1.5 * k[0] : i === n ? 0 : k[i - 1] * k[i] <= 0 ? 0 : 2 * k[i - 1] * k[i] / (k[i - 1] + k[i]));
+  let i = 0; while (i < n - 1 && x > X[i + 1]) i++; const h = X[i + 1] - X[i], t = (x - X[i]) / h, u = 1 - t;
+  return u * u * (1 + 2 * t) * Y[i] + t * u * u * h * m[i] + t * t * (3 - 2 * t) * Y[i + 1] - t * t * u * h * m[i + 1];
+}
 const hash = (a, b) => { const x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return x - Math.floor(x); };
 
 let sharp = 2;      // device pixels per CSS pixel, at most; lowered once if the device cannot keep up
@@ -52,13 +58,13 @@ function gait(t) {
   const k = ease(unit(t, T.ramp)), u = inout(unit(t, T.turn));
   return { stride: mix(mix(WALK, SPRINT, k), FRONT, u), reach: DOG * mix(1.1 + 1.5 * k, 2.1, u), go: 1 - out(unit(t, T.stop)), sprint: k > .45 };
 }
-// One step of the run: every landing is a commit.
+// One step of the run: every landing is a commit. The first one of the story is the seed: the graph grows out of it.
 function stride(run, t, ms) {
   const g = gait(t), was = run.phase; run.now += ms; run.phase += ms / g.stride * g.go; run.speed = g.reach / g.stride * g.go; run.dist += run.speed * ms;
-  if (Math.floor(run.phase) !== Math.floor(was) && t < T.stop[0]) run.lands.push({ t: run.now, d: run.dist, sprint: g.sprint });
+  if (Math.floor(run.phase) !== Math.floor(was) && t < T.stop[0]) { const l = { t: run.now, d: run.dist, sprint: g.sprint }; run.lands.push(l); if (t >= T.field[0]) run.seed = run.seed || l; }
 }
 // The run as the film has it: at the time t, having played from 0.
-const film = (t) => { const i = Math.min(PH.length - 1, Math.floor(t / STEP)); return { now: t, phase: PH[i], dist: DS[i], speed: i ? (DS[i] - DS[i - 1]) / STEP : 0, lands: LANDS }; };
+const film = (t) => { const i = Math.min(PH.length - 1, Math.floor(t / STEP)); return { now: t, phase: PH[i], dist: DS[i], speed: i ? (DS[i] - DS[i - 1]) / STEP : 0, lands: LANDS, seed: LANDS.find((l) => l.t >= T.field[0]) }; };
 
 function layout() {
   W = pin.clientWidth; H = pin.clientHeight; small = W < 700; S = Math.min(1.7, Math.max(.72, Math.min(W / 1440, H / 900)));
@@ -109,8 +115,8 @@ function sheet(hinge, r, turn, lift = 0) {
   return { at, steps, g, up: g + arc, on: (X, s) => { const p = at(s); return project(X, p[0], p[1] + lift); } };
 }
 function edge(sh, want, lo, hi) { for (let i = 0; i < 26; i++) { const m = (lo + hi) / 2; sh.on(0, m)[1] > want ? (lo = m) : (hi = m); } return (lo + hi) / 2; }    // the s at which the sheet crosses a height on screen
-function ribbon(sh, from, to, x, w, path) {
-  const ss = sh.steps(from, to), X = typeof x === 'function' ? x : () => x;
+function ribbon(sh, from, to, x, w, path, more) {
+  const ss = more ? [...sh.steps(from, to), ...more.filter((s) => s > from && s < to)].sort((a, b) => a - b) : sh.steps(from, to), X = typeof x === 'function' ? x : () => x;
   ss.forEach((s, i) => { const p = sh.on(X(s) - w / 2, s); i ? path.lineTo(p[0], p[1]) : path.moveTo(p[0], p[1]); });
   for (let i = ss.length - 1; i >= 0; i--) { const p = sh.on(X(ss[i]) + w / 2, ss[i]); path.lineTo(p[0], p[1]); }
   path.closePath();
@@ -150,7 +156,7 @@ function draw(t, run = film(t)) {
 
   // The camera: straight above; down in front of the dog, low; back and up for the laptop, looking level so that the
   // screen stands square; and in, until the screen is the frame.
-  const be = inout(unit(b, [.12, .9])), zl = 1 / mix(1 / L.z1, 1 / L.z2, ze), high = mix(L.high, L.thick * 1.25, ze), cy = mix(L.cy1, L.cy2, ze);
+  const be = inout(unit(b, [.1, .82])), zl = 1 / mix(1 / L.z1, 1 / L.z2, ze), high = mix(L.high, L.thick * 1.25, ze), cy = mix(L.cy1, L.cy2, ze);
   const A = { th: 90, dist: 1000, F: 1000 * S * mix(1.12, .92, lag), high: 0, y: H * mix(small ? .3 : .4, .6, lag) }, B = { th: mix(13, 11, grow), dist: mix(560, 440, grow), F: 900 * S, high: 0, y: H * mix(.7, .77, grow) },
     E = { th: 0, dist: zl - L.hinge, F: L.F, high, y: cy + L.F * (L.thick + L.h / 2 - high) / zl };
   const c = {}; for (const k in A) c[k] = mix(mix(A[k], B[k], k === 'th' ? u : inout(unit(v, [.05, 1]))), E[k], be); camera(c);
@@ -160,25 +166,32 @@ function draw(t, run = film(t)) {
   // The field.
   const fold = inout(unit(v, [.12, 1])) * 90 * RAD, field = sheet(COVE.hinge, COVE.r, fold), low = edge(field, H + 60, cam.near, 60), top = Math.min(6500, field.up + 5200);
   const wider = b > 0 ? 1 : inout(unit(v, [.18, .95])), broad = 1.06 * W / field.on(0, low)[2];
-  const wide = mix(mix(ROAD, small ? 370 : Math.min(broad, 520), wider), L.w, inout(unit(b, [.3, .85])));
-  const quiet = mix(1, .42, inout(unit(b, [0, .6]))) * mix(1, .5, ze), stretch = Math.max(0, speed - .35) * 34, half = mix(wide / 2, L.w * .32, inout(unit(b, [0, .6]))) + GAP;
+  const wide = mix(mix(ROAD, small ? 370 : Math.min(broad, 520), wider), L.w, inout(unit(b, [.24, .7])));
+  const quiet = mix(1, .42, inout(unit(b, [0, .5]))) * mix(1, .5, ze), stretch = Math.max(0, speed - .35) * 34, half = mix(wide / 2, L.w * .32, inout(unit(b, [0, .5]))) + GAP;
+  // It has a root: the first commit. Out of it the lanes go to both sides, and one after the other they turn down beside the dog.
+  const seed = run.seed && now >= run.seed.t ? run.seed : null, age0 = seed ? now - seed.t : 0, root = seed ? run.dist - seed.d : 0, TURN = 22;
   const buckets = new Map(), edge0 = u < .02 ? (H * .7) / cam.F * cam.dist + 40 : field.up + 1400;
-  for (const lane of lanes) {
-    const late = T.field[0] + 46 * lane.c, come = ease(unit(t, [late, late + 1500])); if (come <= 0) continue;      // they come after the dog in a wedge, the nearest first, and run on past it
-    const X = lane.side * (half + (lane.c - 1) * PITCH), from = mix(edge0, low, come), key = lane.main ? 'main' : Math.round(lane.alpha * 16);
+  if (seed) for (const lane of lanes) {
+    const late = T.field[0] + 46 * lane.c, come = ease(Math.min(unit(t, [late, late + 1500]), unit(age0, [14 * lane.c, 14 * lane.c + 900]))); if (come <= 0) continue;      // they come after the dog in a wedge, the nearest first, and run on past it
+    const X = lane.side * (half + (lane.c - 1) * PITCH), away = Math.abs(X), tip = root - away; if (tip < low) continue;
+    const from = mix(Math.min(edge0, tip), low, come), key = lane.main ? 'main' : Math.round(lane.alpha * 16);
     if (!buckets.has(key)) buckets.set(key, { path: new Path2D(), dots: new Path2D(), alpha: lane.main ? .95 : key / 16 });
     const bk = buckets.get(key), lw = lane.main ? 3 : 1.5, inner = X - lane.side * PITCH;
     for (const r of lane.runs) {
-      if (!r) { ribbon(field, from, top, X, lw, bk.path); continue; }
-      const s0 = Math.max(from, dist - r[1]), s1 = dist - r[0]; if (s1 < from || s0 > top) continue;
+      if (!r) {
+        if (tip - TURN > top) { ribbon(field, from, top, X, lw, bk.path); continue; }
+        ribbon(field, from, Math.min(top, root), (s) => { const e = root - s; return lane.side * (e >= away + TURN ? away : e <= away - TURN ? e : away - (away + TURN - e) ** 2 / (4 * TURN)); }, lw, bk.path, [-1, -.6, -.2, .2, .6, 1].map((k) => tip + k * TURN));
+        continue;
+      }
+      const s0 = Math.max(from, dist - r[1]), s1 = dist - r[0]; if (s1 < from || s0 > top || s1 > tip - TURN) continue;
       // a branch: out of its neighbour, along, and back into it
       const a = dist - r[1], z = dist - r[0], bow = (s) => mix(inner, X, ease(Math.min(1, Math.min(s - a, z - s) / 90))), cut = [];
       for (let e = 0; e <= 10; e++) cut.push(a + 9 * e, z - 9 * e); const ss = [...new Set([...cut, ...field.steps(a + 90, z - 90)])].filter((s) => s >= s0 && s <= s1).sort((m, n) => m - n); if (ss.length < 2) continue;
       ss.forEach((s, n) => { const o = field.on(bow(s) - lw / 2, s); n ? bk.path.lineTo(o[0], o[1]) : bk.path.moveTo(o[0], o[1]); });
       for (let n = ss.length - 1; n >= 0; n--) { const o = field.on(bow(ss[n]) + lw / 2, ss[n]); bk.path.lineTo(o[0], o[1]); } bk.path.closePath();
     }
-    for (const y of lane.dots) { const s = dist - y; if (s > from && s < top) disc(field, X, s, lane.main ? 5.4 : 3.5, stretch, bk.dots); }
-    for (const y of lane.rings) { const s = dist - y; if (s > from && s < top) { disc(field, X, s, 8, 0, bk.dots); disc(field, X, s, 5.8, 0, bk.dots, true); disc(field, X, s, 2.8, 0, bk.dots); } }
+    for (const y of lane.dots) { const s = dist - y; if (s > from && s < Math.min(top, tip - TURN)) disc(field, X, s, lane.main ? 5.4 : 3.5, stretch, bk.dots); }
+    for (const y of lane.rings) { const s = dist - y; if (s > from && s < Math.min(top, tip - TURN)) { disc(field, X, s, 8, 0, bk.dots); disc(field, X, s, 5.8, 0, bk.dots, true); disc(field, X, s, 2.8, 0, bk.dots); } }
   }
   for (const bk of buckets.values()) { fill(bk.path, C.field, bk.alpha * quiet); fill(bk.dots, C.field, Math.min(1, bk.alpha * 1.9) * quiet); }
   // The wall goes up into the page.
@@ -188,18 +201,23 @@ function draw(t, run = film(t)) {
   // The dog's lane: a broad stripe from above, and once the camera is down a sheet that fills the bottom of the frame. It lets go of the field and
   // comes forward; its far end runs in to the height of a screen, its near end to the depth of a keyboard: a bent
   // sheet, which is the laptop.
-  const pull = inout(unit(b, [.02, .62])), lift = L.thick * ease(unit(b, [.72, 1])), own = sheet(mix(COVE.hinge, L.hinge, pull), mix(COVE.r, .5, pull), fold, lift);
-  const tip = own.up + mix(5200, L.h, b > 0 ? back(unit(b, [.05, .55])) : 0), near = mix(low, own.g - L.deck, inout(unit(b, [.42, .95]))), skin = unit(b, [.8, 1]), round = L.round * ease(unit(b, [.5, .85]));
+  const pull = inout(unit(b, [.02, .5])), lift = L.thick * ease(unit(b, [.8, 1])), own = sheet(mix(COVE.hinge, L.hinge, pull), mix(COVE.r, .5, pull), fold, lift);
+  // The near end comes up the frame to the dog, then climbs it at an even pace: the dog changes color from the paws to the top of its head.
+  const drop = b > 0 ? back(unit(b, [.04, .46])) : 0, tip = own.up + mix(5200, L.h, drop), last = own.g - L.deck, gone = unit(b, [.34, .97]), stand = -(small ? 96 : 62) * be;
+  const near = gone > 0 ? edge(own, through(gone, [0, .3, .86, 1], [H + 60, project(0, stand, 2)[1], project(0, stand, DOG * .84)[1], own.on(0, last)[1]]), cam.near, own.g) : low, skin = unit(b, [.86, 1]), round = L.round * ease(unit(b, [.4, .7]));
   const lane = new Path2D(); if (b > 0) plate(own, near, tip, wide, Math.max(.01, round), Math.max(.01, round * .7), lane); else ribbon(own, near, tip, 0, wide, lane); if (skin < 1) fill(lane, C.sheet);
-  // Each landing is a commit on it: it pops, and one ring leaves it.
-  const marks = new Path2D(), rings = new Path2D(), fade = 1 - unit(b, [.05, .3]);
+  // Each landing is a commit on it: it pops, and one ring leaves it. Before the first one they are only the dog's steps.
+  const marks = new Path2D(), rings = new Path2D(), fade = 1 - unit(b, [.04, .24]);
   for (const l of run.lands) {
-    const age = now - l.t, s = run.dist - l.d; if (age < 0 || s > 5000) continue;
-    const a = unit(age, [0, 220]), pop = a < .6 ? mix(0, 1.3, a / .6) : mix(1.3, 1, (a - .6) / .4), r = out(unit(age, [0, 420])), base = mix(11, 13, u);
+    const age = now - l.t, s = run.dist - l.d; if (age < 0 || s > 5000 || l === seed) continue;
+    const a = unit(age, [0, 220]), pop = a < .6 ? mix(0, 1.3, a / .6) : mix(1.3, 1, (a - .6) / .4), r = out(unit(age, [0, 420])), known = seed && l.d > seed.d, base = known ? mix(11, 13, u) : 6;
     disc(own, 0, s, base * pop, stretch * u * .5, marks);
-    if (r < 1) { disc(own, 0, s, base * mix(1, 4.4, r), 0, rings); disc(own, 0, s, base * mix(1, 4.4, r) - mix(5, .3, r), 0, rings, true); }
+    if (r < 1 && known) { disc(own, 0, s, base * mix(1, 4.4, r), 0, rings); disc(own, 0, s, base * mix(1, 4.4, r) - mix(5, .3, r), 0, rings, true); }
   }
   fill(marks, C.mark, fade); fill(rings, C.mark, fade);
+  // Where it is going to fold, a line is drawn across it, from the middle out, a beat before it does.
+  const score = out(unit(t, T.line)) * wide / 2, crease = own.g + (own.up - own.g) / 2;
+  if (score > 0 && b < .8) { const l = new Path2D(); [[-score, -2.2], [score, -2.2], [score, 2.2], [-score, 2.2]].forEach(([x, e], i) => { const o = own.on(x, crease + e); i ? l.lineTo(o[0], o[1]) : l.moveTo(o[0], o[1]); }); l.closePath(); fill(l, C.dog, 1 - unit(b, [.62, .8])); }
   // The laptop's own parts. It stands on the ground: the sheet has been lifted by the thickness of the base, and the
   // base has a front edge, with a cut for a finger in the middle, two feet and a flat shadow.
   if (lift > 0) {
@@ -228,11 +246,26 @@ function draw(t, run = film(t)) {
     const lw = L.w * .076; fill(slab(lw, lift, lift - tall * .34, tall * .3), C.lip, skin);
   }
 
+  // The first commit is the largest dot, and pure white. It is far behind when the dog stops; the fold brings it back,
+  // to the middle of the screen, where it waits for the dog.
+  if (seed && t < T.jump[1]) {      // from there on it is the logo's disc
+    if (root < top) for (const side of [-1, 1]) {      // the two first branches, white while they are on the lane
+      const twig = new Path2D(), w = wide / 2, e = w * out(unit(age0, [0, 260])); ribbon(own, root - e, root, (s) => side * (root - s), side < 0 ? 3.4 : 2, twig); ctx.save(); ctx.clip(lane); fill(twig, C.dog, 1 - unit(b, [0, .1])); ctx.restore();
+    }
+    const s = own.up + mix(Math.min(root - own.up, 2600), L.h / 2, drop), a = unit(age0, [0, 300]), dot = new Path2D(), r = out(unit(age0, [60, 1000]));
+    disc(own, 0, s, SEED * (a < .55 ? mix(0, 1.35, out(a / .55)) : mix(1.35, 1, ease((a - .55) / .45))), stretch * u * .5, dot); fill(dot, C.dog);
+    if (r < 1) {      // its ring goes out past the lane, white on it and ink on the page
+      const ring = new Path2D(), far = SEED * mix(1, 9, r); disc(field, 0, s, far, 0, ring); disc(field, 0, s, Math.max(1, far - mix(7, .4, r)), 0, ring, true);
+      fill(ring, C.field, 1 - r); ctx.save(); ctx.clip(lane); fill(ring, C.sheet); fill(ring, C.dog, 1 - r); ctx.restore();
+    }
+  }
+
   // The dog. Which drawing: the camera's drop swaps frames only through its middle.
-  const v2 = unit(v, [.2, .8]), f = unit(j, [BEND, FLY]), land = unit(j, [FLY, 1]);
+  const v2 = unit(v, [.2, .8]), f = unit(j, [BEND, FLY]), land = unit(j, [FLY, 1]), lk = unit(t, T.look), g = unit(t, T.glance), wag = Math.floor(t / 95) % 2;
   const id = j > 0 ? 'dog-jump-' + (j < .1 ? 0 : j < BEND ? 1 : f < .18 ? 2 : f < .62 ? 3 : 4)
     : sp > 0 && sp < 1 ? 'dog-spin-' + (6 + Math.round(sp * SPIN_FRAMES)) % SPIN_FRAMES
-    : stop >= 1 ? 'dog-look-' + Math.round(7 * unit(t, T.look))
+    : g > 0 && g < 1 ? 'dog-' + (g < .1 || g > .95 ? 'look-7' : g < .15 || g > .9 ? 'glance-0' : g < .2 || g > .85 ? 'glance-1' : g > .46 && g < .76 && wag ? 'glance-3' : 'glance-2')      // over its shoulder, at the viewer
+    : stop >= 1 ? 'dog-look-' + (lk < .28 ? Math.round(lk / .28 * 4) : lk > .8 ? Math.round(4 + 3 * (lk - .8) / .2) : lk < .31 || lk > .58 ? 4 + 4 * wag : lk > .34 && lk < .55 ? 10 : 9)      // in profile while the color climbs it: it looks down at its paws, then up, and wags
     : stop > 0 ? 'dog-brake-' + (stop < .5 ? 0 : 1)
     : v2 >= 1 ? 'dog-front-' + Math.floor(p * 12) % 12
     : v2 > 0 ? 'dog-turn-' + Math.min(TURN_FRAMES - 1, Math.floor(v2 * TURN_FRAMES))
@@ -241,7 +274,8 @@ function draw(t, run = film(t)) {
   // that is fastest at the start, and an arc into the middle of the screen.
   const th = 2 * Math.PI * sp, kd = L.F / (L.z1 - L.hinge), r = Math.min(150, (W / 2 / kd - DOG * .55) / 2), hop = sp > 0 && sp < 1 ? HOP[Math.round(sp * SPIN_FRAMES) % 4] : 0;
   const jj = 1 - Math.pow(1 - f, 2.6), into = L.h * .5, size = mix(mix(DOG * 1.18, DOG, u), into, jj), bow = Math.sin(Math.PI * unit(j, [0, BEND + .04]));
-  const X = r * (1 - Math.cos(th)), at = mix(r * .42 * Math.sin(th) - (small ? 96 : 62) * be, L.hinge - 6, jj) - 46 * bow * (1 - jj), up = f > 0 ? mix(0, L.thick + L.h / 2 - into * (FEET - .5), jj) + 4 * f * (1 - f) * L.h * .34 : 7 * hop;
+  const X = r * (1 - Math.cos(th)), at = mix(r * .42 * Math.sin(th) + stand, L.hinge - 6, jj) - 46 * bow * (1 - jj), up = f > 0 ? mix(0, L.thick + L.h / 2 - into * (FEET - .5), jj) + 4 * f * (1 - f) * L.h * .34 : 7 * hop;
+  if (f > 0 && f < 1 && u > .3) { const w = out(unit(f, [0, .9])), hoop = new Path2D(), rr = mix(20, 150, w); disc(field, 0, stand - 46, rr, 0, hoop); disc(field, 0, stand - 46, rr - mix(9, .5, w), 0, hoop, true); fill(hoop, C.field, .7 * (1 - w)); }      // the ground gives, where it pushed off
   const o = project(X, at, up), k = o[2] * size / 512, foot = mix(.5, FEET, inout(unit(v, [.1, .9])));
   if (land < .5) {
     if (u > .3 && f < 1) {        // the light comes from the wall, so a long flat shadow runs ahead of the dog
@@ -263,15 +297,15 @@ function draw(t, run = film(t)) {
     for (let n = 0; n < 3; n++) { const w = out(unit(wave, [n * .12, .76 + n * .12])); if (w <= 0) continue; ctx.globalAlpha = 1 - w; ctx.lineWidth = mix(14, 1, w) * S; ctx.beginPath(); ctx.arc((g0[0] + g1[0]) / 2, (g0[1] + g1[1]) / 2, gh * mix(.2, .95, w), 0, 7); ctx.stroke(); }
     ctx.restore();
   }
-  // On the screen itself, in HTML: the logo, and the product. A white disc opens from the dog's middle and turns it from
-  // white on black to black on white: the logo. The disc goes on opening and is the product's page, while the logo goes up to its place in the top bar.
+  // On the screen itself, in HTML: the logo, and the product. The first commit opens under the dog, and turns it from
+  // white on black to black on white: the logo. The logo goes up to its place in the top bar, and the page opens from there.
   const ak = gw / L.aw, ah = gh / ak, big = ah * .62, slot = small ? 24 : 28, bs = mix(big, slot, pm);
   lid.style.cssText = 'left:' + g0[0] + 'px;top:' + g0[1] + 'px;width:' + L.aw + 'px;height:' + ah + 'px;border-radius:' + L.round * .55 * L.aw / (L.w - 2 * L.bz) + 'px ' + L.round * .55 * L.aw / (L.w - 2 * L.bz) + 'px 0 0;transform:scale(' + ak + ');visibility:' + (show ? 'visible' : 'hidden');
-  const open = land < .62 ? mix(0, 54, out(land / .62)) : mix(54, 50, ease((land - .62) / .38));
+  const dot = SEED * own.on(0, own.up + L.h / 2)[2] / ak / bs * 100, open = land <= 0 ? 0 : land < .62 ? mix(dot, 54, out(land / .62)) : mix(54, 50, ease((land - .62) / .38));
   badge.style.cssText = 'width:' + bs + 'px;height:' + bs + 'px;left:' + mix((L.aw - big) / 2, small ? 12 : 24, pm) + 'px;top:' + (mix((ah - big) / 2, small ? 8 : 12, pm) - Math.sin(Math.PI * pm) * ah * .05) + 'px;clip-path:circle(' + open + '%)';
   badge.dataset.pose = land < .55 ? 'jump' : 'sit'; badge.lastElementChild.style.transform = 'scale(' + (land < .55 ? 1 : 1 + .06 * Math.sin(Math.PI * unit(t, [hit + 80, hit + 420])) ) + ')';
-  const iris = mix(big / 2 - 1, Math.hypot(L.aw, ah) / 2 + 4, inout(unit(pa, [0, .5])));
-  app.style.clipPath = 'circle(' + iris + 'px at 50% 50%)'; app.style.visibility = pa > 0 ? 'inherit' : 'hidden';
-  bar.style.transform = 'translateY(' + -100 * (1 - out(unit(pa, [.27, .47]))) + '%)'; body.style.opacity = unit(pa, [.36, .5]); app.style.backgroundColor = pa < .5 ? '' : 'transparent';      // no paper behind the top bar, or it shines through the round corners
-  stag.forEach((e, n) => { const a = out(unit(pa, [.42 + n * .018, .7 + n * .018])); e.style.opacity = a; e.style.transform = 'translateY(' + 16 * (1 - a) + 'px)'; });
+  // The page is there, whole, from the start, and only a circle shows it: out of the logo in its corner, over the screen.
+  const cx = (small ? 12 : 24) + slot / 2, cy0 = (small ? 8 : 12) + slot / 2, iris = mix(slot / 2 - 1, Math.hypot(L.aw - cx, ah - cy0) + 4, inout(pa)), at0 = cx + 'px ' + cy0 + 'px';
+  app.style.clipPath = 'circle(' + iris + 'px at ' + at0 + ')'; app.style.visibility = pa > 0 ? 'inherit' : 'hidden';
+  rim.style.cssText = 'left:' + (cx - iris) + 'px;top:' + (cy0 - iris) + 'px;width:' + 2 * iris + 'px;height:' + 2 * iris + 'px;visibility:' + (pa > 0 && pa < 1 ? 'inherit' : 'hidden');
 }
