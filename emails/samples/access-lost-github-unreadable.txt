@@ -1,0 +1,26 @@
+At least 24 people lost access
+
+They had access in Acme Group through the GitHub team Platform. We could not read that team for seven days, so the access it gave ended.
+
+It comes back when we can read the teams again, and an enterprise owner can undo the change within 30 days.
+
+GitHub team: Platform
+People: at least 24
+Started: December 22, 2026, 4:43 PM UTC
+Change: idgchg_5b0e7a91c4d2f638
+
+Open GitHub connections:
+https://cxthub.io/connect/github
+
+Review the change:
+https://cxthub.io/enterprises/acme-group?tab=settings#group-changes
+
+If more people follow, that is another change with its own e-mail.
+
+You receive this because you are an owner or admin of Acme Group.
+
+This address does not receive replies. Write to legal at example.com.
+
+CXTHub: https://cxthub.io
+Terms: https://cxthub.io/legal/terms
+Refunds: https://cxthub.io/legal/refund

@@ -3,8 +3,8 @@
 One frame, and every e-mail built from it. An e-mail looks like a page of CXTHub: soft
 white, the logo's black, square corners, hairlines, everything at the left.
 
-All seventeen e-mails are here, in 27 templates: A1, B2, C2 and F2 have two versions, B1 has
-four, and E1 has one for each number of changes.
+All seventeen e-mails are here, in 28 templates: A1, B2 and F2 have two versions, C2 has
+three, B1 has four, and E1 has one for each number of changes.
 
 | Where | What |
 |---|---|
@@ -41,6 +41,7 @@ written by the script, from `emails.json`.
 | C1 Audit log delivery stopped | `audit-delivery-stopped` | Audit log delivery stopped | Your endpoint failed for a week. No event is lost. | `{{enterprise}}` Acme Group<br>`{{host}}` logs.example.com<br>`{{error}}` http_503<br>`{{stopped}}` December 22, 2026, 4:43 PM UTC<br>`{{slug}}` acme-group<br>`{{contact}}` legal at example.com |
 | C2 Many people lost access | `access-lost` | People lost access in your enterprise | An enterprise owner can give it back within 30 days. | `{{count}}` 24<br>`{{enterprise}}` Acme Group<br>`{{group}}` platform-engineers<br>`{{started}}` December 22, 2026, 4:43 PM UTC<br>`{{change}}` idgchg_5b0e7a91c4d2f638<br>`{{slug}}` acme-group<br>`{{contact}}` legal at example.com |
 | C2 Many people lost access, through a GitHub team | `access-lost-github` | People lost access in your enterprise | An enterprise owner can give it back within 30 days. | `{{count}}` 24<br>`{{enterprise}}` Acme Group<br>`{{team}}` Platform<br>`{{started}}` December 22, 2026, 4:43 PM UTC<br>`{{change}}` idgchg_5b0e7a91c4d2f638<br>`{{slug}}` acme-group<br>`{{contact}}` legal at example.com |
+| C2 Many people lost access, through a GitHub team that could not be read | `access-lost-github-unreadable` | People lost access in your enterprise | We could not read their GitHub team for seven days. | `{{count}}` 24<br>`{{enterprise}}` Acme Group<br>`{{team}}` Platform<br>`{{comeback}}` It comes back when we can read the teams again, ... (107 characters)<br>`{{started}}` December 22, 2026, 4:43 PM UTC<br>`{{change}}` idgchg_5b0e7a91c4d2f638<br>`{{slug}}` acme-group<br>`{{contact}}` legal at example.com |
 | C3 GitHub teams cannot be read | `github-teams-unreadable` | GitHub teams cannot be read | Nobody has lost access yet. | `{{organization}}` Acme Labs<br>`{{reason}}` The CXTHub App is suspended on GitHub. Unsuspend it there.<br>`{{ends}}` December 29, 2026, 4:43 PM UTC<br>`{{comeback}}` It comes back when we can read the teams again, ... (107 characters)<br>`{{enterprise}}` Acme Group<br>`{{since}}` December 22, 2026, 4:43 PM UTC<br>`{{slug}}` acme-group<br>`{{contact}}` legal at example.com |
 | D1 Confirm your address | `confirm-email` | Confirm your e-mail address | One step left to open your CXTHub account. | `{{email}}` mina at example.com<br>`{{link}}` https://cxthub.io/auth/action?mode=verifyEmail&l... (328 characters)<br>`{{contact}}` legal at example.com |
 | D2 Confirm another address | `confirm-new-email` | Confirm your new e-mail address | Your account uses it only after you confirm. | `{{new_email}}` mina at mail.example.com<br>`{{link}}` https://cxthub.io/auth/action?mode=verifyAndChan... (337 characters)<br>`{{contact}}` legal at example.com |
@@ -115,8 +116,9 @@ case, and the server picks one:
   the same name with `-inner` at its end when something inside it has such a plan;
 - B2: `deletion-decide-repository` for a repository, with the sentence about storage;
   `deletion-decide` for an organization or an enterprise;
-- C2: `access-lost-github` when the people had the access through a GitHub team, or `access-lost`
-  when a group of the identity provider gave it;
+- C2: `access-lost` when a group of the identity provider gave the access; `access-lost-github`
+  when a GitHub team gave it and somebody changed something on GitHub;
+  `access-lost-github-unreadable` when that team could not be read for seven days;
 - E1: `notice-1` to `notice-4`, by the number of changes;
 - after a restore, to the person who pays: `payments-continue` (F1) when the payments go on, or
   `payments-stopped` (F2) when they do not. When they do not because that person has no access
@@ -158,7 +160,7 @@ because the last day can be later than that.
 | a permission is missing | GitHub refuses to show the teams. Give the CXTHub App the permission to read members. |
 | no answer for more than a day | GitHub has not answered us for more than a day. We keep trying. |
 
-**`{{comeback}}`** in C3 is one of these:
+**`{{comeback}}`** in C3, and in C2 for a team that could not be read, is one of these:
 
 | When | Text |
 |---|---|

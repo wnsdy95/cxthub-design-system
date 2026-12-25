@@ -14,7 +14,7 @@ Juice made them. Editorial and Technical are unchanged and stay as a record.
 
 | Folder | Style | Pages |
 |---|---|---|
-| `swiss/` | Swiss typographic minimalism (type and grid only) | [landing](swiss/landing.html), [pricing](swiss/pricing.html), [billing](swiss/billing.html), [app](swiss/app.html), and the rules page [graph](swiss/graph.html); since v2 also [views](swiss/views.html), [session](swiss/session.html), [repository](swiss/repository.html), [account](swiss/account.html), [profile](swiss/profile.html), [organization](swiss/organization.html), [entry](swiss/entry.html), [legal](swiss/legal.html), [notfound](swiss/notfound.html) |
+| `swiss/` | Swiss typographic minimalism (type and grid only) | [landing](swiss/landing.html), [pricing](swiss/pricing.html), [billing](swiss/billing.html), [app](swiss/app.html), and the rules page [graph](swiss/graph.html); since v2 also [views](swiss/views.html), [session](swiss/session.html), [repository](swiss/repository.html), [account](swiss/account.html), [profile](swiss/profile.html), [organization](swiss/organization.html), [entry](swiss/entry.html), [legal](swiss/legal.html), [guide](swiss/guide.html), [notfound](swiss/notfound.html) |
 | `editorial/` | Editorial design (magazine, newspaper) | [landing](editorial/landing.html), [pricing](editorial/pricing.html), [billing](editorial/billing.html), [app](editorial/app.html) |
 | `technical/` | Technical drawing style (grid lines, annotations, monospace type) | [landing](technical/landing.html), [pricing](technical/pricing.html), [billing](technical/billing.html), [app](technical/app.html) |
 
@@ -188,6 +188,8 @@ Everything below that is not in the product is marked **proposal**.
 - **Loading**, `swiss/loading.html`: a new page with the pieces of a skeleton and every shape
   beside its content. `swiss/app.html` has the repository page in three states: everything is
   read, only the commits are there, nothing is there yet.
+- **Guide**, `swiss/guide.html`: a new page in the layout of the legal pages, with a picture of the
+  app and its numbers, a terminal, steps with commands, and prompts for an agent.
 - **Drop-down**, `swiss/dropdown.html`: a new page with both looks of the component, on
   paper and on the slab, in every state.
 

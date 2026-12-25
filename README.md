@@ -14,6 +14,22 @@ This repository decides how that product looks and feels.
 [`components/COVERAGE.md`](components/COVERAGE.md) maps every cxthub screen to the
 page that shows it.
 
+**v2.17** describes the guide with its pictures and gives every question its safe answer.
+
+- **Guide** (section 53, new page `guide.html`). A picture of the app, the numbers that tie it to
+  its words, and what a terminal shows. The landing page still has no screenshots.
+- **Safe answers** (section 27). A table with the words for every question that takes something
+  away. What gives or adds something keeps "Cancel", and so does archiving a session, whose
+  first button is the filled one, as in the app.
+- **Leaving an organization** (section 48). The question, and a note when a link to it has nothing
+  to ask any more.
+- **Deleted** (section 48). One paid plan of something inside is named in the row.
+- **Loading** (section 28). A skeleton inside another has no wait of its own.
+- **Markdown** (section 42). A small label in running text keeps its own size and line.
+- **E-mails** (`emails/`). New: `access-lost-github-unreadable`, for a GitHub team that could not be
+  read for seven days.
+- **Tokens.** None added, renamed or removed.
+
 **v2.16** has the words for paid plans that are paused, and five more e-mail templates.
 
 - **Deleting and restoring** (section 48). A deletion pauses a paid plan and no longer cancels

@@ -124,6 +124,8 @@ details[open] > summary:not(.btn, .icon-btn, .user-pill, .bar-user)::before { ro
    not seen, or as --w. .sk-box stands for what has an edge or is a picture: put it beside the part's own class (.b, .btn, .input);
    .sk-full fills it, for what is filled in the content (.av). .sk-text gives each line of running text its own row. Nothing is seen before --delay-loading, but the room is kept. */
 .sk { animation: sk-in 0s var(--delay-loading) both; pointer-events: none; user-select: none; }
+/* A skeleton inside another is seen and gone with the outer one. */
+.sk .sk { animation: none; }
 @keyframes sk-in { from { visibility: hidden; } to { visibility: visible; } }
 :is(.sk, .sk *).sk-line { position: relative; display: inline-block; width: var(--w, auto); max-width: 100%; font-style: normal; color: transparent; }
 :is(.sk, .sk *).sk-line::before { content: "\200b"; }

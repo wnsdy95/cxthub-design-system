@@ -759,6 +759,56 @@
       }
     },
     {
+      "id": "C2",
+      "title": "Many people lost access",
+      "variant": "through a GitHub team that could not be read",
+      "file": "access-lost-github-unreadable",
+      "subject": "People lost access in your enterprise",
+      "preheader": "We could not read their GitHub team for seven days.",
+      "heading": "At least {{count}} people lost access",
+      "body": [
+        "They had access in {{enterprise}} through the GitHub team {{team}}. We could not read that team for seven days, so the access it gave ended.",
+        "{{comeback}}"
+      ],
+      "facts": [
+        [
+          "GitHub team",
+          "{{team}}"
+        ],
+        [
+          "People",
+          "at least {{count}}"
+        ],
+        [
+          "Started",
+          "{{started}}"
+        ],
+        [
+          "Change",
+          "{{change}}",
+          "mono"
+        ]
+      ],
+      "button": [
+        "Open GitHub connections",
+        "https://cxthub.io/connect/github"
+      ],
+      "note": [
+        "[Review the change](/enterprises/{{slug}}?tab=settings#group-changes)",
+        "If more people follow, that is another change with its own e-mail."
+      ],
+      "why": "You receive this because you are an owner or admin of {{enterprise}}.",
+      "sample": {
+        "enterprise": "Acme Group",
+        "team": "Platform",
+        "count": "24",
+        "started": "December 22, 2026, 4:43 PM UTC",
+        "change": "idgchg_5b0e7a91c4d2f638",
+        "slug": "acme-group",
+        "comeback": "It comes back when we can read the teams again, and an enterprise owner can undo the change within 30 days."
+      }
+    },
+    {
       "id": "C3",
       "title": "GitHub teams cannot be read",
       "file": "github-teams-unreadable",

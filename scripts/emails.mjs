@@ -30,6 +30,8 @@ const put = (text, sample) => (sample ? text.replace(/\{\{(\w+)\}\}/g, (all, nam
 const address = (path) => (path.startsWith('/') ? ORIGIN + path : path);
 // [words](/path) in a text is a link; in the plain text the address follows the words.
 const LINK = /\[([^\]]+)\]\(([^)]+)\)/g;
+// One note, or several, one under the other.
+const notes = (mail) => [mail.note ?? []].flat();
 
 function html(mail, sample) {
   const t = (text) => escape(put(text, sample));
@@ -40,7 +42,7 @@ function html(mail, sample) {
   if (mail.list) rows.push(fill(parts.list, { items: mail.list.map((item) => fill(parts.item, { text: t(item) })).join('\n') }));
   if (mail.facts) rows.push(fill(parts.facts, { rows: mail.facts.map(([label, value, mono]) => fill(parts[mono ? 'fact-mono' : 'fact'], { label: t(label), value: t(value) })).join('\n') }));
   if (mail.button) rows.push(fill(parts.button, { label: t(mail.button[0]), url: t(mail.button[1]) }));
-  if (mail.note) rows.push(fill(parts.note, { text: rich(mail.note) }));
+  for (const note of notes(mail)) rows.push(fill(parts.note, { text: rich(note) }));
   rows.push(fill(parts.footer, {
     why: mail.why ? fill(parts.why, { text: t(mail.why) }) : '',
     contact: sample ? site.contact : fill(parts.contact, { address: '{{contact}}' }),
@@ -55,7 +57,7 @@ function text(mail, sample) {
   if (mail.facts) blocks.push(mail.facts.map(([label, value]) => `${t(label)}: ${t(value)}`).join('\n'));
   if (mail.button) blocks.push(`${t(mail.button[0])}:\n${t(mail.button[1])}`);
   // A note that is only a link is written as the button is: its words, and the address below.
-  if (mail.note) blocks.push(mail.note.replace(LINK, '') ? t(mail.note) : put(mail.note, sample).replace(LINK, (_, label, path) => `${label}:\n${address(path)}`));
+  for (const note of notes(mail)) blocks.push(note.replace(LINK, '') ? t(note) : put(note, sample).replace(LINK, (_, label, path) => `${label}:\n${address(path)}`));
   if (mail.why) blocks.push(t(mail.why));
   blocks.push(`This address does not receive replies. Write to ${sample ? site.contact : '{{contact}}'}.`);
   blocks.push(`CXTHub: ${ORIGIN}\nTerms: ${ORIGIN}/legal/terms\nRefunds: ${ORIGIN}/legal/refund`);

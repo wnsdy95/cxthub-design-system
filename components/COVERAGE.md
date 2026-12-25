@@ -18,6 +18,7 @@ notices, page states) apply to every row and are not repeated.
 | none (the address `/`) | Landing, signed in or not | [landing.html](../explorations/2026-12-juice/swiss/landing.html) | 2, 9, 10, 20, 22, 25, 29, 36, 50 | its own; signed in, only the header's actions differ |
 | `pricing` | Pricing | [pricing.html](../explorations/2026-12-juice/swiss/pricing.html) | 2, 12, 25, 36, 50 | its own |
 | `legal` | Terms of service; Refund and automatic renewal | [legal.html](../explorations/2026-12-juice/swiss/legal.html), [#refund](../explorations/2026-12-juice/swiss/legal.html#refund) | 2, 53 | its own; both documents share it |
+| `guide` | Guide for teams: how a team works with CXTHub, with pictures of the app | [guide.html](../explorations/2026-12-juice/swiss/guide.html) | 2, 22, 41, 53 | `legal`, with pictures and terminals |
 | `user`, a person | A profile: repositories, token activity; on your own, first the transfer requests and the invitation inbox | [profile.html](../explorations/2026-12-juice/swiss/profile.html) | 3, 30, 31, 48, 49, 52 | its own (the profile layout) |
 | `user`, an organization | Repositories, teams, people, policies, audit log, storage, settings | [organization.html](../explorations/2026-12-juice/swiss/organization.html) | 3, 11, 31, 40, 41, 48, 49, 52, 56 | the profile layout |
 | `account`, section `account` | Account settings | [account.html](../explorations/2026-12-juice/swiss/account.html) | 9, 31, 37, 38, 40, 45, 56 | its own (the account area) |

@@ -415,6 +415,8 @@ mark { background: var(--color-mark); color: var(--color-on-mark); }
 .md { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
 .md :is(h4, h5, h6) { font-weight: var(--font-weight-bold); margin-top: var(--space-2); }
 .md h4 { font-size: var(--font-size-16); line-height: var(--line-height-16); }
+/* A small label keeps its own size and line in running text, also when it is a heading there. */
+.md .lbl { font-size: var(--font-size-11); line-height: var(--line-height-label); }
 .md h5 { font-size: var(--font-size-14); }
 .md h6 { font-size: var(--font-size-13); }
 .md :is(ul, ol) { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-1); padding-left: var(--space-5); }
@@ -432,6 +434,26 @@ mark { background: var(--color-mark); color: var(--color-on-mark); }
 .doc p, .doc li { font-size: var(--font-size-14); line-height: var(--line-height-14-read); }
 .doc .lede { font-size: var(--font-size-16); line-height: var(--line-height-16); }
 .doc ul { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); padding-left: var(--space-5); list-style: square; }
+/* A guide: pictures of the app with numbers, and what a terminal shows (SPEC section 53). */
+.doc section > h3:not(:first-child) { margin-top: var(--space-4); }
+.doc-command { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
+.doc-shot, .doc-screen { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); margin: var(--space-2) 0; }
+.doc-pic { border: var(--border-width-hairline) solid var(--color-ink); pointer-events: none; }
+.doc-pic > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); padding: var(--space-4) var(--space-5); }
+.doc-pic > div + div { border-top: var(--border-width-hairline) solid var(--color-ink); }
+.doc-points { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
+.doc-points li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-3); }
+.doc-point { align-self: start; min-width: var(--space-5); text-align: center; color: var(--color-on-mark); background: var(--color-mark); }
+.doc-pic .doc-point { align-self: center; min-width: var(--space-4); font-size: var(--font-size-12); line-height: var(--line-height-12); outline: var(--border-width-hairline) solid var(--color-on-mark); }
+.doc-screen { gap: 0; border: var(--border-width-hairline) solid var(--color-ink); }
+.doc-screen figcaption { padding: var(--space-2) var(--space-3); border-bottom: var(--border-width-hairline) solid var(--color-ink); font-size: var(--font-size-13); line-height: var(--line-height-13); font-weight: var(--font-weight-bold); }
+.doc-screen pre { padding: var(--space-3); font-family: var(--font-mono); font-size: var(--font-size-12); line-height: var(--line-height-12-read); white-space: pre-wrap; overflow-wrap: anywhere; }
+/* A line that wraps goes on two characters further in: a character of this type is 0.6 of its size wide. */
+.doc-line { --in: calc(var(--font-size-12) * 1.2); display: block; padding-left: var(--in); text-indent: calc(var(--in) * -1); }
+.doc-in { padding-left: calc(var(--in) * 2); }
+.doc-typed { font-weight: var(--font-weight-bold); }
+.doc-cut { color: var(--color-ink-soft); }
+.doc .tbl { min-width: 0; }
 
 .rule-top { padding-top: var(--space-5); border-top: var(--border-width-strong) solid var(--color-ink); scroll-margin-top: var(--space-6); }
 .toc { align-self: start; font-size: var(--font-size-13); line-height: var(--line-height-13); }

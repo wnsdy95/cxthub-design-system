@@ -19,6 +19,7 @@ and 375px:
 | Organization | [`organization.html`](../explorations/2026-12-juice/swiss/organization.html) | the head of a space, whole and as one line; people, teams, policies, audit log, storage; a table that is wider than its box; enterprise and identity; invitations; setting-change requests |
 | Entry | [`entry.html`](../explorations/2026-12-juice/swiss/entry.html) | the sign-in card, the page a link in an account e-mail opens, device approval, MCP consent, invitations, the analytics choice, also with a toast; the notices above a page |
 | Legal | [`legal.html`](../explorations/2026-12-juice/swiss/legal.html) | long documents |
+| Guide | [`guide.html`](../explorations/2026-12-juice/swiss/guide.html) | pictures of the app with numbers, terminals, steps |
 | Not found | [`notfound.html`](../explorations/2026-12-juice/swiss/notfound.html) | 404, the app error, a silent server asked again, private or missing |
 | Maintenance | [`maintenance.html`](../explorations/2026-12-juice/swiss/maintenance.html) | the page in place of the app while the server is down, in every state; the countdown, large and small; the band above a page that was open |
 | Scrollbar and divider | [`scrolling.html`](../explorations/2026-12-juice/swiss/scrolling.html) | every state of both, standing still, and the way from one to the other |
