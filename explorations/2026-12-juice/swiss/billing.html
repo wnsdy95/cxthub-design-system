@@ -184,7 +184,8 @@
     .repo-list .plan-name { font-weight: var(--font-weight-bold); font-size: var(--font-size-13); }
     .repo-list .meter { grid-column: 1 / -1; margin: var(--space-1) 0 0; max-width: var(--layout-width-3); }
     .meter i { background-color: var(--color-ink); }
-    /* The page behind a sheet does not scroll, and keeps the room of its scrollbar. */
+    /* The page behind a sheet does not scroll, and keeps the room of its scrollbar. On a page that fits its window
+       there is none to keep: the script at the end takes the rule away. */
     html:has(dialog:popover-open) { overflow: hidden; scrollbar-gutter: stable; }
     .slip::backdrop { background-color: var(--color-scrim); }
     .links a, .fine a { text-decoration: underline; text-underline-offset: var(--font-underline-offset); }
@@ -379,6 +380,13 @@
   var theme = document.querySelector('.theme'), bar = theme.parentNode, row = document.getElementById('theme-row'), phone = window.matchMedia('(max-width: 600px)');
   function place() { row.hidden = !phone.matches; if (phone.matches) row.append(theme); else bar.prepend(theme); }
   phone.addEventListener('change', place); place();
+  // A sheet keeps the room of the page's scrollbar only where the bar took room (SPEC section 27).
+  var page = document.documentElement;
+  document.querySelectorAll('dialog[popover]').forEach(function (sheet) {
+    sheet.addEventListener('beforetoggle', function (event) {
+      page.style.scrollbarGutter = event.newState === 'open' && window.innerWidth === page.clientWidth ? 'auto' : '';
+    });
+  });
 })();
 </script>
 </body>

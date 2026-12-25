@@ -188,6 +188,9 @@ Everything below that is not in the product is marked **proposal**.
 - **Loading**, `swiss/loading.html`: a new page with the pieces of a skeleton and every shape
   beside its content. `swiss/app.html` has the repository page in three states: everything is
   read, only the commits are there, nothing is there yet.
+- **Repository, session and views**: the search field is in the bar on every tab. `views.html` had
+  it in the side list, where the app has none. `swiss/repository.html` draws the bar of a phone on
+  Sessions and on the other tabs.
 - **Guide**, `swiss/guide.html`: a new page in the layout of the legal pages, with a picture of the
   app and its numbers, a terminal, steps with commands, and prompts for an agent.
 - **Drop-down**, `swiss/dropdown.html`: a new page with both looks of the component, on

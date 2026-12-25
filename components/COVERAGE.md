@@ -36,9 +36,9 @@ notices, page states) apply to every row and are not repeated.
 | `mcpConsent` | Approve an MCP connection | [entry.html](../explorations/2026-12-juice/swiss/entry.html) | 33, 35 | the entry card |
 | `repositoryCreate` | New repository | [repository.html](../explorations/2026-12-juice/swiss/repository.html) | 9, 52, 56 | one column of a form |
 | `repository`, tab Sessions | The commit list with the open commit | [app.html](../explorations/2026-12-juice/swiss/app.html), rules in [graph.html](../explorations/2026-12-juice/swiss/graph.html) | 3, 4, 5, 12, 13, 15, 16, 17, 18, 19, 23, 24, 29, 32, 57 | its own (the app) |
-| `repository`, tab Code repositories | Connected clones | [repository.html#connections](../explorations/2026-12-juice/swiss/repository.html#connections) | 3, 11, 22, 38, 52 | the app's bar and tabs over one column |
-| `repository`, tab Members | People, roles, invite links, what each role may do | [repository.html#members](../explorations/2026-12-juice/swiss/repository.html#members) | 3, 9, 11, 31, 41, 49, 52 | the same |
-| `repository`, tab Settings | Visibility, GitHub, permissions, team passphrase, notification delivery, storage, danger zone | [repository.html#settings](../explorations/2026-12-juice/swiss/repository.html#settings) | 3, 11, 37, 38, 40, 46, 47, 52, 56 | the same |
+| `repository`, tab Code repositories | Connected clones | [repository.html#connections](../explorations/2026-12-juice/swiss/repository.html#connections) | 3, 8, 11, 22, 38, 52 | the app's bar and tabs over one column |
+| `repository`, tab Members | People, roles, invite links, what each role may do | [repository.html#members](../explorations/2026-12-juice/swiss/repository.html#members) | 3, 8, 9, 11, 31, 41, 49, 52 | the same |
+| `repository`, tab Settings | Visibility, GitHub, permissions, team passphrase, notification delivery, storage, danger zone | [repository.html#settings](../explorations/2026-12-juice/swiss/repository.html#settings) | 3, 8, 11, 37, 38, 40, 46, 47, 52, 56 | the same |
 | `repositoryId` | The same repository, found by its number | [app.html](../explorations/2026-12-juice/swiss/app.html), [repository.html](../explorations/2026-12-juice/swiss/repository.html) | as `repository` (3, 4, 5, 52) | `repository`: only the address differs |
 | `notFound` | Page not found | [notfound.html](../explorations/2026-12-juice/swiss/notfound.html) | 3, 51 | its own |
 

@@ -14,6 +14,18 @@ This repository decides how that product looks and feels.
 [`components/COVERAGE.md`](components/COVERAGE.md) maps every cxthub screen to the
 page that shows it.
 
+**v2.18** puts the search of a repository on every tab and finishes the safe answers.
+
+- **Top bar** (section 3). The search field stands in the bar on every tab of a repository, its
+  settings too. It is there from the first moment, so that no row comes later on a small screen.
+  Where the owner is hidden to save room, it shows while it has the focus.
+- **Safe answers** (section 27). The sheets that delete a repository or a space say "Keep it".
+- **Sheets** (section 27). The page behind keeps the room of its scroll bar only where the bar
+  took room.
+- **Guide** (section 53). A number in a picture covers no letter, no other words and no other
+  control, and where it goes when its usual place is taken.
+- **Tokens.** None added, renamed or removed.
+
 **v2.17** describes the guide with its pictures and gives every question its safe answer.
 
 - **Guide** (section 53, new page `guide.html`). A picture of the app, the numbers that tie it to
