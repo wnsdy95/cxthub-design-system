@@ -169,8 +169,11 @@ function draw(t, run = film(t)) {
       // The road: the dot comes from below, past the dog, and draws it as far as the horizon; after the leap it takes it in again.
       const drawn = inout(unit(t, T.road)), gone = inout(unit(lp, [.14, .44])), below = Math.max(cam.near, -1500), far = mix(below, away, drawn), near = mix(below, away, gone);
       const strip = (from, to, mid, wide) => {
-        const a = [], b = [], n = 72; for (let i = 0; i <= n; i++) { const e = i / n, u = mix(from, to, e * e * .6 + e * .4), m = mid(u); a.push(project(m - wide / 2, u, up(u))); b.unshift(project(m + wide / 2, u, up(u))); }
-        ctx.fillStyle = WHITE; ctx.beginPath(); for (const p of a) ctx.lineTo(p[0], p[1]); for (const p of b) ctx.lineTo(p[0], p[1]); ctx.fill();
+        const a = [], b = [], n = 150; for (let i = 0; i <= n; i++) { const e = i / n, u = mix(from, to, e * e * .6 + e * .4), m = mid(u); a.push(project(m - wide / 2, u, up(u))); b.unshift(project(m + wide / 2, u, up(u))); }
+        ctx.fillStyle = WHITE; ctx.beginPath();
+        // Each edge is one curve: the points only steer it, and it passes halfway between them, so that no bend shows a corner.
+        for (const q of [a, b]) { ctx.lineTo(q[0][0], q[0][1]); for (let i = 1; i < n; i++) ctx.quadraticCurveTo(q[i][0], q[i][1], (q[i][0] + q[i + 1][0]) / 2, (q[i][1] + q[i + 1][1]) / 2); ctx.lineTo(q[n][0], q[n][1]); }
+        ctx.fill();
         for (const u of [from, to]) if (u > cam.near) { const e = project(mid(u), u, up(u)); ctx.beginPath(); ctx.ellipse(e[0], e[1], wide / 2 * e[2], wide / 2 * e[2] * cam.s, 0, 0, TAU); ctx.fill(); }      // round ends
       };
       // The commits on it are gone when the dog has passed them.

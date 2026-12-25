@@ -91,11 +91,11 @@ In headless Chromium, on a software renderer:
 
 | What | Result |
 |---|---|
-| Frames while scrolling, 1440 x 900 | 60 per second, 1.7 ms of script per frame (median) |
-| Frames while scrolling, 375 x 760 at 2x with the CPU slowed 4 times | 32 per second. A device that cannot keep up gets fewer pixels. |
+| Frames while scrolling, 1440 x 900 | 60 per second, 2.3 ms of script per frame (median) |
+| Frames while scrolling, 375 x 760 at 2x with the CPU slowed 4 times | 31 per second. A device that cannot keep up gets fewer pixels. |
 | Flashes in the worst second (WCAG 2.3.1 allows 3) | 2.5 while scrolling and 3 when the page stands still in the bars, both beside the galloping dog. Counted where the same pixels, at least a quarter of a 341 x 256 window, turn lighter and darker together. |
 | Contrast | every pair in `contrast.json` passes, in both themes |
-| Size | 126 kB with the shared styles, 39 kB compressed, and 63 kB of web fonts |
+| Size | 126 kB with the shared styles, 40 kB compressed, and 63 kB of web fonts |
 
 Not done yet: a real phone, and a test for flashes with PEAT or a Harding tool. A
 count that takes any change in the window, not the same pixels, gives up to 7

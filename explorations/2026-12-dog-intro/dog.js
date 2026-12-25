@@ -73,20 +73,20 @@ const Dog = (() => {
 
   // One line around all the parts. Every part adds to a field that falls off with the distance from it, so where two of
   // them meet they flow into each other, as ink does; the line is where the field is 1. It is followed over a grid. (TRIM takes off what the field adds.)
-  const SOFT = 6.5, TRIM = 4,
-    JOIN = [[], [3, 0], [0, 1], [3, 1], [1, 2], [3, 0, 1, 2], [0, 2], [3, 2], [2, 3], [2, 0], [0, 1, 2, 3], [2, 1], [1, 3], [1, 0], [0, 3], []];
+  const JOIN = [[], [3, 0], [0, 1], [3, 1], [1, 2], [3, 0, 1, 2], [0, 2], [3, 2], [2, 3], [2, 0], [0, 1, 2, 3], [2, 1], [1, 3], [1, 0], [0, 3], []];
   let field = new Float32Array(0), next = new Int32Array(0);
   // X, Y: where the middle of the dog stands on screen; size: screen pixels per unit. The line can flow into another
   // shape: far(x, y) is the distance to that one, and k how much of the way it has gone.
   function outline(p, path, X, Y, size, k = 0, far) {
-    const { ovals, limbs } = parts(p), box = [], M = SOFT * 4, CELL = Math.min(9, Math.max(5, 4.5 / size));      // a small dog needs a coarser grid
+    const back = Math.max(0, -Math.cos(p.th * RAD)), SOFT = 6.5 + 4 * back, TRIM = 4 + 2 * back;      // from behind, the volumes lie over each other and need a softer line
+    const { ovals, limbs } = parts(p), box = [], M = SOFT * 4, CELL = Math.min(6, Math.max(4, 3 / size));      // a small dog needs a coarser grid
     for (const [x, y, a, b, r] of ovals) { const w = Math.hypot(a * Math.cos(r), b * Math.sin(r)) + M, h = Math.hypot(a * Math.sin(r), b * Math.cos(r)) + M; box.push([x - w, y - h, x + w, y + h]); }
     for (const [x, y, r, x2, y2, r2] of limbs) box.push([Math.min(x - r, x2 - r2) - M, Math.min(y - r, y2 - r2) - M, Math.max(x + r, x2 + r2) + M, Math.max(y + r, y2 + r2) + M]);
     const x0 = Math.min(...box.map((b) => b[0])) - CELL, y0 = Math.min(...box.map((b) => b[1])) - CELL, nx = Math.ceil((Math.max(...box.map((b) => b[2])) - x0) / CELL) + 2, ny = Math.ceil((Math.max(...box.map((b) => b[3])) - y0) / CELL) + 2;
     if (field.length < nx * ny) { field = new Float32Array(nx * ny * 2); next = new Int32Array(nx * ny * 4); } field.fill(0); next.fill(-1);
     const add = ([l, t, r, b], away) => { for (let j = Math.ceil((t - y0) / CELL); j * CELL + y0 < b; j++) for (let i = Math.ceil((l - x0) / CELL); i * CELL + x0 < r; i++) field[j * nx + i] += Math.exp(-(away(i * CELL + x0, j * CELL + y0) + TRIM) / SOFT); };
-    ovals.forEach(([x, y, a, b, r], n) => { const c = Math.cos(r), s = Math.sin(r); add(box[n], (px, py) => { const u = ((px - x) * c + (py - y) * s) / a, v = ((py - y) * c - (px - x) * s) / b, g = Math.hypot(u, v); return g < .1 ? -Math.min(a, b) : g * (g - 1) / Math.hypot(u / a, v / b); }); });
-    limbs.forEach(([x, y, r, x2, y2, r2], n) => { const dx = x2 - x, dy = y2 - y, l = dx * dx + dy * dy || 1; add(box[ovals.length + n], (px, py) => { const k = Math.min(1, Math.max(0, ((px - x) * dx + (py - y) * dy) / l)); return Math.hypot(px - x - dx * k, py - y - dy * k) - r - (r2 - r) * k; }); });
+    ovals.forEach(([x, y, a, b, r], n) => { const c = Math.cos(r), s = Math.sin(r); add(box[n], (px, py) => { const u = ((px - x) * c + (py - y) * s) / a, v = ((py - y) * c - (px - x) * s) / b, g = Math.sqrt(u * u + v * v), e = u / a, f = v / b; return g < .1 ? -Math.min(a, b) : g * (g - 1) / Math.sqrt(e * e + f * f); }); });
+    limbs.forEach(([x, y, r, x2, y2, r2], n) => { const dx = x2 - x, dy = y2 - y, l = dx * dx + dy * dy || 1; add(box[ovals.length + n], (px, py) => { const k = Math.min(1, Math.max(0, ((px - x) * dx + (py - y) * dy) / l)); const u = px - x - dx * k, v = py - y - dy * k; return Math.sqrt(u * u + v * v) - r - (r2 - r) * k; }); });
     if (k) for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const n = j * nx + i, v = Math.max(-6, Math.log(field[n] + 1e-9)); field[n] = Math.exp(v + (Math.max(-6, -far(i * CELL + x0, j * CELL + y0) / SOFT) - v) * k); }
     // Each cell of the grid that the line crosses joins two of its edges: 2n is the edge to the right of point n, 2n + 1 the one below it.
     const starts = [];
@@ -96,7 +96,9 @@ const Dog = (() => {
     }
     const spot = (e) => { const n = e >> 1, m = e & 1 ? n + nx : n + 1, a = Math.log(field[n] + 1e-9), b = Math.log(field[m] + 1e-9), k = Math.min(1, Math.max(0, a / (a - b))), i = n % nx, j = (n - i) / nx; return [X + (x0 + (i + (e & 1 ? 0 : k)) * CELL) * size, Y + (y0 + (j + (e & 1 ? k : 0)) * CELL) * size]; };
     for (const s of starts) {
-      if (next[s] < 0) continue; const line = []; let e = s; while (e >= 0 && next[e] >= 0) { line.push(spot(e)); const n = next[e]; next[e] = -1; e = n; }
+      if (next[s] < 0) continue; const raw = []; let e = s; while (e >= 0 && next[e] >= 0) { raw.push(spot(e)); const n = next[e]; next[e] = -1; e = n; }
+      // Where the line cuts the corner of a cell, two points sit close together and would show as a kink: every point goes halfway to the middle of its neighbors.
+      const z = raw.length, line = raw.map((q, i) => { const a = raw[(i + z - 1) % z], b = raw[(i + 1) % z]; return [q[0] / 2 + (a[0] + b[0]) / 4, q[1] / 2 + (a[1] + b[1]) / 4]; });
       let area = 0; line.forEach((q, i) => { const r = line[(i + 1) % line.length]; area += q[0] * r[1] - r[0] * q[1]; }); if (line.length * CELL < (area > 0 ? 80 : 230)) continue;      // a speck between two legs
       line.forEach((q, i) => { const r = line[(i + 1) % line.length], m = [(q[0] + r[0]) / 2, (q[1] + r[1]) / 2]; if (i) path.quadraticCurveTo(q[0], q[1], m[0], m[1]); else path.moveTo(m[0], m[1]); }); const r = line[1 % line.length]; path.quadraticCurveTo(line[0][0], line[0][1], (line[0][0] + r[0]) / 2, (line[0][1] + r[1]) / 2); path.closePath();
     }
