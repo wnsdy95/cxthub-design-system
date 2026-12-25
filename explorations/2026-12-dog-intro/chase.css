@@ -19,18 +19,21 @@ a:focus-visible, button:focus-visible, .cmd:focus-visible { outline: var(--focus
 .hero { position: relative; min-height: 100lvh; }
 .pin { position: relative; z-index: 0; height: 100lvh; overflow: hidden; background: var(--color-paper); }
 #stage { display: block; width: 100%; height: 100%; }
+.intro:not(.is-drawn) #stage, html:not(.is-live) .film { display: none; }      /* until the film's first picture is there, and without the film */
+#probe, .stop, #app { forced-color-adjust: none; }
 .nav { position: relative; z-index: 3; display: flex; align-items: center; gap: var(--space-6); padding: var(--space-5) var(--space-7); }
 .nav-word { margin-right: auto; font-size: var(--font-size-24); line-height: var(--line-height-24); letter-spacing: var(--letter-spacing-title); }
 .nav nav { display: flex; gap: var(--space-6); }
 .nav a { padding: var(--space-1) 0; }
 .nav nav a:hover { text-decoration: underline; text-underline-offset: var(--space-1); }
 .theme { background: var(--color-slab); }
+.theme label:has(:checked:focus-visible) { outline-color: var(--color-slab); }
 
 
 .offer { position: relative; z-index: 3; display: grid; grid-template-columns: minmax(0, 1fr) minmax(50%, max-content); column-gap: var(--space-7); padding: var(--space-6) var(--space-7) 0; }
 .offer p { max-width: var(--layout-width-3); font-size: var(--font-size-18); line-height: var(--line-height-18); letter-spacing: var(--letter-spacing-ui); }
 .offer .cmd { margin-top: var(--space-2); font-size: var(--font-size-11); }
-.title { position: absolute; left: var(--space-7); top: var(--line); margin-top: .1235em; transform: translateY(-100%); font-size: min(9.1vw, 17svh); line-height: .94; font-weight: var(--font-weight-regular); letter-spacing: -.045em; white-space: nowrap; }
+.title { -webkit-text-size-adjust: none; text-size-adjust: none; position: absolute; left: var(--space-7); top: var(--line); margin-top: .1235em; transform: translateY(-100%); font-size: min(9.1vw, 17svh); line-height: .94; font-weight: var(--font-weight-regular); letter-spacing: -.045em; white-space: nowrap; }
 .stop { display: inline-block; width: .2em; height: .2em; margin-left: .07em; border-radius: 50%; background: var(--color-ink); }
 .line { white-space: nowrap; }
 .seat { width: auto; height: 1.28em; margin: -.7em 0 0 1.42em; fill: var(--color-ink); overflow: visible; }
@@ -38,6 +41,7 @@ a:focus-visible, button:focus-visible, .cmd:focus-visible { outline: var(--focus
 .is-drawn :is(.stop, .seat) { visibility: hidden; }      /* the canvas has them from here */
 .on-phone { display: none; }
 .go { display: inline-flex; align-items: center; min-height: var(--button-height-large); padding: var(--space-2) var(--button-padding-x-large); background: var(--color-ink); color: var(--color-paper); white-space: nowrap; }
+.go:focus-visible { outline-offset: var(--focus-offset); }
 .go:hover { background: var(--color-paper); color: var(--color-ink); box-shadow: inset 0 0 0 var(--border-width-hairline) var(--color-ink); }
 .cmd { display: block; padding: var(--space-1) 0; font-family: var(--font-mono); font-size: var(--font-size-12); line-height: var(--line-height-12-read); overflow-wrap: anywhere; user-select: all; }
 
@@ -55,6 +59,7 @@ a:focus-visible, button:focus-visible, .cmd:focus-visible { outline: var(--focus
   .tools :is(a, button):focus-visible { outline-color: var(--color-mark); }
   .tools button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
   .tools button[aria-pressed=true] { background: var(--color-on-slab); color: var(--color-slab); }
+  .tools button[aria-pressed=true]:focus-visible { outline-color: var(--color-slab); }
   .is-live #app { visibility: hidden; }
   .is-film .intro { height: 100lvh; }
   .is-film .over, .is-film .start { display: none; }
@@ -146,22 +151,29 @@ a:focus-visible, button:focus-visible, .cmd:focus-visible { outline: var(--focus
 @media (max-width: 800px) and (max-aspect-ratio: 1/1) {        /* a phone held upright: four lines, one button (chase.js asks the same) */
   .intro { --line: 70lvh; }
   .nav { padding: var(--space-3) var(--space-4); }
-  .nav nav { display: none; }
+  .nav nav .wide { display: none; }
   .on-phone { display: inline; }
   .title { left: var(--space-4); font-size: min(17vw, 9.6svh); }
   .seat { height: .94em; margin-top: -.4em; margin-left: .12em; }
   .offer { display: block; padding: var(--space-3) var(--space-4) 0; }
   .offer .go { margin-top: var(--space-3); }
   .is-live .tools { left: var(--space-4); }
-  .is-live .intro { height: calc(100lvh + 430vh); }
 }
+@media screen and (max-width: 800px) and (max-aspect-ratio: 1/1) { .is-live .intro { height: calc(100lvh + 430vh); } }
 @media (max-width: 800px) and (max-aspect-ratio: 1/1) and (max-height: 520px) { .title { font-size: min(17vw, 7.6svh); } }
 @media (min-width: 600px) and (max-width: 800px) and (min-height: 800px) and (max-aspect-ratio: 1/1) { .title { font-size: min(17vw, 13svh); } }
-@media (max-height: 299px) {        /* a page enlarged four times: no film (chase.html asks the same), and nothing on top of anything */
+@media (max-height: 299px), (max-height: 420px) and (max-width: 500px) {        /* a page enlarged three or four times: no film (chase.html and chase-drive.js ask the same), and nothing on top of anything */
   .nav { flex-wrap: wrap; }
   .offer { display: block; }
   .offer .go { margin-top: var(--space-3); white-space: normal; }
   .title { position: static; margin: var(--space-6) var(--space-4); transform: none; font-size: 9vw; }
   .say { position: static; }
   .hero { min-height: 0; }
+}
+@media print {
+  .title { opacity: 1 !important; }
+  .hero { transform: none !important; }
+  .is-drawn :is(.stop, .seat) { visibility: visible; }
+  #app { visibility: visible !important; clip-path: none !important; }
+  .film { display: none; }
 }

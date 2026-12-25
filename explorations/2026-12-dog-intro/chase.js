@@ -8,14 +8,12 @@ const $ = (id) => document.getElementById(id), q = new URLSearchParams(location.
 if ($('t-' + q.get('theme'))) $('t-' + q.get('theme')).checked = true;      // ?theme=light|dark pins it, like the radios
 
 const T = { hop: [260, 2020], bow: [540, 880], wiggle: [880, 1160], coil: [1160, 1300], spring: [1300, 2060], pace: [1800, 2500], lift: [1980, 2720], near: [1960, 2960], line: [2020, 2460], bars: [3000, 5500],
-  gulp: [5500, 6450], fly: [5520, 6050], orbit: [5950, 7150], road: [6500, 7350], tilt: [7100, 9500], climb: [8100, 11000], leap: [11000, 12440], ring: [12140, 13050], move: [13100, 13700], app: [13700, 14850], end: 15900 };
+  gulp: [5500, 6450], fly: [5640, 6110], orbit: [5950, 7150], road: [6500, 7350], tilt: [7100, 9500], climb: [8100, 11000], leap: [11000, 12440], ring: [12140, 13050], move: [13100, 13700], app: [13700, 14850], end: 15900 };
 const STRIDE = [510, 430], REACH = 1000;             // ms per stride, at first and at full speed; ground per stride, in the dog's units (dog.js)
 const FIT = 1.43;                                    // the logo's units to one of the dog's (Dog.SIT)
 const HOP = 1000, STEP = 4, TAU = Math.PI * 2;       // ground from one bounce of the dot to the next: every bounce is a commit
 const ROAD = [420, 540], WIND = 460, BENDS = 1500, LANE = 3700;      // the road in the dark: its width (far below us, and behind the dog), how far it swings out, how soon, and the ground from one branch to the next
-const ROUND = 20000;                                 // the ground in which each of the five branches of the first graph goes and comes back once, in turn: more often, and the curves that sweep past the dog make the page flash
 
-const moving = document.documentElement.classList.contains('is-live');      // not with reduced motion or Save-Data
 const pin = $('pin'), canvas = $('stage'), ctx = canvas.getContext('2d', { alpha: false }), app = $('app'), intro = $('intro'), rim = $('rim'), period = $('stop'), seat = $('seat'), title = $('title'), hero = $('hero'), probe = $('probe');
 const unit = (t, [a, b]) => Math.min(1, Math.max(0, (t - a) / (b - a))), mix = (a, b, k) => a + (b - a) * k;
 const ease = (x) => x * x * (3 - 2 * x), inout = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2, out = (x) => 1 - Math.pow(1 - x, 3), into = (x) => x * x * x;
@@ -32,7 +30,7 @@ function layout() {
   // Where the sentence has its full stop, and the dog its seat, on the first screen.
   const box = pin.getBoundingClientRect(), a = period.getBoundingClientRect(), b = seat.getBoundingClientRect(), slot = $('slot').getBoundingClientRect();
   L = { dot: [a.left + a.width / 2, a.top - box.top + a.height / 2, a.width / 2], sit: [b.left + b.width / 2, b.bottom - box.top, b.height / 470], slot: [slot.left - box.left + slot.width / 2, slot.top - box.top + slot.height / 2, slot.width / 2] };
-  L.y = L.sit[1]; L.size = Math.min(1.02, H / 900 * .98, W / (small ? 760 : 1300)); L.lift = small ? [1500, 2260] : T.lift; L.dog = W * (small ? .6 : .6); L.leap = W * (small ? .5 : .47); L.ball = W * (small ? .17 : .2); L.r = 31 * L.size; L.thin = Math.max(5, 11 * L.size);
+  L.y = L.sit[1]; L.size = Math.min(1.02, H / 900 * .98, W / (small ? 880 : 1300)); L.lift = small ? [1500, 2260] : T.lift; L.dog = W * (small ? .62 : .6); L.leap = W * (small ? .5 : .47); L.ball = W * (small ? .12 : .2); L.r = 31 * L.size; L.thin = Math.max(5, 11 * L.size);
   L.R = Math.min(H * .34, W * .38); L.my = H * .47;
   letters(box.top);
   // The bars: branches that leave the line, run beside it and come back.
@@ -63,7 +61,7 @@ function sentence(t, ink) {
 function stride(run, t, ms) {
   const go = ease(unit(t, T.pace)) * (1 - unit(t, [T.leap[0], T.leap[0] + 160])), len = mix(STRIDE[0], STRIDE[1], ease(unit(t, [3000, 5200])));
   if (t < T.pace[0]) run.phase = .58;      // so that the leap comes down on its front paws
-  run.now += ms; run.phase += ms / len * go; run.dist += REACH * ms / len * go; run.go = go;
+  run.now += ms; run.phase += ms / len * go; run.dist += REACH * ms / len * go; 
   if (t < T.hop[1]) run.mark = null; else if (run.mark === null) run.mark = run.dist;
   if (t < T.bars[0]) run.fork = null; else if (run.fork === null) run.fork = run.dist;
 }
@@ -94,7 +92,7 @@ function seated(now, look) {
   const wag = .13 * Math.sin(now / 78), breath = .007 * Math.sin(now / 640), turn = (x, y, cx, cy, a) => { const c = Math.cos(a), s = Math.sin(a); return [cx + (x - cx) * c - (y - cy) * s, cy + (y - cy) * c + (x - cx) * s]; };
   return (u, v) => { let x = u * FIT + 543, y = 807 + v * FIT * (1 - breath); [x, y] = turn(x, y, 725, 775, wag * ease(unit(x, [715, 775]))); [x, y] = turn(x, y, 560, 470, -look * ease(unit(-y, [-520, -430]))); return toLogo(x, y) / FIT; };
 }
-// Between key poses:// Between key poses: [time, pose, how it eases in]
+// Between key poses: [time, pose, how it eases in]
 function track(t, keys) { let i = 0; while (i < keys.length - 2 && t > keys[i + 1][0]) i++; const [a, p] = keys[i], [b, r, e] = keys[i + 1]; return Dog.blend(p, r, (e || ease)(unit(t, [a, b]))); }
 
 // ---- The road in the dark ----
@@ -107,7 +105,7 @@ function draw(t, run = film(t)) {
   const page = dark ? BLACK : WHITE, ink = dark ? WHITE : BLACK, { phase, dist } = run;
   const gulp = unit(t, T.gulp), inside = gulp >= 1;
   ctx.globalCompositeOperation = 'source-over'; ctx.fillStyle = inside ? BLACK : page; ctx.fillRect(0, 0, W, H);
-  if (moving) { title.style.opacity = t > T.hop[0] ? 0 : 1; hero.style.transform = 'translateY(' + -inout(unit(t, L.lift)) * H + 'px)'; intro.classList.toggle('is-done', t > T.app[0]); }
+  title.style.opacity = t > T.hop[0] ? 0 : 1; hero.style.transform = 'translateY(' + -inout(unit(t, L.lift)) * H + 'px)'; intro.classList.toggle('is-done', t > T.app[0]);
 
   // ---- On the page ----
   const set = ease(unit(t, T.spring)), y = mix(L.sit[1], L.y, set), size = mix(L.sit[2], L.size, set);      // the dog comes closer as it springs
@@ -124,16 +122,17 @@ function draw(t, run = film(t)) {
       // A commit on a branch closes while it passes behind the dog or the dot, so that neither gets a spot.
       const hole = (x, n) => base * .21 * grow * (n < 0 ? ease(unit(Math.abs(x - L.dog + 20 * px), [250 * px, 360 * px])) * ease(unit(Math.abs(x - L.ball), [60 * px, 130 * px])) : 1);
       if (run.fork !== null) for (const [q, n] of L.rows.entries()) {
-        // The dog runs to the left, so a branch comes in from there: it leaves the line, runs beside it and joins it again.
-        const w = base, bend = 640 * px, yr = yc + n * L.gap, came = dist - run.fork; ctx.lineWidth = w;
-        for (let i = 0; ; i++) {
-          const head = (came - (i ? (i + q / 5) * ROUND : q * 1000)) * px, tail = (came - (i + .9 + q / 5) * ROUND) * px; if (head < 0) break; if (tail > W) continue;
-          ctx.beginPath(); ctx.moveTo(head, yc); ctx.bezierCurveTo(head - bend * .55, yc, head - bend * .45, yr, head - bend, yr); ctx.lineTo(tail + bend, yr); ctx.bezierCurveTo(tail + bend * .45, yr, tail + bend * .55, yc, tail, yc); ctx.stroke();
-          for (let e = Math.max(0, Math.floor((head - bend - W) / 1080 / px) - 1); ; e++) { const cx = head - bend - (260 + 1080 * e + 420 * hash(n, e + i)) * px; if (cx < tail + bend || cx < -w) break; if (cx > W + w) continue; circle(cx, yr, Math.max(w * .5, 15 * px), ink); circle(cx, yr, hole(cx, n), page); }
+        // The dog runs to the left, so a branch comes in from there: it leaves the line and runs on beside it. Each of the five
+        // comes once and stays; more curves that sweep past the dog would make the page flash. Scrolled back, they draw back.
+        const w = base, bend = 640 * px, yr = yc + n * L.gap, head = (dist - run.fork - q * 1000) * px, tip = Math.min(head, ease(unit(t, [T.bars[0], T.bars[0] + 400])) * (W + 2 * bend)); if (tip < 0) continue;
+        ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(tip, yc); ctx.bezierCurveTo(tip - bend * .55, yc, tip - bend * .45, yr, tip - bend, yr); ctx.lineTo(Math.min(-w, tip - bend), yr); ctx.stroke();
+        for (let e = Math.max(0, Math.floor((head - bend - W) / 1080 / px) - 1); ; e++) {
+          const cx = head - bend - (260 + 1080 * e + 420 * hash(n, e)) * px; if (cx < -w) break; if (cx > Math.min(W + w, tip - bend)) continue;
+          circle(cx, yr, Math.max(w * .5, 15 * px), ink); circle(cx, yr, hole(cx, n), page);
         }
       }
       // Every bounce leaves a commit on the line.
-      for (let i = Math.floor(ran / HOP); i >= 0; i--) { const x = L.ball + (ran - i * HOP) * px; if (x > W + 60) break; const age = (ran - i * HOP) / HOP, pop = age < .12 ? mix(.3, 1.3, age / .12) : mix(1.3, 1, unit(age, [.12, .3]));
+      for (let i = Math.floor(ran / HOP); i >= 0; i--) { const x = L.ball + (ran - i * HOP) * px; if (x > Math.min(W + 60, L.ball + out(unit(t, T.line)) * W * 1.1)) break; const age = (ran - i * HOP) / HOP, pop = age < .12 ? mix(.3, 1.3, age / .12) : mix(1.3, 1, unit(age, [.12, .3]));
         circle(x, yc, Math.max(17 * px, base * .5) * (base > 34 * px ? 1 : pop), ink); circle(x, yc, hole(x, 0), page);
         const w = unit(age, [0, .8]); if (w < 1 && grow < .5) { ctx.lineWidth = mix(7, .5, w) * px; ctx.beginPath(); ctx.ellipse(x, y + 7 * px, mix(20, 150, out(w)) * px, mix(6, 34, out(w)) * px, 0, Math.PI, TAU); ctx.stroke(); } }
     }
@@ -144,14 +143,14 @@ function draw(t, run = film(t)) {
       const press = unit(t, [60, T.hop[0]]), [t0, x0, y0] = L.path[i], [t1, x1, y1] = L.path[i + 1], k = unit(t, [t0, t1]), touch = Math.max(0, 1 - Math.min(i ? k : 1, 1 - k) / .1), idle = t < 60 ? Math.max(0, Math.sin(run.now / 2600 * TAU) - .72) * 1.1 : 0;
       sq = hop === 0 ? 1 - .34 * Math.sin(press * Math.PI * .5) : 1 + .24 * Math.abs(k - .5) * 2 - .5 * touch; bx = mix(x0, x1, k); by = mix(y0, y1, k) - 4 * k * (1 - k) * (L.em * .5 + Math.abs(y1 - y0) * .3) - br * sq - idle * br * 5;
     } else {
-      const v = Math.abs(f - .5) * 2, touch = Math.max(0, 1 - Math.min(f, 1 - f) / .07), high = 4 * f * (1 - f) * H * (small ? .2 : .27), hit = T.gulp[0] + 150; sq = 1 + .2 * v - .5 * touch; bx = L.ball;
+      const v = Math.abs(f - .5) * 2, touch = Math.max(0, 1 - Math.min(f, 1 - f) / .07), high = 4 * f * (1 - f) * H * (small ? .2 : .27) * ease(unit(t, [T.hop[1], T.hop[1] + 240])), hit = T.gulp[0] + 150; sq = 1 + .2 * v - .5 * touch; bx = L.ball;
       if (gulp > 0) {      // one last bounce, off the line and straight at us: it swallows the page
         const fall = unit(t, [T.gulp[0], hit]), press = Math.max(0, 1 - Math.abs(t - hit - 15) / 60); sq = mix(sq, 1, ease(fall)) - .42 * press;
         bx = mix(L.ball, W / 2, ease(unit(t, [hit + 30, T.gulp[1]]))); by = mix(floor - br * sq - high * (1 - into(fall)), H * .46, out(unit(t, [hit + 30, T.gulp[1] - 250]))); br = mix(br, Math.hypot(W, H) * .62, into(unit(t, [hit + 30, T.gulp[1]])));
-        circle(bx, by, br + Math.min(12 * px, (br - L.r) * .4), page);
+        if (t > hit) circle(bx, by, br + 12 * px * ease(unit(t, [hit, hit + 70])), page);
       } else by = floor - br * sq - high;
     }
-    const o = new Path2D(); o.ellipse(bx, by, br / Math.sqrt(sq), br * sq, 0, 0, TAU); if (gulp > 0) { ctx.fillStyle = ink; ctx.fill(o); if (dark) circle(bx, by, Math.hypot(W, H) * .62 * into(unit(gulp, [.62, 1])), BLACK); } else flip(o);
+    const o = new Path2D(); o.ellipse(bx, by, br / Math.sqrt(sq), br * sq, 0, 0, TAU); if (t > T.gulp[0] + 150) { ctx.fillStyle = ink; ctx.fill(o); if (dark) circle(bx, by, Math.hypot(W, H) * .62 * into(unit(gulp, [.62, 1])), BLACK); } else flip(o);
   }
 
   // ---- Inside the dot ----
@@ -163,8 +162,9 @@ function draw(t, run = film(t)) {
     camera({ th: el, dist: mix(2300, 1750, tilt), F, y: mix(H * .6, H * .84, tilt), x: here * .6 });
     // The road climbs from the dog to where its end should be on the screen.
     const end = mix(mix(-H * .7, H * .27, tilt), H * .535, up1), Y = (cam.y - end) / F, rise = Math.max(0, (away - cam.d) * (Y * cam.c - cam.s) / (cam.c + Y * cam.s) + cam.h);
-    const calm = (u) => 1 - Math.pow(Math.min(1, Math.max(0, u / away)), 1.6), follow = .92 * tilt * slope,      // the camera looks along the road, so near the dog it runs straight up the screen
-      side = (u) => mix(here * .6, at(u) - follow * u * Math.exp(-Math.max(0, u) / 2600), calm(u)), up = (u) => u > 0 ? rise * Math.pow(u / away, 1.7) : 0;
+    const calm = (u) => 1 - Math.pow(Math.min(1, Math.max(0, u / away)), 1.6), along = mix(.62, .92, tilt), follow = along * slope,      // the camera looks along the road, so near the dog it runs straight up the screen
+      side = (u) => mix(here * .6, mix(here + (slope - follow) * u, at(u) - follow * u * Math.exp(-Math.max(0, u) / 2600), ease(unit(Math.abs(u), [mix(900, 1200, tilt), mix(2800, 3400, tilt)]))), calm(u)),      // straight for as far as the dog's head reaches on the screen
+      up = (u) => u > 0 ? rise * Math.pow(u / away, 1.7) : 0;
     if (inside) {
       // The road: the dot comes from below, past the dog, and draws it as far as the horizon; after the leap it takes it in again.
       const drawn = inout(unit(t, T.road)), gone = inout(unit(lp, [.14, .44])), below = Math.max(cam.near, -1500), far = mix(below, away, drawn), near = mix(below, away, gone);
@@ -174,7 +174,7 @@ function draw(t, run = film(t)) {
         for (const u of [from, to]) if (u > cam.near) { const e = project(mid(u), u, up(u)); ctx.beginPath(); ctx.ellipse(e[0], e[1], wide / 2 * e[2], wide / 2 * e[2] * cam.s, 0, 0, TAU); ctx.fill(); }      // round ends
       };
       // The commits on it are gone when the dog has passed them.
-      const commits = (from, to, mid, every, r) => { for (let i = Math.ceil((dist + Math.max(from, 0)) / every); i * every < dist + to; i++) { const u = i * every - dist, k = r * ease(unit(u, [mix(760, 2000, tilt), mix(1250, 2900, tilt)])); if (u < near + 60 || k < 16) continue; const p = project(mid(u), u, up(u)); ctx.fillStyle = BLACK; ctx.beginPath(); ctx.ellipse(p[0], p[1], k * p[2], k * p[2] * Math.max(.3, cam.s), 0, 0, TAU); ctx.fill(); } };
+      const commits = (from, to, mid, every, r) => { for (let i = Math.ceil((dist + Math.max(from, 0)) / every); i * every < dist + to; i++) { const u = i * every - dist, k = r * ease(unit(u, [mix(760, 2300, tilt), mix(1250, 3100, tilt)])); if (u < near + 60 || k < 16) continue; const p = project(mid(u), u, up(u)); ctx.fillStyle = BLACK; ctx.beginPath(); ctx.ellipse(p[0], p[1], k * p[2], k * p[2] * Math.max(.3, cam.s), 0, 0, TAU); ctx.fill(); } };
       const last = project(side(far), far, up(far)), R0 = mix(300, mix(420, small ? 860 : 700, up1), drawn) * last[2]; disc = drawn > 0 ? [last[0], last[1] - R0 * mix(.96, 1.26, inout(climb)), R0] : null;      // the dot stands at its end, and rises from it as the moon
       if (drawn > 0 && near < away - 5) {
         // Branches leave the road, run beside it and join it again.
@@ -186,7 +186,7 @@ function draw(t, run = film(t)) {
         strip(near, far, side, wide); commits(near, far, side, HOP, 66);
       }
     }
-    spot = project(here, 0, 0); spot.slope = slope * (1 - .8 * tilt); spot.turn = (at(200) + at(-200) - 2 * here) / 40000;
+    spot = project(here, 0, 0); spot.slope = slope * (1 - along * .87); spot.turn = (at(200) + at(-200) - 2 * here) / 40000;
   }
   // The moon comes to the middle and waits; the dog lands in it.
   if (inside) {
@@ -205,20 +205,21 @@ function draw(t, run = film(t)) {
 
   // ---- The dog ----
   if (lp < 1) {
-    // From behind, the tail is what tells how it feels: it swings from side to side with every stride.
-    const rear = Dog.gallop(phase, { tail: 9, curl: 6, brush: 30, wag: 96 * Math.sin(phase * TAU + .6) }); rear.ear *= .5;
+    // From behind, the tail is what tells how it feels: it swings once in two strides, out when the legs are stretched.
+    const home = { tail: -75, curl: 46, brush: 28, plume: .42 }, drift = (k) => .6 * k + .4 * k * k;      // home: the tail where the logo has it
+    const rear = Dog.gallop(phase, { tail: 60, curl: 8, brush: 26, plume: .85, wag: 96 * Math.sin(phase * TAU / 2 - .35) }); rear.ear = .2 + rear.ear * .3;
     let p, x = mix(L.sit[0], L.dog, set), yy = y, z = size, flow = 0, far = 0;
     if (t < T.gulp[0]) {
-      const look = t < 60 ? Math.max(0, Math.sin(run.now / 2600 * TAU) - .72) * .3 : .1 * ease(unit(t, [T.hop[0], 420])), sit = { ...Dog.SIT, tail: 60, curl: 14, brush: 28, nod: Dog.SIT.nod + 6 };
+      const look = t < 60 ? Math.max(0, Math.sin(run.now / 2600 * TAU) - .72) * .3 : .1 * ease(unit(t, [T.hop[0], 420])), sit = { ...Dog.SIT, ...home, nod: Dog.SIT.nod + 6 };
       const B = Dog.BOW, s = (t - T.wiggle[0] + 300) / 36, wig = { ...B, th: 90 + 13 * Math.sin(s), tail: B.tail + 24 * Math.sin(s - .9), crouch: B.crouch + 4 * Math.sin(s), nod: B.nod + 8 };
-      p = track(t, [[0, sit], [T.bow[0], sit], [T.bow[1], wig], [T.wiggle[1], wig], [T.coil[1], Dog.COIL, out], [T.spring[0] + 190, Dog.LEAP, out], [T.spring[0] + 400, Dog.LEAP], [T.spring[1], Dog.DROP]]);
+      p = track(t, [[0, sit], [T.bow[0], sit], [T.bow[1], wig], [T.wiggle[1], wig], [T.coil[1], Dog.COIL, out], [T.spring[0] + 190, Dog.LEAP, out], [T.spring[1], Dog.DROP, drift]]);
       flow = 1 - ease(unit(t, [400, T.bow[0]])); far = flow && seated(run.now, look);      // it begins as the logo
       const j = unit(t, T.spring), air = 4 * j * (1 - j); yy -= air * H * (small ? .1 : .15); x = mix(mix(L.sit[0], L.leap, j), L.dog, inout(unit(t, T.near)));      // one long leap through the sentence
       p = Dog.blend(p, Dog.gallop(phase), ease(unit(t, [T.spring[1] - 60, T.spring[1] + 110]))); p.crouch += 26 * Math.sin(Math.PI * unit(t, [T.spring[1] - 20, T.spring[1] + 210]));
     } else {
       // It leaps after the dot, and turns in the dark until we are above and behind it.
-      const fly = unit(t, T.fly), own = Dog.gallop(phase), touch = T.road[0] + 420;
-      p = Dog.blend(Dog.blend(own, Dog.LEAP, ease(unit(fly, [0, .5]))), Dog.DROP, ease(unit(t, [6000, 6700]))); p = Dog.blend(p, rear, ease(unit(t, [touch - 80, touch + 260]))); const low = ease(unit(t, [6100, 6480])); p.ear = Math.min(p.ear, mix(1, .3, low)); p.tail = mix(p.tail, 12, low); p.curl *= 1 - .6 * low; p.th = mix(90, 180, orbit); p.el = mix(8, el, orbit); p.lens = mix(1100, 3200, orbit);
+      const fly = unit(t, T.fly), own = Dog.blend(Dog.gallop(phase), Dog.COIL, .8 * ease(unit(t, [T.fly[0] - 130, T.fly[0] - 20]))), touch = T.road[0] + 420;
+      p = Dog.blend(Dog.blend(own, Dog.LEAP, out(unit(fly, [0, .5]))), Dog.DROP, drift(unit(t, [5800, 6700]))); p = Dog.blend(p, rear, ease(unit(t, [touch - 80, touch + 260]))); const low = ease(unit(t, [6100, 6480])); p.ear = Math.min(p.ear, mix(1, .3, low)); p.tail = mix(p.tail, 12, low); p.curl *= 1 - .6 * low; p.th = mix(90, 180, orbit); p.el = mix(8, el, orbit); p.lens = mix(1100, 3200, orbit);
       p.crouch += 22 * Math.sin(Math.PI * unit(t, [touch - 10, touch + 220])); x = mix(L.dog, W / 2, ease(fly)); yy = mix(L.y, H * .64, ease(fly)) - Math.sin(Math.PI * unit(t, [T.fly[0], touch])) * H * .06;
       if (spot) {
         const lean = 1 - unit(lp, [0, .1]); x = mix(x, spot[0], orbit); yy = mix(yy, spot[1], orbit); z = mix(L.size, spot[2], orbit);
@@ -227,9 +228,9 @@ function draw(t, run = film(t)) {
       if (lp > 0) {
         // The last leap: it gathers, goes up in front of the moon, turns to the side in the air, and sits down in the
         // middle, and its outline flows into the logo's.
-        const R = lp > .75 ? disc[2] : L.R, mx = lp > .75 ? disc[0] : W / 2, my = lp > .75 ? disc[1] : L.my, from = [x, yy, z], tail = { tail: 60, curl: 14, brush: 28 }, q0 = { ...rear, th: 180, el, lens: 3200 }, up = { ...Dog.LEAP, th: 180, el: 8, lens: 2400 }, over = { ...Dog.LEAP, th: 100, el: 4, lens: 2000, pitch: 4 }, reach = { ...Dog.DROP, th: 90, el: 0, lens: 2000 }, down = { ...Dog.SIT, ...tail, el: 0, crouch: Dog.SIT.crouch + 12, nod: Dog.SIT.nod + 10, ear: .2 };
-        const leap = (l) => { const f = unit(l, [.12, .79]); return [track(l, [[0, q0], [.12, { ...Dog.COIL, th: 180, el, lens: 3200, ear: .26 }], [.24, up, out], [.5, over], [.7, reach], [.82, { ...Dog.LAND, th: 86, el: 0 }], [.92, down], [1, { ...Dog.SIT, ...tail, el: 0 }]]),
-          mix(from[0], mx + R * .084, ease(f)), mix(from[1], my + R * .84, ease(f)) - 4 * f * (1 - f) * H * (small ? .12 : .16), mix(from[2], FIT * R / 361.6, ease(f) * .3 + into(f) * .55 + ease(unit(l, [.76, .9])) * .15)]; };
+        const R = lp > .75 ? disc[2] : L.R, mx = lp > .75 ? disc[0] : W / 2, my = lp > .75 ? disc[1] : L.my, from = [x, yy, z], tail = { tail: 60, curl: 14, brush: 28 }, end = { ...Dog.SIT, ...home, el: 0 }, q0 = { ...rear, th: 180, el, lens: 3200 }, up = { ...Dog.LEAP, th: 180, el: 8, lens: 2400 }, over = { ...Dog.LEAP, th: 100, el: 4, lens: 2000, pitch: 4 }, reach = { ...Dog.DROP, th: 90, el: 0, lens: 2000 }, down = { ...Dog.SIT, ...tail, el: 0, crouch: Dog.SIT.crouch + 12, nod: Dog.SIT.nod + 10, ear: .2 };
+        const leap = (l) => { const f = unit(l, [.12, .79]); return [track(l, [[0, q0], [.12, { ...Dog.COIL, th: 180, el, lens: 3200, crouch: 64, h1z: -240, h2z: -250, nod: 0, tail: 90, long: -10, ear: .16 }], [.24, up, out], [.5, over], [.7, reach], [.82, { ...Dog.LAND, th: 86, el: 0 }], [.9, down], [.96, end], [1, end]]),
+          mix(from[0], mx + R * .084, ease(f)), mix(from[1], my + R * .84, ease(f)) - 4 * f * (1 - f) * H * (small ? .2 : .16), mix(from[2], FIT * R / 361.6, ease(f) * .3 + into(f) * .55 + ease(unit(l, [.76, .9])) * .15)]; };
         [p, x, yy, z] = leap(lp); flow = ease(unit(lp, [.92, 1])); far = flow && ((u, v) => toLogo(u * FIT + 543, v * FIT + 807) / FIT);
       }
     }

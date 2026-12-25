@@ -8,11 +8,12 @@
 <title>CXTHub &mdash; Git-native context for coding agents</title>
 <script>
 // Before the first paint, so that nothing shifts: the page is scrolled through the film only where motion is wanted.
-(function (c, q) { if (matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData) || innerHeight < 300 || q.has('still')) return; c.add('is-live'); if (q.has('play') || q.has('t')) c.add('is-film'); })(document.documentElement.classList, new URLSearchParams(location.search));
+(function (c, q) { if (matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData) || matchMedia('(max-height: 299px), (max-height: 420px) and (max-width: 500px)').matches || q.has('still')) return; c.add('is-live'); if (q.has('play') || q.has('t')) c.add('is-film'); })(document.documentElement.classList, new URLSearchParams(location.search));
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="../2026-12-juice/swiss/swiss.css">
 <link rel="stylesheet" href="chase.css">
 </head>
@@ -24,7 +25,7 @@
   <div class="hero" id="hero">
     <header class="nav">
       <a class="nav-word" href="#intro">CXTHub</a>
-      <nav aria-label="Landing page navigation"><a href="../2026-12-juice/swiss/pricing.html">Pricing</a><a href="../2026-12-juice/swiss/entry.html">Sign in</a></nav>
+      <nav aria-label="Landing page navigation"><a class="wide" href="../2026-12-juice/swiss/pricing.html">Pricing</a><a href="../2026-12-juice/swiss/entry.html">Sign in</a></nav>
       <fieldset class="theme" id="theme"><legend>Theme</legend><label><input type="radio" name="theme" id="t-auto" checked>Auto</label><label><input type="radio" name="theme" id="t-light">Light</label><label><input type="radio" name="theme" id="t-dark">Dark</label></fieldset>
     </header>
     <div class="offer">
@@ -66,7 +67,7 @@
     <i class="rim" id="rim"></i>
   </div>
   </div>
-  <p class="vh">The full stop of the sentence jumps out of the line. It steps along the words and lands as the first commit on a line. A small white dog that sat beside it bows, springs through the sentence, and runs after it along a commit graph. The dot comes nearer until it fills the page. Inside it is dark: the dot draws a white road ahead, the dog gallops along it, and the dot rises at its end like a moon. The dog leaps, and sits down in the middle of it: the CXTHub logo. The logo goes up to its corner, and the product opens from there: a list of commits, and the session behind the selected one.</p>
+  <p class="vh film">The full stop of the sentence jumps out of the line. It steps along the words and lands as the first commit on a line. The small dog that sat beside it bows, springs through the sentence, and runs after it along a commit graph. The dot comes nearer until it fills the page. Inside it is dark: the dot draws a white road ahead, the dog gallops along it, and the dot rises at its end like a moon. The dog leaps, and sits down in the middle of it: the CXTHub logo. The logo goes up to its corner, and the product opens from there: a list of commits, and the session behind the selected one.</p>
 </section>
 <main class="start" id="start" tabindex="-1">
   <h2>Keep context from <span class="line">the first commit<i class="stop"></i><svg class="seat" viewBox="0 0 400 470" aria-hidden="true"><use href="#dog-logo" transform="translate(200 470) scale(.6993) translate(-543 -807)"/></svg></span></h2>
@@ -80,5 +81,6 @@
 <script src="dog.js"></script>
 <script src="chase.js"></script>
 <script src="chase-drive.js"></script>
+<script>if (!document.getElementById('intro').classList.contains('is-drawn')) document.documentElement.classList.remove('is-live', 'is-film');      // a script did not come or did not work: the page without the film</script>
 </body>
 </html>

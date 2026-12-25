@@ -32,8 +32,8 @@ Times are in ms. `chase.html?t=1800` shows any moment as a still, and
 | 0 to 260 | The first screen. The logo sits beside the sentence, breathes, wags its tail and looks at the full stop, which gives a small hop now and then. |
 | 260 to 2020 | The full stop hops up to the first line and steps along "where the code goes", as the bouncing ball of an old sing-along does; each letter gives a little. The logo turns into the dog: it bows, wiggles and gathers itself. |
 | 1300 to 2700 | One long leap through the sentence, toward us: the letters are white inside the dog. The dot lands and draws the line, and the letters lift off it. |
-| 2000 to 5500 | The gallop, along the line. Every bounce of the dot leaves a commit. Branches leave the line, run beside it and swell until the page is half black. |
-| 5500 to 6850 | One last bounce, straight at us: the dot swallows the page. The dog leaps after it, is white in the dark, and turns in the air until we are behind it. |
+| 2000 to 5500 | The gallop, along the line. Every bounce of the dot leaves a commit. Branches leave the line, run beside it and swell to bars, until more than a third of the page is black. |
+| 5500 to 6850 | One last bounce, straight at us, and the dog gathers while the dot is squashed: they go off together. The dot swallows the page; the dog is white in the dark and turns in the air until we are behind it. |
 | 6500 to 11000 | The dot comes from below, past the dog, and draws a white road ahead. Branches leave the road and join it again, the camera comes down behind the dog, and the dot at the end of the road rises as a moon. |
 | 11000 to 12440 | It gathers, leaps up in front of the moon, turns to the side in the air, lands with its weight and sits down. Its outline flows into the logo's. |
 | 13100 to 14850 | The logo goes to its place in the product's top bar, and the product opens out of it. |
@@ -48,12 +48,15 @@ Times are in ms. `chase.html?t=1800` shows any moment as a still, and
 - **Length.** 520 vh pinned on a desktop, 430 vh on a phone held upright.
 - **The place is kept** when the window changes size or the phone is turned.
 - **Skip intro and Pause** are the first two stops of the Tab key and stay in
-  reach for the whole intro. Sign up and the install line are on the first screen
-  and again where the intro ends.
+  reach until the product opens. Sign up is on the first screen and again where
+  the intro ends; so is the install line, on a desktop (on a phone it is only at
+  the end). A link that has the focus is not taken away by the film.
 - **Before any script** the first screen is complete in HTML and CSS, with one
-  inline outline of the dog. With reduced motion or Save-Data, in a window
-  lower than 300 px (a page enlarged four times), or when the script fails,
-  nothing is pinned: the first screen, then the product, then the section after it.
+  inline outline of the dog. Nothing waits for the web fonts.
+- **Without the film** nothing is pinned: the first screen, then the product, then
+  the section after it. That is the page with reduced motion or Save-Data, in a
+  small low window (a page enlarged three or four times), without JavaScript, and
+  when a script does not come or fails, also when that happens in the middle.
 - Nothing is drawn while the intro is off the screen, or once the logo is there
   and the page stands still.
 
@@ -74,8 +77,8 @@ Times are in ms. `chase.html?t=1800` shows any moment as a still, and
   be seen from any side and has no steps between its poses. The sitting pose is
   fitted to the logo's outline.
 - **The gallop** has eight keys: gathered in the air, hind paws down, the push,
-  stretched in the air, front paws down, over them, and up again. Each leg has a
-  curve of its own; ears and tail come after the body.
+  leaving the ground, stretched in the air, front paws down, over them, and up
+  again. Each leg has a curve of its own; ears and tail come after the body.
 - **The canvas takes the headline over** letter by letter, each where the page has
   it, at the moment the dot leaves it.
 - **Colors come from the tokens.** The canvas draws in pure white and black and is
@@ -89,12 +92,17 @@ In headless Chromium, on a software renderer:
 | What | Result |
 |---|---|
 | Frames while scrolling, 1440 x 900 | 60 per second, 1.7 ms of script per frame (median) |
-| Frames while scrolling, 375 x 760 at 2x with the CPU slowed 4 times | 31 to 39 per second. A device that cannot keep up gets fewer pixels. |
-| Flashes in the worst second (WCAG 2.3.1 allows 3) | 3 at 1440, 2 at 375; also when the page stands still in the bars |
+| Frames while scrolling, 375 x 760 at 2x with the CPU slowed 4 times | 32 per second. A device that cannot keep up gets fewer pixels. |
+| Flashes in the worst second (WCAG 2.3.1 allows 3) | 2.5 while scrolling and 3 when the page stands still in the bars, both beside the galloping dog. Counted where the same pixels, at least a quarter of a 341 x 256 window, turn lighter and darker together. |
 | Contrast | every pair in `contrast.json` passes, in both themes |
-| Size | 75 kB for the page, its style and its three scripts, before compression |
+| Size | 126 kB with the shared styles, 39 kB compressed, and 63 kB of web fonts |
 
-Not measured yet: a real phone.
+Not done yet: a real phone, and a test for flashes with PEAT or a Harding tool. A
+count that takes any change in the window, not the same pixels, gives up to 7
+beside the dog, so do that test before this goes live.
+
+The mock-up rule of this repository is static HTML and CSS. The owner asked for a
+film that scroll drives, so this exploration has scripts of its own.
 
 ## Earlier versions
 

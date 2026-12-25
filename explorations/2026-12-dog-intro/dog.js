@@ -97,7 +97,7 @@ const Dog = (() => {
     const spot = (e) => { const n = e >> 1, m = e & 1 ? n + nx : n + 1, a = Math.log(field[n] + 1e-9), b = Math.log(field[m] + 1e-9), k = Math.min(1, Math.max(0, a / (a - b))), i = n % nx, j = (n - i) / nx; return [X + (x0 + (i + (e & 1 ? 0 : k)) * CELL) * size, Y + (y0 + (j + (e & 1 ? k : 0)) * CELL) * size]; };
     for (const s of starts) {
       if (next[s] < 0) continue; const line = []; let e = s; while (e >= 0 && next[e] >= 0) { line.push(spot(e)); const n = next[e]; next[e] = -1; e = n; }
-      let area = 0; line.forEach((q, i) => { const r = line[(i + 1) % line.length]; area += q[0] * r[1] - r[0] * q[1]; }); if (line.length * CELL < (area > 0 ? 80 : 170)) continue;      // a speck between two legs
+      let area = 0; line.forEach((q, i) => { const r = line[(i + 1) % line.length]; area += q[0] * r[1] - r[0] * q[1]; }); if (line.length * CELL < (area > 0 ? 80 : 230)) continue;      // a speck between two legs
       line.forEach((q, i) => { const r = line[(i + 1) % line.length], m = [(q[0] + r[0]) / 2, (q[1] + r[1]) / 2]; if (i) path.quadraticCurveTo(q[0], q[1], m[0], m[1]); else path.moveTo(m[0], m[1]); }); const r = line[1 % line.length]; path.quadraticCurveTo(line[0][0], line[0][1], (line[0][0] + r[0]) / 2, (line[0][1] + r[1]) / 2); path.closePath();
     }
     return path;
@@ -109,8 +109,8 @@ const Dog = (() => {
     return b + .5 * k * (c - a + k * (2 * a - 5 * b + 4 * c - d + k * (3 * (b - c) + d - a))); };
   //            gathered  hind down  push  leaving  stretched  front down  over  up
   const G = {
-    fz: [40, 100, 136, 160, 172, 118, 24, -36], fu: [62, 92, 96, 74, 36, 0, 0, 26],
-    hz: [-124, -92, -186, -276, -322, -300, -240, -176], hu: [26, 0, 0, 14, 60, 92, 84, 58],
+    fz: [40, 100, 136, 160, 172, 112, 0, -64], fu: [62, 92, 96, 74, 36, 0, 0, 26],
+    hz: [-124, -84, -206, -300, -330, -302, -240, -176], hu: [26, 0, 0, 14, 60, 92, 84, 58],
     pitch: [-3, 4, 10, 8, 1, -7, -10, -7], crouch: [-20, 6, 12, -4, -20, -10, 8, 4], long: [-14, -6, 10, 24, 30, 16, -2, -14], arch: [20, 12, 0, -6, -8, 0, 10, 18],
     ear: [.5, .34, .2, .2, .34, .56, .7, .64], nod: [0, -5, -8, -5, 0, 5, 7, 4], tail: [40, 30, 20, 14, 18, 32, 46, 48], curl: [14, 8, 0, -4, 4, 16, 24, 22], sweep: [50, 56, 62, 64, 60, 54, 48, 48] };
   function gallop(phase, more) {
@@ -125,6 +125,6 @@ const Dog = (() => {
   const LEAP = pose({ pitch: 16, crouch: -10, nod: -10, f1z: 176, f1u: 96, f2z: 150, f2u: 70, h1z: -330, h1u: 26, h2z: -290, h2u: 4, long: 34, arch: -10, tail: 46, curl: 6, ear: .42, sweep: 62 });
   // Coming down: the front paws reach for the ground, the hind ones trail, ears and tail float up. Then the weight of it.
   const DROP = { ...LEAP, pitch: -12, crouch: -2, nod: 4, f1z: 150, f1u: 36, f2z: 124, f2u: 14, h1z: -300, h1u: 74, h2z: -276, h2u: 92, long: 20, tail: 72, curl: 14, ear: .85, sweep: 40 };
-  const LAND = { ...COIL, pitch: 16, crouch: 84, nod: 14, f1z: 40, f2z: 26, tail: 66, curl: 12, ear: .75 };
+  const LAND = { ...COIL, pitch: -6, crouch: 44, nod: 2, f1z: 40, f2z: 26, tail: 100, curl: 12, ear: .45 };
   return { STAND, SIT, BOW, COIL, LEAP, DROP, LAND, pose, blend, gallop, outline };
 })();
