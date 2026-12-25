@@ -1,43 +1,24 @@
-/* The dog intro, on the design system's v2 tokens. run.js draws the film on a canvas and reads its colors from the
-   --r-* roles below; this file also lays out the page and the product on the laptop's screen.
-   Black and white, like the logo. In light the page is paper and the dog's lane is the logo's black: the dog is white on
-   the lane and black off it. In dark the page is that black, the lane is a step blacker, and the dog is white on both. */
+/* The dog intro, on the design system's v2 tokens. chase.js draws the film on a canvas in two colors, the page's own
+   white and black; this file lays out the first screen, the product at the end of the film and the section after it. */
 :root {
-  --r-black: rgb(18 18 18);                                                   /* under the page's black; the system has no token for it */
-  --r-stage: var(--color-paper);                                              /* the page the film plays on */
-  --r-field: var(--color-ink);                                                /* the other lanes and their commits */
-  --r-sheet: light-dark(var(--color-slab), var(--r-black));                    /* the dog's lane, and the laptop's dark screen */
-  --r-dog: var(--color-on-slab);                                              /* the dog on its lane, and off it */
-  --r-off: var(--color-ink);
-  --r-mark: light-dark(var(--color-on-slab-muted), var(--color-slab-rule));   /* the dog's own commits */
-  --r-bezel: light-dark(var(--color-slab), var(--color-slab-rule));           /* the laptop: the lid, the deck, the keyboard */
-  --r-deck: var(--color-slab-rule);
-  --r-well: light-dark(var(--color-slab), var(--r-black));
-  --r-key: light-dark(var(--color-ink-soft), var(--color-hairline));
-  --r-lit: var(--color-on-slab);
-  --r-edge: var(--color-on-slab-muted);                                       /* the front edge of its base: the metal, the light on its top, its lower side, the cut for a finger */
-  --r-edge-top: var(--color-on-slab-soft);
-  --r-edge-low: var(--color-slab-rule);
-  --r-lip: light-dark(var(--color-paper), var(--r-black));
-  --r-shadow: rgb(0 0 0 / 0.42);
+  --f-light: var(--color-on-slab);                                    /* the film's two colors */
+  --f-dark: light-dark(var(--color-ink), var(--color-paper));
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { color-scheme: light dark; }
 /* Until Arimo is there, a face with the same widths stands in for it, so that no word moves when it comes. */
-body { background: var(--r-stage); color: var(--color-ink); font-family: Arimo, Arial, "Liberation Sans", Helvetica, var(--font-sans); font-size: var(--font-size-14); line-height: var(--line-height-14); -webkit-font-smoothing: antialiased; }
+body { background: var(--color-paper); color: var(--color-ink); font-family: Arimo, Arial, "Liberation Sans", Helvetica, var(--font-sans); font-size: var(--font-size-14); line-height: var(--line-height-14); -webkit-font-smoothing: antialiased; }
 a { color: inherit; text-decoration: none; }
 a:focus-visible, button:focus-visible, .cmd:focus-visible { outline: var(--focus-width) solid var(--color-focus); outline-offset: var(--focus-offset-inset); }
+.defs, #probe { position: absolute; }
 
-/* The page. --u is one unit of the drawing on this screen, as run.js works it out; with it the lane and the dog of the
-   first frame are there in CSS and SVG before any script has run, and stay there when it does not. */
-.intro { --u: clamp(.72px, min(calc(100vw / 1440), calc(100lvh / 900)), 1.7px); --road: calc(var(--u) * 125.44); --dog: calc(var(--u) * 174.4); --dog-y: 40lvh; position: relative; }
-.hero { position: relative; display: flex; flex-direction: column; justify-content: space-between; min-height: 100svh; background: linear-gradient(var(--r-sheet), var(--r-sheet)) center / var(--road) 100% no-repeat; }
-.is-drawn .hero { background: none; }      /* the canvas has it from here */
-.pin { position: relative; z-index: 0; height: 100lvh; overflow: hidden; background: var(--r-stage); }
+/* The first screen: the sentence stands on the line the film is played on (chase.js: L.y), with its full stop, and the
+   dog beside it. The film lifts both off the page; without a script they stay. */
+.intro { --line: 76.5lvh; position: relative; }
+.hero { position: relative; min-height: 100lvh; }
+.pin { position: relative; z-index: 0; height: 100lvh; overflow: hidden; background: var(--color-paper); }
 #stage { display: block; width: 100%; height: 100%; }
-#probe { position: absolute; }
-
 .nav { position: relative; z-index: 3; display: flex; align-items: center; gap: var(--space-6); padding: var(--space-5) var(--space-7); }
 .nav-word { margin-right: auto; font-size: var(--font-size-24); line-height: var(--line-height-24); letter-spacing: var(--letter-spacing-title); }
 .nav nav { display: flex; gap: var(--space-6); }
@@ -45,63 +26,52 @@ a:focus-visible, button:focus-visible, .cmd:focus-visible { outline: var(--focus
 .nav nav a:hover { text-decoration: underline; text-underline-offset: var(--space-1); }
 .theme { background: var(--color-slab); }
 
-/* The headline lies on the ground, across the lane. The dog runs over it. Like the dog, it is white where it is over
-   the lane: the same words again, cut to the lane's two edges. */
-.title { position: relative; z-index: 1; padding: 0 var(--space-7); font-size: min(10.4vw, 16.4svh); line-height: .94; font-weight: var(--font-weight-regular); letter-spacing: -.045em; text-align: center; white-space: nowrap; }
-.title span { display: block; }
-.title-over { position: absolute; inset: 0 var(--space-7); color: var(--r-dog); clip-path: inset(-10% calc(50% - var(--road) / 2)); }
-.on-phone { display: none; }
-.offer { position: relative; z-index: 3; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: calc(var(--road) + var(--space-9)); padding: var(--space-6) var(--space-7) var(--space-7); }
+
+.offer { position: relative; z-index: 3; display: grid; grid-template-columns: minmax(0, 1fr) minmax(50%, max-content); column-gap: var(--space-7); padding: var(--space-6) var(--space-7) 0; }
 .offer p { max-width: var(--layout-width-3); font-size: var(--font-size-18); line-height: var(--line-height-18); letter-spacing: var(--letter-spacing-ui); }
 .offer .cmd { margin-top: var(--space-2); font-size: var(--font-size-11); }
+.title { position: absolute; left: var(--space-7); top: var(--line); margin-top: .1235em; transform: translateY(-100%); font-size: min(9.1vw, 17svh); line-height: .94; font-weight: var(--font-weight-regular); letter-spacing: -.045em; white-space: nowrap; }
+.stop { display: inline-block; width: .2em; height: .2em; margin-left: .07em; border-radius: 50%; background: var(--color-ink); }
+.line { white-space: nowrap; }
+.seat { width: auto; height: 1.28em; margin: -.7em 0 0 1.42em; fill: var(--color-ink); overflow: visible; }
+.say { position: absolute; z-index: 1; top: 0; left: 0; right: 0; pointer-events: none; }
+.is-drawn :is(.stop, .seat) { visibility: hidden; }      /* the canvas has them from here */
+.on-phone { display: none; }
 .go { display: inline-flex; align-items: center; min-height: var(--button-height-large); padding: var(--space-2) var(--button-padding-x-large); background: var(--color-ink); color: var(--color-paper); white-space: nowrap; }
 .go:hover { background: var(--color-paper); color: var(--color-ink); box-shadow: inset 0 0 0 var(--border-width-hairline) var(--color-ink); }
 .cmd { display: block; padding: var(--space-1) 0; font-family: var(--font-mono); font-size: var(--font-size-12); line-height: var(--line-height-12-read); overflow-wrap: anywhere; user-select: all; }
 
-/* Over the headline, under the rest: the dog while it is up there, and the way past the intro, on the lane like a plate in the road. */
 .over { position: absolute; z-index: 2; top: 0; left: 0; right: 0; height: 0; }
-.actor { position: absolute; left: 50%; top: var(--dog-y); width: var(--dog); height: var(--dog); margin: calc(var(--dog) / -2) 0 0 calc(var(--dog) / -2); overflow: visible; color: var(--r-dog); stroke: var(--r-sheet); stroke-width: 22; stroke-linejoin: round; paint-order: stroke; pointer-events: none; }
 .tools { display: none; }
 
 @media screen {
-  .is-live .intro { height: calc(100lvh + 430vh); }
-  .is-live .pin { position: sticky; top: 0; }
-  .is-live .over { position: sticky; }
-  .is-live .hero { position: absolute; top: 0; left: 0; right: 0; }
-  .is-live .tools { position: absolute; left: 50%; top: calc(100svh - var(--space-7)); display: flex; transform: translate(-50%, -50%); background: var(--color-slab); color: var(--color-on-slab); font-size: var(--font-size-12); line-height: var(--line-height-12); white-space: nowrap; }
-  .is-done .tools { visibility: hidden; }
+  .is-live .intro { height: calc(100lvh + 520vh); }
+  .is-live .frame { position: sticky; top: 0; height: 100lvh; overflow: clip; }      /* the first screen, the sentence and the canvas, pinned as one */
+  .is-live .hero { position: absolute; top: 0; left: 0; right: 0; z-index: 3; min-height: 0; }
+  .is-live .tools { position: absolute; left: var(--space-7); top: calc(100svh - var(--space-7)); display: flex; transform: translateY(-50%); background: var(--color-slab); color: var(--color-on-slab); font-size: var(--font-size-12); line-height: var(--line-height-12); white-space: nowrap; }
+  .is-done .tools:not(:focus-within) { visibility: hidden; }      /* nothing is left to skip */
   .tools > * { padding: var(--space-1) var(--space-2); }
   .tools :is(a, button):hover { text-decoration: underline; text-underline-offset: var(--space-half); }
   .tools :is(a, button):focus-visible { outline-color: var(--color-mark); }
   .tools button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
   .tools button[aria-pressed=true] { background: var(--color-on-slab); color: var(--color-slab); }
+  .is-live #app { visibility: hidden; }
   .is-film .intro { height: 100lvh; }
-  .is-film :is(.hero, .over), .is-film .start { display: none; }
+  .is-film .over, .is-film .start { display: none; }
+  .is-film .hero > * { visibility: hidden; }
 }
 
-/* Where the intro ends. */
-.start { display: grid; grid-template-columns: 1fr 1fr; align-content: center; gap: var(--space-7); min-height: 100svh; padding: var(--space-11) var(--space-7); border-top: var(--border-width-hairline) solid var(--color-ink); background: var(--color-paper); }
-.start:focus { outline: none; }
-.start h2 { max-width: var(--layout-width-4); font-size: var(--font-size-72); line-height: var(--line-height-72); font-weight: var(--font-weight-regular); letter-spacing: var(--letter-spacing-display); }
-.start-do { max-width: var(--layout-width-4); }
-.start-do p { font-size: var(--font-size-18); line-height: var(--line-height-20); }
-.start-do .go { margin-top: var(--space-6); }
-.start-do h3 { margin-top: var(--space-9); padding-top: var(--space-3); border-top: var(--border-width-hairline) solid var(--color-ink); font-family: var(--font-mono); font-size: var(--font-size-11); line-height: var(--line-height-label); text-transform: uppercase; }
-
-/* The laptop's screen: laid over the drawn one, at its real size in the last frame. */
-.lid { position: absolute; transform-origin: 0 0; overflow: hidden; --lane-1: var(--color-ink-muted); --lane-2: var(--color-ink-muted); }   /* the film has no lane colors */
-.badge { position: absolute; display: block; border-radius: 50%; background: var(--color-on-slab); color: light-dark(var(--color-ink), var(--color-paper)); }
-.badge svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.badge use { fill: currentColor; }
-.badge[data-pose=jump] .as-sit, .badge[data-pose=sit] .as-jump { display: none; }
-
-.rim { position: absolute; border-radius: 50%; box-shadow: 0 0 0 var(--border-width-strong) var(--color-on-slab); }      /* the edge of the disc as it opens over the screen */
+/* The product, over the whole screen, in the film's two colors: a circle opens it out of the logo in its corner. The rim is the circle's edge. */
+#app { position: absolute; inset: 0; overflow: hidden; --lane-1: var(--color-ink-muted); --lane-2: var(--color-ink-muted); --agent-claude: currentColor; --agent-codex: transparent; }
+#app .ag-codex::before { box-shadow: inset 0 0 0 var(--border-width-hairline) currentColor; }
+.a-page { --zoom: 1.24; display: grid; grid-template-rows: auto minmax(0, 1fr); width: calc(100% / var(--zoom)); height: calc(100% / var(--zoom)); transform: scale(var(--zoom)); transform-origin: 0 0; background: var(--color-paper); color: var(--color-ink); text-align: left; }
+.a-slot { flex: none; width: var(--space-7); height: var(--space-7); margin-right: var(--space-1); border-radius: 50%; background: var(--color-on-slab); color: var(--f-dark); overflow: hidden; }
+.a-slot svg { display: block; width: 100%; height: 100%; fill: currentColor; }
+.rim { position: absolute; visibility: hidden; border-radius: 50%; box-shadow: 0 0 0 var(--border-width-strong) var(--color-on-slab); }
 
 /* The product: a top bar on the slab, the commit list with its graph, and the session behind the selected commit. */
-#app { position: absolute; inset: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); color: var(--color-ink); text-align: left; }
 .a-top { padding: 0 var(--space-6); background: var(--color-slab); color: var(--color-on-slab); }
 .a-bar { display: flex; align-items: center; gap: var(--space-3); min-height: calc(var(--space-9) + var(--space-1)); }
-.a-slot { flex: none; width: var(--space-6); height: var(--space-6); margin-right: var(--space-1); }      /* the logo's place */
 .a-word { font-size: var(--font-size-20); line-height: var(--line-height-20-tight); letter-spacing: var(--letter-spacing-ui); }
 .a-repo { margin-left: var(--space-3); color: var(--color-on-slab-soft); }
 .a-repo b { color: var(--color-on-slab); }
@@ -139,28 +109,59 @@ a:focus-visible, button:focus-visible, .cmd:focus-visible { outline: var(--focus
 .a-turn { max-width: var(--layout-measure, 100%); margin-top: var(--space-4); font-size: var(--font-size-14); line-height: var(--line-height-14-read); }
 .a-turn b { display: block; margin-bottom: var(--space-half); font-family: var(--font-mono); font-size: var(--font-size-12); line-height: var(--line-height-12); }
 .a-cut { display: grid; grid-template-columns: 1fr auto; gap: var(--space-half) var(--space-3); margin-top: var(--space-5); padding-top: var(--space-3); border-top: var(--border-width-hairline) solid var(--color-hairline); font-family: var(--font-mono); font-size: var(--font-size-12); line-height: var(--line-height-12-read); }
-@media (max-width: 800px) {        /* on a phone: four lines, the offer on a plate, the top bar and whole rows of the list */
-  .intro { --dog-y: 30lvh; }
-  .nav { padding: var(--space-3) var(--space-4); }
-  .nav nav { display: none; }
-  .on-phone { display: inline; }
-  .title { padding: 0 var(--space-3); font-size: min(17vw, 9.6svh); }
-  .title-over { inset: 0 var(--space-3); }
-  .offer { display: block; margin-top: var(--space-5); padding: var(--space-4) var(--space-4) var(--space-9); border-top: var(--border-width-hairline) solid var(--color-ink); background: var(--color-paper); }
+/* Where the intro ends. */
+.start { position: relative; z-index: 3; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-content: center; gap: var(--space-7); min-height: 100svh; padding: var(--space-11) var(--space-7); border-top: var(--border-width-hairline) solid var(--color-ink); background: var(--color-paper); }
+.start:focus { outline: none; }
+.start .seat { height: 1.1em; margin: -.4em 0 0 .3em; }
+.start h2 { max-width: var(--layout-width-4); font-size: min(var(--font-size-72), 5vw); line-height: 1.04; font-weight: var(--font-weight-regular); letter-spacing: var(--letter-spacing-display); }
+.start-do { max-width: var(--layout-width-4); }
+.start-do p { font-size: var(--font-size-18); line-height: var(--line-height-20); }
+.start-do .go { margin-top: var(--space-6); }
+.start-do h3 { margin-top: var(--space-9); padding-top: var(--space-3); border-top: var(--border-width-hairline) solid var(--color-ink); font-family: var(--font-mono); font-size: var(--font-size-11); line-height: var(--line-height-label); text-transform: uppercase; }
+
+@media (max-height: 560px) {        /* a low window, a phone on its side */
+  .nav { padding-block: var(--space-3); }
+  .offer { padding-top: var(--space-2); }
+  .offer .cmd { display: none; }
+}
+@media (max-width: 800px) {        /* the narrow page: the product shows three commits, and the conversation behind the selected one */
+  .nav { gap: var(--space-4); }
   .offer p { font-size: var(--font-size-15); line-height: var(--line-height-15); }
   .offer .cmd { display: none; }      /* nobody installs it on a phone; it is in the section below */
-  .offer .go { margin-top: var(--space-3); }
-  .go { display: flex; justify-content: center; }
   .start { grid-template-columns: minmax(0, 1fr); padding: var(--space-10) var(--space-4); }
-  .start h2 { font-size: var(--font-size-43); line-height: var(--line-height-43); }
-  .is-live .intro { height: calc(100lvh + 365vh); }
+  .start h2 { font-size: min(var(--font-size-43), 11vw); line-height: 1; }
+  .a-page { --zoom: 1; }
   .a-top { padding: 0 var(--space-3); }
   .a-bar { min-height: var(--space-8); gap: var(--space-2); }
   .a-word { font-size: var(--font-size-18); line-height: var(--line-height-18); }
-  .a-body { grid-template-columns: minmax(0, 1fr); }
+  .a-body { grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); }
   .a-commits { border-right: 0; grid-template-rows: minmax(0, 1fr); }
   .a-row { padding: var(--space-4) var(--space-3) 0 calc(var(--space-9) + var(--space-2)); }
   .a-row .a-rail { left: 0; }
-  .a-row .ag { display: none; }
-  .a-read, .a-h, .a-repo, .a-top .b, .a-user, .a-tabs { display: none; }
+  .a-row .ag, .a-row:nth-child(n + 4) { display: none; }
+  .a-h, .a-meta, .a-repo, .a-top .b, .a-user, .a-tabs { display: none; }
+  .a-read { padding: var(--space-4) var(--space-3); border-top: var(--border-width-hairline) solid var(--color-ink); }
+  .a-read .a-lab { margin-top: var(--space-3); }
+}
+@media (max-width: 800px) and (max-aspect-ratio: 1/1) {        /* a phone held upright: four lines, one button (chase.js asks the same) */
+  .intro { --line: 70lvh; }
+  .nav { padding: var(--space-3) var(--space-4); }
+  .nav nav { display: none; }
+  .on-phone { display: inline; }
+  .title { left: var(--space-4); font-size: min(17vw, 9.6svh); }
+  .seat { height: .94em; margin-top: -.4em; margin-left: .12em; }
+  .offer { display: block; padding: var(--space-3) var(--space-4) 0; }
+  .offer .go { margin-top: var(--space-3); }
+  .is-live .tools { left: var(--space-4); }
+  .is-live .intro { height: calc(100lvh + 430vh); }
+}
+@media (max-width: 800px) and (max-aspect-ratio: 1/1) and (max-height: 520px) { .title { font-size: min(17vw, 7.6svh); } }
+@media (min-width: 600px) and (max-width: 800px) and (min-height: 800px) and (max-aspect-ratio: 1/1) { .title { font-size: min(17vw, 13svh); } }
+@media (max-height: 299px) {        /* a page enlarged four times: no film (chase.html asks the same), and nothing on top of anything */
+  .nav { flex-wrap: wrap; }
+  .offer { display: block; }
+  .offer .go { margin-top: var(--space-3); white-space: normal; }
+  .title { position: static; margin: var(--space-6) var(--space-4); transform: none; font-size: 9vw; }
+  .say { position: static; }
+  .hero { min-height: 0; }
 }
