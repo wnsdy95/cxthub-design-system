@@ -394,7 +394,7 @@
 <section class="part" aria-labelledby="part-5">
 <header class="part-head">
 <h2 id="part-5">Identity</h2>
-<p class="soft read">Every form here follows one plan: a line that says how it stands, what to copy out, what to fill in, then one button.</p></header>
+<p class="soft read">Every form here follows one plan: a line that says how it stands, what to copy out, what to fill in, then one button. Domains, audit log delivery, retention, the IP allowlist, SCIM and access by groups stand under Settings.</p></header>
 <div class="specs specs-wide">
 <div class="spec">
 <p class="cap">Provisioned identities (3)</p>
@@ -427,6 +427,27 @@
 <p>Copy this token into your identity provider now. It is not shown again.</p></div></div>
 <div class="cmd"><code>scim_7f2a-shown-once</code><button type="button" class="btn btn-s">Copy<span class="vh"> the secret</span></button></div>
 <div><button type="button" class="btn btn-1">I saved it</button></div></div></div></div>
+<div class="spec">
+<p class="cap">Access by groups: who stayed behind. Keep settles it, so the question before Remove answers “Decide later”</p>
+<div class="stack wide">
+<h3 class="h3">Who stayed behind (2)</h3>
+<p class="meta read">Their role was changed by hand, so leaving the group did not end their access. Keep them, or remove them.</p>
+<ul class="rows">
+<li>
+<div>
+<p class="name any">@priya</p>
+<p class="meta any">Admin of Acme Labs &middot; left "Engineering" Dec 17, 2026, 10:20 AM</p></div>
+<div class="acts"><button type="button" class="btn btn-s">Keep<span class="vh"> @priya</span></button><button type="button" class="btn btn-s" aria-expanded="false">Remove<span class="vh"> @priya</span></button></div></li>
+<li>
+<div>
+<p class="name any">@jonas</p>
+<p class="meta any">Maintainer of Acme Labs, team Payments &middot; left "Ledger" Dec 16, 2026, 8:02 AM</p></div>
+<div class="acts"><button type="button" class="btn btn-s">Keep<span class="vh"> @jonas</span></button><button type="button" class="btn btn-s" aria-expanded="true" aria-controls="stay-box">Remove<span class="vh"> @jonas</span></button></div>
+<div class="full">
+<div class="box wide" id="stay-box" role="group" aria-labelledby="stay-h">
+<h4 class="h3" id="stay-h">Remove @jonas from Acme Labs, team Payments?</h4>
+<p class="small read">They lose their access there.</p>
+<div class="row"><button type="button" class="btn">Remove</button><button type="button" class="btn btn-1 is-focus">Decide later</button></div></div></div></li></ul></div></div>
 <div class="spec">
 <p class="cap">SAML 2.0 identity</p>
 <div class="form">

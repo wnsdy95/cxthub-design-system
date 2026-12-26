@@ -14,6 +14,19 @@ This repository decides how that product looks and feels.
 [`components/COVERAGE.md`](components/COVERAGE.md) maps every cxthub screen to the
 page that shows it.
 
+**v2.19** adds four rules that came from building v2.18 into the app.
+
+- **Safe answers** (section 27). A safe answer never has the word of another button in the same row
+  that does something. Before somebody who stayed behind is removed, it says "Decide later".
+- **GitHub teams** (section 47). Removing the link of a team asks first, and the question says what
+  becomes of the people in it.
+- **Who stayed behind** (section 48). The list and its two buttons are described and drawn. The table
+  of tabs names the forms of an enterprise under the tab where the app has them.
+- **Guide** (section 53). In a list of commits the numbers may follow time. The chosen line of a menu
+  in a terminal is printed, so it is not bold.
+- **Top bar** (section 3). On a profile the owner is the name and stays on a small screen.
+- **Tokens.** None added, renamed or removed.
+
 **v2.18** puts the search of a repository on every tab and finishes the safe answers.
 
 - **Top bar** (section 3). The search field stands in the bar on every tab of a repository, its

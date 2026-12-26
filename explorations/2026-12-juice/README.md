@@ -192,7 +192,10 @@ Everything below that is not in the product is marked **proposal**.
   it in the side list, where the app has none. `swiss/repository.html` draws the bar of a phone on
   Sessions and on the other tabs.
 - **Guide**, `swiss/guide.html`: a new page in the layout of the legal pages, with a picture of the
-  app and its numbers, a terminal, steps with commands, and prompts for an agent.
+  app and its numbers, a terminal, steps with commands, and prompts for an agent. The menu of Codex
+  shows a chosen line that nobody typed.
+- **Questions**: `swiss/account.html` has the one before the link of a GitHub team is removed, and
+  `swiss/organization.html` the list of who stayed behind, with "Decide later".
 - **Drop-down**, `swiss/dropdown.html`: a new page with both looks of the component, on
   paper and on the slab, in every state.
 
