@@ -87,6 +87,11 @@ function toLogo(x, y) {
   const u = Math.min(N - 1.01, Math.max(0, (x - 132) * k - .5)), v = Math.min(N - 1.01, Math.max(0, (y - 123) * k - .5)), i = Math.floor(u), j = Math.floor(v), n = j * N + i, e = u - i;
   return mix(mix(map[n], map[n + 1], e), mix(map[n + N], map[n + N + 1], e), v - j);
 }
+// The tail where the logo has it; and the gallop seen from behind, where the tail is what tells how the dog feels: it
+// waits at each side and crosses quickly, once in two strides. The lower the camera (low: 0 to 1), the lower the tail, or
+// it would meet the ears.
+const HOME = { tail: -54.3, curl: 36.5, flick: -29, brush: 35.4, plume: 1.57 };
+const REAR = (phase, low = 0) => { const a = phase * TAU / 2, s = Math.sin(a - .2), p = Dog.gallop(phase, { tail: -10 - 36 * low - (50 - 26 * low) * s * s + 150 * (1 - .3 * low) * s * s * (1 - s * s), curl: 16 + 16 * s * s, flick: 0, brush: 30, wag: -98 * s * (1.4 - .4 * s * s), swish: -20 * Math.sin(a - .85), sweep: 32 }); p.ear = .31 + p.ear * .2; return p; };
 // The logo's outline, alive: it breathes, wags its tail and looks up.
 function seated(now, look) {
   const wag = .13 * Math.sin(now / 78), breath = .007 * Math.sin(now / 640), turn = (x, y, cx, cy, a) => { const c = Math.cos(a), s = Math.sin(a); return [cx + (x - cx) * c - (y - cy) * s, cy + (y - cy) * c + (x - cx) * s]; };
@@ -208,21 +213,20 @@ function draw(t, run = film(t)) {
 
   // ---- The dog ----
   if (lp < 1) {
-    // From behind, the tail is what tells how it feels: it swings once in two strides, out when the legs are stretched.
-    const home = { tail: -75, curl: 46, brush: 28, plume: .42 }, drift = (k) => .6 * k + .4 * k * k;      // home: the tail where the logo has it
-    const rear = Dog.gallop(phase, { tail: 60, curl: 8, brush: 26, plume: .85, wag: 96 * Math.sin(phase * TAU / 2 - .35) }); rear.ear = .2 + rear.ear * .3;
+    const drift = (k) => .6 * k + .4 * k * k, rear = REAR(phase, tilt);
     let p, x = mix(L.sit[0], L.dog, set), yy = y, z = size, flow = 0, far = 0;
     if (t < T.gulp[0]) {
-      const look = t < 60 ? Math.max(0, Math.sin(run.now / 2600 * TAU) - .72) * .3 : .1 * ease(unit(t, [T.hop[0], 420])), sit = { ...Dog.SIT, ...home, nod: Dog.SIT.nod + 6 };
-      const B = Dog.BOW, s = (t - T.wiggle[0] + 300) / 36, wig = { ...B, th: 90 + 13 * Math.sin(s), tail: B.tail + 24 * Math.sin(s - .9), crouch: B.crouch + 4 * Math.sin(s), nod: B.nod + 8 };
+      const look = t < 60 ? Math.max(0, Math.sin(run.now / 2600 * TAU) - .72) * .3 : .1 * ease(unit(t, [T.hop[0], 420])), sit = { ...Dog.SIT, ...HOME, nod: Dog.SIT.nod + 6 };
+      const B = Dog.BOW, s = (t - T.wiggle[0] + 300) / 36, wig = { ...B, th: 90 + 13 * Math.sin(s), tail: B.tail - 4 + 16 * Math.sin(s - .9), curl: B.curl - 2 + 4 * Math.sin(s - 1.9), crouch: B.crouch + 4 * Math.sin(s), nod: B.nod + 8 };
       p = track(t, [[0, sit], [T.bow[0], sit], [T.bow[1], wig], [T.wiggle[1], wig], [T.coil[1], Dog.COIL, out], [T.spring[0] + 190, Dog.LEAP, out], [T.spring[1], Dog.DROP, drift]]);
+      if (t > T.coil[0] && t < T.coil[1]) { const k = ease(unit(t, T.coil)); p.tail = mix(wig.tail, Dog.COIL.tail, k); p.curl = mix(wig.curl, Dog.COIL.curl, k); }      // the tail comes after the body
       flow = 1 - ease(unit(t, [400, T.bow[0]])); far = flow && seated(run.now, look);      // it begins as the logo
       const j = unit(t, T.spring), air = 4 * j * (1 - j); yy -= air * H * (small ? .1 : .15); x = mix(mix(L.sit[0], L.leap, j), L.dog, inout(unit(t, T.near)));      // one long leap through the sentence
       p = Dog.blend(p, Dog.gallop(phase), ease(unit(t, [T.spring[1] - 60, T.spring[1] + 110]))); p.crouch += 26 * Math.sin(Math.PI * unit(t, [T.spring[1] - 20, T.spring[1] + 210]));
     } else {
       // It leaps after the dot, and turns in the dark until we are above and behind it.
       const fly = unit(t, T.fly), own = Dog.blend(Dog.gallop(phase), Dog.COIL, .8 * ease(unit(t, [T.fly[0] - 130, T.fly[0] - 20]))), touch = T.road[0] + 420;
-      p = Dog.blend(Dog.blend(own, Dog.LEAP, out(unit(fly, [0, .5]))), Dog.DROP, drift(unit(t, [5800, 6700]))); p = Dog.blend(p, rear, ease(unit(t, [touch - 80, touch + 260]))); const low = ease(unit(t, [6100, 6480])); p.ear = Math.min(p.ear, mix(1, .3, low)); p.tail = mix(p.tail, 12, low); p.curl *= 1 - .6 * low; p.th = mix(90, 180, orbit); p.el = mix(8, el, orbit); p.lens = mix(1100, 3200, orbit);
+      p = Dog.blend(Dog.blend(own, Dog.LEAP, out(unit(fly, [0, .5]))), Dog.DROP, drift(unit(t, [5800, 6700]))); const low = ease(unit(t, [6100, 6480])); p.ear = Math.min(p.ear, mix(1, .42, low)); p.sweep = mix(p.sweep, 28, low); p.tail = mix(p.tail, 12, low); p.curl *= 1 - .6 * low; { const o = ease(unit(t, [6420, 6760])); p.wag = -80 * o; p.swish = -30 * o; p.curl += 14 * o; } p = Dog.blend(p, rear, ease(unit(t, [touch - 80, touch + 260]))); p.th = mix(90, 180, orbit); p.el = mix(8, el, orbit); p.lens = mix(1100, 3200, orbit);
       p.crouch += 22 * Math.sin(Math.PI * unit(t, [touch - 10, touch + 220])); x = mix(L.dog, W / 2, ease(fly)); yy = mix(L.y, H * .64, ease(fly)) - Math.sin(Math.PI * unit(t, [T.fly[0], touch])) * H * .06;
       if (spot) {
         const lean = 1 - unit(lp, [0, .1]); x = mix(x, spot[0], orbit); yy = mix(yy, spot[1], orbit); z = mix(L.size, spot[2], orbit);
@@ -231,10 +235,11 @@ function draw(t, run = film(t)) {
       if (lp > 0) {
         // The last leap: it gathers, goes up in front of the moon, turns to the side in the air, and sits down in the
         // middle, and its outline flows into the logo's.
-        const R = lp > .75 ? disc[2] : L.R, mx = lp > .75 ? disc[0] : W / 2, my = lp > .75 ? disc[1] : L.my, from = [x, yy, z], tail = { tail: 60, curl: 14, brush: 28 }, end = { ...Dog.SIT, ...home, el: 0 }, q0 = { ...rear, th: 180, el, lens: 3200 }, up = { ...Dog.LEAP, th: 180, el: 8, lens: 2400 }, over = { ...Dog.LEAP, th: 100, el: 4, lens: 2000, pitch: 4 }, reach = { ...Dog.DROP, th: 90, el: 0, lens: 2000 }, down = { ...Dog.SIT, ...tail, el: 0, crouch: Dog.SIT.crouch + 12, nod: Dog.SIT.nod + 10, ear: .2 };
-        const leap = (l) => { const f = unit(l, [.12, .79]); return [track(l, [[0, q0], [.12, { ...Dog.COIL, th: 180, el, lens: 3200, crouch: 64, h1z: -240, h2z: -250, nod: 0, tail: 90, long: -10, ear: .16 }], [.24, up, out], [.5, over], [.7, reach], [.82, { ...Dog.LAND, th: 86, el: 0 }], [.9, down], [.96, end], [1, end]]),
+        const R = lp > .75 ? disc[2] : L.R, mx = lp > .75 ? disc[0] : W / 2, my = lp > .75 ? disc[1] : L.my, from = [x, yy, z], tail = { tail: 60, curl: 14, brush: 28 }, end = { ...Dog.SIT, ...HOME, el: 0 }, q0 = { ...rear, th: p.th, roll: p.roll, el, lens: 3200 }, up = { ...Dog.LEAP, tail: 6, curl: 20, wag: -78, swish: -30, ear: .5, sweep: 28, th: 180, el: 8, lens: 2400 }, over = { ...Dog.LEAP, th: 100, el: 4, lens: 2000, pitch: 4 }, reach = { ...Dog.DROP, th: 90, el: 0, lens: 2000 }, down = { ...Dog.SIT, ...tail, el: 0, crouch: Dog.SIT.crouch + 12, nod: Dog.SIT.nod + 10, ear: .2 };
+        const leap = (l) => { const f = unit(l, [.12, .79]); return [track(l, [[0, q0], [.12, { ...Dog.COIL, th: 180, el, lens: 3200, crouch: 64, h1z: -240, h2z: -250, nod: 0, tail: -14, curl: 16, wag: -72, swish: -24, long: -10, ear: .38, sweep: 26 }], [.24, up, out], [.5, over], [.7, reach], [.82, { ...Dog.LAND, th: 86, el: 0 }], [.9, down], [.96, end], [1, end]]),
           mix(from[0], mx + R * .084, ease(f)), mix(from[1], my + R * .84, ease(f)) - 4 * f * (1 - f) * H * (small ? .2 : .16), mix(from[2], FIT * R / 361.6, ease(f) * .3 + into(f) * .55 + ease(unit(l, [.76, .9])) * .15)]; };
-        [p, x, yy, z] = leap(lp); flow = ease(unit(lp, [.92, 1])); far = flow && ((u, v) => toLogo(u * FIT + 543, v * FIT + 807) / FIT);
+        // A tail that comes from the left passes low, clear of the ear.
+        [p, x, yy, z] = leap(lp); p.tail -= 34 * Math.sin(Math.PI * unit(lp, [0, .12])) * unit(rear.wag, [0, 60]); flow = ease(unit(lp, [.92, 1])); far = flow && ((u, v) => toLogo(u * FIT + 543, v * FIT + 807) / FIT);
       }
     }
     flip(Dog.outline(p, new Path2D(), x, yy, z, flow, far));

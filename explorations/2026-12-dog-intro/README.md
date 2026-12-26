@@ -65,17 +65,22 @@ Times are in ms. `chase.html?t=1800` shows any moment as a still, and
 | File | What it is |
 |---|---|
 | `chase.html` | The page: the first screen, the canvas, the product as real HTML, a description for screen readers, and the section after the intro. |
-| `dog.js` | The dog: its volumes, its poses, its gallop, and the one line drawn around it. |
+| `dog.js` | The dog: its shape, its poses, its gallop, and the one line drawn around it. |
 | `chase.js` | The film, `draw(t)`. No library, no WebGL. |
 | `chase-drive.js` | Scroll, the two clocks, and playing an action to its end. |
 | `chase.css` | The first screen and the product, on the v2 tokens. |
 | `run/` | Recordings of a real scroll at 1440 and 375 in both themes, and a storyboard. |
 
-- **The dog is drawn live.** It is made of rounded volumes with the proportions of
-  the owner's own videos. Every frame they are posed, turned to the camera and
-  flattened, and one smooth line is drawn around all of them, so that the dog can
-  be seen from any side and has no steps between its poses. The sitting pose is
-  fitted to the logo's outline.
+- **The dog is drawn live.** It has the proportions of the owner's own videos, and
+  is made of a few brush strokes: one from the rump to the neck, one for each leg,
+  each ear and the tail, and a round head. Every frame they are posed, turned to
+  the camera and flattened, and one smooth line is drawn around all of them, so
+  that the dog can be seen from any side and has no steps between its poses.
+- **The tail** is slim, thins to a round tip and is always bent, never a straight
+  stick. Its middle comes after its root, and its tip after that. Seen from behind
+  it waits at each side and crosses quickly.
+- **The sitting pose** is fitted to the logo's outline, tail included, so that the
+  dog and the logo turn into each other with little change.
 - **The gallop** has eight keys: gathered in the air, hind paws down, the push,
   leaving the ground, stretched in the air, front paws down, over them, and up
   again. Each leg has a curve of its own; ears and tail come after the body.
@@ -91,11 +96,11 @@ In headless Chromium, on a software renderer:
 
 | What | Result |
 |---|---|
-| Frames while scrolling, 1440 x 900 | 60 per second, 2.3 ms of script per frame (median) |
+| Frames while scrolling, 1440 x 900 | 60 per second, 2.7 ms of script per frame (median) |
 | Frames while scrolling, 375 x 760 at 2x with the CPU slowed 4 times | 31 per second. A device that cannot keep up gets fewer pixels. |
-| Flashes in the worst second (WCAG 2.3.1 allows 3) | 2.5 while scrolling and 3 when the page stands still in the bars, both beside the galloping dog. Counted where the same pixels, at least a quarter of a 341 x 256 window, turn lighter and darker together. |
+| Flashes in the worst second (WCAG 2.3.1 allows 3) | 2.5 while scrolling, and 2.5 when the page stands still in the bars, both beside the galloping dog. Counted where the same pixels, at least a quarter of a 341 x 256 window, turn lighter and darker together. |
 | Contrast | every pair in `contrast.json` passes, in both themes |
-| Size | 126 kB with the shared styles, 40 kB compressed, and 63 kB of web fonts |
+| Size | 131 kB with the shared styles, 41 kB compressed, and 63 kB of web fonts |
 
 Not done yet: a real phone, and a test for flashes with PEAT or a Harding tool. A
 count that takes any change in the window, not the same pixels, gives up to 7
