@@ -1,0 +1,179 @@
+/* The dog intro, on the design system's v2 tokens. chase.js draws the film on a canvas in two colors, the page's own
+   white and black; this file lays out the first screen, the product at the end of the film and the section after it. */
+:root {
+  --f-light: var(--color-on-slab);                                    /* the film's two colors */
+  --f-dark: light-dark(var(--color-ink), var(--color-paper));
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { color-scheme: light dark; }
+/* Until Arimo is there, a face with the same widths stands in for it, so that no word moves when it comes. */
+body { background: var(--color-paper); color: var(--color-ink); font-family: Arimo, Arial, "Liberation Sans", Helvetica, var(--font-sans); font-size: var(--font-size-14); line-height: var(--line-height-14); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible, button:focus-visible, .cmd:focus-visible { outline: var(--focus-width) solid var(--color-focus); outline-offset: var(--focus-offset-inset); }
+.defs, #probe { position: absolute; }
+
+/* The first screen: the sentence stands on the line the film is played on (chase.js: L.y), with its full stop, and the
+   dog beside it. The film lifts both off the page; without a script they stay. */
+.intro { --line: 76.5lvh; position: relative; }
+.hero { position: relative; min-height: 100lvh; }
+.pin { position: relative; z-index: 0; height: 100lvh; overflow: hidden; background: var(--color-paper); }
+#stage { display: block; width: 100%; height: 100%; }
+.intro:not(.is-drawn) #stage, html:not(.is-live) .film { display: none; }      /* until the film's first picture is there, and without the film */
+#probe, .stop, #app { forced-color-adjust: none; }
+.nav { position: relative; z-index: 3; display: flex; align-items: center; gap: var(--space-6); padding: var(--space-5) var(--space-7); }
+.nav-word { margin-right: auto; font-size: var(--font-size-24); line-height: var(--line-height-24); letter-spacing: var(--letter-spacing-title); }
+.nav nav { display: flex; gap: var(--space-6); }
+.nav a { padding: var(--space-1) 0; }
+.nav nav a:hover { text-decoration: underline; text-underline-offset: var(--space-1); }
+.theme { background: var(--color-slab); }
+.theme label:has(:checked:focus-visible) { outline-color: var(--color-slab); }
+
+
+.offer { position: relative; z-index: 3; display: grid; grid-template-columns: minmax(0, 1fr) minmax(50%, max-content); column-gap: var(--space-7); padding: var(--space-6) var(--space-7) 0; }
+.offer p { max-width: var(--layout-width-3); font-size: var(--font-size-18); line-height: var(--line-height-18); letter-spacing: var(--letter-spacing-ui); }
+.offer .cmd { margin-top: var(--space-2); font-size: var(--font-size-11); }
+.title { -webkit-text-size-adjust: none; text-size-adjust: none; position: absolute; left: var(--space-7); top: var(--line); margin-top: .1235em; transform: translateY(-100%); font-size: min(9.1vw, 17svh); line-height: .94; font-weight: var(--font-weight-regular); letter-spacing: -.045em; white-space: nowrap; }
+.stop { display: inline-block; width: .2em; height: .2em; margin-left: .07em; border-radius: 50%; background: var(--color-ink); }
+.line { white-space: nowrap; }
+.seat { width: auto; height: 1.28em; margin: -.7em 0 0 1.42em; fill: var(--color-ink); overflow: visible; }
+.say { position: absolute; z-index: 1; top: 0; left: 0; right: 0; pointer-events: none; }
+.is-drawn :is(.stop, .seat) { visibility: hidden; }      /* the canvas has them from here */
+.on-phone { display: none; }
+.go { display: inline-flex; align-items: center; min-height: var(--button-height-large); padding: var(--space-2) var(--button-padding-x-large); background: var(--color-ink); color: var(--color-paper); white-space: nowrap; }
+.go:focus-visible { outline-offset: var(--focus-offset); }
+.go:hover { background: var(--color-paper); color: var(--color-ink); box-shadow: inset 0 0 0 var(--border-width-hairline) var(--color-ink); }
+.cmd { display: block; padding: var(--space-1) 0; font-family: var(--font-mono); font-size: var(--font-size-12); line-height: var(--line-height-12-read); overflow-wrap: anywhere; user-select: all; }
+
+.over { position: absolute; z-index: 2; top: 0; left: 0; right: 0; height: 0; }
+.tools { display: none; }
+
+@media screen {
+  .is-live .intro { height: calc(100lvh + 520vh); }
+  .is-live .frame { position: sticky; top: 0; height: 100lvh; overflow: clip; }      /* the first screen, the sentence and the canvas, pinned as one */
+  .is-live .hero { position: absolute; top: 0; left: 0; right: 0; z-index: 3; min-height: 0; }
+  .is-live .tools { position: absolute; left: var(--space-7); top: calc(100svh - var(--space-7)); display: flex; transform: translateY(-50%); background: var(--color-slab); color: var(--color-on-slab); font-size: var(--font-size-12); line-height: var(--line-height-12); white-space: nowrap; }
+  .is-done .tools:not(:focus-within) { visibility: hidden; }      /* nothing is left to skip */
+  .tools > * { padding: var(--space-1) var(--space-2); }
+  .tools :is(a, button):hover { text-decoration: underline; text-underline-offset: var(--space-half); }
+  .tools :is(a, button):focus-visible { outline-color: var(--color-mark); }
+  .tools button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+  .tools button[aria-pressed=true] { background: var(--color-on-slab); color: var(--color-slab); }
+  .tools button[aria-pressed=true]:focus-visible { outline-color: var(--color-slab); }
+  .is-live #app { visibility: hidden; }
+  .is-film .intro { height: 100lvh; }
+  .is-film .over, .is-film .start { display: none; }
+  .is-film .hero > * { visibility: hidden; }
+}
+
+/* The product, over the whole screen, in the film's two colors: a circle opens it out of the logo in its corner. The rim is the circle's edge. */
+#app { position: absolute; inset: 0; overflow: hidden; --lane-1: var(--color-ink-muted); --lane-2: var(--color-ink-muted); --agent-claude: currentColor; --agent-codex: transparent; }
+#app .ag-codex::before { box-shadow: inset 0 0 0 var(--border-width-hairline) currentColor; }
+.a-page { --zoom: 1.24; display: grid; grid-template-rows: auto minmax(0, 1fr); width: calc(100% / var(--zoom)); height: calc(100% / var(--zoom)); transform: scale(var(--zoom)); transform-origin: 0 0; background: var(--color-paper); color: var(--color-ink); text-align: left; }
+.a-slot { flex: none; width: var(--space-7); height: var(--space-7); margin-right: var(--space-1); border-radius: 50%; background: var(--color-on-slab); color: var(--f-dark); overflow: hidden; }
+.a-slot svg { display: block; width: 100%; height: 100%; fill: currentColor; }
+.rim { position: absolute; visibility: hidden; border-radius: 50%; box-shadow: 0 0 0 var(--border-width-strong) var(--color-on-slab); }
+
+/* The product: a top bar on the slab, the commit list with its graph, and the session behind the selected commit. */
+.a-top { padding: 0 var(--space-6); background: var(--color-slab); color: var(--color-on-slab); }
+.a-bar { display: flex; align-items: center; gap: var(--space-3); min-height: calc(var(--space-9) + var(--space-1)); }
+.a-word { font-size: var(--font-size-20); line-height: var(--line-height-20-tight); letter-spacing: var(--letter-spacing-ui); }
+.a-repo { margin-left: var(--space-3); color: var(--color-on-slab-soft); }
+.a-repo b { color: var(--color-on-slab); }
+.a-top .b { background: none; padding: var(--space-hair) var(--space-2); border: var(--border-width-hairline) solid var(--color-on-slab-muted); color: var(--color-on-slab-soft); font-family: var(--font-mono); font-size: var(--font-size-11); line-height: var(--line-height-11); }
+.a-user { display: flex; align-items: center; gap: var(--space-2); margin-left: auto; font-family: var(--font-mono); font-size: var(--font-size-12); }
+.a-user i { width: var(--space-2); height: var(--space-2); background: var(--color-on-slab); }
+.a-tabs { display: flex; gap: var(--space-6); border-top: var(--border-width-hairline) solid var(--color-slab-rule); font-size: var(--font-size-13); line-height: var(--line-height-13); color: var(--color-on-slab-soft); }
+.a-tabs span { padding: var(--space-2) 0; white-space: nowrap; }
+.a-tabs code { margin-left: var(--space-1); font-family: var(--font-mono); font-size: var(--font-size-11); }
+.a-tabs .is-on { color: var(--color-on-slab); font-weight: var(--font-weight-bold); box-shadow: inset 0 calc(var(--space-half) * -1) 0 var(--color-on-slab); }
+.a-body { background: var(--color-paper); display: grid; grid-template-columns: 46% minmax(0, 1fr); min-height: 0; }
+.a-commits { display: grid; grid-template-rows: auto minmax(0, 1fr); min-width: 0; min-height: 0; border-right: var(--border-width-hairline) solid var(--color-ink); }
+.a-h { display: flex; gap: var(--space-2); padding: var(--space-3) var(--space-5); border-bottom: var(--border-width-hairline) solid var(--color-ink); font-family: var(--font-mono); font-size: var(--font-size-11); line-height: var(--line-height-label); font-weight: var(--font-weight-bold); letter-spacing: var(--letter-spacing-label); text-transform: uppercase; }
+.a-h span { font-weight: var(--font-weight-regular); }
+.a-list { list-style: none; max-height: round(down, 100%, var(--graph-row-height-two-line)); overflow: hidden; }      /* whole rows only */
+.a-row { position: relative; height: var(--graph-row-height-two-line); padding: var(--space-4) var(--space-5) 0 calc(var(--space-10) + var(--space-3)); border-bottom: var(--border-width-hairline) solid var(--color-hairline); }
+.a-row .a-rail { position: absolute; left: var(--space-2); top: 0; }
+.a-line1 { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); }
+.a-sub { font-weight: var(--font-weight-bold); letter-spacing: var(--letter-spacing-ui); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.a-sha { flex: none; font-family: var(--font-mono); font-size: var(--font-size-12); line-height: var(--line-height-12); color: var(--color-ink-soft); }
+.a-line2 { display: flex; align-items: center; gap: var(--space-2); margin-top: var(--space-1); font-size: var(--font-size-12); line-height: var(--line-height-12); color: var(--color-ink-soft); white-space: nowrap; }
+.ag { font-family: var(--font-mono); font-size: var(--font-size-12); color: var(--color-ink); }
+.ag::before { content: ""; display: inline-block; width: var(--graph-label-swatch-size); height: var(--graph-label-swatch-size); margin-right: var(--space-1); background: var(--agent-claude); }
+.ag-codex::before { background: var(--agent-codex); }
+/* The selected commit: an ink row, with the lanes' colors for an ink ground. */
+.a-row.is-sel { background: var(--color-ink); color: var(--color-paper); --lane-main: var(--lane-main-on-ink); --lane-1: var(--color-on-ink-soft); --graph-ground: var(--color-ink); }
+.a-row.is-sel :is(.a-sha, .a-line2) { color: var(--color-on-ink-soft); }
+.a-row.is-sel .ag { color: var(--color-paper); }
+.a-row.is-sel .cg-branch { border-color: var(--color-paper); --lane-1: var(--color-ink-muted); }
+.a-read { min-width: 0; min-height: 0; padding: var(--space-5) var(--space-7); overflow: hidden; }
+.a-read h3 { font-size: var(--font-size-20); line-height: var(--line-height-20); font-weight: var(--font-weight-bold); letter-spacing: var(--letter-spacing-ui); }
+.a-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); margin-top: var(--space-2); font-size: var(--font-size-13); line-height: var(--line-height-13); color: var(--color-ink-soft); }
+.a-meta code { font-family: var(--font-mono); font-size: var(--font-size-12); color: var(--color-ink); }
+.a-lab { margin-top: var(--space-5); padding-top: var(--space-3); border-top: var(--border-width-hairline) solid var(--color-ink); font-family: var(--font-mono); font-size: var(--font-size-11); line-height: var(--line-height-label); font-weight: var(--font-weight-bold); letter-spacing: var(--letter-spacing-label); text-transform: uppercase; }
+.a-turn { max-width: var(--layout-measure, 100%); margin-top: var(--space-4); font-size: var(--font-size-14); line-height: var(--line-height-14-read); }
+.a-turn b { display: block; margin-bottom: var(--space-half); font-family: var(--font-mono); font-size: var(--font-size-12); line-height: var(--line-height-12); }
+.a-cut { display: grid; grid-template-columns: 1fr auto; gap: var(--space-half) var(--space-3); margin-top: var(--space-5); padding-top: var(--space-3); border-top: var(--border-width-hairline) solid var(--color-hairline); font-family: var(--font-mono); font-size: var(--font-size-12); line-height: var(--line-height-12-read); }
+/* Where the intro ends. */
+.start { position: relative; z-index: 3; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-content: center; gap: var(--space-7); min-height: 100svh; padding: var(--space-11) var(--space-7); border-top: var(--border-width-hairline) solid var(--color-ink); background: var(--color-paper); }
+.start:focus { outline: none; }
+.start .seat { height: 1.1em; margin: -.4em 0 0 .3em; }
+.start h2 { max-width: var(--layout-width-4); font-size: min(var(--font-size-72), 5vw); line-height: 1.04; font-weight: var(--font-weight-regular); letter-spacing: var(--letter-spacing-display); }
+.start-do { max-width: var(--layout-width-4); }
+.start-do p { font-size: var(--font-size-18); line-height: var(--line-height-20); }
+.start-do .go { margin-top: var(--space-6); }
+.start-do h3 { margin-top: var(--space-9); padding-top: var(--space-3); border-top: var(--border-width-hairline) solid var(--color-ink); font-family: var(--font-mono); font-size: var(--font-size-11); line-height: var(--line-height-label); text-transform: uppercase; }
+
+@media (max-height: 560px) {        /* a low window, a phone on its side */
+  .nav { padding-block: var(--space-3); }
+  .offer { padding-top: var(--space-2); }
+  .offer .cmd { display: none; }
+}
+@media (max-width: 800px) {        /* the narrow page: the product shows three commits, and the conversation behind the selected one */
+  .nav { gap: var(--space-4); }
+  .offer p { font-size: var(--font-size-15); line-height: var(--line-height-15); }
+  .offer .cmd { display: none; }      /* nobody installs it on a phone; it is in the section below */
+  .start { grid-template-columns: minmax(0, 1fr); padding: var(--space-10) var(--space-4); }
+  .start h2 { font-size: min(var(--font-size-43), 11vw); line-height: 1; }
+  .a-page { --zoom: 1; }
+  .a-top { padding: 0 var(--space-3); }
+  .a-bar { min-height: var(--space-8); gap: var(--space-2); }
+  .a-word { font-size: var(--font-size-18); line-height: var(--line-height-18); }
+  .a-body { grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); }
+  .a-commits { border-right: 0; grid-template-rows: minmax(0, 1fr); }
+  .a-row { padding: var(--space-4) var(--space-3) 0 calc(var(--space-9) + var(--space-2)); }
+  .a-row .a-rail { left: 0; }
+  .a-row .ag, .a-row:nth-child(n + 4) { display: none; }
+  .a-h, .a-meta, .a-repo, .a-top .b, .a-user, .a-tabs { display: none; }
+  .a-read { padding: var(--space-4) var(--space-3); border-top: var(--border-width-hairline) solid var(--color-ink); }
+  .a-read .a-lab { margin-top: var(--space-3); }
+}
+@media (max-width: 800px) and (max-aspect-ratio: 1/1) {        /* a phone held upright: four lines, one button (chase.js asks the same) */
+  .intro { --line: 70lvh; }
+  .nav { padding: var(--space-3) var(--space-4); }
+  .nav nav .wide { display: none; }
+  .on-phone { display: inline; }
+  .title { left: var(--space-4); font-size: min(17vw, 9.6svh); }
+  .seat { height: .94em; margin-top: -.4em; margin-left: .12em; }
+  .offer { display: block; padding: var(--space-3) var(--space-4) 0; }
+  .offer .go { margin-top: var(--space-3); }
+  .is-live .tools { left: var(--space-4); }
+}
+@media screen and (max-width: 800px) and (max-aspect-ratio: 1/1) { .is-live .intro { height: calc(100lvh + 430vh); } }
+@media (max-width: 800px) and (max-aspect-ratio: 1/1) and (max-height: 520px) { .title { font-size: min(17vw, 7.6svh); } }
+@media (min-width: 600px) and (max-width: 800px) and (min-height: 800px) and (max-aspect-ratio: 1/1) { .title { font-size: min(17vw, 13svh); } }
+@media (max-height: 299px), (max-height: 420px) and (max-width: 500px) {        /* a page enlarged three or four times: no film (chase.html and chase-drive.js ask the same), and nothing on top of anything */
+  .nav { flex-wrap: wrap; }
+  .offer { display: block; }
+  .offer .go { margin-top: var(--space-3); white-space: normal; }
+  .title { position: static; margin: var(--space-6) var(--space-4); transform: none; font-size: 9vw; }
+  .say { position: static; }
+  .hero { min-height: 0; }
+}
+@media print {
+  .title { opacity: 1 !important; }
+  .hero { transform: none !important; }
+  .is-drawn :is(.stop, .seat) { visibility: visible; }
+  #app { visibility: visible !important; clip-path: none !important; }
+  .film { display: none; }
+}
