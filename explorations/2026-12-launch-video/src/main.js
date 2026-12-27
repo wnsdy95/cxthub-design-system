@@ -1,17 +1,16 @@
 // The page: draws one frame when render.mjs asks for it, or plays the film slowly when opened by hand.
-import { makeFilm } from './film.js';
-import { ACTIVITY } from './activity.js';
 
 const FONTS = [['Arimo', 'arimo/files/arimo', 400], ['Arimo', 'arimo/files/arimo', 700], ['Roboto Mono', 'roboto-mono/files/roboto-mono', 400], ['Roboto Mono', 'roboto-mono/files/roboto-mono', 700]];
 await Promise.all(FONTS.map(async ([name, path, weight]) => {
   const face = new FontFace(name, `url(./node_modules/@fontsource/${path}-latin-${weight}-normal.woff2)`, { weight: String(weight) });
   document.fonts.add(await face.load());
 }));
-const ask = new URLSearchParams(location.search);
+const ask = new URLSearchParams(location.search), demo = ask.get('film') === 'handoff';
+const { makeFilm } = await import(demo ? './handoff.js' : './film.js'), { ACTIVITY } = await import('./activity.js');
 const canvas = document.getElementById('film');
 const film = makeFilm(canvas, Number(ask.get('w') ?? 1920), Number(ask.get('h') ?? 1080));
 window.film = film;
-window.activityIsReal = ACTIVITY.real;
+window.activityIsReal = demo || ACTIVITY.real;
 /** Draws a frame and posts it to the renderer. */
 window.shoot = async (t, length, quality, scale, to) => {
   film.frame(t, length, quality);

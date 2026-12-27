@@ -18,7 +18,7 @@ node render.mjs rough                       # 960x540, 30 fps
 node render.mjs rough --from 20 --to 26     # a part of it
 node render.mjs master                      # 1920x1080, 60 fps
 node render.mjs portrait                    # 1080x1350, 60 fps
-node render.mjs captions                    # out/launch.srt
+node render.mjs captions                    # out/cxthub-launch.srt
 python3 flicker.py out/cxthub-launch-rough.mp4 30   # needs numpy; the last number is the frame rate
 ```
 
@@ -36,6 +36,23 @@ static server and open `/explorations/2026-12-launch-video/index.html?play`.
 | `src/activity.js` | the numbers of scene 7 |
 | `src/film.js` | the band with the lines, scenes 8 and 9, motion blur |
 | `flicker.py` | checks that nothing flashes more than three times a second over a large area |
+
+## The 30-second demo
+
+`--film handoff` makes a second, shorter film with the same commands, for example
+`node render.mjs master --film handoff`. In it alex fixes a bug with an agent, and mina's agent finds what alex said.
+
+| File | What it holds |
+|---|---|
+| `src/handoff-story.js` | the lines, and what stands in the two windows |
+| `src/handoff.js` | the drawing |
+| `src/handoff-commit.png` | CXTHub's own page of that commit, as mina saw it |
+
+It shows what happened. On 2026-12-27 two Claude Code sessions ran on a test repository, for two people with separate
+accounts on a CXTHub server built from its source. mina's prompt did not mention earlier sessions. The words in the
+windows are quoted from the two session records, `...` marks what was left out, and waiting was cut; the film says so.
+The windows are drawn in this repository's style and are not a recording of a terminal. The server ran on one computer,
+and a small program there stood in for the few GitHub reads it makes.
 
 ## Before the master
 
