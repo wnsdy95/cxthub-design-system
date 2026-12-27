@@ -6,7 +6,7 @@
 //   node render.mjs master           1920x1080, 60 fps
 //   node render.mjs portrait         1080x1350, 60 fps
 //   node render.mjs captions         out/cxthub-launch.srt
-// With --film handoff each of them makes the 30-second demo instead.
+// With --film handoff or --film research each of them makes that demo instead.
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
@@ -18,12 +18,12 @@ import { availableParallelism } from 'node:os';
 const here = fileURLToPath(new URL('.', import.meta.url)), root = join(here, '..', '..');
 const [mode = 'rough', arg] = process.argv.slice(2), option = (name, other) => { const i = process.argv.indexOf(`--${name}`); return i < 0 ? other : process.argv[i + 1]; };
 const film = option('film', 'launch');
-if (!['launch', 'handoff'].includes(film)) throw new Error('--film is launch or handoff');
+if (!['launch', 'handoff', 'research'].includes(film)) throw new Error('--film is launch, handoff or research');
 const out = join(here, 'out');
 mkdirSync(out, { recursive: true });
 
 // The demo's file also draws, so only its lines are read from it.
-const { LINES, END } = film === 'launch' ? await import('./src/story.js') : await import('./src/handoff-story.js');
+const { LINES, END } = film === 'launch' ? await import('./src/story.js') : await import(`./src/${film}-story.js`);
 
 if (mode === 'captions') {
   const stamp = (s) => { const ms = Math.round(s * 1000), p = (v, n = 2) => String(v).padStart(n, '0'); return `${p(Math.floor(ms / 3600000))}:${p(Math.floor(ms / 60000) % 60)}:${p(Math.floor(ms / 1000) % 60)},${p(ms % 1000, 3)}`; };
