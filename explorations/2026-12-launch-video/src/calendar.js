@@ -8,7 +8,7 @@ const DAY = 86400000, MONTHS = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'
 export function makeCalendar(size, palettes, graph) {
   const p = palettes.light, tall = size.w < size.h, r = rng(3);
   // On the narrow frame only the newest weeks fit, as in the product, where the calendar starts at its newest end.
-  const weeks = tall ? 27 : 53, k = tall ? 2.5 : 2.2, cell = 12 * k, pitch = 14 * k;
+  const weeks = tall ? 25 : 53, k = tall ? 2.5 : 2.2, cell = 12 * k, pitch = 14 * k;
   const axis = 32 * k, width = tall ? size.w - 128 : axis + 53 * pitch - 2 * k, X = (size.w - width) / 2;
   const last = Date.parse(ACTIVITY.to), firstDay = last - (weeks * 7 - 7 + new Date(last).getUTCDay()) * DAY;
   const levels = new Map(ACTIVITY.days);

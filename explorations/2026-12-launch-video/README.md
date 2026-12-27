@@ -1,6 +1,6 @@
 # Launch video (December 2026)
 
-A silent film of 60 seconds for CXTHub's launch: one agent window becomes hundreds, and then each part of them lands on
+A silent film of about a minute for CXTHub's launch: one agent window becomes hundreds, and then each part of them lands on
 the commit it made. The words are on the screen, so it works without sound.
 
 The film is a page that draws one frame for a given time (`src/film.js`). Nothing is recorded in real time, so the same
@@ -46,8 +46,8 @@ active, and how much, is not known yet. `render.mjs` refuses to make a master un
 
 - 65,285,825 output tokens in the last year, 38 active days and a longest streak of 30 days, up to 2026-12-27, from a
   CXTHub profile page. They are output tokens only.
-- 34.9% and 50.0% are medians from table 3 of Lee et al., Meta-Harness, arXiv 2603.28052: one task, online text
-  classification. The paper did not test CXTHub, and the small print says so.
+- 34.9% and 50.0% are medians from table 3 of Meta-Harness, arXiv 2603.28052. There an agent searches for a better
+  harness for another model; the figures are the accuracy of what it found, on one text-classification task. The paper did not test CXTHub, and the small print says so.
 - The people, the code and the commits are invented. The conversation behind the opened commit is the example of
   CXTHub's own landing page.
 

@@ -68,15 +68,17 @@ export function makeGraph(size, palettes, windows) {
   // The picture clears from the bottom up: the oldest commits take the lowest parts, and take them first.
   const shuffled = slots.map((s) => ({ s, key: s.y + s.h / 2 + (r() - 0.5) * size.stage * 0.3 })).sort((a, b) => b.key - a.key).map(({ s }) => s);
   order.sort((a, b) => b - a);
+  // On the narrow frame there are fewer parts than places; the commit that is opened always gets its one.
+  const chosen = Math.floor(((order.indexOf(selected) + 0.5) / order.length) * shuffled.length);
   shuffled.forEach((slot, n) => {
-    const row = order[Math.floor((n / shuffled.length) * order.length)];
+    const row = n === chosen ? selected : order[Math.floor((n / shuffled.length) * order.length)];
     const go = T.fly + (n / shuffled.length) * 1.9 + r() * 0.45;
     pieces.push({ ...slot, row, go, over: 1.05 + r() * 0.25, far: Math.abs(slot.x - middle) / size.w });
   });
   rows.forEach((row, i) => {
     const mine = pieces.filter((q) => q.row === i);
-    row.lands = Math.min(...mine.map((q) => q.go + q.over));
-    row.segments = mine.length;
+    row.lands = mine.length ? Math.min(...mine.map((q) => q.go + q.over)) : T.fly + 1.2 + ((rows.length - i) / rows.length) * 1.9;
+    row.segments = i === selected ? 1 : Math.max(1, mine.length);
   });
 
   let shot;

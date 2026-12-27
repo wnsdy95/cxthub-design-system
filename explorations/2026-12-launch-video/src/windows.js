@@ -16,7 +16,7 @@ const STEPS = [
 ];
 // After four people the others appear around them, ring by ring. The camera then only moves back: a picture this fine
 // that also rushed sideways would flash.
-const RINGS = { px: [0, 21.1, 22.3, 23.3], py: [0, 21.7, 22.8, 99], over: 0.6 };
+const RINGS = { px: [0, 21.1, 22.3, 23.3], py: [0, 21.7, 22.8, 23.6], over: 0.6 };
 const ring = (i) => (i >= 0 && i <= 1 ? 0 : i >= -1 && i <= 2 ? 1 : i >= -3 && i <= 4 ? 2 : 3);
 const TAG_AT = [17.5, 18.75, 20.1, 20.1];
 export const STOP = 28.9; // everything stands still from here

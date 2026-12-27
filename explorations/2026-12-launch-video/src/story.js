@@ -122,13 +122,11 @@ export const LINES = [
   { from: 30.6, to: 35.6, text: 'CXTHub puts each session next to the commits it made.' },
   { from: 36.0, to: 41.0, text: 'Open a commit. Read the conversation behind it.' },
   { from: 41.7, to: 46.4, text: '65.3 million output tokens. 38 active days. Kept in CXTHub.' },
-  { from: 47.2, to: 55.2, text: 'Agents given summaries: 34.9%.', scene: 'why' },
-  { from: 48.5, to: 55.2, text: 'Agents given the raw record: 50.0%.', scene: 'why' },
-  { from: 51.6, to: 55.2, text: 'So we keep the raw history. In order.', scene: 'why' },
-  { from: 56.0, to: 60.0, text: 'CXTHub. Your coding-agent sessions, kept with their Git commits. cxthub.io', scene: 'end' },
+  { from: 47.1, to: 56.9, text: 'One 2026 paper let an agent improve another agent.', scene: 'why' },
+  { from: 48.9, to: 56.9, text: 'With scores and summaries: 34.9%.', scene: 'why' },
+  { from: 50.4, to: 56.9, text: 'With the raw record: 50.0%.', scene: 'why' },
+  { from: 53.5, to: 56.9, text: 'CXTHub keeps the raw record. In order.', scene: 'why' },
+  { from: 57.6, to: 61.6, text: 'CXTHub. Your coding-agent sessions, kept with their Git commits. cxthub.io', scene: 'end' },
 ];
-export const SMALL_PRINT = [
-  'Median accuracy, harness search on online text classification. Lee et al., Meta-Harness,',
-  'arXiv 2603.28052 (2026). Not a test of CXTHub.',
-];
-export const END = 60;
+export const SMALL_PRINT = 'Median accuracy, text classification. Meta-Harness, arXiv 2603.28052, Table 3. Not a test of CXTHub.';
+export const END = 61.6;
