@@ -1,0 +1,10 @@
+{
+  "name": "cxthub-launch-video",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "dependencies": {
+    "@fontsource/arimo": "5.3.1",
+    "@fontsource/roboto-mono": "5.3.1"
+  }
+}

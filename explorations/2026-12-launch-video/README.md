@@ -1,0 +1,58 @@
+# Launch video (December 2026)
+
+A silent film of 60 seconds for CXTHub's launch: one agent window becomes hundreds, and then each part of them lands on
+the commit it made. The words are on the screen, so it works without sound.
+
+The film is a page that draws one frame for a given time (`src/film.js`). Nothing is recorded in real time, so the same
+source always gives the same frames.
+
+## Render it
+
+You need Node 20 or later, ffmpeg, and Playwright with its Chromium (it is not a dependency here; if Node does not find
+it, set `NODE_PATH`).
+
+```sh
+npm install                                 # the two fonts
+node render.mjs stills 3,9.5,32             # single frames, at these seconds, into out/stills
+node render.mjs rough                       # 960x540, 30 fps
+node render.mjs rough --from 20 --to 26     # a part of it
+node render.mjs master                      # 1920x1080, 60 fps
+node render.mjs portrait                    # 1080x1350, 60 fps
+node render.mjs captions                    # out/launch.srt
+python3 flicker.py out/cxthub-launch-rough.mp4 30   # needs numpy; the last number is the frame rate
+```
+
+Everything goes to `out/`, which is not committed. For a preview in a browser, serve the root of the repository with any
+static server and open `/explorations/2026-12-launch-video/index.html?play`.
+
+## What is where
+
+| File | What it holds |
+|---|---|
+| `src/story.js` | every line with its times, the conversations, the commits |
+| `src/windows.js` | scenes 1 to 5: the windows, the copies, the camera |
+| `src/graph.js` | scene 6: the cuts, the flight, the graph, the open commit |
+| `src/calendar.js` | scene 7: the commits become days |
+| `src/activity.js` | the numbers of scene 7 |
+| `src/film.js` | the band with the lines, scenes 8 and 9, motion blur |
+| `flicker.py` | checks that nothing flashes more than three times a second over a large area |
+
+## Before the master
+
+`src/activity.js` holds placeholder days. The total, the active days and the longest streak are real; which days were
+active, and how much, is not known yet. `render.mjs` refuses to make a master until `real` is true.
+
+## Facts on screen
+
+- 65,285,825 output tokens in the last year, 38 active days and a longest streak of 30 days, up to 2026-12-27, from a
+  CXTHub profile page. They are output tokens only.
+- 34.9% and 50.0% are medians from table 3 of Lee et al., Meta-Harness, arXiv 2603.28052: one task, online text
+  classification. The paper did not test CXTHub, and the small print says so.
+- The people, the code and the commits are invented. The conversation behind the opened commit is the example of
+  CXTHub's own landing page.
+
+## Look
+
+Colors come from `tokens/tokens.css` at run time; there is no raw color in the source. The graph, the open commit and
+the calendar follow `components/SPEC.md` sections 29, 30 and 43. The fonts are Arimo and Roboto Mono. The logo is not
+covered by the repository's license; see `TRADEMARKS.md`.
