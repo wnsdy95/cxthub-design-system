@@ -39,8 +39,9 @@ static server and open `/explorations/2026-12-launch-video/index.html?play`.
 
 ## Before the master
 
-`src/activity.js` holds placeholder days. The total, the active days and the longest streak are real; which days were
-active, and how much, is not known yet. `render.mjs` refuses to make a master until `real` is true.
+Which days were active, and how much, is one person's own record and is not in the repository. It is read from
+`activity.local.json`, which Git ignores; `src/activity.js` shows its form. Without the file the calendar shows
+placeholder days, and `render.mjs` refuses to make a master.
 
 ## Facts on screen
 

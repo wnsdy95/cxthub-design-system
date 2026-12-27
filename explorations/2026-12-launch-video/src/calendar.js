@@ -66,7 +66,7 @@ export function makeCalendar(size, palettes, graph) {
       const x = lerp(n.x, f.c.x + cell / 2, inOutQuint(q)), y = lerp(n.y, f.c.y + cell / 2, e);
       if (y < -d || y > size.stage + d) return;
       const round = (d / 2) * (1 - smooth(span(q, 0.55, 0.95))), tint = smooth(span(q, 0.5, 1));
-      for (const [color, a] of [[n.color, 1], [p.heat[f.c.level], tint]]) {
+      for (const [color, a] of [[n.color, tint < 1 ? 1 : 0], [p.heat[f.c.level], tint]]) {
         if (a <= 0) continue;
         g.globalAlpha = a; g.fillStyle = color; g.beginPath(); g.roundRect(x - d / 2, y - d / 2, d, d, round); g.fill();
       }

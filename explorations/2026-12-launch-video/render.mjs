@@ -82,7 +82,7 @@ if (mode === 'stills') {
   const began = Date.now();
   await Promise.all(Array.from({ length: workers }, async () => {
     const { browser, page, shoot } = await open();
-    if (mode !== 'rough' && !(await page.evaluate(() => window.activityIsReal))) throw new Error('src/activity.js still holds placeholder days');
+    if (mode !== 'rough' && !(await page.evaluate(() => window.activityIsReal))) throw new Error('src/activity.js has no activity.local.json, so the calendar shows placeholder days');
     while (next < chunks.length) {
       const i = next++, [a, b] = chunks[i];
       const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-c:v', 'png', '-r', String(f.fps), '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-qp', '0', '-pix_fmt', 'yuv444p', join(dir, `${String(i).padStart(3, '0')}.mkv`)], { stdio: ['pipe', 'inherit', 'inherit'] });
