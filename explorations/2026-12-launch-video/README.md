@@ -54,7 +54,9 @@ on a CXTHub server built from its source. alex and mina each worked on a branch 
 merged into main; the graph shows those commits. mina's agent then got a question whose prompt did not mention earlier
 sessions. That question was asked five times, each in a new session: four answers quoted alex's reason and one missed it.
 The film shows one of the four. The words in the windows are quoted from the records, `...` marks what was left out, and
-waiting was cut; the film says so. The windows are drawn in this repository's style and are not a recording of a terminal. The server ran on one computer,
+waiting was cut; the film says so. The two computers are drawings: the
+sessions ran under separate accounts and home folders on one machine, and the film says the computers are drawn. The
+windows are drawn in this repository's style and are not a recording of a terminal. The server ran on one computer,
 and a small program there stood in for the few GitHub reads it makes.
 
 ## Before the master

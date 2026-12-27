@@ -1,5 +1,5 @@
 // The 30-second demo: alex fixes a bug with an agent, and mina's agent finds what alex said.
-import { ALEX, BRANCH, COMMITS, END, LINES, MINA, NOTE } from './handoff-story.js';
+import { ALEX, COMMITS, END, LINES, MINA, NOTE, RECEIPT } from './handoff-story.js';
 import { LOGO } from './logo.js';
 import { clamp, during, inOut, lerp, measure, out, palette, smooth, span, text, wrap, MONO } from './util.js';
 
@@ -11,35 +11,51 @@ export function makeFilm(canvas, w, h) {
   canvas.width = w; canvas.height = h;
   const g = canvas.getContext('2d', { willReadFrequently: true });
   const p = palette('light'), d = palette('dark'), logo = new Path2D(LOGO.path);
-  const WIN = { w: w - 2 * margin, h: stage - 80, head: 58, pad: 40, line: 56, size: 34 };
+  const WIN = { head: 58, pad: 40, line: 56, size: 34 };
   const mono = { size: WIN.size, font: MONO };
 
   // Where every line of a conversation stands. Nothing scrolls: each one fits its window.
-  const lay = (talk) => {
+  const lay = (talk, wide) => {
     let y = WIN.head + 22;
     return talk.map((part, i) => {
-      const x = part.kind === 'you' ? 138 : part.kind === 'quote' ? 34 : 0, lines = wrap(g, part.text, WIN.w - 2 * WIN.pad - x, mono);
+      const x = part.kind === 'you' ? 138 : part.kind === 'quote' ? 34 : 0, lines = wrap(g, part.text, wide - 2 * WIN.pad - x, mono);
       const block = { ...part, x, y, lines }; y += lines.length * WIN.line + (part.kind === 'tool' && talk[i + 1]?.kind === 'tool' ? 0 : 22);
       return block;
     });
   };
-  const alex = lay(ALEX), mina = lay(MINA);
+  // The computers: a laptop for alex and a screen on a stand for mina. x, y, w and h are the outline, k is how large the
+  // words are, and `foot` is the table they stand on.
+  const gap = 12, computer = (c) => ({ ...c, W: (c.w - 2 * gap) / c.k, H: (c.h - 2 * gap) / c.k });
+  const A = computer({ who: 'alex', branch: 'fix-double-charge', x: 80, y: 60, w: 932, h: 628, k: 0.88, foot: 720 });
+  const B = computer({ who: 'mina', branch: 'receipt-email', x: 1084, y: 60, w: 780, h: 540, k: 0.78, foot: 720 });
+  const C = computer({ who: 'mina', branch: 'retry-timeouts', x: margin, y: 28, w: w - 2 * margin, h: 762, k: 0.95, foot: 856 });
+  A.talk = lay(ALEX, A.W); B.talk = lay(RECEIPT, B.W); C.talk = lay(MINA, C.W);
 
-  function drawWindow(who, talk, t) {
-    g.fillStyle = d.paper; g.fillRect(0, 0, WIN.w, WIN.h);
-    g.fillStyle = d.panel; g.fillRect(0, 0, WIN.w, WIN.head);
+  function drawComputer(c) {
+    const mid = c.x + c.w / 2, low = c.y + c.h;
+    g.strokeStyle = p.ink; g.fillStyle = p.ink; g.lineWidth = 4;
+    g.beginPath(); g.roundRect(c.x, c.y, c.w, c.h, 20); g.stroke();
+    if (c === A) { g.beginPath(); g.roundRect(c.x - 24, low, c.w + 48, c.foot - low, [0, 0, 18, 18]); g.fill(); g.fillStyle = p.paper; g.fillRect(mid - 80, low, 160, 9); }
+    else { g.fillRect(mid - 46, low, 92, c.foot - low); g.fillRect(mid - 150, c.foot - 12, 300, 12); }
+    if (c === C) text(g, 'mina\u2019s computer', c.x, c.foot - 6, { size: 40, bold: true, track: -0.8, color: p.ink });
+    else text(g, `${c.who}\u2019s computer`, mid, c.foot + 88, { size: 50, bold: true, track: -1.2, color: p.ink, align: 'center' });
+  }
+
+  function drawWindow({ who, branch, talk, W, H }, t) {
+    g.fillStyle = d.paper; g.fillRect(0, 0, W, H);
+    g.fillStyle = d.panel; g.fillRect(0, 0, W, WIN.head);
     text(g, who, WIN.pad, 38, { size: 25, font: MONO, bold: true, color: d.ink });
-    text(g, `checkout-service / ${BRANCH[who]}`, WIN.w - WIN.pad, 38, { size: 25, font: MONO, color: d.inkSoft, align: 'right' });
+    text(g, `checkout-service / ${branch}`, W - WIN.pad, 38, { size: 25, font: MONO, color: d.inkSoft, align: 'right' });
     for (const part of talk) {
       if (t < part.at) continue;
       let left = Math.ceil(part.text.length * span(t, part.at, part.at + part.over));
       const y0 = part.y, tall = part.lines.length * WIN.line, X = WIN.pad + part.x;
       if (part.kind === 'you') {
-        g.fillStyle = d.panel; g.fillRect(0, y0 - 6, WIN.w, tall + 12);
+        g.fillStyle = d.panel; g.fillRect(0, y0 - 6, W, tall + 12);
         g.fillStyle = d.ink; g.fillRect(WIN.pad, y0 + 7, 104, 42); text(g, who, WIN.pad + 12, y0 + 39, { size: 32, font: MONO, bold: true, color: d.paper });
       }
       if (part.kind === 'quote') { g.fillStyle = d.inkSoft; g.fillRect(WIN.pad, y0 + 4, 4, tall - 8); }
-      if (part.kind === 'commit') { g.fillStyle = d.inkSoft; g.fillRect(WIN.pad, y0 + 27, WIN.w - 2 * WIN.pad, 2); const wide = measure(g, part.text, { ...mono, bold: true }); g.fillStyle = d.paper; g.fillRect(WIN.pad + 30, y0, wide + 40, 56); text(g, part.text, WIN.pad + 50, y0 + 40, { ...mono, bold: true, color: d.ink }); continue; }
+      if (part.kind === 'commit') { g.fillStyle = d.inkSoft; g.fillRect(WIN.pad, y0 + 27, W - 2 * WIN.pad, 2); const wide = measure(g, part.text, { ...mono, bold: true }); g.fillStyle = d.paper; g.fillRect(WIN.pad + 30, y0, W - 2 * WIN.pad - wide - 70 < 40 ? W : wide + 40, 56); text(g, part.text, WIN.pad + 50, y0 + 40, { ...mono, bold: true, color: d.ink }); continue; }
       if (part.kind === 'tool') { text(g, part.name, X, y0 + 40, { ...mono, bold: true, color: d.ink }); text(g, part.text, X + 88, y0 + 40, { ...mono, color: d.inkSoft }); continue; }
       const whole = part.lines.join(' '), from = part.mark ? whole.indexOf(part.mark[0]) : 0, to = part.mark ? whole.indexOf(part.mark[1]) + part.mark[1].length : 0, on = part.mark ? smooth(span(t, part.markAt, part.markAt + 0.35)) : 0;
       let start = 0;
@@ -58,8 +74,8 @@ export function makeFilm(canvas, w, h) {
   }
 
   // The graph as the product draws it: each commit in its branch's lane, and the branches merged into main.
-  const rowH = 104, top0 = (stage - COMMITS.length * rowH) / 2, OWN = 4;
-  const nodeX = (lane) => margin + 24 + lane * 50, nodeY = (i) => top0 + i * rowH + rowH / 2, node = { x: nodeX(2), y: nodeY(OWN) };
+  const rowH = 104, top0 = (stage - COMMITS.length * rowH) / 2, OWN = [4, 5];
+  const nodeX = (lane) => margin + 24 + lane * 50, nodeY = (i) => top0 + i * rowH + rowH / 2;
   const edges = COMMITS.flatMap((c, i) => {
     let parent = COMMITS.findIndex((o, j) => j > i && o.lane === c.lane);
     const list = [];
@@ -87,7 +103,7 @@ export function makeFilm(canvas, w, h) {
       if (a <= 0) return;
       g.globalAlpha = a;
       g.fillStyle = p.hairline; g.fillRect(margin, y + rowH - 2, R - margin, 2);
-      if (i !== OWN || t > 10) {
+      if (!OWN.includes(i) || t > 10) {
         g.fillStyle = p.lanes[c.lane]; g.beginPath(); g.arc(x, mid, c.merge ? 17 : 13, 0, 7); g.fill();
         if (c.merge) { g.fillStyle = p.paper; g.beginPath(); g.arc(x, mid, 12, 0, 7); g.fill(); g.fillStyle = p.lanes[0]; g.beginPath(); g.arc(x, mid, 6, 0, 7); g.fill(); }
       }
@@ -105,20 +121,25 @@ export function makeFilm(canvas, w, h) {
   }
 
   function scene(t) {
-    const top = 40;
     if (t < 10.1) {
-      // The window becomes the point of its commit.
-      const q = inOut(span(t, 8.7, 10.0));
+      // Each conversation leaves its computer and becomes the point of its commit.
+      const q = inOut(span(t, 8.7, 10.0)), here = 1 - smooth(span(t, 8.6, 9));
       if (t > 8.7) drawCommits(t);
-      const ww = lerp(WIN.w, 26, q), hh = lerp(WIN.h, 26, q), x = lerp(w / 2, node.x, q), y = lerp(top + WIN.h / 2, node.y, q);
-      g.save(); g.translate(x - ww / 2, y - hh / 2);
-      g.beginPath(); g.roundRect(0, 0, ww, hh, 13 * smooth(span(q, 0.7, 1))); g.clip();
-      g.scale(ww / WIN.w, hh / WIN.h); drawWindow('alex', alex, t); g.restore();
+      g.fillStyle = p.hairline; g.globalAlpha = here; g.fillRect(0, A.foot, w, 3);
+      for (const c of [B, A]) { g.globalAlpha = here; if (here > 0) drawComputer(c); }
+      g.globalAlpha = 1;
+      [[B, OWN[1]], [A, OWN[0]]].forEach(([c, i]) => {
+        const ww = lerp(c.W * c.k, 26, q), hh = lerp(c.H * c.k, 26, q), x = lerp(c.x + c.w / 2, nodeX(COMMITS[i].lane), q), y = lerp(c.y + c.h / 2, nodeY(i), q);
+        g.save(); g.translate(x - ww / 2, y - hh / 2);
+        g.beginPath(); g.roundRect(0, 0, ww, hh, lerp(10, 13, q)); g.clip();
+        g.scale(ww / c.W, hh / c.H); drawWindow(c, t); g.restore();
+      });
     } else if (t < 14.4) drawCommits(t);
     if (t >= 13.7 && t < 25) {
-      const y = lerp(stage + 20, top, out(span(t, 13.7, 14.4)));
-      g.fillStyle = p.paper; g.fillRect(0, y - top, w, h);
-      g.save(); g.translate(margin, y); drawWindow('mina', mina, t); g.restore();
+      const y = (stage + 20) * (1 - out(span(t, 13.7, 14.4)));
+      g.fillStyle = p.paper; g.fillRect(0, y, w, h);
+      g.save(); g.translate(0, y); drawComputer(C); g.translate(C.x + gap, C.y + gap);
+      g.beginPath(); g.roundRect(0, 0, C.W * C.k, C.H * C.k, 10); g.clip(); g.scale(C.k, C.k); drawWindow(C, t); g.restore();
     }
     if (t >= 24.2 && t < 28.6) {
       // The open commit, first whole and then close on the words that ruled the idea out. The page stands still while the
