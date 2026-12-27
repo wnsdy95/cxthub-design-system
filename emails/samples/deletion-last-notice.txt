@@ -1,6 +1,6 @@
 December 17, 2027: acme-labs/checkout will be deleted for good
 
-The repository acme-labs/checkout was deleted on December 17, 2026. Until December 17, 2027 you can still restore it.
+The repository acme-labs/checkout was deleted on December 17, 2026. You can still restore it until December 17, 2027, 4:43 PM UTC.
 
 After that, everything in it is gone and cannot be restored.
 

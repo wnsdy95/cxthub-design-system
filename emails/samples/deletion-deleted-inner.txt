@@ -2,7 +2,7 @@ Acme Labs was deleted
 
 Nobody can reach the organization any more, but nothing is lost yet: you can restore it.
 
-At least one repository in it has a paid plan of its own. Every such plan is paused, and nothing is charged for it while the organization is deleted. Each can go on if you restore the organization before the day its paid time ends. Settings > Deleted says until when.
+At least one repository in it has a paid plan of its own. Every such plan is paused, and nothing is charged for it while the organization is deleted. Each can go on if you restore the organization before that plan's paid time ends. Settings > Deleted says until when.
 
 Deleted: December 17, 2026
 Can be deleted for good from: March 17, 2027

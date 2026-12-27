@@ -14,6 +14,17 @@ This repository decides how that product looks and feels.
 [`components/COVERAGE.md`](components/COVERAGE.md) maps every cxthub screen to the
 page that shows it.
 
+**v2.21** gives the deletion e-mails the hour, and adds four small rules from the app. No page changed.
+
+- **E-mails** (section 58). `{{paid_until}}` in `deletion-deleted-paid` and
+  `deletion-deleted-paid-inner` is date and time, in UTC. `deletion-last-notice` has a new value,
+  `{{until}}`, with date and time; the large date stays the day alone. `deletion-deleted-inner` says
+  "before that plan's paid time ends".
+- **Questions** (sections 27 and 47 to 49). What the line under the title says before an identity
+  connection is disabled and before an expired invite link is revoked, and what Disconnect says.
+- **Billing** (section 26). Too few seats or bundles, once the payment day has passed.
+- **Tokens.** None added, renamed or removed.
+
 **v2.20** adds the plans that a deletion stopped, and two rules about limits and questions.
 
 - **Billing** (section 26). The account that pays for something that was deleted sees its plan in a

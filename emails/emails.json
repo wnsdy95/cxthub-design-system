@@ -93,8 +93,12 @@
       "holds": "in B4 one of the four texts below, in C3 one of the five",
       "missing": "Never missing."
     },
+    "until": {
+      "holds": "`{{date}}` with its hour: date and time",
+      "missing": "Never missing."
+    },
     "paid_until": {
-      "holds": "the end of the period already paid for: in B1 a restore before that day brings the plan back, in F2 the plan ends on that day",
+      "holds": "the end of the period already paid for: in B1 date and time, and a restore before it brings the plan back; in F2 the day, and the plan ends on it",
       "missing": "In B1, when a restore cannot let the plan go on, send the file without `-paid`. It has neither this row nor the paragraph about the plan, and is the same otherwise. In F2 never missing."
     },
     "plan": {
@@ -409,7 +413,7 @@
       "heading": "{{name}} was deleted",
       "body": [
         "Nobody can reach the {{kind}} any more, but nothing is lost yet: you can restore it.",
-        "At least one {{inner}} in it has a paid plan of its own. Every such plan is paused, and nothing is charged for it while the {{kind}} is deleted. Each can go on if you restore the {{kind}} before the day its paid time ends. Settings > Deleted says until when."
+        "At least one {{inner}} in it has a paid plan of its own. Every such plan is paused, and nothing is charged for it while the {{kind}} is deleted. Each can go on if you restore the {{kind}} before that plan's paid time ends. Settings > Deleted says until when."
       ],
       "facts": [
         [
@@ -451,7 +455,7 @@
       "heading": "{{name}} was deleted",
       "body": [
         "Nobody can reach the {{kind}} any more, but nothing is lost yet: you can restore it.",
-        "Its {{plan}} plan is paused, and nothing is charged while it is deleted. If you restore it before {{paid_until}}, the plan goes on. The person who pays for it now then keeps paying, unless they have no access any more. After that day the plan does not come back, and the payments are cancelled."
+        "Its {{plan}} plan is paused, and nothing is charged while it is deleted. If you restore it before {{paid_until}}, the plan goes on. The person who pays for it now then keeps paying, unless they have no access any more. After that time the plan does not come back, and the payments are cancelled."
       ],
       "facts": [
         [
@@ -484,7 +488,7 @@
         "deleted": "December 17, 2026",
         "from": "March 17, 2027",
         "date": "December 17, 2027",
-        "paid_until": "January 14, 2027",
+        "paid_until": "January 14, 2027, 4:43 PM UTC",
         "plan": "Basic"
       }
     },
@@ -498,8 +502,8 @@
       "heading": "{{name}} was deleted",
       "body": [
         "Nobody can reach the {{kind}} any more, but nothing is lost yet: you can restore it.",
-        "Its {{plan}} plan is paused, and nothing is charged while it is deleted. If you restore it before {{paid_until}}, the plan goes on. The person who pays for it now then keeps paying, unless they have no access any more. After that day the plan does not come back, and the payments are cancelled.",
-        "At least one {{inner}} in it has a paid plan of its own. Every such plan is paused, and nothing is charged for it while the {{kind}} is deleted. Each can go on if you restore the {{kind}} before the day its paid time ends. Settings > Deleted says until when."
+        "Its {{plan}} plan is paused, and nothing is charged while it is deleted. If you restore it before {{paid_until}}, the plan goes on. The person who pays for it now then keeps paying, unless they have no access any more. After that time the plan does not come back, and the payments are cancelled.",
+        "At least one {{inner}} in it has a paid plan of its own. Every such plan is paused, and nothing is charged for it while the {{kind}} is deleted. Each can go on if you restore the {{kind}} before that plan's paid time ends. Settings > Deleted says until when."
       ],
       "facts": [
         [
@@ -533,7 +537,7 @@
         "deleted": "December 17, 2026",
         "from": "March 17, 2027",
         "date": "December 17, 2027",
-        "paid_until": "January 14, 2027",
+        "paid_until": "January 14, 2027, 4:43 PM UTC",
         "plan": "Pro"
       }
     },
@@ -589,11 +593,11 @@
       "title": "Last notice",
       "file": "deletion-last-notice",
       "subject": "Last notice: a deleted {{kind}} will be deleted for good",
-      "preheader": "On {{date}}. Until then you can restore it.",
+      "preheader": "You can restore it until {{until}}.",
       "date": "{{date}}",
       "heading": "{{name}} will be deleted for good",
       "body": [
-        "The {{kind}} {{name}} was deleted on {{deleted}}. Until {{date}} you can still restore it.",
+        "The {{kind}} {{name}} was deleted on {{deleted}}. You can still restore it until {{until}}.",
         "After that, everything in it is gone and cannot be restored."
       ],
       "button": [
@@ -605,7 +609,8 @@
         "kind": "repository",
         "name": "acme-labs/checkout",
         "deleted": "December 17, 2026",
-        "date": "December 17, 2027"
+        "date": "December 17, 2027",
+        "until": "December 17, 2027, 4:43 PM UTC"
       }
     },
     {
