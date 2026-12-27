@@ -40,18 +40,21 @@ static server and open `/explorations/2026-12-launch-video/index.html?play`.
 ## The 30-second demo
 
 `--film handoff` makes a second, shorter film with the same commands, for example
-`node render.mjs master --film handoff`. In it alex fixes a bug with an agent, and mina's agent finds what alex said.
+`node render.mjs master --film handoff`. It lasts 32 seconds. In it alex fixes a bug with an agent, both
+branches are merged, and mina's agent finds what alex said.
 
 | File | What it holds |
 |---|---|
 | `src/handoff-story.js` | the lines, and what stands in the two windows |
 | `src/handoff.js` | the drawing |
-| `src/handoff-commit.png` | CXTHub's own page of that commit, as mina saw it |
+| `src/handoff-open.png`, `src/handoff-close.png` | CXTHub's own page of that commit, as mina saw it, whole and close |
 
-It shows what happened. On 2026-12-27 two Claude Code sessions ran on a test repository, for two people with separate
-accounts on a CXTHub server built from its source. mina's prompt did not mention earlier sessions. The words in the
-windows are quoted from the two session records, `...` marks what was left out, and waiting was cut; the film says so.
-The windows are drawn in this repository's style and are not a recording of a terminal. The server ran on one computer,
+It shows what happened. On 2026-12-27 Claude Code sessions ran on a test repository, for two people with separate accounts
+on a CXTHub server built from its source. alex and mina each worked on a branch at the same time, and both branches were
+merged into main; the graph shows those commits. mina's agent then got a question whose prompt did not mention earlier
+sessions. That question was asked five times, each in a new session: four answers quoted alex's reason and one missed it.
+The film shows one of the four. The words in the windows are quoted from the records, `...` marks what was left out, and
+waiting was cut; the film says so. The windows are drawn in this repository's style and are not a recording of a terminal. The server ran on one computer,
 and a small program there stood in for the few GitHub reads it makes.
 
 ## Before the master
