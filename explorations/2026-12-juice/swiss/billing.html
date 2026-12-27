@@ -30,11 +30,11 @@
     em.tag { font-style: normal; margin-left: var(--space-2); }
     .btn { display: flex; align-items: center; width: 100%; min-height: var(--button-height-large); padding: var(--space-2) var(--button-padding-x); font-family: var(--font-sans); font-size: var(--font-size-14); line-height: var(--line-height-14-tight); letter-spacing: var(--letter-spacing-text); font-weight: var(--font-weight-regular); text-align: left; border: none; border-radius: 0; cursor: pointer; transition: background-color var(--duration-base) var(--easing-out), color var(--duration-base) var(--easing-out), box-shadow var(--duration-base) var(--easing-out); }
     .btn-white { background-color: var(--color-paper); color: var(--color-ink); }
-    .btn-white:hover, .btn-white:focus-visible { background-color: var(--color-ink); color: var(--color-paper); box-shadow: inset 0 0 0 var(--border-width-hairline) var(--color-paper); }
+    .btn-white:hover { background-color: var(--color-ink); color: var(--color-paper); box-shadow: inset 0 0 0 var(--border-width-hairline) var(--color-paper); }
     .btn-black { background-color: var(--color-ink); color: var(--color-paper); }
-    .btn-black:hover, .btn-black:focus-visible { background-color: var(--color-paper); color: var(--color-ink); box-shadow: inset 0 0 0 var(--border-width-hairline) var(--color-ink); }
+    .btn-black:hover { background-color: var(--color-paper); color: var(--color-ink); box-shadow: inset 0 0 0 var(--border-width-hairline) var(--color-ink); }
     .btn-line { display: inline-flex; align-items: center; justify-content: center; min-height: var(--button-height); padding: var(--space-1) var(--button-padding-x); font-size: var(--font-size-13); line-height: var(--line-height-13); letter-spacing: var(--letter-spacing-ui); border: var(--border-width-hairline) solid var(--color-ink); border-radius: 0; background-color: var(--color-paper); color: var(--color-ink); cursor: pointer; white-space: nowrap; transition: background-color var(--duration-base) var(--easing-out), color var(--duration-base) var(--easing-out); }
-    .btn-line:hover, .btn-line:focus-visible { background-color: var(--color-ink); color: var(--color-paper); }
+    .btn-line:hover { background-color: var(--color-ink); color: var(--color-paper); }
     .btn-line.wide { display: flex; width: 100%; justify-content: flex-start; }
     .quiet { display: inline; padding: 0; border: none; background: none; cursor: pointer; font-size: var(--font-size-14); line-height: var(--line-height-14-tight); letter-spacing: var(--letter-spacing-text); text-decoration: underline; text-underline-offset: var(--font-underline-offset); text-decoration-thickness: var(--border-width-hairline); }
     .quiet:hover { text-decoration-thickness: var(--border-width-strong); }
@@ -187,6 +187,12 @@
     /* The page behind a sheet does not scroll, and keeps the room of its scrollbar. On a page that fits its window
        there is none to keep: the script at the end takes the rule away. */
     html:has(dialog:popover-open) { overflow: hidden; scrollbar-gutter: stable; }
+    .paused li { gap: var(--space-3) var(--space-4); padding: var(--space-3) 0; }
+    .paused li > :not(code, .plan-name) { grid-column: 1 / -1; margin: 0; }
+    .paused code, .slip > .of { overflow-wrap: anywhere; }
+    .paused p { max-width: var(--layout-measure); font-size: var(--font-size-13); line-height: var(--line-height-13); }
+    .paused .quiet { justify-self: start; }
+    .slip > .of { margin-bottom: var(--space-4); }
     .slip::backdrop { background-color: var(--color-scrim); }
     .links a, .fine a { text-decoration: underline; text-underline-offset: var(--font-underline-offset); }
     .more { margin-top: var(--space-4); }
@@ -292,7 +298,7 @@
     <li><code>infra</code><span class="plan-name">Pro</span><span class="hint">Included in its space's Pro; nothing to buy.</span></li>
     <li><code>checkout-service</code><span class="plan-name">Public &#183; free</span><span class="hint">Public: free, with unlimited storage (fair use); nothing to buy. If it is made private, its plan's limit applies again.</span></li>
   </ul></div></div>
-  <div class="ends"><button class="quiet" type="button" popovertarget="cancel">Cancel subscription</button></div>
+  <div class="ends"><button class="quiet" type="button" popovertarget="cancel">Cancel subscription<span class="vh"> (acme-labs)</span></button></div>
 </section>
 
 <section class="space" aria-labelledby="sp2">
@@ -303,6 +309,22 @@
   </ul></div></div>
   <p class="more"><button class="btn btn-black" style="width: auto" type="button" popovertarget="checkout">Subscribe to Pro</button></p>
   <p class="more"><a href="pricing.html">See plans and prices</a></p>
+</section>
+<section class="space" aria-labelledby="ps-h">
+  <header><div><h2 class="section-heading" id="ps-h">Plans stopped because of a deletion</h2><p class="body-text">Nothing is charged while the repository, organization or enterprise is deleted. Only you see this list, because you pay for these plans.</p></div></header>
+  <ul class="repo-list paused">
+    <li><code>acme-labs/webhook-lab</code><span class="plan-name">Basic</span>
+      <p class="status"><span class="b b-warn">Payments stopped</span><span>Repository</span><span>Monthly</span></p>
+      <p>If it is restored before Jan 2, 2027, 4:43&nbsp;PM, the plan comes back, and the payments go on from then if you have access to it. If it is not restored, the subscription ends by itself.</p>
+      <button class="quiet" type="button" popovertarget="cancel-1">Cancel subscription<span class="vh"> (acme-labs/webhook-lab)</span></button></li>
+    <li><code>harbor-docs</code><span class="plan-name">Pro</span>
+      <p class="status"><span class="b b-warn">Payments stopped</span><span>Organization</span><span>Monthly</span></p>
+      <p>PayPal had already stopped this subscription before the deletion. If it is restored before Jan 9, 2027, 11:05&nbsp;AM, it comes back like that. If it is not restored, the subscription ends by itself.</p>
+      <button class="quiet" type="button" popovertarget="cancel-2">Cancel subscription<span class="vh"> (harbor-docs)</span></button></li>
+    <li><code>harbor-labs</code><span class="plan-name">Enterprise</span>
+      <p class="status"><span class="b b-warn">Not renewed</span><span>Enterprise</span><span>Annual</span></p>
+      <p>Nothing more is charged. If it is restored before Jan 20, 2027, 9:30&nbsp;AM, the plan comes back until then.</p></li>
+  </ul>
 </section>
 <section class="space" aria-labelledby="ks-h"><header><div><h2 class="section-heading" id="ks-h">Seats: other states</h2><p class="body-text">Part of the mock-up, not of the page.</p></div></header>
 <div class="kinds">
@@ -342,11 +364,23 @@
 </main>
   </div>
 <dialog popover class="slip" id="cancel" aria-labelledby="cancel-h"><h2 id="cancel-h">Cancel the subscription?</h2>
-<p class="body-text">The current plan stays until January 14, 2027, and nothing stored is deleted.</p>
+<p class="of"><code class="mono">acme-labs</code></p>
 <dl class="when"><dt>Until January 14, 2027</dt><dd>Nothing changes: 6 seats and 60 GiB. Nothing more is charged.</dd>
 <dt>After that</dt><dd>acme-labs is on Free, with 1 GiB for each private repository. ledger-core, mobile-app and infra hold more, so they take no new uploads.</dd>
 <dt>Always</dt><dd>Nothing stored is deleted, and everything stays readable.</dd></dl>
 <p class="btns"><button class="btn-line" type="button" popovertarget="cancel" popovertargetaction="hide">Cancel subscription</button><button class="btn btn-black" type="button" autofocus popovertarget="cancel" popovertargetaction="hide">Keep Pro</button></p></dialog>
+<dialog popover class="slip" id="cancel-1" aria-labelledby="cancel-1-h"><h2 id="cancel-1-h">Cancel the subscription?</h2>
+<p class="of"><code class="mono">acme-labs/webhook-lab</code></p>
+<dl class="when"><dt>Now</dt><dd>The subscription ends at PayPal, and nothing more is charged.</dd>
+<dt>If it is restored before Jan 2, 2027, 4:43&nbsp;PM</dt><dd>The plan comes back until then and is not renewed. After that, whoever manages it can subscribe again.</dd>
+<dt>What was deleted</dt><dd>It stays as it is, and can be restored as before.</dd></dl>
+<p class="btns"><button class="btn-line" type="button" popovertarget="cancel-1" popovertargetaction="hide">Cancel subscription</button><button class="btn btn-black" type="button" autofocus popovertarget="cancel-1" popovertargetaction="hide">Keep Basic</button></p></dialog>
+<dialog popover class="slip" id="cancel-2" aria-labelledby="cancel-2-h"><h2 id="cancel-2-h">Cancel the subscription?</h2>
+<p class="of"><code class="mono">harbor-docs</code></p>
+<dl class="when"><dt>Now</dt><dd>The subscription ends at PayPal, and nothing more is charged.</dd>
+<dt>If it is restored before Jan 9, 2027, 11:05&nbsp;AM</dt><dd>The plan comes back until then and is not renewed. After that, whoever manages it can subscribe again.</dd>
+<dt>What was deleted</dt><dd>It stays as it is, and can be restored as before.</dd></dl>
+<p class="btns"><button class="btn-line" type="button" popovertarget="cancel-2" popovertargetaction="hide">Cancel subscription</button><button class="btn btn-black" type="button" autofocus popovertarget="cancel-2" popovertargetaction="hide">Keep Pro</button></p></dialog>
 <dialog popover class="slip" id="checkout" aria-labelledby="checkout-h"><h2 id="checkout-h">Subscribe to Pro</h2>
 <div class="co">
 <div class="note note-info" role="note"><b>PayPal</b><div><p>For now a PayPal account registered in South Korea cannot pay: PayPal does not allow payments between two accounts registered in Korea.</p></div></div>

@@ -14,6 +14,19 @@ This repository decides how that product looks and feels.
 [`components/COVERAGE.md`](components/COVERAGE.md) maps every cxthub screen to the
 page that shows it.
 
+**v2.20** adds the plans that a deletion stopped, and two rules about limits and questions.
+
+- **Billing** (section 26). The account that pays for something that was deleted sees its plan in a
+  list of its own and can cancel it: three states, and the sheet that asks first.
+- **Dates and limits** (section 1). A limit within a day shows the hour.
+- **Questions** (section 27). A question names what it is about, in its title or right under it.
+- **GitHub connections** (section 47). The question before a link is removed names both sides.
+- **Buttons.** On the landing, pricing and billing page a button no longer turns over when it has the
+  focus. It has the ring only, as section 6 says, so the safe answer of a sheet stays filled.
+- **E-mails.** No change: a test in PayPal's sandbox confirmed "nothing is charged while it is
+  deleted".
+- **Tokens.** None added, renamed or removed.
+
 **v2.19** adds four rules that came from building v2.18 into the app.
 
 - **Safe answers** (section 27). A safe answer never has the word of another button in the same row

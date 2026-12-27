@@ -194,6 +194,12 @@ Everything below that is not in the product is marked **proposal**.
 - **Guide**, `swiss/guide.html`: a new page in the layout of the legal pages, with a picture of the
   app and its numbers, a terminal, steps with commands, and prompts for an agent. The menu of Codex
   shows a chosen line that nobody typed.
+- **Billing**, `swiss/billing.html`: the list of plans that a deletion stopped, in its three states,
+  with the two sheets it opens. Every sheet that cancels a subscription has the address under its
+  title. A button with the focus has the ring and is no longer turned over; so on the landing and
+  the pricing page.
+- **Limits** in `swiss/organization.html`, `swiss/profile.html`, `swiss/repository.html` and
+  `swiss/entry.html` have the hour.
 - **Questions**: `swiss/account.html` has the one before the link of a GitHub team is removed, and
   `swiss/organization.html` the list of who stayed behind, with "Decide later".
 - **Drop-down**, `swiss/dropdown.html`: a new page with both looks of the component, on
