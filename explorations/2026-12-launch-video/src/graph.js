@@ -163,9 +163,10 @@ export function makeGraph(size, palettes, windows) {
       if (f >= 1) continue;
       const row = rows[q.row], tx = laneX(v, row.lane), ty = nodeY(v, q.row), d = 9 * Math.max(v.k, 1.35);
       const gap = 7 * open, x0 = q.x + q.w / 2, y0 = q.y + q.h / 2;
-      const shrink = inOut(clamp(f / 0.62)), mx = inOutQuint(f), my = inOut(f);
-      const w = lerp(q.w, d, smooth(f)), h = lerp(q.h - (q.first ? 0 : gap) - (q.last ? 0 : gap), d, shrink);
-      const x = lerp(x0, tx, mx), yy = lerp(y0, ty, my), tint = smooth(span(f, 0.25, 0.7));
+      // It gets small where it stands and only then flies: large dark parts that cross light gaps flash.
+      const shrink = inOut(clamp(f / 0.5)), fly = span(f, 0.24, 1), mx = inOutQuint(fly), my = inOut(fly);
+      const w = lerp(q.w, d, shrink), h = lerp(q.h - (q.first ? 0 : gap) - (q.last ? 0 : gap), d, shrink);
+      const x = lerp(x0, tx, mx), yy = lerp(y0, ty, my), tint = smooth(span(f, 0.08, 0.4));
       if (yy < -h || yy > size.stage + h) continue;
       if (tint < 1) g.drawImage(image, q.x, q.y, q.w, q.h, x - w / 2, yy - h / 2, w, h);
       if (tint > 0) {
