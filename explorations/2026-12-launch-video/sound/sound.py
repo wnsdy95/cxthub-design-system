@@ -131,13 +131,16 @@ def mix(film, font):
     rng, master, song = np.random.default_rng(7), OUT / f'cxthub-{film}-master.mp4', SONGS[film]()
     seconds = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(master)], capture_output=True, text=True, check=True).stdout)
     length = int(seconds * RATE)
+    track = OUT / 'sound' / f'{film}-track.wav'  # a finished piece, fitted to the picture by fit.py, takes the place of music.py
     with ThreadPoolExecutor(2) as pool:
-        stems = dict(pool.map(lambda i: play(i, font, film, length), song.notes.items()))
+        stems = {} if track.exists() else dict(pool.map(lambda i: play(i, font, film, length), song.notes.items()))
     music, wet = np.zeros((2, length)), np.zeros((2, length))
     for part, a in stems.items():
         music += a; wet += a * PARTS[part][3]
-    for kind, at, gain in song.drums:
+    for kind, at, gain in [] if track.exists() else song.drums:
         a, i = pan(effect(kind, 0, rng), 0.25 if kind == 'shaker' else 0) * db(gain), int(at * RATE); a = a[:, :length - i]; music[:, i:i + a.shape[1]] += a
+    if track.exists():
+        a = sf.read(track)[0].T[:, :length]; loud = np.abs(a).max(0) > 0.01; music[:, :a.shape[1]] = a * db(-19) / np.sqrt(np.mean(a[:, loud] ** 2))
     effects, far = np.zeros((2, length)), np.zeros((2, length))
     for kind, at, gain, where, more in json.loads(subprocess.run(['node', str(HERE / 'cues.mjs'), film], capture_output=True, text=True, check=True).stdout):
         i = int(at * RATE); a = (swarm(at, more, rng)[:, i:] * 0.95 if kind == 'swarm' else pan(effect(kind, more, rng), where)) * db(gain); a = a[:, :length - i]
@@ -164,7 +167,7 @@ def mix(film, font):
     gain = -15 - float(report.rsplit('I:', 1)[1].split('LUFS')[0])
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', str(master), '-i', str(raw), '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', f'volume={gain:.2f}dB,alimiter=limit=0.8:attack=4:release=80:level=0,aresample=48000', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', str(OUT / f'cxthub-{film}-sound.mp4')], check=True)
     on = talk > 0.6; rms = lambda a, w: 10 * np.log10(np.mean(a[:, w] ** 2) + 1e-12)
-    print(f'{film}: {seconds:.1f} s, {len(stems)} instruments, gain {gain:+.1f} dB; under the voice: voice {rms(parts["voice"], on):.1f}, music {rms(parts["music"], on):.1f}, effects {rms(parts["effects"], on):.1f} dB; elsewhere: music {rms(parts["music"], ~on):.1f}, effects {rms(parts["effects"], ~on):.1f} dB')
+    print(f'{film}: {seconds:.1f} s, {'its own track' if track.exists() else str(len(stems)) + ' instruments'}, gain {gain:+.1f} dB; under the voice: voice {rms(parts["voice"], on):.1f}, music {rms(parts["music"], on):.1f}, effects {rms(parts["effects"], on):.1f} dB; elsewhere: music {rms(parts["music"], ~on):.1f}, effects {rms(parts["effects"], ~on):.1f} dB')
 
 
 for name in sys.argv[2:]:

@@ -1,0 +1,17 @@
+{
+  "launch": {
+    "file": "launch.mp3", "page": "https://pixabay.com/music/percussion-promo-promo-music-653644/", "length": 61.6,
+    "parts": [
+      { "moments": [[0, 5], [7.75, 3], [10.9, 3], [12.55, 2], [13.9, 3], [15.95, 3], [18.7, 3], [20.1, 3], [23.5, 2], [26.4, 2], [28.9, 4]], "until": 28.95, "play": [[0, 64]] },
+      { "moments": [[29.5, 5], [30.3, 1], [34.3, 3], [36.1, 3], [41.3, 3], [47.1, 3], [50.4, 3], [53.5, 2], [57.6, 5]], "play": [[0, 72]] }
+    ]
+  },
+  "handoff": {
+    "file": "handoff.mp3", "page": "https://pixabay.com/music/future-bass-advertising-promo-upbeat-version-6-oh-no-642737/", "length": 36.5,
+    "parts": [{ "moments": [[0.2, 5], [1.8, 1], [4, 4], [7.1, 2], [9.3, 2], [12.15, 4], [14.6, 2], [17, 1], [18.7, 5], [20.6, 1], [22.8, 4], [25.35, 3], [29.1, 4], [31.1, 1], [33.6, 5]], "play": [[0, 80]] }]
+  },
+  "research": {
+    "file": "research.mp3", "page": "https://pixabay.com/music/corporate-fashion-promo-645585/", "length": 32,
+    "parts": [{ "moments": [[0.5, 5], [1.5, 1], [3.5, 3], [5.6, 2], [7.8, 3], [12.9, 3], [14.5, 5], [17, 3], [20.2, 4], [24.7, 3], [28.8, 5]], "play": [[0, 72]] }]
+  }
+}

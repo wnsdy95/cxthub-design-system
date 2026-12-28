@@ -106,6 +106,7 @@ python3 sound/sound.py <sound font> launch handoff research       # out/cxthub-<
 | `sound/voice.py` | speaks the lines, checks that each fits, and writes captions of what is said |
 | `sound/cues.mjs` | when each effect sounds, taken from the files the pictures are drawn from |
 | `sound/music.py` | the music, note by note, written for these films |
+| `sound/fit.py`, `sound/tracks.json` | fit a finished piece to a film, so that its beats fall on the moments when the picture changes; the piece itself stays in `out/sound/` and out of this repository |
 | `sound/sound.py` | computes the effects, plays the music, makes room for the voice, sets the loudness |
 
 Nothing in the sound is recorded or taken from another work. The effects are computed. The music is played by fluidsynth with
