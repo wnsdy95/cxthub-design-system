@@ -1,6 +1,6 @@
 # Launch video (December 2026)
 
-A film of 74 seconds for CXTHub's launch: one agent window becomes hundreds, and then each part of them lands on
+A film of 75 seconds for CXTHub's launch: one agent window becomes hundreds, and then each part of them lands on
 the commit it made. The words are on the screen, so it works without sound. Two shorter demos follow below, and all three have
 music, sound effects and a voice (see "Sound").
 
@@ -122,7 +122,7 @@ passed on by themselves. So the files are not in this repository. Download each 
 
 `fit.py` cuts a piece at its own bar lines and stretches it by a few percent, without a change of pitch. The pace
 stays steady, and the beats meet the moments that carry the story. In the launch film the drums come in with the team, stop with the
-picture at 28.9 seconds and return at 29.5; each step of scene 8 is one bar, and the music stops when the days go. In the demo
+picture at 28.9 seconds and return at 29.5; each step of scene 8 is one bar, the music stops when the days go, and its drums return with the 50.0%. In the demo
 with two people the drums return when the branches merge, and in the demo for researchers they come in when Lean accepts the proof.
 
 The music keeps one level from start to end and is never turned down for the voice. It has room for the words because its

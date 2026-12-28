@@ -128,14 +128,14 @@ export const LINES = [
   { from: 51.9, to: 55, text: '5 people?' },
   { from: 53.5, to: 55, text: '10 people?', add: true },
   { from: 55.2, to: 58.3, text: 'All of that context gets lost.' },
-  { from: 59, to: 68.9, text: 'One 2026 paper let an agent improve another agent.', scene: 'why' },
-  { from: 60.7, to: 68.9, text: 'With scores and summaries: 34.9%.', scene: 'why' },
-  { from: 62.3, to: 68.9, text: 'With the raw record: 50.0%.', scene: 'why' },
-  { from: 65.5, to: 68.9, text: 'CXTHub keeps the raw record. In order.', scene: 'why' },
-  { from: 69.5, to: 73.5, text: 'CXTHub. Your coding-agent sessions, kept with their Git commits. cxthub.io', scene: 'end' },
+  { from: 58.85, to: 70.5, text: 'One 2026 paper let an agent improve another agent.', scene: 'why' },
+  { from: 61.5, to: 70.5, text: 'With scores and summaries: 34.9%.', scene: 'why' },
+  { from: 64.7, to: 70.5, text: 'With the raw record: 50.0%.', scene: 'why' },
+  { from: 67.1, to: 70.5, text: 'CXTHub keeps the raw record. In order.', scene: 'why' },
+  { from: 71.1, to: 75.1, text: 'CXTHub. Your coding-agent sessions, kept with their Git commits. cxthub.io', scene: 'end' },
 ];
 export const SMALL_PRINT = 'Median accuracy, text classification. Meta-Harness, arXiv 2603.28052, Table 3. Not a test of CXTHub.';
-export const END = 73.5;
+export const END = 75.1;
 
 // Scene 8. The first number is one person's record. 65,285,825 output tokens in 38 active days are 51.5 million in 30 days;
 // the film counts with 50 million, and multiplies: 2, 3 and 12 times for the months, then 5 and 10 times for the people.

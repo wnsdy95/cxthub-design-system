@@ -4,7 +4,7 @@
 const film = process.argv[2], cues = [], add = (kind, at, gain = 0, pan = 0, more = 0) => cues.push([kind, Number(at.toFixed(3)), gain, pan, more]);
 
 if (film === 'launch') {
-  const { T } = await import('../src/graph.js'), { PACE } = await import('../src/story.js'), eighth = 0.2; // the music has 150 beats a minute
+  const { T } = await import('../src/graph.js'), { LINES, PACE } = await import('../src/story.js'), eighth = 0.2; // the music has 150 beats a minute
   add('office', 0.2, 0, 0, 28.9); // one typist becomes many, and all stop at once
   for (const [i, at] of [7.75, 10.9, 12.55, 13.9, 18.7, 20.1].entries()) { add('whoosh', at - 0.1, -3 + i, i % 2 ? 0.2 : -0.2, 0.9); add('note', at, -2, 0, i); }
   for (const at of [21.1, 22.3, 23.3]) add('whoosh', at, -4, 0, 0.8);
@@ -17,7 +17,9 @@ if (film === 'launch') {
   for (let i = 0; i < 8; i++) add('note', 42.3 + i * eighth / 2, -7, i / 8 - 0.5, i); add('pair', 43.1, -4, 0.3, 8); // the days fill in
   PACE.steps.forEach((s, i) => { for (const n of [0, 1, 2]) add('note', s.at + n * eighth, -3 - n, n * 0.3 - 0.3, i + n * 2); }); // ding, dong, dang on the first beat of each bar
   add('boom', PACE.lost, -8); add('whoosh', PACE.lost, -2, 0, 1.4);
-  add('whoosh', PACE.from, -5, 0, 0.8); add('whoosh', PACE.to, -4, 0, 0.8); add('note', 60.7, -2, -0.2, 2); add('pair', 62.3, 0, 0.2, 4); add('chime', 69.5, -2, 0, 5);
+  add('whoosh', PACE.from, -5, 0, 0.8); add('whoosh', PACE.to, -4, 0, 0.8); add('chime', LINES.at(-1).from, -2, 0, 5);
+  const [, less, more] = LINES.filter((l) => l.scene === 'why').map((l) => l.from); // the lower number, and the one that counts
+  add('note', less, -2, -0.2, 1); add('whoosh', more - 0.45, 0, 0, 0.9); add('stamp', more, 1); add('boom', more, -4); add('pair', more, 2, 0, 4); add('pair', more + eighth, -1, 0, 6);
 }
 if (film === 'handoff') {
   const { COMMITS, CHARGE, RECEIPT, SCREENS, SENT, BROUGHT, PAGE } = await import('../src/handoff-story.js'), side = { alex: -0.35, mina: 0.35 };

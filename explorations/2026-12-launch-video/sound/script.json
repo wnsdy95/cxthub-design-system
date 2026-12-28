@@ -21,10 +21,12 @@
     [51.9, 53.4, "Five people?"],
     [53.5, 55.0, "Ten people?"],
     [55.5, 58.4, "All of that context gets lost."],
-    [59.0, 62.2, "In one paper, an agent improved another agent."],
-    [62.3, 65.4, "With the raw record, it did better than with summaries."],
-    [65.5, 69.0, "CXTHub keeps the raw record. In order."],
-    [69.7, 73.3, "Your coding-agent sessions, kept with their Git commits."]
+    [58.5, 61.3, "In one paper, an agent improved another."],
+    [61.4, 63.5, "With summaries, thirty-five percent."],
+    [63.55, 64.7, "With the raw record,"],
+    [64.75, 66.6, "Fifty percent."],
+    [67.1, 70.6, "CXTHub keeps the raw record. In order."],
+    [71.3, 74.9, "Your coding-agent sessions, kept with their Git commits."]
   ],
   "handoff": [
     [0.4, 1.75, "Alex fixes a bug."],

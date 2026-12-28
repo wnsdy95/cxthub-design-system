@@ -5,7 +5,7 @@ import { makeGraph, T } from './graph.js';
 import { makeCalendar } from './calendar.js';
 import { makePace } from './pace.js';
 import { LOGO } from './logo.js';
-import { during, inOut, measure, palette, smooth, span, text, wrap } from './util.js';
+import { during, inOut, inOutQuint, measure, palette, smooth, span, text, wrap } from './util.js';
 
 export { END };
 export function makeFilm(canvas, w, h) {
@@ -70,36 +70,46 @@ export function makeFilm(canvas, w, h) {
     const [head, ...L] = LINES.filter((l) => l.scene === 'why'), fade = 1 - smooth(span(t, head.to - 0.25, head.to));
     if (fade <= 0) return;
     const show = (at) => { g.globalAlpha = smooth(span(t, at, at + 0.3)) * fade; };
-    const x = margin, right = w - margin, big = tall ? 150 : 180, rowsY = tall ? [470, 700] : [405, 625];
+    const x = margin, right = w - margin, at = L[1].from;
     show(head.from);
     const style = { size: tall ? 54 : 62, track: -1.7, color: p.ink };
     wrap(g, head.text, right - x, style).forEach((words, i) => text(g, words, x, (tall ? 130 : 150) + i * 64, style));
-    [['With scores and summaries', '34.9%'], ['With the raw record', '50.0%']].forEach(([label, value], i) => {
-      show(L[i].from);
-      g.fillStyle = p.ink; g.fillRect(x, rowsY[i] - (tall ? 170 : 172), right - x, 2);
-      text(g, label, x, rowsY[i] - (tall ? 112 : 0), { size: tall ? 44 : 62, track: -1.6, color: p.ink });
-      text(g, value, right, rowsY[i] + (tall ? 20 : 0), { size: big, track: -big * 0.05, color: p.ink, align: 'right' });
-    });
-    show(L[1].from + 0.4);
-    const small = { size: 28, track: -0.2, color: p.inkSoft }, y0 = tall ? 800 : 720;
-    g.fillStyle = p.ink; g.fillRect(x, y0 - 52, right - x, 2);
-    wrap(g, SMALL_PRINT, right - x, small).forEach((words, i) => text(g, words, x, y0 + i * 38, small));
+    show(L[0].from);
+    const calm = smooth(span(t, at - 0.2, at + 0.2)); // the lower number steps back when the higher one comes
+    g.fillStyle = p.ink; g.fillRect(x, tall ? 290 : 208, right - x, 2);
+    for (const [color, a] of [[p.inkSoft, 1], [p.ink, 1 - calm]]) {
+      show(L[0].from); g.globalAlpha *= a;
+      text(g, 'With scores and summaries', x, tall ? 362 : 332, { size: tall ? 44 : 62, track: -1.6, color });
+      text(g, '34.9%', right, tall ? 500 : 332, { size: tall ? 130 : 120, track: -6, color, align: 'right' });
+    }
+    // The number the scene is about: a field of ink that opens on the beat, and the figure as large as it can be in there.
+    const open = inOutQuint(span(t, at - 0.3, at + 0.15)), top = tall ? 560 : 388, high = tall ? 360 : 340, big = tall ? 290 : 350;
+    if (open > 0) {
+      g.save(); g.globalAlpha = fade; g.beginPath(); g.rect(x, top, (right - x) * open, high); g.clip();
+      g.fillStyle = p.ink; g.fillRect(x, top, right - x, high);
+      text(g, 'With the raw record', x + (tall ? 36 : 44), tall ? top + 76 : top + high / 2 + big * 0.36, { size: tall ? 52 : 76, track: -2, color: p.paper });
+      text(g, '50.0%', right - (tall ? 36 : 44), tall ? top + high - 44 : top + high / 2 + big * 0.36, { size: big, track: -big * 0.055, color: p.paper, align: 'right' });
+      g.restore();
+    }
+    show(at + 0.4);
+    const small = { size: 28, track: -0.2, color: p.inkSoft };
+    wrap(g, SMALL_PRINT, right - x, small).forEach((words, i) => text(g, words, x, (tall ? 976 : 782) + i * 38, small));
     show(L[2].from);
-    text(g, L[2].text, x, tall ? 1080 : 930, { size: tall ? 52 : 92, track: tall ? -1.6 : -3.2, color: p.ink });
+    text(g, L[2].text, x, tall ? 1150 : 950, { size: tall ? 52 : 92, track: tall ? -1.6 : -3.2, color: p.ink });
     g.globalAlpha = 1;
   }
 
   function end(t) {
-    const a = smooth(span(t, 69.1, 69.5));
+    const { from } = LINES.at(-1), a = smooth(span(t, from - 0.4, from));
     if (a <= 0) return;
     const [bx, by, bw] = LOGO.box, d = tall ? 190 : 200, x = margin, y = tall ? 330 : 220;
     g.globalAlpha = a;
     g.save(); g.translate(x, y); g.scale(d / bw, d / bw); g.translate(-bx, -by); g.fillStyle = p.ink; g.fill(logo); g.restore();
     text(g, 'CXTHub', x + d + 44, y + d * 0.71, { size: tall ? 150 : 172, track: tall ? -5 : -6, color: p.ink });
-    g.globalAlpha = smooth(span(t, 69.8, 70.1));
+    g.globalAlpha = smooth(span(t, from + 0.3, from + 0.6));
     const style = { size: tall ? 50 : 62, track: -1.7, color: p.ink };
     if (tall) { text(g, 'Your coding-agent sessions,', x, y + 330, style); text(g, 'kept with their Git commits.', x, y + 394, style); } else text(g, 'Your coding-agent sessions, kept with their Git commits.', x, y + 360, style);
-    g.globalAlpha = smooth(span(t, 70.7, 71));
+    g.globalAlpha = smooth(span(t, from + 1.2, from + 1.5));
     g.fillStyle = p.ink; g.fillRect(x, y + (tall ? 480 : 440), w - 2 * margin, 2);
     text(g, 'cxthub.io', x, y + (tall ? 560 : 526), { ...style });
     g.globalAlpha = 1;
