@@ -108,7 +108,7 @@ python3 sound/sound.py launch handoff research                   # out/cxthub-<f
 | `sound/tracks.json` | the music of each film, which bars of it are played, and the moments its beats have to meet |
 | `sound/fit.py` | finds the pace of a piece and fits it to the film; `fit.py look <file>` shows its bars |
 | `sound/cues.mjs` | when each effect sounds, taken from the files the pictures are drawn from |
-| `sound/sound.py` | computes the effects, makes room for the voice, sets the loudness |
+| `sound/sound.py` | places the typing, computes the other effects, makes room for the voice, sets the loudness |
 
 **Music.** Three pieces from Pixabay, under the Pixabay Content License: free for commercial use, no credit needed, not to be
 passed on by themselves. So the files are not in this repository. Download each one and put it in `out/sound/`:
@@ -124,7 +124,10 @@ on the moments when the picture changes. In the launch film the drums come in wi
 seconds and return at 29.5. In the demo with two people they return when the branches merge, and in the demo for researchers
 they come in when Lean accepts the proof.
 
-**Effects and voice.** The effects are computed. The voice is synthetic: nobody was recorded for it. It is `af_heart` of
+**Effects and voice.** Where words are written, someone is typing: a recording by Ben Burnes (pack "Keyboard Sounds", CC0). It is
+kept low, and the music leads. Its files are in the npm package `media-cut-workbench-sounds-sfx` 0.1.0; save
+`audio/057-typing.wav` and `audio/058-typing.wav` as `typing-1.wav` and `typing-2.wav` in `out/sound/`. The other effects are
+computed. The voice is synthetic: nobody was recorded for it. It is `af_heart` of
 Kokoro v1.0 (Apache-2.0), run by `kokoro-onnx` (MIT). Its two files are on that project's release page `model-files-v1.0`:
 
 ```

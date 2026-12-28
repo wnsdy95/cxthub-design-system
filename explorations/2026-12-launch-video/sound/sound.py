@@ -31,14 +31,8 @@ def shaped(a, gain):
 
 # ---------------------------------------------------------------- the sound effects, all computed here
 def effect(kind, more, rng, key=0):
-    if kind == 'key':  # one key of a keyboard: a click and a little of the board under it
-        t = clock(0.05)
-        return 0.5 * cut(rng.normal(size=len(t)), 1200, 4200 + 1500 * rng.random()) * np.exp(-t / 0.004) + 0.25 * np.sin(2 * np.pi * (170 + 60 * rng.random()) * t) * np.exp(-t / 0.010)
     if kind == 'keys':
-        a, at = np.zeros(int((more + 0.1) * RATE)), 0
-        while at < more:
-            k = effect('key', 0, rng) * (0.5 + 0.5 * rng.random()); i = int(at * RATE); a[i:i + len(k)] += k[:len(a) - i]; at += 0.045 + 0.035 * rng.random()
-        return a
+        return typing(more, rng)
     if kind == 'whoosh':  # air: a band of noise that goes up and comes down again
         n = rng.normal(size=int(more * RATE)); w = shaped(n, lambda f, t: np.exp(-(np.log2(f / (260 + 1500 * np.sin(np.pi * t) ** 1.5)) / 0.8) ** 2))
         return 0.32 * w * np.sin(np.pi * np.linspace(0, 1, len(w))) ** 2
@@ -74,14 +68,31 @@ def effect(kind, more, rng, key=0):
     raise ValueError(kind)
 
 
-def swarm(start, end, rng):
-    """One keyboard, then as many as there are windows on the screen. All of them stop at `end`."""
-    a, bank = np.zeros((2, int((end + 0.1) * RATE))), [effect('key', 0, rng) for _ in range(24)]
-    t = start
-    while t < end:
-        much = np.interp(t, [0, 7.7, 11, 14, 19, 21, 25, end], [7, 9, 16, 30, 55, 90, 150, 190]); wide = np.interp(t, [7, 25], [0.05, 0.95])
-        k, i = bank[rng.integers(24)] * (0.4 + 0.6 * rng.random()) * (9 / much) ** 0.42, int(t * RATE); k = k[:a.shape[1] - i]; a[:, i:i + len(k)] += pan(k, wide * (2 * rng.random() - 1)); t += rng.exponential(1 / much)
-    a[:, int(end * RATE):] = 0
+TYPED = []
+
+
+def typing(seconds, rng, far=0.0):
+    """Someone typing for so long: a passage of a recording (see README.md), its hard clicks softened so that it stays in the
+    background. `far` from 0 to 1 is how far away the desk stands."""
+    if not TYPED:
+        for name in ('typing-1.wav', 'typing-2.wav'):
+            a, rate = sf.read(OUT / 'sound' / name); assert rate == RATE
+            a = cut(a.mean(1), 120, 7000); level = follow(a, 0.0005, 0.03); a = a * np.minimum(1, (np.maximum(level, 1e-5) / 0.05) ** -0.65)
+            starts = [n for n in range(RATE // 20, len(a) - RATE // 4, 240) if np.abs(a[n:n + 240]).max() > 4 * np.abs(a[n - 480:n]).max() and np.abs(a[n:n + 240]).max() > 0.03]
+            TYPED.append((a / np.sqrt(np.mean(a ** 2)), starts))
+    out, at, total = np.zeros(int(seconds * RATE) + RATE // 10), 0, int(seconds * RATE)
+    while at < total:
+        a, starts = TYPED[rng.integers(2)]; n = starts[rng.integers(max(1, len(starts) // 2))] - 96; piece = a[n:n + total - at + RATE // 12].copy()
+        piece[-RATE // 25:] *= np.linspace(1, 0, RATE // 25); piece[:96] *= np.linspace(0, 1, 96); out[at:at + len(piece)] += piece[:len(out) - at]; at += len(piece) - RATE // 25
+    return db(-30) * (cut(out, None, 7000 - 5200 * far) if far else out)
+
+
+def office(start, end, rng):
+    """One person typing, then more and more of them, farther and farther away. All of them stop at `end`."""
+    a, joined = np.zeros((2, int((end + 0.1) * RATE))), [start, 7.75, 10.9, 12.55, 13.9, 15.95, 17.5, 18.7, 19.4, 20.1, 21.5, 23.5]
+    for i, at in enumerate(joined):
+        far = i / len(joined); one = pan(typing(end - at, rng, 0.8 * far), 0.9 * far * (-1) ** i) * db(-4 * far); n = int(at * RATE); one = one[:, :a.shape[1] - n]; a[:, n:n + one.shape[1]] += one * np.minimum(1, np.arange(one.shape[1]) / (0.4 * RATE) + (i == 0))
+    t = np.arange(a.shape[1]) / RATE; a *= db(-3 * np.log2(np.interp(t, joined, np.arange(1, len(joined) + 1))) + np.interp(t, [15.5, 16.5], [0, -2])); a[:, int(end * RATE):] = 0
     return a
 
 
@@ -101,6 +112,10 @@ def follow(a, up, down):
     return np.interp(np.arange(len(a)), np.arange(len(e)) * step, out)
 
 
+# How loud each kind is, in dB. The music leads: only a commit, a refusal and the cut in the launch film may stand out.
+LEVEL = {'keys': -9, 'office': -9, 'stamp': -5, 'wrong': -6, 'boom': -2, 'slice': -4, 'whoosh': -10, 'chime': -7}
+
+
 def mix(film, plan):
     rng, master = np.random.default_rng(7), OUT / f'cxthub-{film}-master.mp4'
     seconds = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(master)], capture_output=True, text=True, check=True).stdout)
@@ -109,8 +124,8 @@ def mix(film, plan):
     music[:, :a.shape[1]] = a * db(-20.5) / np.sqrt(np.mean(a[:, np.abs(a).max(0) > 0.01] ** 2))
     effects, far = np.zeros((2, length)), np.zeros((2, length))
     for kind, at, gain, where, more in json.loads(subprocess.run(['node', str(HERE / 'cues.mjs'), film], capture_output=True, text=True, check=True).stdout):
-        i = int(at * RATE); a = (swarm(at, more, rng)[:, i:] * 0.95 if kind == 'swarm' else pan(effect(kind, more, rng, plan['key']), where)) * db(gain); a = a[:, :length - i]
-        effects[:, i:i + a.shape[1]] += a; far[:, i:i + a.shape[1]] += a * (0.1 if kind in ('swarm', 'keys', 'tick') else 0.35)
+        i = int(at * RATE); a = (office(at, more, rng)[:, i:] if kind == 'office' else pan(effect(kind, more, rng, plan['key']), where)) * db(gain + LEVEL.get(kind, -8)); a = a[:, :length - i]
+        effects[:, i:i + a.shape[1]] += a; far[:, i:i + a.shape[1]] += a * (0.1 if kind in ('office', 'keys', 'tick') else 0.35)
     voice = sf.read(OUT / 'sound' / f'{film}-voice.wav')[0]; voice = np.pad(voice, (0, max(0, length - len(voice))))[:length]
     voice = cut(voice, 75); voice = voice + 0.2 * cut(voice, 2500, 5000)
     hiss = sosfiltfilt(butter(2, 5000, 'highpass', fs=RATE, output='sos'), voice); voice = voice - hiss * (1 - np.minimum(1, (np.maximum(follow(hiss, 0.001, 0.02), 1e-4) / 0.02) ** -0.7))  # a sharp s is held back; the filter must not shift the phase
@@ -134,7 +149,7 @@ def mix(film, plan):
     around = np.sqrt(np.maximum(0, fftconvolve((music ** 2).mean(0), np.hanning(RATE) / np.hanning(RATE).sum(), 'same')))
     room_for = np.clip(20 * np.log10(around + 1e-6) + 32, 3, 13)  # a loud passage steps back further than a calm one
     music = (music - 0.4 * talk * middle) * db(-room_for * talk * (1 - 0.6 * turns))
-    parts = {'music': music, 'effects': effects * db(-2) * db(-5 * talk), 'voice': pan(voice, 0) * db(4) / np.sqrt(2) + 0.05 * echo(pan(voice, 0) / np.sqrt(2))}
+    parts = {'music': music, 'effects': effects * db(-4 * talk), 'voice': pan(voice, 0) * db(4) / np.sqrt(2) + 0.05 * echo(pan(voice, 0) / np.sqrt(2))}
     ends = np.minimum(1, (length - np.arange(length)) / (0.6 * RATE)) * np.minimum(1, np.arange(length) / (0.02 * RATE))
     parts['music'] *= ends; parts['effects'] *= ends; total = sum(parts.values())
     raw = OUT / 'sound' / f'{film}-mix.wav'; sf.write(raw, total.T, RATE, subtype='FLOAT')
