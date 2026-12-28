@@ -40,14 +40,14 @@ export function makeGraph(size, palettes, windows) {
 
   // ---------------------------------------------------------------- the camera of this scene
   // k is the size of a product pixel; the selected row stands at `sy`; `rail` is the left edge of the graph.
-  const near = tall ? 1.9 : 1.72, wide = tall ? 0.78 : 0.86;
+  const near = tall ? 1.9 : 1.72, wide = tall ? 1 : 0.86;
   const kAt = curve([[T.fly, Math.log(wide * 0.94)], [T.push, Math.log(wide)], [T.near, Math.log(near)], [T.leave, Math.log(near * 1.02)], [T.leave + 1.3, Math.log(1.1)]]);
   const wideW = Math.min(size.w * 0.9, 1320), listW = tall ? size.w : Math.round(size.w * 0.45);
   const view = (t) => {
     const k = Math.exp(kAt(t)), q = clamp((k - wide) / (near - wide)), pane = inOut(span(t, T.pane, T.pane + 0.75)) * (1 - inOut(span(t, T.leave, T.leave + 0.6)));
     const left = lerp((size.w - wideW) / 2, 0, q), full = lerp((size.w + wideW) / 2, size.w, q);
     const right = tall ? full : lerp(full, listW, pane);
-    const row = rows[selected], sy = lerp(size.stage * 0.5, tall ? size.stage * 0.13 : size.stage * 0.44, q);
+    const row = rows[selected], sy = tall ? lerp(size.stage * 0.3, size.stage * 0.13, q) : lerp(size.stage * 0.5, size.stage * 0.44, q);
     return { k, q, pane, left, right, top: sy - (row.y + row.h / 2) * k };
   };
   const laneX = (v, lane) => v.left + lerp(26, 20 * near, v.q) * (lane + 1) * (v.k < wide ? 1 : 1);
@@ -185,12 +185,15 @@ export function makeGraph(size, palettes, windows) {
 
   function drawPane(g, v, t) {
     if (v.pane <= 0) return;
-    const k = near, row = rows[selected], X0 = tall ? 0 : size.w - (size.w - listW) * v.pane, Y0 = tall ? size.stage - (size.stage - (v.top + (row.y + row.h) * v.k)) * v.pane : 0;
+    // It comes in from the right. On the narrow frame that would push whole paragraphs up the screen, line after line, and
+    // flicker: there the text stands still and the edge above it moves.
+    const k = near, row = rows[selected], still = tall ? view(Math.min(t, T.leave)) : v, under = still.top + (row.y + row.h) * still.k;
+    const X0 = tall ? 0 : size.w - (size.w - listW) * v.pane, Y0 = tall ? lerp(size.stage, under, v.pane) : 0;
     const scroll = 170 * scrollEase(span(t, T.pane + 0.9, T.leave - 0.4));
     g.save();
     g.beginPath(); g.rect(X0, Y0, size.w, size.stage); g.clip();
     g.fillStyle = p.paper; g.fillRect(X0, Y0, size.w, size.stage);
-    g.translate(X0, Y0); g.scale(k, k);
+    g.translate(X0, tall ? under : 0); g.scale(k, k);
     const rule = (yy, color = p.ink, x0 = 0, x1 = paneW) => { g.fillStyle = color; g.fillRect(x0, yy, x1 - x0, 1); };
     const x = 24;
     g.save(); g.translate(0, -scroll);
