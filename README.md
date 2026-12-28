@@ -14,6 +14,10 @@ This repository decides how that product looks and feels.
 [`components/COVERAGE.md`](components/COVERAGE.md) maps every cxthub screen to the
 page that shows it.
 
+**Open:** how the commit graph shows a squash and a rebase. Three options are drawn in
+[`explorations/2026-12-graph/index.html`](explorations/2026-12-graph/index.html); none is chosen
+yet, and nothing in the spec or the tokens has changed.
+
 **v2.21** gives the deletion e-mails the hour, and adds four small rules from the app. No page changed.
 
 - **E-mails** (section 58). `{{paid_until}}` in `deletion-deleted-paid` and
