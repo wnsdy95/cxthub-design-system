@@ -1,7 +1,8 @@
 # Launch video (December 2026)
 
-A silent film of about a minute for CXTHub's launch: one agent window becomes hundreds, and then each part of them lands on
-the commit it made. The words are on the screen, so it works without sound.
+A film of about a minute for CXTHub's launch: one agent window becomes hundreds, and then each part of them lands on
+the commit it made. The words are on the screen, so it works without sound. Two shorter demos follow below, and all three have
+music, sound effects and a voice (see "Sound").
 
 The film is a page that draws one frame for a given time (`src/film.js`). Nothing is recorded in real time, so the same
 source always gives the same frames.
@@ -88,6 +89,40 @@ marks what came from alex and orange what the agent found first. The record hold
 they printed. It does not hold what a model worked out without writing it down, known secret formats are masked, and only
 what the author pushed is there: it shows the work of people who choose to show it, and it is not proof that nothing is
 missing.
+
+## Sound
+
+`render.mjs` makes silent films. These commands add the sound to the masters in `out/` and leave the picture as it is:
+
+```sh
+python3 -m pip install kokoro-onnx soundfile numpy scipy mido    # in a virtual environment
+python3 sound/voice.py <folder with the voice files> launch handoff research
+python3 sound/sound.py <sound font> launch handoff research       # out/cxthub-<film>-sound.mp4
+```
+
+| File | What it holds |
+|---|---|
+| `sound/script.json` | what the voice says: when a line starts, when it has to be over, the words |
+| `sound/voice.py` | speaks the lines, checks that each fits, and writes captions of what is said |
+| `sound/cues.mjs` | when each effect sounds, taken from the files the pictures are drawn from |
+| `sound/music.py` | the music, note by note, written for these films |
+| `sound/sound.py` | computes the effects, plays the music, makes room for the voice, sets the loudness |
+
+Nothing in the sound is recorded or taken from another work. The effects are computed. The music is played by fluidsynth with
+the sound font MuseScore General (MIT; the package `musescore-general-soundfont` in Debian and Ubuntu). The voice is synthetic:
+nobody was recorded for it. It is `af_heart` of Kokoro v1.0 (Apache-2.0), run by `kokoro-onnx` (MIT). Its two files are on that
+project's release page `model-files-v1.0`, and none of these files is in this repository:
+
+```
+7d5df8ecf7d4b1878015a32686053fd0eebe2bc377234608764cc0ef3636a6c5  kokoro-v1.0.onnx
+bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d  voices-v1.0.bin
+```
+
+In the launch film every doubling of the windows brings another instrument and more keyboards, and all of them stop when the
+picture does. In the demo with two people alex is the marimba on the left and mina the electric piano on the right; they play
+together once the branches are merged. In the demo for researchers the music turns from minor to major when Lean accepts the
+proof. The mix is at -15 LUFS with peaks below -1.5 dB. The films were checked by letting a speech recognizer write down the
+finished mix: it understood every line.
 
 ## Before the master
 
