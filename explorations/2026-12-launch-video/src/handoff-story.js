@@ -1,6 +1,6 @@
 // The words of the demo with two people and their times. Prompts, answers, code and output are quoted from sessions that ran
 // on a test repository; `...` marks what was left out.
-export const END = 32;
+export const END = 36.5;
 // `side` is whose half a line stands on. A line with `left` and `right` stands on both.
 export const LINES = [
   { from: 0.2, to: 3.3, left: 'Alex fixes a bug.', right: 'Mina adds a feature.', apart: true },
@@ -12,7 +12,8 @@ export const LINES = [
   { from: 20.6, to: 22.2, left: 'Each commit keeps', right: 'its conversation.' },
   { from: 22.8, to: 25.1, side: 'mina', text: 'Later, Mina has the idea Alex ruled out.' },
   { from: 25.3, to: 28.3, side: 'mina', text: 'Mina\u2019s agent finds what Alex said.' },
-  { from: 29, to: END, left: 'Different developers.', right: 'Same context.', scene: 'end', after: 'cxthub.io' },
+  { from: 29.1, to: 33, left: 'Both see it', right: 'on CXTHub.', high: true },
+  { from: 33.6, to: END, left: 'Different developers.', right: 'Same context.', scene: 'end', after: 'cxthub.io' },
 ].map((l) => ({ ...l, text: l.text ?? [l.left, l.right, l.after].filter(Boolean).join(' ') }));
 export const NOTE = 'Real sessions on a test repository, shortened. The screens are drawings.';
 
@@ -89,4 +90,6 @@ export const COMMITS = [
   { at: 20.1, who: 'mina', sha: '9278a87', subject: 'Merge receipt-email', merge: true },
 ];
 // alex's own message on CXTHub's page of the commit, brought to mina.
+// CXTHub's own page of that commit, the light half as alex sees it and the dark half as mina does. `scroll` is when it moves.
+export const PAGE = { from: 29.1, to: 33, scroll: [30.7, 31.7] };
 export const BROUGHT = { from: 25.4, to: 28.4, sha: 'bb6f1e0', subject: 'Try a charge once' };

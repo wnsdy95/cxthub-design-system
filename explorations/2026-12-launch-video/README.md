@@ -40,15 +40,17 @@ static server and open `/explorations/2026-12-launch-video/index.html?play`.
 ## The 30-second demo
 
 `--film handoff` makes a second, shorter film with the same commands, for example
-`node render.mjs master --film handoff`. It lasts 32 seconds. The picture is cut in two: alex works
+`node render.mjs master --film handoff`. It lasts 36.5 seconds. The picture is cut in two: alex works
 on the light half and mina on the dark one. The cut moves to whoever is at work and shows how their code changes, stands in
-the middle as `main` when the branches merge, and lets alex's words through when mina's agent looks for them.
+the middle as `main` when the branches merge, and lets alex's words through when mina's agent looks for them. It closes on CXTHub's own page of that commit, which both
+of them see.
 
 | File | What it holds |
 |---|---|
 | `src/handoff-story.js` | the lines, the quotes, the code of both screens, the commits |
 | `src/handoff.js` | the drawing |
 | `src/handoff-words.png` | alex's message on CXTHub's own page of that commit, as mina saw it |
+| `src/handoff-page.png` | the page at the end: the left part from alex's account in the light theme, the right part from mina's in the dark one |
 
 It shows what happened. On 2026-12-27 Claude Code sessions ran on a test repository, for two people with separate accounts
 on a CXTHub server built from its source. alex and mina each worked on a branch at the same time, and both branches were
@@ -59,7 +61,9 @@ one missed it. The film shows one of the four.
 The code is the code of the commits, the prompts and answers are quoted from the records, `...` marks what was left out, and
 waiting was cut; the film says so. What a change does was measured by running the code before and after it: an order whose
 charge times out is sent three times by the old code and once by the new, and an amount of 4200 reads `42.00` with
-the old code, while the new code adds the sign of the order's currency and writes `4,200` for yen. The screens are drawings, not recordings of an editor. The
+the old code, while the new code adds the sign of the order's currency and writes `4,200` for yen. The two code screens are drawings, not recordings of an editor. The page at
+the end is real and was put together from two screenshots of 2026-12-28, one of each account. For them the same sessions
+were uploaded again to a fresh database, because the first one had been cleared. The
 sessions ran under separate accounts and home folders on one machine. The server ran on one computer, and a small program
 there stood in for the few GitHub reads it makes.
 

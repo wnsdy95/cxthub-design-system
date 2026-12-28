@@ -1,12 +1,13 @@
 // The demo with two people. The picture is cut in two: alex works on the light half, mina on the dark one. The cut moves to
 // whoever is at work, stands in the middle as `main` when the branches merge, and lets alex's words through at the end.
-import { BRANCHES, BROUGHT, COMMITS, END, LINES, MAILS, NOTE, SAID, SCREENS, SENT } from './handoff-story.js';
+import { BRANCHES, BROUGHT, COMMITS, END, LINES, MAILS, NOTE, PAGE, SAID, SCREENS, SENT } from './handoff-story.js';
 import { LOGO } from './logo.js';
 import { clamp, during, inOut, lerp, measure, palette, smooth, span, text, wrap, MONO } from './util.js';
 
 const shot = await createImageBitmap(await (await fetch(new URL('./handoff-words.png', import.meta.url))).blob());
+const page = await createImageBitmap(await (await fetch(new URL('./handoff-page.png', import.meta.url))).blob());
 // Where the cut stands, and when it moves.
-const MOVES = [[3.4, 4.2, 1770], [11.5, 12.3, 150], [18.1, 18.8, 960], [22.2, 22.9, 150], [28.4, 29.1, 960]];
+const MOVES = [[3.4, 4.2, 1770], [11.5, 12.3, 150], [18.1, 18.8, 960], [22.2, 22.9, 150], [28.4, 29.1, 904], [33.1, 33.6, 960]];
 const HEAD = { size: 76, track: -2.4 }, CODE = { size: 28, font: MONO }, PITCH = 38;
 const WORDS = /\b(import|from|const|let|export|async|function|for|try|catch|return|await|throw|new)\b/, STRINGS = /('[^']*'?|`[^`]*`?)/;
 
@@ -123,7 +124,7 @@ export function makeFilm(canvas, w, h) {
       if (l.scene) continue;
       const a = during(t, l.from, l.to, 0.2, 0.14) * near; if (a <= 0) continue;
       g.globalAlpha = a;
-      if (l.left) { const words = out < 0 ? l.left : l.right, edge = out < 0 ? x1 - 40 : x0 + 40; if (l.apart) text(g, words, x0 + 96, 212, { ...HEAD, color: p.ink }); else text(g, words, edge, 212, { ...HEAD, color: p.ink, align: out < 0 ? 'right' : 'left' }); }
+      if (l.left) { const words = out < 0 ? l.left : l.right, edge = out < 0 ? x1 - 40 : x0 + 40; if (l.apart) text(g, words, x0 + 96, 212, { ...HEAD, color: p.ink }); else text(g, words, edge, l.high ? 116 : 212, { ...HEAD, color: p.ink, align: out < 0 ? 'right' : 'left' }); }
       else if (l.side === who) wrap(g, l.text, 640, HEAD).forEach((line, i) => text(g, line, x0 + 96, 200 + i * 84, { ...HEAD, color: p.ink }));
     }
     for (const q of SAID) {
@@ -137,10 +138,18 @@ export function makeFilm(canvas, w, h) {
     g.restore(); g.globalAlpha = 1;
   }
 
+  // CXTHub's page, on both halves at once. The cut stands where the page itself parts its commits from the conversation.
+  function site(t) {
+    const a = during(t, PAGE.from, PAGE.to, 0.3, 0.15); if (a <= 0) return;
+    const top = 172, k = w / page.width, down = inOut(span(t, ...PAGE.scroll)) * (page.height * k - (h - top));
+    g.save(); g.beginPath(); g.rect(0, top, w, h - top); g.clip(); g.globalAlpha = a; g.imageSmoothingQuality = 'high'; g.drawImage(page, 0, top - down, w, page.height * k); g.restore();
+    g.globalAlpha = 1;
+  }
+
   // alex's half reaches into mina's, with alex's message as CXTHub shows it.
   function brought(t, x) {
     if (t < BROUGHT.from || t > 29.1) return;
-    const { p, color } = SIDE.alex, top = 726, to = lerp(lerp(x, w, inOut(span(t, BROUGHT.from, BROUGHT.from + 0.6))), mid, inOut(span(t, 28.4, 29.1))), a = during(t, BROUGHT.from + 0.3, BROUGHT.to, 0.3, 0.15);
+    const { p, color } = SIDE.alex, top = 726, to = lerp(lerp(x, w, inOut(span(t, BROUGHT.from, BROUGHT.from + 0.6))), 904, inOut(span(t, 28.4, 29.1))), a = during(t, BROUGHT.from + 0.3, BROUGHT.to, 0.3, 0.15);
     if (to <= x) return;
     g.save(); g.beginPath(); g.rect(x - 1, top, to - x + 1, h - top); g.clip(); g.fillStyle = p.paper; g.fillRect(0, top, w, h - top);
     if (a > 0) {
@@ -154,15 +163,15 @@ export function makeFilm(canvas, w, h) {
   }
 
   function end(t) {
-    if (t < 28.9) return;
+    const from = LINES[LINES.length - 1].from; if (t < from) return;
     const l = LINES[LINES.length - 1], [bx, by, bw] = LOGO.box, mark = 104, show = (at) => { g.globalAlpha = smooth(span(t, at, at + 0.35)); };
-    show(29); g.save(); g.translate(96, 150); g.scale(mark / bw, mark / bw); g.translate(-bx, -by); g.fillStyle = light.ink; g.fill(logo); g.restore();
+    show(from); g.save(); g.translate(96, 150); g.scale(mark / bw, mark / bw); g.translate(-bx, -by); g.fillStyle = light.ink; g.fill(logo); g.restore();
     text(g, 'CXTHub', 96 + mark + 24, 150 + mark * 0.73, { size: 88, track: -3, color: light.ink });
-    show(29.2); text(g, l.left, mid - 40, 570, { size: 84, track: -2.8, color: light.ink, align: 'right' }); show(29.7); text(g, l.right, mid + 40, 570, { size: 84, track: -2.8, color: dark.ink });
-    show(30.1); text(g, 'cxthub.io', 96, 920, { size: 52, track: -1.3, color: light.ink }); text(g, 'Git-native \u00b7 Open-source CLI \u00b7 Self-hostable', mid + 40, 920, { size: 32, track: -0.4, color: dark.inkSoft });
+    show(from + 0.2); text(g, l.left, mid - 40, 570, { size: 84, track: -2.8, color: light.ink, align: 'right' }); show(from + 0.7); text(g, l.right, mid + 40, 570, { size: 84, track: -2.8, color: dark.ink });
+    show(from + 1.1); text(g, 'cxthub.io', 96, 920, { size: 52, track: -1.3, color: light.ink }); text(g, 'Git-native \u00b7 Open-source CLI \u00b7 Self-hostable', mid + 40, 920, { size: 32, track: -0.4, color: dark.inkSoft });
     g.globalAlpha = 1;
   }
 
-  function frame(t) { const x = cut(t); g.globalAlpha = 1; half(t, 'alex', 0, x); half(t, 'mina', x, w); brought(t, x); end(t); }
+  function frame(t) { const x = cut(t); g.globalAlpha = 1; half(t, 'alex', 0, x); half(t, 'mina', x, w); brought(t, x); site(t); end(t); }
   return { frame, END, size: { w, h, stage: h } };
 }
