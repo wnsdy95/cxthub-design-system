@@ -160,31 +160,89 @@ details[open] > summary:not(.btn, .icon-btn, .user-pill, .bar-user)::before { ro
 .b-dash { border-style: var(--border-style-pending); }
 
 /* ---- Commit graph: lines, nodes and labels (see graph.html). Lines and nodes are SVG; the numbers in the
-   markup are the tokens' values, because SVG geometry cannot read a custom property everywhere. ---- */
+   markup are the tokens' values, because SVG geometry cannot read a custom property everywhere.
+   A row says what it stands on and what is gray there: --row-ground and --row-old. ---- */
 .cg-line { fill: none; stroke: var(--c, var(--lane-main)); stroke-width: var(--graph-line-width); stroke-linecap: round; stroke-linejoin: round; }
-.cg-link { stroke-dasharray: var(--graph-link-dasharray); stroke-linecap: butt; }
 .cg-cut { stroke-dasharray: var(--graph-cut-dasharray); stroke-linecap: butt; }
-/* A commit is a dot. A merge, squash and rebase merges included, is a ring around a dot. */
-.cg-node, .cg-dot, .cg-squash { fill: var(--c, var(--lane-main)); stroke: none; }
-.cg-merge { fill: var(--graph-ground); stroke: var(--c, var(--lane-main)); stroke-width: var(--graph-node-merge-ring-width); }
-.cg-pending { fill: var(--graph-ground); stroke: var(--c, var(--lane-main)); stroke-width: var(--graph-line-width); stroke-dasharray: var(--graph-pending-dasharray); }
+/* To the commit a cherry-pick came from: round dots in the color of the lane. */
+.cg-pick { stroke-dasharray: var(--graph-pick-dasharray); }
+/* What a rebase or a force-push left is thin and gray. Dashed, the line leads from it up to the commit that took its place. */
+.cg-old, .cg-link { stroke: var(--row-old, var(--graph-old-color)); stroke-width: var(--graph-old-line-width); stroke-linecap: butt; }
+.cg-link { stroke-dasharray: var(--graph-link-dasharray); }
+/* A commit is a dot, and a merge is a ring around a dot. A squash is one large dot with the number of commits in it. That
+   number is text, so the dot has the color of the main lane on every lane. */
+.cg-node, .cg-dot, .cg-arrow { fill: var(--c, var(--lane-main)); stroke: none; }
+.cg-sum { fill: var(--lane-main); stroke: none; }
+.cg-count { fill: var(--row-ground, var(--graph-ground)); font-family: var(--font-mono); font-size: var(--graph-count-font-size); font-weight: var(--font-weight-bold); text-anchor: middle; dominant-baseline: central; }
+.cg-merge, .cg-open { fill: var(--row-ground, var(--graph-ground)); stroke: var(--c, var(--lane-main)); stroke-width: var(--graph-node-merge-ring-width); }
+.cg-closed { fill: none; stroke: var(--c, var(--lane-main)); stroke-width: var(--graph-line-width); }
+.cg-pending { fill: var(--row-ground, var(--graph-ground)); stroke: var(--c, var(--lane-main)); stroke-width: var(--graph-line-width); stroke-dasharray: var(--graph-pending-dasharray); }
+.cg-old-node, .cg-arrow.cg-of-old { fill: var(--row-old, var(--graph-old-color)); stroke: none; }
 .cg-ring { fill: none; stroke: none; stroke-width: var(--graph-ring-width); }
-/* Selected: the row is an ink fill, so the ground of a hollow node is ink. The node grows a little. */
-.cg-sel :is(.cg-node, .cg-merge, .cg-pending) { transform: scale(1.2); transform-box: fill-box; transform-origin: center; }
-.cg-sel :is(.cg-merge, .cg-pending) { fill: var(--color-ink); }
-/* Focused: a ring in the focus color. Highlighted (same segment as the row pointed at): a thin ink ring. */
-.cg-focus .cg-ring { stroke: var(--color-focus); }
+/* Selected: the row is an ink fill, and the node has a ring in the color of its text. Highlighted (same segment as the
+   row pointed at): a thin ink ring. Focused: a ring in the focus color. The ring takes the place of an arrowhead. */
+:is(.cg-sel, .cg-row:target) { --row-ground: var(--color-ink); --row-old: var(--graph-old-on-ink); }
+:is(.cg-sel, .cg-row:target) .cg-ring { stroke: var(--color-paper); }
+.cg-hl { --row-ground: var(--color-mark-tint); --row-old: var(--graph-old-on-mark); }
 .cg-hl .cg-ring { stroke: var(--color-ink); stroke-width: var(--graph-highlight-ring-width); }
-.cg-hl :is(.cg-merge, .cg-pending) { fill: var(--color-mark-tint); }
-/* Labels: a branch name, and the relation a line stands for, written out. A dotted relation has a dotted edge. */
+.cg-focus .cg-ring { stroke: var(--color-focus); stroke-width: var(--graph-ring-width); }
+:is(.cg-sel, .cg-row:target).cg-focus .cg-ring { stroke: var(--color-paper); }
+:is(.cg-sel, .cg-row:target, .cg-hl, .cg-focus) .cg-arrow { display: none; }
+/* The lines and the node of one row stand beside its text, as tall as the row is. */
+.cg-rail { position: absolute; top: 0; left: 0; height: calc(100% + var(--border-width-hairline)); overflow: visible; pointer-events: none; }
+/* Labels: a branch name, and the relation a line stands for, written out. The dotted line of a cherry-pick has a dotted edge. */
 .cg-branch { display: inline-flex; align-items: center; gap: var(--graph-label-gap); padding: var(--graph-label-padding-y) var(--graph-label-padding-x); border: var(--graph-label-border-width) solid var(--color-ink); background: var(--color-paper); color: var(--color-ink); font-family: var(--font-mono); font-size: var(--graph-label-font-size); line-height: var(--line-height-label); font-weight: var(--font-weight-bold); white-space: nowrap; }
-.cg-branch::before { content: ""; width: var(--graph-label-swatch-size); height: var(--graph-label-swatch-size); background: var(--c, var(--lane-main)); }
-.cg-branch.cg-head { background: var(--color-ink); color: var(--color-paper); --lane-main: var(--lane-main-on-ink); --lane-1: var(--lane-1-on-ink); --lane-2: var(--lane-2-on-ink); --lane-3: var(--lane-3-on-ink); --lane-4: var(--lane-4-on-ink); --lane-5: var(--lane-5-on-ink); --lane-6: var(--lane-6-on-ink); --lane-7: var(--lane-7-on-ink); }
-.cg-rel { display: inline-flex; align-items: center; padding: var(--graph-label-padding-y) var(--graph-label-padding-x); border: var(--graph-label-border-width) solid var(--color-ink); background: var(--color-paper); color: var(--color-ink); font-family: var(--font-mono); font-size: var(--graph-label-font-size); line-height: var(--line-height-label); white-space: nowrap; }
+.cg-branch::before { content: ""; flex: none; width: var(--graph-label-swatch-size); height: var(--graph-label-swatch-size); background: var(--c, var(--lane-main)); }
+.cg-branch.cg-head { background: var(--color-ink); color: var(--color-paper); }
+.cg-sel, .cg-row:target, .cg-branch.cg-head { --lane-main: var(--lane-main-on-ink); --lane-1: var(--lane-1-on-ink); --lane-2: var(--lane-2-on-ink); --lane-3: var(--lane-3-on-ink); --lane-4: var(--lane-4-on-ink); --lane-5: var(--lane-5-on-ink); --lane-6: var(--lane-6-on-ink); --lane-7: var(--lane-7-on-ink); }
+/* A branch whose name was left at commits from before a rebase: it is no lane's name any more. */
+.cg-branch.cg-left { border-color: var(--row-old, var(--graph-old-color)); color: var(--color-ink-soft); font-weight: var(--font-weight-regular); }
+.cg-branch.cg-left::before { background: none; box-shadow: inset 0 0 0 var(--border-width-hairline) var(--row-old, var(--graph-old-color)); }
+.cg-rel { display: inline-flex; align-items: center; gap: var(--graph-label-gap); padding: var(--graph-label-padding-y) var(--graph-label-padding-x); border: var(--graph-label-border-width) solid var(--color-ink); background: var(--color-paper); color: var(--color-ink); font-family: var(--font-mono); font-size: var(--graph-label-font-size); line-height: var(--line-height-label); white-space: nowrap; }
 .cg-rel.cg-rel-link { border-style: var(--graph-label-link-border-style); }
 /* Several commits in one label: each is a piece of its own, with the comma after it. The box goes on in a new line and is never wider than its row. */
 .cg-rel:has(> .cg-rel-to) { flex-wrap: wrap; gap: 0 var(--space-1); max-width: 100%; }
 .cg-rel-to a { display: inline-block; min-height: var(--layout-target-min); line-height: var(--layout-target-min); }
+/* The newer version of a commit from before a rebase: no box, and a small arrow up. */
+.cg-newer { display: inline-flex; align-items: center; gap: var(--graph-label-gap); max-width: 100%; font-family: var(--font-mono); font-size: var(--graph-label-font-size); line-height: var(--layout-target-min); }
+.cg-newer a { display: inline-block; min-height: var(--layout-target-min); text-decoration: underline; text-underline-offset: var(--font-underline-offset); }
+.cg-newer code { font-size: inherit; }
+/* The small drawing in a label has the shape that its commit has in the graph. */
+.cg-glyph { flex: none; width: var(--font-size-11); height: var(--font-size-11); fill: none; stroke: currentColor; stroke-width: var(--graph-line-width); overflow: visible; }
+.cg-glyph-fill { fill: currentColor; stroke: none; }
+.cg-glyph-thin { stroke-width: var(--graph-old-line-width); stroke-dasharray: var(--graph-link-dasharray); }
+:is(.cg-sel, .cg-row:target) :is(.cg-branch, .cg-rel) { border-color: var(--color-paper); background: transparent; color: var(--color-paper); }
+
+/* ---- A fold: the commits of one branch before a rebase or a force-push, under the oldest commit of the new version. ---- */
+/* A row says how many lanes it draws, in its own style: --lanes. */
+.cg-fold { --lanes: 2; }
+.cg-fold > summary { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; min-height: var(--graph-fold-height); padding: var(--space-1) var(--space-5) var(--space-2) calc(var(--graph-lane-width) * (var(--lanes) + 1) + var(--space-3)); border-bottom: var(--border-width-hairline) solid var(--color-hairline); font-size: var(--font-size-12); line-height: var(--line-height-12); color: var(--color-ink); }
+.cg-fold > summary:not(.btn)::before { margin-top: calc((var(--line-height-12) - var(--size-mark)) / 2); }
+.cg-fold > summary:hover .cg-fold-says { text-decoration: underline; text-underline-offset: var(--font-underline-offset); }
+.cg-fold > summary:focus-visible { outline: var(--focus-width) solid var(--color-focus); outline-offset: var(--focus-offset-inset); }
+/* Each part of the line stays together, with the dot after it; the name of a branch may break. */
+.cg-fold-says > span { display: inline-block; max-width: 100%; }
+.cg-fold-says > .cg-fold-name { font-family: var(--font-mono); font-size: var(--font-size-11); overflow-wrap: anywhere; }
+.cg-fold > summary:is(.cg-hl, .cg-in) { --row-ground: var(--color-mark-tint); --row-old: var(--graph-old-on-mark); background: var(--color-mark-tint); }
+.cg-fold-says > .cg-same { font-weight: var(--font-weight-bold); }
+.cg-fold-start { position: relative; min-height: var(--graph-fold-start-height); padding: 0 var(--space-5) 0 calc(var(--graph-lane-width) * (var(--lanes) + 1) + var(--space-3)); font-family: var(--font-mono); font-size: var(--font-size-11); line-height: var(--graph-fold-start-height); color: var(--color-ink-soft); }
+.cg-fold-start > .cg-rail { height: 100%; }
+.cg-fold-start code { font-size: inherit; }
+.cg-fold-start a { display: inline-block; min-height: var(--layout-target-min); color: var(--color-ink); text-decoration: underline; text-underline-offset: var(--font-underline-offset); }
+.cg-fold ol { list-style: none; }
+/* After more than ten commits: a way to close the fold from its end. */
+.cg-fold-end { position: relative; padding: var(--space-2) var(--space-5) var(--space-3) calc(var(--graph-lane-width) * (var(--lanes) + 1) + var(--space-3)); border-bottom: var(--border-width-hairline) solid var(--color-hairline); }
+@media (max-width: 960px) {
+  .cg-fold > summary, .cg-fold-start, .cg-fold-end { padding-right: var(--space-4); padding-left: calc(var(--graph-lane-width) * (var(--lanes) + 1) + var(--space-2)); }
+}
+@media (forced-colors: active) {
+  .cg-line, .cg-merge, .cg-open, .cg-closed, .cg-pending { stroke: CanvasText; }
+  .cg-node, .cg-dot, .cg-sum, .cg-arrow, .cg-old-node, .cg-arrow.cg-of-old { fill: CanvasText; }
+  .cg-count, .cg-merge, .cg-open, .cg-pending { fill: Canvas; }
+  .cg-hl .cg-ring { stroke: CanvasText; }
+  :is(.cg-sel, .cg-row:target) .cg-ring { stroke: Highlight; }
+  .cg-row:is(.cg-sel, :target):not(.cg-focus) { outline: var(--focus-width) solid Highlight; outline-offset: var(--focus-offset-inset); }
+}
 
 /* ---- Segment switcher (see graph.html). The rows are tabs; the details below are the tab panel. ---- */
 .segsw-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-3); }

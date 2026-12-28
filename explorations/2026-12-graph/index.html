@@ -199,7 +199,7 @@ footer { max-width: var(--layout-max-width); margin: 0 auto; padding: var(--spac
 </header>
 <main>
 <h1>Squash and rebase in the commit graph</h1>
-<p class="lede">Three ways to show that several commits became one, and that a commit took the place of an older one. Every drawing has the same 22 commits. In A and B the lanes are those cxthub gives them today. We recommend <a href="#b-h">option B</a>. Nothing in the specification or the tokens has changed yet.</p>
+<p class="lede">Three ways to show that several commits became one, and that a commit took the place of an older one. Every drawing has the same 22 commits. In A and B the lanes are those cxthub gives them today. We recommended <a href="#b-h">option B</a>. <a href="#a-h">Option A</a> was chosen, with one fold for each branch that was rebased. Version 2.22 of the design system draws it: see <a href="../2026-12-juice/swiss/graph.html">the rules of the graph</a>. This page stays as it was when the choice was made.</p>
 <ul class="jump"><li><a href="#today-h">Today</a></li><li><a href="#side-h">Side by side</a></li><li><a href="#shared-h">What all three share</a></li><li><a href="#a-h">A: Quiet</a></li><li><a href="#b-h">B: Strands</a></li><li><a href="#c-h">C: Folded</a></li><li><a href="#pick-h">Recommendation and cost</a></li></ul>
 
 <section class="part" aria-labelledby="today-h"><h2 id="today-h">Today</h2><p class="idea">What is joined to what is right. But a squash looks like a merge, and a commit that was replaced looks like one that counts.</p>
@@ -559,7 +559,7 @@ footer { max-width: var(--layout-max-width); margin: 0 auto; padding: var(--spac
 <li><b>It can be built in two steps.</b> Option A is all of B except the strands. It can go live first, and the strands can follow.</li>
 </ol>
 <p class="idea">What speaks against it: B draws the most lines. In a repository with many long pull requests, A is calmer. If old versions turn out to fill the list, the fold of option C can be added to B later.</p>
-<div class="tw"><table class="t t-cost">
+<div class="tw" tabindex="0" role="region" aria-label="Cost of each option"><table class="t t-cost">
 <thead><tr><td></td><th scope="col">A: Quiet</th><th scope="col">B: Strands</th><th scope="col">C: Folded</th></tr></thead><tbody>
 <tr><th scope="row">New tokens</th><td><code>--graph-old-color</code>, <code>--graph-old-line-width</code>, <code>--graph-old-node-size</code>, <code>--graph-arrow-size</code>, <code>--graph-pick-dasharray</code>, <code>--graph-node-open-size</code>, <code>--graph-node-closed-size</code>, <code>--graph-count-font-size</code></td><td>Those of A, and <code>--graph-strand-width</code>, <code>--graph-strand-gap</code>, <code>--graph-strand-max</code></td><td>Those of A without the count, and <code>--graph-capsule-width</code>, <code>--graph-capsule-ground</code></td></tr>
 <tr><th scope="row">Tokens that change</th><td><code>--graph-node-squash-size</code> grows. The three <code>--graph-squash-mark-*</code> tokens go.</td><td>As in A</td><td>As in A</td></tr>

@@ -14,9 +14,35 @@ This repository decides how that product looks and feels.
 [`components/COVERAGE.md`](components/COVERAGE.md) maps every cxthub screen to the
 page that shows it.
 
-**Open:** how the commit graph shows a squash and a rebase. Three options are drawn in
-[`explorations/2026-12-graph/index.html`](explorations/2026-12-graph/index.html); none is chosen
-yet, and nothing in the spec or the tokens has changed.
+**v2.22** draws a squash and a rebase in the commit graph so that the whole branch shows. The three
+options are in [`explorations/2026-12-graph/index.html`](explorations/2026-12-graph/index.html);
+option A was chosen, with one fold for each branch.
+
+- **Squash** (section 29). One line for each branch, with an arrowhead at a large dot. The dot holds
+  the number of commits and always has the color of the main lane.
+- **Rebase** (section 29). The commits from before a rebase or a force-push leave the list and stand
+  in one fold for each branch, under the oldest commit of the new version. When the fold is open, a
+  thin gray line joins them and goes on down to the commit the old branch started from.
+- **Pull requests, cherry-picks** (sections 14 and 29). The end of an open pull request is a ring,
+  the end of one closed without a merge is a cross, and a line of round dots leads to the source of
+  a cherry-pick.
+- **Commit card** (section 17). "Part of #42" with a regular title, the count in the head of the list,
+  and a selected commit that has a ring and no longer grows. Its fold does not turn dark with it.
+- **Pages.** `graph.html` has a new part, "What a rebase leaves behind", with ten states. `app.html` has a
+  fold that works, and `landing.html` has the new squash.
+- **Tokens, new.** `--graph-pick-dasharray`; `--graph-old-color`, `--graph-old-on-mark`,
+  `--graph-old-on-ink`, `--graph-old-line-width`; `--graph-arrow-length`, `--graph-arrow-width`,
+  `--graph-arrow-gap`; `--graph-count-font-size`; `--graph-node-old-shape`, `--graph-node-old-size`,
+  `--graph-node-open-shape`, `--graph-node-open-size`, `--graph-node-closed-shape`,
+  `--graph-node-closed-size`; `--graph-fold-height`, `--graph-fold-node-offset-y`,
+  `--graph-fold-start-height`.
+- **Tokens, changed.** `--graph-node-squash-shape` is a plain circle and `--graph-node-squash-size` goes
+  from 13 to 18 px. `--graph-row-height` is 52 px (50), `--graph-row-height-two-line` 76 px (72) and
+  `--graph-relation-line-height` 16 px (18), as measured. `--graph-link-dasharray` is only for the line up to
+  the new version, `--graph-label-link-border-style` only for cherry-picks, and `--graph-ring-width` with
+  `--graph-ring-offset` also for the selected commit.
+- **Breaking:** `--graph-squash-mark-shape`, `--graph-squash-mark-size`, `--graph-squash-mark-offset` and
+  `--graph-node-selected-grow` are gone. Nothing takes their place.
 
 **v2.21** gives the deletion e-mails the hour, and adds four small rules from the app. No page changed.
 
@@ -301,9 +327,9 @@ What v2 changed since v1 (`188e75c`):
 - **Merged values.** Near-duplicate neutrals now share one step: soft and muted
   text, panel, hairline, the dark slab, the mark tint, the warning ground and lane 7
   moved by an amount that is hard or impossible to see.
-- **Commit graph.** It matches cxthub at `ae9b270`: merged work is a ring around a
-  dot, a squash or rebase merge adds a small mark, and the dashed line joins earlier
-  versions and picked commits.
+- **Commit graph.** It matched cxthub at `ae9b270`: merged work was a ring around a
+  dot, a squash or rebase merge added a small mark, and the dashed line joined earlier
+  versions and picked commits. v2.22 draws this anew.
 - **Checks.** `scripts/layers.mjs` keeps raw values and primitives out of the pages
   and the spec, and keeps the coverage table whole.
 
