@@ -26,6 +26,10 @@ python3 flicker.py out/cxthub-launch-rough.mp4 30   # needs numpy; the last numb
 Everything goes to `out/`, which is not committed. For a preview in a browser, serve the root of the repository with any
 static server and open `/explorations/2026-12-launch-video/index.html?play`.
 
+Pictures of 1270x760, the size for Product Hunt, are stills of 1920x1149 scaled down: `node render.mjs stills 34.85,40.6
+--w 1920 --h 1149` for the first film, `27.6,32.6` with `--film handoff`, `23.4` with `--film research`, then
+`ffmpeg -i <still> -vf scale=1270:760:flags=lanczos <picture>`.
+
 ## What is where
 
 | File | What it holds |
@@ -100,6 +104,12 @@ python3 -m pip install kokoro-onnx soundfile numpy scipy         # in a virtual 
 python3 sound/fit.py launch handoff research                     # needs the three pieces of music, see below
 python3 sound/voice.py <folder with the voice files> launch handoff research
 python3 sound/sound.py launch handoff research                   # out/cxthub-<film>-sound.mp4
+```
+
+The 1080x1350 film is as long as the master, so it takes the same sound:
+
+```sh
+ffmpeg -i out/cxthub-launch-portrait.mp4 -i out/cxthub-launch-sound.mp4 -map 0:v -map 1:a -c copy -movflags +faststart out/cxthub-launch-portrait-sound.mp4
 ```
 
 | File | What it holds |

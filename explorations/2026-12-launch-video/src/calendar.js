@@ -35,8 +35,8 @@ export function makeCalendar(size, palettes, graph) {
       g.fillStyle = p.ink; g.fillRect(X, y0, width, k); g.fillRect(X, y0 + h, width, k);
       stats.forEach(([label, value], i) => {
         if (i) g.fillRect(X + i * w, y0, k, h);
-        const x = X + i * w + (i ? 16 * k : 0);
-        text(g, label, x, y0 + 23 * k, { size: 12 * k, color: p.inkSoft });
+        const x = X + i * w + (i ? (tall ? 10 : 16) * k : 0);
+        text(g, label, x, y0 + 23 * k, { size: (tall ? 10.4 : 12) * k, color: p.inkSoft });
         text(g, value, x, y0 + 44 * k, { size: 18 * k, track: -0.6, color: p.ink });
         g.fillStyle = p.ink;
       });
