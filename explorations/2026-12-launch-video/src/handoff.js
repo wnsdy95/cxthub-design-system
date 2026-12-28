@@ -1,186 +1,168 @@
-// The 30-second demo: alex fixes a bug with an agent, and mina's agent finds what alex said.
-import { ALEX, COMMITS, END, LINES, MINA, NOTE, RECEIPT } from './handoff-story.js';
+// The demo with two people. The picture is cut in two: alex works on the light half, mina on the dark one. The cut moves to
+// whoever is at work, stands in the middle as `main` when the branches merge, and lets alex's words through at the end.
+import { BRANCHES, BROUGHT, COMMITS, END, LINES, MAILS, NOTE, SAID, SCREENS, SENT } from './handoff-story.js';
 import { LOGO } from './logo.js';
-import { clamp, during, inOut, lerp, measure, out, palette, smooth, span, text, wrap, MONO } from './util.js';
+import { clamp, during, inOut, lerp, measure, palette, smooth, span, text, wrap, MONO } from './util.js';
 
-const load = async (name) => createImageBitmap(await (await fetch(new URL(name, import.meta.url))).blob());
-const open = await load('./handoff-open.png'), close = await load('./handoff-close.png');
+const shot = await createImageBitmap(await (await fetch(new URL('./handoff-words.png', import.meta.url))).blob());
+// Where the cut stands, and when it moves.
+const MOVES = [[3.4, 4.2, 1770], [11.5, 12.3, 150], [18.1, 18.8, 960], [22.2, 22.9, 150], [28.4, 29.1, 960]];
+const HEAD = { size: 76, track: -2.4 }, CODE = { size: 28, font: MONO }, PITCH = 38;
+const WORDS = /\b(import|from|const|let|export|async|function|for|try|catch|return|await|throw|new)\b/, STRINGS = /('[^']*'?|`[^`]*`?)/;
 
 export function makeFilm(canvas, w, h) {
-  const band = 200, stage = h - band, margin = 72;
   canvas.width = w; canvas.height = h;
-  const g = canvas.getContext('2d', { willReadFrequently: true });
-  const p = palette('light'), d = palette('dark'), logo = new Path2D(LOGO.path);
-  const WIN = { head: 58, pad: 40, line: 56, size: 34 };
-  const mono = { size: WIN.size, font: MONO };
+  const g = canvas.getContext('2d', { willReadFrequently: true }), logo = new Path2D(LOGO.path), mid = w / 2;
+  const light = palette('light'), dark = palette('dark');
+  const SIDE = { alex: { p: light, color: light.lanes[2] }, mina: { p: dark, color: dark.lanes[1] } };
+  const disc = (x, y, r) => { g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); };
+  const cut = (t) => MOVES.reduce((x, [a, b, to]) => lerp(x, to, inOut(span(t, a, b))), mid);
+  const tint = (who, p) => (who === 'agent' ? p.claude : SIDE[who].color);
 
-  // Where every line of a conversation stands. Nothing scrolls: each one fits its window.
-  const lay = (talk, wide) => {
-    let y = WIN.head + 22;
-    return talk.map((part, i) => {
-      const x = part.kind === 'you' ? 138 : part.kind === 'quote' ? 34 : 0, lines = wrap(g, part.text, wide - 2 * WIN.pad - x, mono);
-      const block = { ...part, x, y, lines }; y += lines.length * WIN.line + (part.kind === 'tool' && talk[i + 1]?.kind === 'tool' ? 0 : 22);
-      return block;
-    });
-  };
-  // The computers: a laptop for alex and a screen on a stand for mina. x, y, w and h are the outline, k is how large the
-  // words are, and `foot` is the table they stand on.
-  const gap = 12, computer = (c) => ({ ...c, W: (c.w - 2 * gap) / c.k, H: (c.h - 2 * gap) / c.k });
-  const A = computer({ who: 'alex', branch: 'fix-double-charge', x: 80, y: 60, w: 932, h: 628, k: 0.88, foot: 720 });
-  const B = computer({ who: 'mina', branch: 'receipt-email', x: 1084, y: 60, w: 780, h: 540, k: 0.78, foot: 720 });
-  const C = computer({ who: 'mina', branch: 'retry-timeouts', x: margin, y: 28, w: w - 2 * margin, h: 762, k: 0.95, foot: 856 });
-  A.talk = lay(ALEX, A.W); B.talk = lay(RECEIPT, B.W); C.talk = lay(MINA, C.W);
+  /** A commit: a ring in the ink of the half it is drawn on. */
+  function ring(x, y, p, r = 18) { g.fillStyle = p.ink; disc(x, y, r); g.fillStyle = p.paper; disc(x, y, r * 0.7); g.fillStyle = p.ink; disc(x, y, r * 0.36); }
 
-  function drawComputer(c) {
-    const mid = c.x + c.w / 2, low = c.y + c.h;
-    g.strokeStyle = p.ink; g.fillStyle = p.ink; g.lineWidth = 4;
-    g.beginPath(); g.roundRect(c.x, c.y, c.w, c.h, 20); g.stroke();
-    if (c === A) { g.beginPath(); g.roundRect(c.x - 24, low, c.w + 48, c.foot - low, [0, 0, 18, 18]); g.fill(); g.fillStyle = p.paper; g.fillRect(mid - 80, low, 160, 9); }
-    else { g.fillRect(mid - 46, low, 92, c.foot - low); g.fillRect(mid - 150, c.foot - 12, 300, 12); }
-    if (c === C) text(g, 'mina\u2019s computer', c.x, c.foot - 6, { size: 40, bold: true, track: -0.8, color: p.ink });
-    else text(g, `${c.who}\u2019s computer`, mid, c.foot + 88, { size: 50, bold: true, track: -1.2, color: p.ink, align: 'center' });
+  function code(t, lines, x, y, wide, p, base) {
+    let at = y, number = 0;
+    for (const l of lines) {
+      const come = l.born === undefined ? 1 : inOut(span(t, l.born, l.born + 0.22)), go = l.gone === undefined ? 0 : inOut(span(t, l.gone + 0.75, l.gone + 1.15)), tall = come * (1 - go);
+      if (tall <= 0) continue;
+      const alpha = base * tall, typed = l.born === undefined ? l.text : l.text.slice(0, Math.ceil(l.text.length * span(t, l.born + 0.1, l.born + 0.55)));
+      const bad = l.gone === undefined ? 0 : smooth(span(t, l.gone, l.gone + 0.2)), good = l.born === undefined ? 0 : 1 - smooth(span(t, l.born + 1.5, l.born + 1.9)), look = l.look ? during(t, l.look[0], l.look[1], 0.25, 0.25) : 0;
+      number += tall > 0.5 ? 1 : 0;
+      g.save(); g.beginPath(); g.rect(x, at, wide, PITCH * tall + 0.5); g.clip();
+      for (const [much, color] of [[good, p.okBg], [bad, p.badBg]]) if (much > 0) { g.globalAlpha = alpha * much; g.fillStyle = color; g.fillRect(x, at, wide, PITCH); }
+      if (look > 0) { g.globalAlpha = alpha * look; g.fillStyle = p.claude; g.fillRect(x, at, 8, PITCH); }
+      g.globalAlpha = alpha; const base1 = at + 28, x0 = x + 76;
+      text(g, String(number), x + 54, base1, { size: 22, font: MONO, color: p.inkMuted, align: 'right' });
+      if (/^\s*(\/\*|\*)/.test(l.text)) text(g, typed, x0, base1, { ...CODE, color: p.inkSoft });
+      else {
+        let to = x0;
+        for (const piece of typed.split(STRINGS).flatMap((part) => (/^['`]/.test(part) ? [part] : part.split(WORDS)))) { const style = { ...CODE, bold: !/^['`]/.test(piece) && WORDS.test(piece) }; text(g, piece, to, base1, { ...style, color: p.ink }); to += measure(g, piece, style); }
+      }
+      g.restore(); at += PITCH * tall;
+    }
+    g.globalAlpha = 1;
   }
 
-  function drawWindow({ who, branch, talk, W, H }, t) {
-    g.fillStyle = d.paper; g.fillRect(0, 0, W, H);
-    g.fillStyle = d.panel; g.fillRect(0, 0, W, WIN.head);
-    text(g, who, WIN.pad, 38, { size: 25, font: MONO, bold: true, color: d.ink });
-    text(g, `checkout-service / ${branch}`, W - WIN.pad, 38, { size: 25, font: MONO, color: d.inkSoft, align: 'right' });
-    for (const part of talk) {
-      if (t < part.at) continue;
-      let left = Math.ceil(part.text.length * span(t, part.at, part.at + part.over));
-      const y0 = part.y, tall = part.lines.length * WIN.line, X = WIN.pad + part.x;
-      if (part.kind === 'you') {
-        g.fillStyle = d.panel; g.fillRect(0, y0 - 6, W, tall + 12);
-        g.fillStyle = d.ink; g.fillRect(WIN.pad, y0 + 7, 104, 42); text(g, who, WIN.pad + 12, y0 + 39, { size: 32, font: MONO, bold: true, color: d.paper });
+  // One screen: the file, and under it what was run when it is full.
+  function screen(t, s, p, x0, alpha) {
+    const [x, y, wide] = s.full ? [x0 + 776, 110, 922] : [x0 + 96, 290, 816], foot = 62 + s.rows * PITCH + 12, tall = foot + (s.full ? 172 : 0);
+    g.globalAlpha = alpha; g.fillStyle = p.panel; g.fillRect(x, y, wide, tall); g.strokeStyle = p.ink; g.lineWidth = 2; g.strokeRect(x, y, wide, tall);
+    g.fillStyle = p.hairline; g.fillRect(x + 1, y + 54, wide - 2, 2);
+    text(g, s.file, x + 24, y + 37, { size: 26, font: MONO, bold: true, color: p.ink });
+    code(t, s.code, x + 1, y + 62, wide - 2, p, alpha);
+    if (!s.full) return;
+    g.globalAlpha = alpha; g.fillStyle = p.hairline; g.fillRect(x + 1, y + foot, wide - 2, 2);
+    g.save(); g.beginPath(); g.rect(x, y + foot + 16, wide, 152); g.clip();
+    const up = s.ran.slice(3).reduce((n, r) => n + inOut(span(t, r.at - 0.1, r.at + 0.1)), 0);
+    s.ran.forEach((r, i) => {
+      const on = smooth(span(t, r.at, r.at + 0.15)); if (on <= 0) return;
+      const yy = y + foot + 50 + (i - up) * 46; g.globalAlpha = alpha * on;
+      if (r.sha) { ring(x + 38, yy - 9, p, 14); text(g, r.sha, x + 66, yy, { size: 27, font: MONO, bold: true, color: p.ink }); text(g, r.text, x + 200, yy, { size: 28, color: p.ink }); }
+      else text(g, r.text, x + 24, yy, { size: 27, font: MONO, color: r.text[0] === '#' ? p.ok : p.inkSoft });
+    });
+    g.restore(); g.globalAlpha = 1;
+  }
+
+  /** What the change does, at the foot of the column of words. */
+  function effect(t, who, x, p) {
+    const label = (words, a) => { g.globalAlpha = a; text(g, words, x, 836, { size: 27, color: p.inkSoft }); };
+    if (who === 'alex') {
+      const a = during(t, SENT.from, SENT.to, 0.2, 0.15); if (a <= 0) return;
+      const less = inOut(span(t, SENT.change, SENT.change + 0.4)); label(SENT.label, a);
+      for (let i = 0; i < SENT.before; i++) {
+        const on = smooth(span(t, SENT.from + 0.2 + i * 0.5, SENT.from + 0.4 + i * 0.5)), left = i < SENT.after ? 1 : 1 - less;
+        g.globalAlpha = a * on; g.strokeStyle = p.hairline; g.lineWidth = 3; g.beginPath(); g.arc(x + 32 + i * 92, 908, 28, 0, 7); g.stroke();
+        if (left > 0) { g.globalAlpha = a * on; g.fillStyle = i < SENT.after ? p.ink : p.bad; disc(x + 32 + i * 92, 908, 30 * left); }
       }
-      if (part.kind === 'quote') { g.fillStyle = d.inkSoft; g.fillRect(WIN.pad, y0 + 4, 4, tall - 8); }
-      if (part.kind === 'commit') { g.fillStyle = d.inkSoft; g.fillRect(WIN.pad, y0 + 27, W - 2 * WIN.pad, 2); const wide = measure(g, part.text, { ...mono, bold: true }); g.fillStyle = d.paper; g.fillRect(WIN.pad + 30, y0, W - 2 * WIN.pad - wide - 70 < 40 ? W : wide + 40, 56); text(g, part.text, WIN.pad + 50, y0 + 40, { ...mono, bold: true, color: d.ink }); continue; }
-      if (part.kind === 'tool') { text(g, part.name, X, y0 + 40, { ...mono, bold: true, color: d.ink }); text(g, part.text, X + 88, y0 + 40, { ...mono, color: d.inkSoft }); continue; }
-      const whole = part.lines.join(' '), from = part.mark ? whole.indexOf(part.mark[0]) : 0, to = part.mark ? whole.indexOf(part.mark[1]) + part.mark[1].length : 0, on = part.mark ? smooth(span(t, part.markAt, part.markAt + 0.35)) : 0;
-      let start = 0;
-      part.lines.forEach((words, i) => {
-        const y = y0 + i * WIN.line, shown = words.slice(0, Math.max(0, left));
-        text(g, shown, X, y + 40, { ...mono, color: d.ink });
-        // The words that matter turn to dark on light.
-        const a = clamp(from - start, 0, words.length), b = clamp(to - start, 0, words.length);
-        if (on > 0 && b > a) {
-          const x0 = X + measure(g, words.slice(0, a), mono), piece = words.slice(a, b), wide = measure(g, piece, mono);
-          g.save(); g.globalAlpha *= on; g.fillStyle = d.ink; g.fillRect(x0 - 5, y + 3, wide + 10, WIN.line - 6); text(g, piece, x0, y + 40, { ...mono, color: d.paper }); g.restore();
-        }
-        left -= words.length + 1; start += words.length + 1;
+      const count = less > 0.5 ? SENT.after : clamp(Math.floor((t - SENT.from - 0.2) / 0.5) + 1, 1, SENT.before);
+      g.globalAlpha = a * smooth(span(t, SENT.from + 0.2, SENT.from + 0.4)); text(g, String(count), x + 32 + 3 * 92 - 10, 932, { size: 68, color: p.ink });
+    } else for (const m of [MAILS.before, MAILS.after]) {
+      const a = during(t, m.from, m.to, 0.15, 0.1); if (a <= 0) continue;
+      label(MAILS.label, a);
+      m.amounts.forEach((amount, i) => {
+        let to = x; const y = 896 + i * 52, style = { size: 32, font: MONO };
+        for (const [words, bold] of [['... payment of ', false], [amount, true], [' for ...', false]]) { text(g, words, to, y, { ...style, bold, color: bold ? SIDE.mina.color : p.inkSoft }); to += measure(g, words, { ...style, bold }); }
       });
     }
+    g.globalAlpha = 1;
   }
 
-  // The graph as the product draws it: each commit in its branch's lane, and the branches merged into main.
-  const rowH = 104, top0 = (stage - COMMITS.length * rowH) / 2, OWN = [4, 5];
-  const nodeX = (lane) => margin + 24 + lane * 50, nodeY = (i) => top0 + i * rowH + rowH / 2;
-  const edges = COMMITS.flatMap((c, i) => {
-    let parent = COMMITS.findIndex((o, j) => j > i && o.lane === c.lane);
-    const list = [];
-    if (parent < 0 && c.lane) parent = COMMITS.findIndex((o) => o.lane === 0 && o.subject === 'Set up CXTHub');
-    if (parent > 0) list.push({ from: parent, to: i, lane: c.lane });
-    if (c.merge) list.push({ from: c.merge, to: i, lane: COMMITS[c.merge].lane });
-    return list;
-  });
-  function drawCommits(t) {
-    const R = w - margin, X = margin + 176, bend = 20;
-    g.lineWidth = 5;
-    for (const e of edges) {
-      const at = COMMITS[e.to].at, q = smooth(span(t, at - 0.35, at)), x0 = nodeX(COMMITS[e.from].lane), y0 = nodeY(e.from), x1 = nodeX(COMMITS[e.to].lane), y1 = nodeY(e.to);
-      if (q <= 0) continue;
-      const path = new Path2D(); path.moveTo(x0, y0);
-      if (x0 === x1) path.lineTo(x1, y1);
-      else if (x1 > x0) { const j = y0 - 34; path.quadraticCurveTo(x0, j, x0 + bend, j); path.lineTo(x1 - bend, j); path.quadraticCurveTo(x1, j, x1, j - bend); path.lineTo(x1, y1); }
-      else { path.lineTo(x0, y1 + bend); path.quadraticCurveTo(x0, y1, x0 - bend, y1); path.lineTo(x1, y1); }
-      const length = Math.abs(x1 - x0) + Math.abs(y1 - y0) + 10;
-      g.setLineDash(q < 1 ? [length * q, length * 2] : []); g.strokeStyle = p.lanes[e.lane]; g.stroke(path);
+  // The branches. Each half draws its own branch, and its own half of main.
+  function graph(t, who, x, p) {
+    const a = during(t, 18.6, 22.2, 0.2, 0.15); if (a <= 0) return;
+    const out = who === 'alex' ? -1 : 1, lane = x + out * 90, R = 34, Y = (i) => [356, 476, 596, 716, 850, 960][i], mine = COMMITS.map((c, i) => ({ ...c, y: Y(i) })).filter((c) => c.who === who), last = mine[mine.length - 1];
+    const tip = lerp(280, h, inOut(span(t, 18.6, 20.4))), color = SIDE[who].color;
+    g.save(); g.beginPath(); g.rect(0, 270, w, tip - 270); g.clip(); g.globalAlpha = a;
+    g.fillStyle = p.ink; g.fillRect(x - 3, 270, 6, h);
+    g.strokeStyle = color; g.lineWidth = 6; g.beginPath(); g.moveTo(x, 300); g.arcTo(lane, 300, lane, 300 + R, R); g.lineTo(lane, last.y - R); g.arcTo(lane, last.y, x, last.y, R); g.lineTo(x, last.y); g.stroke();
+    g.restore();
+    for (const c of COMMITS.map((o, i) => ({ ...o, y: Y(i) })).filter((o) => o.merge || o.who === who)) {
+      const on = smooth(span(t, c.at, c.at + 0.2)); if (on <= 0) continue;
+      g.globalAlpha = a * on;
+      if (c.merge) { g.fillStyle = p.paper; disc(x, c.y, 25); ring(x, c.y, p, 20); } else { g.fillStyle = p.paper; disc(lane, c.y, 20); g.fillStyle = color; disc(lane, c.y, 14); }
+      if (c.who !== who) continue;
+      const lx = lane + out * 42, align = out < 0 ? 'right' : 'left', y = c.merge ? c.y + 6 : c.y - 6;
+      text(g, c.subject, lx, y, { size: 34, bold: c.merge, color: p.ink, align }); text(g, c.sha, lx, y + 37, { size: 26, font: MONO, color: p.inkMuted, align });
+      const said = c.said ? smooth(span(t, 20.7 + (c.y - 356) / 1200, 20.95 + (c.y - 356) / 1200)) : 0;
+      if (said > 0) { g.globalAlpha = a * said; text(g, c.said, lx + out * (measure(g, c.sha, { size: 26, font: MONO }) + 22), y + 37, { size: 26, font: MONO, color, align }); }
     }
-    g.setLineDash([]);
-    COMMITS.forEach((c, i) => {
-      const a = smooth(span(t, c.at, c.at + 0.25)), y = top0 + i * rowH, mid = nodeY(i), x = nodeX(c.lane);
-      if (a <= 0) return;
+    g.globalAlpha = 1;
+  }
+
+  function half(t, who, x0, x1) {
+    const { p, color } = SIDE[who], out = who === 'alex' ? -1 : 1, away = who === 'alex' ? 1 - span(x1, 150, mid) : span(x0, mid, 1770), near = 1 - away;
+    g.save(); g.beginPath(); g.rect(x0, 0, x1 - x0, h); g.clip(); g.fillStyle = p.paper; g.fillRect(x0, 0, x1 - x0, h);
+    const named = during(t, 0.1, 28.6, 0.2, 0.2), nx = x0 + lerp(96, 28, away);
+    const now = (o) => o.who === who && t >= o.from && t < o.to, s = SCREENS.find(now), branch = BRANCHES.find(now);
+    g.globalAlpha = named; g.fillStyle = color; disc(nx + 11, 71, 11); text(g, who, nx + 34, 81, { size: 32, bold: true, color: p.ink });
+    if (branch) { g.globalAlpha = near * during(t, branch.from, branch.to, 0.2, 0.15); text(g, `checkout-service${branch.name}`, nx + 134, 80, { size: 26, font: MONO, color: p.inkSoft }); }
+    if (s && near > 0) screen(t, s, p, x0, near * during(t, s.from, s.to, 0.2, 0.15));
+    for (const l of LINES) {
+      if (l.scene) continue;
+      const a = during(t, l.from, l.to, 0.2, 0.14) * near; if (a <= 0) continue;
       g.globalAlpha = a;
-      g.fillStyle = p.hairline; g.fillRect(margin, y + rowH - 2, R - margin, 2);
-      if (!OWN.includes(i) || t > 10) {
-        g.fillStyle = p.lanes[c.lane]; g.beginPath(); g.arc(x, mid, c.merge ? 17 : 13, 0, 7); g.fill();
-        if (c.merge) { g.fillStyle = p.paper; g.beginPath(); g.arc(x, mid, 12, 0, 7); g.fill(); g.fillStyle = p.lanes[0]; g.beginPath(); g.arc(x, mid, 6, 0, 7); g.fill(); }
-      }
-      const name = { size: 37, bold: true, track: -0.8 };
-      text(g, c.subject, X, mid + 13, { ...name, color: p.ink });
-      if (c.head) {
-        const tag = { size: 25, font: MONO, bold: true }, x0 = X + measure(g, c.subject, name) + 24, wide = measure(g, c.head, tag);
-        g.strokeStyle = p.ink; g.lineWidth = 2; g.strokeRect(x0, mid - 20, wide + 48, 40);
-        g.fillStyle = p.lanes[c.lane]; g.fillRect(x0 + 12, mid - 8, 16, 16); text(g, c.head, x0 + 36, mid + 9, { ...tag, color: p.ink });
-      }
-      text(g, c.who, R - 390, mid + 12, { size: 34, color: p.ink });
-      text(g, c.session ? '1 segment' : '', R - 220, mid + 12, { size: 34, color: p.ink, align: 'left' });
-      g.globalAlpha = 1;
-    });
+      if (l.left) { const words = out < 0 ? l.left : l.right, edge = out < 0 ? x1 - 40 : x0 + 40; if (l.apart) text(g, words, x0 + 96, 212, { ...HEAD, color: p.ink }); else text(g, words, edge, 212, { ...HEAD, color: p.ink, align: out < 0 ? 'right' : 'left' }); }
+      else if (l.side === who) wrap(g, l.text, 640, HEAD).forEach((line, i) => text(g, line, x0 + 96, 200 + i * 84, { ...HEAD, color: p.ink }));
+    }
+    for (const q of SAID) {
+      const line = LINES.find((l) => l.from <= q.from && l.to >= q.to), a = line.side === who ? during(t, q.from, q.to, 0.2, 0.14) * near : 0; if (a <= 0) continue;
+      const y = 200 + wrap(g, line.text, 640, HEAD).length * 84 + 14, x = x0 + 96, style = { size: 30, font: MONO };
+      g.globalAlpha = a; g.fillStyle = tint(q.who, p); disc(x + 11, y - 9, 11); text(g, q.who, x + 36, y, { size: 30, bold: true, color: p.ink });
+      wrap(g, q.text, 630, style).forEach((row, i) => text(g, row, x, y + 52 + i * 42, { ...style, color: p.inkSoft }));
+    }
+    effect(t, who, x0 + 96, p); graph(t, who, out < 0 ? x1 : x0, p);
+    if (near > 0 && t < 25.4) { g.globalAlpha = near * during(t, 0.2, 25.3, 0.2, 0.2) * (who === 'mina' ? span(x0, mid, 400) : 1); text(g, NOTE, x0 + 96, h - 30, { size: 25, color: p.inkMuted }); }
+    g.restore(); g.globalAlpha = 1;
   }
 
-  function scene(t) {
-    if (t < 10.1) {
-      // Each conversation leaves its computer and becomes the point of its commit.
-      const q = inOut(span(t, 8.7, 10.0)), here = 1 - smooth(span(t, 8.6, 9));
-      if (t > 8.7) drawCommits(t);
-      g.fillStyle = p.hairline; g.globalAlpha = here; g.fillRect(0, A.foot, w, 3);
-      for (const c of [B, A]) { g.globalAlpha = here; if (here > 0) drawComputer(c); }
-      g.globalAlpha = 1;
-      [[B, OWN[1]], [A, OWN[0]]].forEach(([c, i]) => {
-        const ww = lerp(c.W * c.k, 26, q), hh = lerp(c.H * c.k, 26, q), x = lerp(c.x + c.w / 2, nodeX(COMMITS[i].lane), q), y = lerp(c.y + c.h / 2, nodeY(i), q);
-        g.save(); g.translate(x - ww / 2, y - hh / 2);
-        g.beginPath(); g.roundRect(0, 0, ww, hh, lerp(10, 13, q)); g.clip();
-        g.scale(ww / c.W, hh / c.H); drawWindow(c, t); g.restore();
-      });
-    } else if (t < 14.4) drawCommits(t);
-    if (t >= 13.7 && t < 25) {
-      const y = (stage + 20) * (1 - out(span(t, 13.7, 14.4)));
-      g.fillStyle = p.paper; g.fillRect(0, y, w, h);
-      g.save(); g.translate(0, y); drawComputer(C); g.translate(C.x + gap, C.y + gap);
-      g.beginPath(); g.roundRect(0, 0, C.W * C.k, C.H * C.k, 10); g.clip(); g.scale(C.k, C.k); drawWindow(C, t); g.restore();
+  // alex's half reaches into mina's, with alex's message as CXTHub shows it.
+  function brought(t, x) {
+    if (t < BROUGHT.from || t > 29.1) return;
+    const { p, color } = SIDE.alex, top = 726, to = lerp(lerp(x, w, inOut(span(t, BROUGHT.from, BROUGHT.from + 0.6))), mid, inOut(span(t, 28.4, 29.1))), a = during(t, BROUGHT.from + 0.3, BROUGHT.to, 0.3, 0.15);
+    if (to <= x) return;
+    g.save(); g.beginPath(); g.rect(x - 1, top, to - x + 1, h - top); g.clip(); g.fillStyle = p.paper; g.fillRect(0, top, w, h - top);
+    if (a > 0) {
+      const wide = 1640, k = wide / shot.width, left = x + 96 - 82 * k; g.globalAlpha = a;
+      ring(x + 110, top + 47, p, 14); text(g, BROUGHT.sha, x + 138, top + 57, { size: 28, font: MONO, bold: true, color: p.ink }); text(g, `${BROUGHT.subject}, by alex`, x + 272, top + 57, { size: 30, color: p.ink });
+      g.imageSmoothingQuality = 'high'; g.drawImage(shot, left, top + 78, wide, shot.height * k);
+      const line = (x0, x1, y, q) => { g.fillStyle = color; g.fillRect(left + x0 * k, top + 78 + y * k, (x1 - x0) * k * q, 5); };
+      line(865, 1785, 144, span(t, 26.4, 26.9)); line(82, 806, 222, span(t, 26.9, 27.3));
     }
-    if (t >= 24.2 && t < 28.6) {
-      // The open commit, first whole and then close on the words that ruled the idea out. The page stands still while the
-      // rule uncovers it, and paper comes between the two views: a page of text that rushes past would flash.
-      const y = stage * (1 - inOut(span(t, 24.2, 24.9))), near = t > 26.1, view = near ? close : open;
-      g.save(); g.beginPath(); g.rect(0, y, w, stage - y); g.clip();
-      g.fillStyle = p.paper; g.fillRect(0, y, w, stage);
-      g.globalAlpha = near ? smooth(span(t, 26.1, 26.4)) : 1 - smooth(span(t, 25.85, 26.1));
-      g.imageSmoothingQuality = 'high'; g.drawImage(view, 0, 0, w, (view.height * w) / view.width);
-      g.restore();
-      g.fillStyle = p.ink; g.fillRect(0, y - 2, w, 2);
-    }
+    g.restore(); g.globalAlpha = 1;
   }
 
   function end(t) {
-    const show = (at) => { g.globalAlpha = smooth(span(t, at, at + 0.3)); };
-    const [bx, by, bw] = LOGO.box, size = 160, y = 200;
-    show(28.7);
-    g.save(); g.translate(margin, y); g.scale(size / bw, size / bw); g.translate(-bx, -by); g.fillStyle = p.ink; g.fill(logo); g.restore();
-    text(g, 'CXTHub', margin + size + 36, y + size * 0.71, { size: 138, track: -5, color: p.ink });
-    show(29); text(g, 'Different developers. Same context.', margin, y + 350, { size: 92, track: -3.2, color: p.ink });
-    show(29.5); g.fillStyle = p.ink; g.fillRect(margin, y + 440, w - 2 * margin, 2);
-    text(g, 'cxthub.io', margin, y + 524, { size: 62, track: -1.7, color: p.ink });
-    text(g, 'Git-native \u00b7 Open-source CLI \u00b7 Self-hostable', w - margin, y + 520, { size: 40, track: -0.8, color: p.inkSoft, align: 'right' });
+    if (t < 28.9) return;
+    const l = LINES[LINES.length - 1], [bx, by, bw] = LOGO.box, mark = 104, show = (at) => { g.globalAlpha = smooth(span(t, at, at + 0.35)); };
+    show(29); g.save(); g.translate(96, 150); g.scale(mark / bw, mark / bw); g.translate(-bx, -by); g.fillStyle = light.ink; g.fill(logo); g.restore();
+    text(g, 'CXTHub', 96 + mark + 24, 150 + mark * 0.73, { size: 88, track: -3, color: light.ink });
+    show(29.2); text(g, l.left, mid - 40, 570, { size: 84, track: -2.8, color: light.ink, align: 'right' }); show(29.7); text(g, l.right, mid + 40, 570, { size: 84, track: -2.8, color: dark.ink });
+    show(30.1); text(g, 'cxthub.io', 96, 920, { size: 52, track: -1.3, color: light.ink }); text(g, 'Git-native \u00b7 Open-source CLI \u00b7 Self-hostable', mid + 40, 920, { size: 32, track: -0.4, color: dark.inkSoft });
     g.globalAlpha = 1;
   }
 
-  function frame(t) {
-    g.globalAlpha = 1; g.fillStyle = p.paper; g.fillRect(0, 0, w, h);
-    g.save(); g.beginPath(); g.rect(0, 0, w, stage); g.clip(); scene(t); g.restore();
-    const lift = inOut(span(t, 28.1, 28.7));
-    g.fillStyle = p.paper; g.fillRect(0, stage * (1 - lift), w, h);
-    if (lift < 1) { g.fillStyle = p.ink; g.fillRect(0, stage * (1 - lift) - 1, w, 2); }
-    for (const l of LINES) {
-      if (l.scene) continue;
-      g.globalAlpha = during(t, l.from, l.to, 0.18, 0.12);
-      if (g.globalAlpha > 0) text(g, l.text, margin, stage + 98, { size: 62, track: -1.8, color: p.ink });
-    }
-    g.globalAlpha = 1 - span(t, 27.9, 28.1); text(g, NOTE, margin, stage + 158, { size: 28, track: -0.2, color: p.inkSoft });
-    if (t > 28.6) end(t);
-    g.globalAlpha = 1;
-  }
-  return { frame, END, size: { w, h, stage } };
+  function frame(t) { const x = cut(t); g.globalAlpha = 1; half(t, 'alex', 0, x); half(t, 'mina', x, w); brought(t, x); end(t); }
+  return { frame, END, size: { w, h, stage: h } };
 }

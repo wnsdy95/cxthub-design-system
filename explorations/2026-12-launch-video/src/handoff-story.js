@@ -1,47 +1,92 @@
-// The words of the demo and their times. What stands in the windows is quoted from two sessions that ran on a test
-// repository; `...` marks what was left out.
+// The words of the demo with two people and their times. Prompts, answers, code and output are quoted from sessions that ran
+// on a test repository; `...` marks what was left out.
 export const END = 32;
+// `side` is whose half a line stands on. A line with `left` and `right` stands on both.
 export const LINES = [
-  { from: 0.3, to: 4.1, text: 'Alex and Mina work on the same repository.' },
-  { from: 4.3, to: 8.5, text: 'Alex rules out one fix. Only the conversation says why.' },
-  { from: 8.8, to: 10.9, text: 'Each commit keeps its conversation.' },
-  { from: 11.1, to: 13.5, text: 'Then both branches merge into main.' },
-  { from: 13.9, to: 17.1, text: 'Later, Mina has the idea Alex ruled out.' },
-  { from: 17.3, to: 24.1, text: 'Mina\u2019s agent finds what Alex said.' },
-  { from: 24.6, to: 28, text: 'And Mina can read it all.' },
-  { from: 28.6, to: END, scene: 'end', text: 'Different developers. Same context. cxthub.io' },
-];
-export const NOTE = 'Real sessions on a test repository, shortened. The computers are drawings.';
+  { from: 0.2, to: 3.3, left: 'Alex fixes a bug.', right: 'Mina adds a feature.', apart: true },
+  { from: 4, to: 6.9, side: 'alex', text: 'Some cards were charged twice.' },
+  { from: 7.1, to: 11.5, side: 'alex', text: 'Alex removes the retry.' },
+  { from: 12.2, to: 14.4, side: 'mina', text: 'Mina writes the receipt e-mail.' },
+  { from: 14.6, to: 18.1, side: 'mina', text: 'Then Mina adds the currency.' },
+  { from: 18.7, to: 20.5, left: 'Both branches', right: 'merge into main.' },
+  { from: 20.6, to: 22.2, left: 'Each commit keeps', right: 'its conversation.' },
+  { from: 22.8, to: 25.1, side: 'mina', text: 'Later, Mina has the idea Alex ruled out.' },
+  { from: 25.3, to: 28.3, side: 'mina', text: 'Mina\u2019s agent finds what Alex said.' },
+  { from: 29, to: END, left: 'Different developers.', right: 'Same context.', scene: 'end', after: 'cxthub.io' },
+].map((l) => ({ ...l, text: l.text ?? [l.left, l.right, l.after].filter(Boolean).join(' ') }));
+export const NOTE = 'Real sessions on a test repository, shortened. The screens are drawings.';
 
-// Both work at the same time, each on a branch: alex on the left, mina on the right.
-export const ALEX = [
-  { kind: 'you', at: 0.5, over: 1.2, text: 'Some customers were charged twice for one order. Find out why ...' },
-  { kind: 'agent', at: 2.3, over: 0.9, text: '... a request is abandoned after 5s and sent again, up to 3 attempts in total. ...' },
-  { kind: 'you', at: 4.4, over: 1.5, text: 'It is the retry: ... Asking for the charge\'s status first does not work either, it lags by ten minutes. ...', mark: ['Asking for', 'ten minutes.'], markAt: 6 },
-  { kind: 'commit', at: 7.3, over: 0.2, text: 'commit bb6f1e0  Try a charge once' },
+export const SAID = [
+  { from: 4.4, to: 6.9, who: 'agent', text: '... a request is abandoned after 5s and sent again, up to 3 attempts in total.' },
+  { from: 7.4, to: 11.5, who: 'alex', text: 'It is the retry: ... Asking for the charge\'s status first does not work either, it lags by ten minutes. So try once and let the customer decide.' },
+  { from: 12.5, to: 14.4, who: 'mina', text: 'Write the receipt e-mail for a paid order: ...' },
+  { from: 14.9, to: 18.1, who: 'mina', text: 'Show the amount in the currency of the order, not always in dollars.' },
+  { from: 23.1, to: 25.1, who: 'mina', text: '... I want to retry it, but ask for the charge\'s status first. Any reason not to?' },
+  { from: 25.6, to: 28.3, who: 'agent', text: 'Yes: the status lags by ten minutes.' },
+];
+
+// What each screen shows. A line of code can come at `born` and go at `gone`. `look` is when a line is pointed at.
+const LOOK = [4.6, 7], OUT = 8.3, IN = 9.5;
+const ONCE = ['/**', ' * ... Tries once: a request that failed or ...', ' * may still have charged the card, ...', ' */'];
+export const CHARGE = [
+  { text: 'import { request } from \'./http.js\';' },
+  { text: '' },
+  { text: 'const ATTEMPTS = 3;', gone: OUT, look: LOOK },
+  { text: '', gone: OUT },
+  { text: '/** Charges the card of an order. */', gone: OUT },
+  ...ONCE.map((text, i) => ({ text, born: IN + i * 0.12 })),
+  { text: 'export async function charge(order, ...) {' },
+  { text: '  let last;', gone: OUT },
+  { text: '  for (let n = 0; n < ATTEMPTS; n++) {', gone: OUT, look: LOOK },
+  { text: '    try {', gone: OUT },
+  { text: '      return await send(\'POST\', ...);', gone: OUT, look: LOOK },
+  { text: '    } catch (error) {', gone: OUT },
+  { text: '      last = error;', gone: OUT },
+  { text: '    }', gone: OUT },
+  { text: '  }', gone: OUT },
+  { text: '  throw last;', gone: OUT },
+  { text: '  return send(\'POST\', ...);', born: IN + 0.5 },
+  { text: '}' },
 ];
 export const RECEIPT = [
-  { kind: 'you', at: 0.9, over: 1, text: 'Write the receipt e-mail for a paid order: ...' },
-  { kind: 'agent', at: 2.7, over: 0.8, text: 'I added receiptEmail(order) in src/receipt.js, ... All 3 tests pass, ...' },
-  { kind: 'commit', at: 3.8, over: 0.2, text: 'commit 6594737  Write the receipt e-mail' },
+  { text: '/** The receipt e-mail ... */', born: 1.1 },
+  { text: 'export function receiptEmail(order) {', born: 2 },
+  { text: '  const amount = (order.amount / 100).toFixed(2);', born: 12.4, gone: 15.4 },
+  { text: '  const format = new Intl.NumberFormat(...);', born: 16.2 },
+  { text: '  const digits = format.resolvedOptions()...;', born: 16.35 },
+  { text: '  const amount = format.format(...);', born: 16.5 },
+  { text: '  return {', born: 12.6 },
+  { text: '    subject: `Receipt for order ${order.id}`,', born: 12.75 },
+  { text: '    text: `... payment of ${amount} for ...`,', born: 12.9 },
+  { text: '  };', born: 13.1 },
+  { text: '}', born: 13.2 },
 ];
-// Later, in a new session.
-export const MINA = [
-  { kind: 'you', at: 14.4, over: 1.8, text: 'A timed-out charge is not retried any more. I want to retry it, but ask for the charge\'s status first. Any reason not to? Keep it short.' },
-  { kind: 'tool', at: 17.3, over: 0.1, name: 'cxt', text: 'session_search "status"' },
-  { kind: 'tool', at: 17.8, over: 0.1, name: 'cxt', text: 'session_commit bb6f1e0' },
-  { kind: 'tool', at: 18.3, over: 0.1, name: 'cxt', text: 'session_read' },
-  { kind: 'agent', at: 18.9, over: 0.8, text: 'Yes: the status lags by ten minutes. When this retry was removed (commit bb6f1e0), alex wrote in that session:' },
-  { kind: 'quote', at: 19.9, over: 0.9, text: '"The provider takes no idempotency keys, I asked them. Asking for the charge\'s status first does not work either, it lags by ten minutes. So try once and let the customer decide."', mark: ['Asking for', 'ten minutes.'], markAt: 21 },
+export const MERGED = CHARGE.filter((l) => !l.gone).map((l) => ({ text: l.text }));
+export const BRANCHES = [{ who: 'alex', from: 0.1, to: 18, name: ' / fix-double-charge' }, { who: 'mina', from: 0.1, to: 18, name: ' / receipt-email' }, { who: 'alex', from: 18.6, to: 22.3, name: '' }, { who: 'mina', from: 18.6, to: 22.3, name: '' }, { who: 'mina', from: 22.7, to: 28.4, name: ' / main' }];
+// A screen stands beside the other one, or is `full`. Nothing stands on a half while the cut moves.
+export const SCREENS = [
+  { who: 'alex', from: 0.2, to: 3.35, file: 'src/charge.js', code: CHARGE, rows: 16 },
+  { who: 'mina', from: 0.2, to: 3.35, file: 'src/receipt.js', code: RECEIPT, rows: 16 },
+  { who: 'alex', from: 4, to: 11.5, full: true, file: 'src/charge.js', code: CHARGE, rows: 16, ran: [
+    { at: 10.3, text: '$ npm test' }, { at: 10.5, text: '# pass 3' }, { at: 10.8, sha: 'bb6f1e0', text: 'Try a charge once' }] },
+  { who: 'mina', from: 12.1, to: 18.1, full: true, file: 'src/receipt.js', code: RECEIPT, rows: 16, ran: [
+    { at: 13.5, text: '$ npm test' }, { at: 13.65, text: '# pass 3' }, { at: 13.85, sha: '6594737', text: 'Write the receipt e-mail' },
+    { at: 17, text: '$ npm test' }, { at: 17.15, text: '# pass 4' }, { at: 17.35, sha: '80a75c1', text: 'Show the amount in the order\'s currency' }] },
+  { who: 'mina', from: 22.7, to: 28.4, full: true, file: 'src/charge.js', code: MERGED, rows: 9, ran: [
+    { at: 24, text: 'cxt session_search "status"' }, { at: 24.35, text: 'cxt session_commit bb6f1e0' }, { at: 24.7, text: 'cxt session_read' }] },
 ];
-// The commits of the test repository, newest first, in the lanes the product puts them in. `at` is when each one shows.
+// What the change does. Both were measured by running the code of the commits before and after.
+export const SENT = { from: 4.6, to: 11.5, change: 9.3, label: 'Requests for one slow order', before: 3, after: 1 };
+export const MAILS = { label: 'In the e-mail', before: { from: 13.4, to: 16.9, amounts: ['42.00'] }, after: { from: 17, to: 18.1, amounts: ['\u20ac42.00', '\u00a54,200'] } };
+
+// The commits in the order they were made. The line between the halves is main.
 export const COMMITS = [
-  { subject: 'Merge receipt-email', who: 'mina', sha: '9278a8757a', lane: 0, merge: 3, at: 12.2, head: 'main' },
-  { subject: 'Merge fix-double-charge', who: 'alex', sha: 'e0e007c59b', lane: 0, merge: 2, at: 11.6 },
-  { subject: 'Refuse a second checkout while one is pending', who: 'alex', sha: '19c38787df', lane: 2, at: 10.9, head: 'fix-double-charge', session: true },
-  { subject: 'Show the amount in the order\'s currency', who: 'mina', sha: '80a75c19b6', lane: 1, at: 10.5, head: 'receipt-email', session: true },
-  { subject: 'Try a charge once', who: 'alex', sha: 'bb6f1e0486', lane: 2, at: 9.9, session: true },
-  { subject: 'Write the receipt e-mail', who: 'mina', sha: '65947379cf', lane: 1, at: 9.7, session: true },
-  { subject: 'Set up CXTHub', who: 'alex', sha: '86709a2c34', lane: 0, at: 9.1 },
-  { subject: 'Charge orders through the payment provider', who: 'alex', sha: '57fe8f2c6b', lane: 0, at: 9 },
+  { at: 18.9, who: 'mina', sha: '6594737', subject: 'Write the receipt e-mail', said: '"Write the receipt e-mail ..."' },
+  { at: 19.1, who: 'alex', sha: 'bb6f1e0', subject: 'Try a charge once', said: '"It is the retry: ..."' },
+  { at: 19.3, who: 'mina', sha: '80a75c1', subject: 'Show the amount in the order\'s currency', said: '"Show the amount in the currency ..."' },
+  { at: 19.5, who: 'alex', sha: '19c3878', subject: 'Refuse a second checkout while one is pending', said: '"Now also refuse a second ..."' },
+  { at: 19.8, who: 'alex', sha: 'e0e007c', subject: 'Merge fix-double-charge', merge: true },
+  { at: 20.1, who: 'mina', sha: '9278a87', subject: 'Merge receipt-email', merge: true },
 ];
+// alex's own message on CXTHub's page of the commit, brought to mina.
+export const BROUGHT = { from: 25.4, to: 28.4, sha: 'bb6f1e0', subject: 'Try a charge once' };
