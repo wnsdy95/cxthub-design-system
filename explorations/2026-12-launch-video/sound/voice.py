@@ -4,7 +4,7 @@
     python3 sound/voice.py <folder with kokoro-v1.0.onnx and voices-v1.0.bin> launch handoff research
 
 The voice is computed by Kokoro (Apache-2.0), not a recording of a person. See README.md."""
-import json, re, sys
+import json, sys
 from pathlib import Path
 import numpy as np
 import soundfile as sf

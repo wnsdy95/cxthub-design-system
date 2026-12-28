@@ -95,34 +95,44 @@ missing.
 `render.mjs` makes silent films. These commands add the sound to the masters in `out/` and leave the picture as it is:
 
 ```sh
-python3 -m pip install kokoro-onnx soundfile numpy scipy mido    # in a virtual environment
+python3 -m pip install kokoro-onnx soundfile numpy scipy         # in a virtual environment; ffmpeg and rubberband as well
 python3 sound/voice.py <folder with the voice files> launch handoff research
-python3 sound/sound.py <sound font> launch handoff research       # out/cxthub-<film>-sound.mp4
+python3 sound/fit.py launch handoff research                     # needs the three pieces of music, see below
+python3 sound/sound.py launch handoff research                   # out/cxthub-<film>-sound.mp4
 ```
 
 | File | What it holds |
 |---|---|
 | `sound/script.json` | what the voice says: when a line starts, when it has to be over, the words |
 | `sound/voice.py` | speaks the lines, checks that each fits, and writes captions of what is said |
+| `sound/tracks.json` | the music of each film, which bars of it are played, and the moments its beats have to meet |
+| `sound/fit.py` | finds the pace of a piece and fits it to the film; `fit.py look <file>` shows its bars |
 | `sound/cues.mjs` | when each effect sounds, taken from the files the pictures are drawn from |
-| `sound/music.py` | the music, note by note, written for these films |
-| `sound/fit.py`, `sound/tracks.json` | fit a finished piece to a film, so that its beats fall on the moments when the picture changes; the piece itself stays in `out/sound/` and out of this repository |
-| `sound/sound.py` | computes the effects, plays the music, makes room for the voice, sets the loudness |
+| `sound/sound.py` | computes the effects, makes room for the voice, sets the loudness |
 
-Nothing in the sound is recorded or taken from another work. The effects are computed. The music is played by fluidsynth with
-the sound font MuseScore General (MIT; the package `musescore-general-soundfont` in Debian and Ubuntu). The voice is synthetic:
-nobody was recorded for it. It is `af_heart` of Kokoro v1.0 (Apache-2.0), run by `kokoro-onnx` (MIT). Its two files are on that
-project's release page `model-files-v1.0`, and none of these files is in this repository:
+**Music.** Three pieces from Pixabay, under the Pixabay Content License: free for commercial use, no credit needed, not to be
+passed on by themselves. So the files are not in this repository. Download each one and put it in `out/sound/`:
+
+| Film | Piece | Save as |
+|---|---|---|
+| launch | [Promo - Promo Music](https://pixabay.com/music/percussion-promo-promo-music-653644/) by lNPLUSMUSIC | `launch.mp3` |
+| handoff | [Advertising Promo Upbeat - Version 6 (Oh No)](https://pixabay.com/music/future-bass-advertising-promo-upbeat-version-6-oh-no-642737/) by BombinSound | `handoff.mp3` |
+| research | [Fashion Promo](https://pixabay.com/music/corporate-fashion-promo-645585/) by The_Mountain | `research.mp3` |
+
+`fit.py` cuts a piece at its own bar lines and stretches it by a few percent, without a change of pitch, so that its beats fall
+on the moments when the picture changes. In the launch film the drums come in with the team, stop with the picture at 28.9
+seconds and return at 29.5. In the demo with two people they return when the branches merge, and in the demo for researchers
+they come in when Lean accepts the proof.
+
+**Effects and voice.** The effects are computed. The voice is synthetic: nobody was recorded for it. It is `af_heart` of
+Kokoro v1.0 (Apache-2.0), run by `kokoro-onnx` (MIT). Its two files are on that project's release page `model-files-v1.0`:
 
 ```
 7d5df8ecf7d4b1878015a32686053fd0eebe2bc377234608764cc0ef3636a6c5  kokoro-v1.0.onnx
 bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d  voices-v1.0.bin
 ```
 
-In the launch film every doubling of the windows brings another instrument and more keyboards, and all of them stop when the
-picture does. In the demo with two people alex is the marimba on the left and mina the electric piano on the right; they play
-together once the branches are merged. In the demo for researchers the music turns from minor to major when Lean accepts the
-proof. The mix is at -15 LUFS with peaks below -1.5 dB. The films were checked by letting a speech recognizer write down the
+The mix is at about -15 LUFS with peaks below -1 dB. The films were checked by letting a speech recognizer write down the
 finished mix: it understood every line.
 
 ## Before the master

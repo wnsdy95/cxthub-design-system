@@ -1,17 +1,15 @@
 #!/usr/bin/env python3
 """Mixes a film's music, sound effects and voice, and puts them under the picture.
 
-    python3 sound/sound.py <sound font> launch handoff research
+    python3 sound/sound.py launch handoff research
 
-Reads out/sound/<film>-voice.wav (from voice.py) and out/cxthub-<film>-master.mp4, writes out/cxthub-<film>-sound.mp4."""
+Reads out/sound/<film>-voice.wav (from voice.py), out/sound/<film>-track.wav (from fit.py) and out/cxthub-<film>-master.mp4,
+writes out/cxthub-<film>-sound.mp4."""
 import json, subprocess, sys
-from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-import mido
 import numpy as np
 import soundfile as sf
 from scipy.signal import butter, fftconvolve, istft, sosfilt, sosfiltfilt, stft
-from music import PARTS, SONGS
 
 HERE = Path(__file__).parent
 OUT, RATE = HERE.parent / 'out', 48000
@@ -32,7 +30,7 @@ def shaped(a, gain):
 
 
 # ---------------------------------------------------------------- the sound effects, all computed here
-def effect(kind, more, rng):
+def effect(kind, more, rng, key=0):
     if kind == 'key':  # one key of a keyboard: a click and a little of the board under it
         t = clock(0.05)
         return 0.5 * cut(rng.normal(size=len(t)), 1200, 4200 + 1500 * rng.random()) * np.exp(-t / 0.004) + 0.25 * np.sin(2 * np.pi * (170 + 60 * rng.random()) * t) * np.exp(-t / 0.010)
@@ -64,15 +62,9 @@ def effect(kind, more, rng):
             notes = [(0, 79), (0.09, 86)] if kind == 'chime' else [(0, scale[int(more) % len(scale)])]
         t = clock(1.6 + notes[-1][0]); a = np.zeros(len(t))
         for at, n in notes:
-            f, x = 440 * 2 ** ((n - 69) / 12), np.maximum(0, t - at)
+            f, x = 440 * 2 ** ((n + key - 69) / 12), np.maximum(0, t - at)
             a += (t >= at) * (np.sin(2 * np.pi * f * x) * np.exp(-x / 0.38) + 0.28 * np.sin(2 * np.pi * 2.76 * f * x) * np.exp(-x / 0.09) + 0.10 * np.sin(2 * np.pi * 5.4 * f * x) * np.exp(-x / 0.03)) * np.minimum(1, x / 0.001 + 0.02)
         return 0.16 * a
-    if kind == 'kick':
-        t = clock(0.3)
-        return 0.55 * np.sin(2 * np.pi * (52 * t - 1.0 * np.exp(-t / 0.028))) * np.exp(-t / 0.09) * np.minimum(1, t / 0.002)
-    if kind == 'shaker':
-        t = clock(0.09)
-        return 0.10 * cut(rng.normal(size=len(t)), 5000, 11000) * np.minimum(1, t / 0.012) * np.exp(-t / 0.02)
     if kind == 'slice':
         t = clock(0.22)
         return 0.45 * cut(rng.normal(size=len(t)), 2500, 9000) * np.exp(-t / 0.03)
@@ -93,25 +85,7 @@ def swarm(start, end, rng):
     return a
 
 
-# ---------------------------------------------------------------- the instruments and the room
-def play(item, font, film, length):
-    part, notes = item
-    program, level, where, _ = PARTS[part]
-    events = sorted([(at, 1, n, v) for at, _, n, v in notes] + [(at + d, 0, n, 0) for at, d, n, _ in notes])
-    song, track, last = mido.MidiFile(ticks_per_beat=480), mido.MidiTrack(), 0
-    song.tracks.append(track); track.append(mido.Message('program_change', program=program))
-    for at, on, n, v in events:
-        now = round(at * 960); track.append(mido.Message('note_on' if on else 'note_off', note=n, velocity=v, time=now - last)); last = now
-    path = OUT / 'sound' / f'{film}-{part}'
-    song.save(f'{path}.mid')
-    subprocess.run(['fluidsynth', '-niq', '-R', '0', '-C', '0', '-g', '0.6', '-r', str(RATE), '-O', 'float', '-T', 'wav', '-F', f'{path}.wav', font, f'{path}.mid'], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    a = sf.read(f'{path}.wav')[0].T[:, :length]; a = np.pad(a, ((0, 0), (0, length - a.shape[1])))
-    loud = np.abs(a).max(0) > 0.003
-    a *= db(-24 + level) / (np.sqrt(np.mean(a[:, loud] ** 2)) + 1e-9)
-    mono = a.mean(0)
-    return part, 0.35 * a + 0.65 * pan(mono, where)
-
-
+# ---------------------------------------------------------------- the room and the mix
 def room(seconds, rng):
     n = int(seconds * 1.3 * RATE)
     ir = np.stack([shaped(rng.normal(size=n), lambda f, t: np.exp(-6.9 * t * 1.3 * (0.75 + (f / 5000) ** 1.1)) * (f > 180) / (1 + (f / 7000) ** 2)) for _ in range(2)])
@@ -127,23 +101,15 @@ def follow(a, up, down):
     return np.interp(np.arange(len(a)), np.arange(len(e)) * step, out)
 
 
-def mix(film, font):
-    rng, master, song = np.random.default_rng(7), OUT / f'cxthub-{film}-master.mp4', SONGS[film]()
+def mix(film, plan):
+    rng, master = np.random.default_rng(7), OUT / f'cxthub-{film}-master.mp4'
     seconds = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(master)], capture_output=True, text=True, check=True).stdout)
     length = int(seconds * RATE)
-    track = OUT / 'sound' / f'{film}-track.wav'  # a finished piece, fitted to the picture by fit.py, takes the place of music.py
-    with ThreadPoolExecutor(2) as pool:
-        stems = {} if track.exists() else dict(pool.map(lambda i: play(i, font, film, length), song.notes.items()))
-    music, wet = np.zeros((2, length)), np.zeros((2, length))
-    for part, a in stems.items():
-        music += a; wet += a * PARTS[part][3]
-    for kind, at, gain in [] if track.exists() else song.drums:
-        a, i = pan(effect(kind, 0, rng), 0.25 if kind == 'shaker' else 0) * db(gain), int(at * RATE); a = a[:, :length - i]; music[:, i:i + a.shape[1]] += a
-    if track.exists():
-        a = sf.read(track)[0].T[:, :length]; loud = np.abs(a).max(0) > 0.01; music[:, :a.shape[1]] = a * db(-19) / np.sqrt(np.mean(a[:, loud] ** 2))
+    music, a = np.zeros((2, length)), sf.read(OUT / 'sound' / f'{film}-track.wav')[0].T[:, :length]
+    music[:, :a.shape[1]] = a * db(-20.5) / np.sqrt(np.mean(a[:, np.abs(a).max(0) > 0.01] ** 2))
     effects, far = np.zeros((2, length)), np.zeros((2, length))
     for kind, at, gain, where, more in json.loads(subprocess.run(['node', str(HERE / 'cues.mjs'), film], capture_output=True, text=True, check=True).stdout):
-        i = int(at * RATE); a = (swarm(at, more, rng)[:, i:] * 0.95 if kind == 'swarm' else pan(effect(kind, more, rng), where)) * db(gain); a = a[:, :length - i]
+        i = int(at * RATE); a = (swarm(at, more, rng)[:, i:] * 0.95 if kind == 'swarm' else pan(effect(kind, more, rng, plan['key']), where)) * db(gain); a = a[:, :length - i]
         effects[:, i:i + a.shape[1]] += a; far[:, i:i + a.shape[1]] += a * (0.1 if kind in ('swarm', 'keys', 'tick') else 0.35)
     voice = sf.read(OUT / 'sound' / f'{film}-voice.wav')[0]; voice = np.pad(voice, (0, max(0, length - len(voice))))[:length]
     voice = cut(voice, 75); voice = voice + 0.2 * cut(voice, 2500, 5000)
@@ -151,13 +117,24 @@ def mix(film, font):
     level = follow(voice, 0.004, 0.12); voice = voice * np.minimum(1, (np.maximum(level, 1e-4) / 0.16) ** -0.4)  # evens out the loud words
     ir = room(1.7, rng)
     echo = lambda a: np.stack([fftconvolve(a[c], ir[c])[:length] for c in range(2)])
-    music, effects = music + 0.9 * echo(wet), effects + 0.7 * echo(far)
-    # The music makes room before a word starts and comes back after it, slowly enough not to be heard as a pump.
-    said = follow(voice, 0.004, 0.05)[::480] > 0.02; said = np.convolve(said, np.ones(121), 'same') > 0; soft = np.hanning(61)
-    talk = np.interp(np.arange(length), np.arange(len(said)) * 480, np.convolve(np.pad(said.astype(float), 30, 'edge'), soft / soft.sum(), 'valid'))
-    if film == 'launch':  # the picture is cut at 28.9: the music is gone, and only its echo is left
-        t = np.arange(length) / RATE; music *= 1 - 0.55 * np.interp(t, [26.4, 28.7, 28.95, 30.2], [0, 0, 1, 0])
-    parts = {'music': music * db(-1) * db(-8 * talk), 'effects': effects * db(-5) * db(-3 * talk), 'voice': pan(voice, 0) * db(4) / np.sqrt(2) + 0.05 * echo(pan(voice, 0) / np.sqrt(2))}
+    effects = effects + 0.7 * echo(far)
+    for part in plan['parts']:  # where a part is cut off, its echo stays in the room for a moment
+        if 'until' in part and 'fade' not in part:
+            i = int(part['until'] * RATE); cutoff = np.zeros((2, length)); cutoff[:, i - RATE // 3:i] = music[:, i - RATE // 3:i]; late = echo(cutoff); late[:, :i] = 0; music += 0.5 * late
+    # The music makes room before a word starts and comes back in every pause of a second. The notes a voice is understood by
+    # (1 to 4 kHz) step back further than the drums. A beat that carries a turn of the story keeps some of its force.
+    said = follow(voice, 0.004, 0.05)[::480] > 0.02; said = np.convolve(said, np.ones(61), 'same') > 0; soft = np.hanning(41)
+    talk = np.interp(np.arange(length), np.arange(len(said)) * 480, np.convolve(np.pad(said.astype(float), 20, 'edge'), soft / soft.sum(), 'valid'))
+    turns, t = np.zeros(length), np.arange(length) / RATE
+    for part in plan['parts']:
+        for m in part['moments']:
+            if len(m) > 2:
+                turns = np.maximum(turns, np.where(t >= m[0] - 0.01, np.exp(-np.maximum(0, t - m[0]) / 0.22), 0))
+    middle = sosfiltfilt(butter(1, [1000, 4000], 'bandpass', fs=RATE, output='sos'), music)
+    around = np.sqrt(np.maximum(0, fftconvolve((music ** 2).mean(0), np.hanning(RATE) / np.hanning(RATE).sum(), 'same')))
+    room_for = np.clip(20 * np.log10(around + 1e-6) + 32, 3, 13)  # a loud passage steps back further than a calm one
+    music = (music - 0.4 * talk * middle) * db(-room_for * talk * (1 - 0.6 * turns))
+    parts = {'music': music, 'effects': effects * db(-2) * db(-5 * talk), 'voice': pan(voice, 0) * db(4) / np.sqrt(2) + 0.05 * echo(pan(voice, 0) / np.sqrt(2))}
     ends = np.minimum(1, (length - np.arange(length)) / (0.6 * RATE)) * np.minimum(1, np.arange(length) / (0.02 * RATE))
     parts['music'] *= ends; parts['effects'] *= ends; total = sum(parts.values())
     raw = OUT / 'sound' / f'{film}-mix.wav'; sf.write(raw, total.T, RATE, subtype='FLOAT')
@@ -165,10 +142,11 @@ def mix(film, font):
         sf.write(OUT / 'sound' / f'{film}-only-{name}.wav', a.T, RATE, subtype='FLOAT')
     report = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', str(raw), '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr
     gain = -15 - float(report.rsplit('I:', 1)[1].split('LUFS')[0])
-    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', str(master), '-i', str(raw), '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', f'volume={gain:.2f}dB,alimiter=limit=0.8:attack=4:release=80:level=0,aresample=48000', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', str(OUT / f'cxthub-{film}-sound.mp4')], check=True)
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', str(master), '-i', str(raw), '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', f'volume={gain:.2f}dB,alimiter=limit=0.76:attack=4:release=80:level=0,aresample=48000', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', str(OUT / f'cxthub-{film}-sound.mp4')], check=True)
     on = talk > 0.6; rms = lambda a, w: 10 * np.log10(np.mean(a[:, w] ** 2) + 1e-12)
-    print(f'{film}: {seconds:.1f} s, {'its own track' if track.exists() else str(len(stems)) + ' instruments'}, gain {gain:+.1f} dB; under the voice: voice {rms(parts["voice"], on):.1f}, music {rms(parts["music"], on):.1f}, effects {rms(parts["effects"], on):.1f} dB; elsewhere: music {rms(parts["music"], ~on):.1f}, effects {rms(parts["effects"], ~on):.1f} dB')
+    print(f'{film}: {seconds:.1f} s, gain {gain:+.1f} dB; under the voice: voice {rms(parts["voice"], on):.1f}, music {rms(parts["music"], on):.1f}, effects {rms(parts["effects"], on):.1f} dB; elsewhere: music {rms(parts["music"], ~on):.1f}, effects {rms(parts["effects"], ~on):.1f} dB')
 
 
-for name in sys.argv[2:]:
-    mix(name, sys.argv[1])
+plans = json.loads((HERE / 'tracks.json').read_text())
+for name in sys.argv[1:]:
+    mix(name, plans[name])
