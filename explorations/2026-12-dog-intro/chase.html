@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="CXTHub keeps each Claude Code and Codex session with the Git commits it produced.">
+<title>CXTHub &mdash; Git-native context for coding agents</title>
+<script>
+// Before the first paint, so that nothing shifts: the page is scrolled through the film only where motion is wanted.
+(function (c, q) { if (matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData) || matchMedia('(max-height: 299px), (max-height: 420px) and (max-width: 500px)').matches || q.has('still')) return; c.add('is-live'); if (q.has('play') || q.has('t')) c.add('is-film'); })(document.documentElement.classList, new URLSearchParams(location.search));
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="../2026-12-juice/swiss/swiss.css">
+<link rel="stylesheet" href="chase.css">
+</head>
+<body>
+<svg width="0" height="0" class="defs" aria-hidden="true" focusable="false"><defs><path id="dog-logo" d="M526 818C505 818 496 817 494 816C487 812 484 795 489 786C495 777 503 772 519 770C525 769 524 767 514 762C509 759 500 754 494 750C483 743 481 742 479 744C479 745 477 754 474 764C467 793 466 795 462 803C455 816 454 816 435 816C426 816 406 816 391 817L362 817L358 813L354 809L354 803C355 799 356 795 357 792C360 784 372 775 384 772C391 770 392 768 393 751C394 743 394 721 394 703L394 671L387 659C372 635 369 620 369 588C368 558 371 548 387 506C391 495 394 485 394 484C393 481 392 481 381 478C345 470 317 452 306 430C299 418 299 416 299 387L299 361L302 358C307 352 319 350 331 354C338 355 345 355 354 352C359 351 362 348 362 343C362 342 363 337 365 333C375 299 401 276 437 267C446 265 474 264 484 266C490 267 490 267 495 264C503 258 509 257 521 257C536 256 542 259 549 271C551 273 553 275 556 276C573 282 584 291 584 300C584 303 585 304 591 310C602 320 606 327 606 338C606 345 605 347 603 351C600 355 600 358 599 368C598 381 597 385 590 393C587 396 584 401 583 403C579 410 567 420 557 423C552 424 551 425 550 432C548 438 543 449 540 453C535 459 535 459 538 467C551 498 565 516 597 538C654 581 671 602 688 651C691 662 696 694 697 719C698 734 698 734 707 726C719 715 730 694 732 678C735 652 730 629 716 607C708 594 707 589 712 583C723 569 747 586 764 619C774 638 776 646 775 678C775 705 774 715 771 723C770 724 769 727 768 730C767 732 764 740 761 747L755 761L745 769C725 787 699 805 677 816L671 819L613 819C582 819 542 818 526 818Z"/></defs></svg>
+<section class="intro" id="intro" aria-label="Introduction">
+  <div class="frame">
+  <div class="over"><div class="tools"><a href="#start">Skip intro</a><button type="button" id="pause" aria-pressed="false"><span>Pause</span></button></div></div>
+  <div class="hero" id="hero">
+    <header class="nav">
+      <a class="nav-word" href="#intro">CXTHub</a>
+      <nav aria-label="Landing page navigation"><a class="wide" href="../2026-12-juice/swiss/pricing.html">Pricing</a><a href="../2026-12-juice/swiss/entry.html">Sign in</a></nav>
+      <fieldset class="theme" id="theme"><legend>Theme</legend><label><input type="radio" name="theme" id="t-auto" checked>Auto</label><label><input type="radio" name="theme" id="t-light">Light</label><label><input type="radio" name="theme" id="t-dark">Dark</label></fieldset>
+    </header>
+    <div class="offer">
+      <p>CXTHub keeps each Claude Code and Codex session with the Git commits it produced.</p>
+      <div><a class="go" href="../2026-12-juice/swiss/entry.html">Sign up &mdash; create a repository, free</a><code class="cmd">curl -fsSL https://raw.githubusercontent.com/wnsdy95/cxthub/main/distrib/install | sh</code></div>
+    </div>
+  </div>
+  <div class="say"><h1 class="title" id="title">Where the <br class="on-phone">code goes, <br>the context <br class="on-phone"><span class="line">follows<span class="vh">.</span><i class="stop" id="stop"></i><svg class="seat" id="seat" viewBox="0 0 400 470" aria-hidden="true"><use href="#dog-logo" transform="translate(200 470) scale(.6993) translate(-543 -807)"/></svg></span></h1></div>
+  <div class="pin" id="pin" aria-hidden="true">
+    <canvas id="stage"></canvas><i id="probe"></i>
+    <div id="app"><div class="a-page">
+      <header class="a-top">
+        <div class="a-bar"><span class="a-slot" id="slot"><svg viewBox="151 141.7 723.2 723.2" aria-hidden="true"><use href="#dog-logo"/></svg></span><span class="a-word">CXTHub</span><span class="a-repo">acme-labs / <b>checkout-service</b></span><span class="b">public</span><span class="a-user"><i></i>alex</span></div>
+        <div class="a-tabs"><span class="is-on">Sessions</span><span>Code repositories <code>1</code></span><span>Members <code>4</code></span><span>Settings</span></div>
+      </header>
+      <div class="a-body">
+        <section class="a-commits"><h2 class="a-h">Commits <span>12</span></h2><ol class="a-list">
+        <li class="a-row"><svg class="a-rail" width="62" height="72" viewBox="0 0 62 72" aria-hidden="true"><path class="cg-line" style="--c:var(--lane-main)" d="M20 25V72"/><g style="--c:var(--lane-main)"><circle class="cg-node" cx="20" cy="25" r="4.5"/></g></svg><span class="a-line1"><span class="a-sub">Update the README with the retry flow</span><code class="a-sha">2c90e7d51a</code></span><span class="a-line2"><span class="cg-branch cg-head">main</span><span>mina &middot; 12-18 10:14</span><span class="ag">Claude Code</span></span></li>
+        <li class="a-row is-sel"><svg class="a-rail" width="62" height="72" viewBox="0 0 62 72" aria-hidden="true"><path class="cg-line" style="--c:var(--lane-main)" d="M20 0V72"/><path class="cg-line" style="--c:var(--lane-1)" d="M40 25V72"/><g class="cg-sel" style="--c:var(--lane-1)"><circle class="cg-node" cx="40" cy="25" r="4.5"/></g></svg><span class="a-line1"><span class="a-sub">Skip duplicate events in the retry queue</span><code class="a-sha">b7d20f6e91</code></span><span class="a-line2"><span class="cg-branch" style="--c:var(--lane-1)">retry-queue</span><span>alex &middot; 12-17 14:41</span><span class="ag">Claude Code</span></span></li>
+        <li class="a-row"><svg class="a-rail" width="62" height="72" viewBox="0 0 62 72" aria-hidden="true"><path class="cg-line" style="--c:var(--lane-main)" d="M20 0V72"/><path class="cg-line" style="--c:var(--lane-1)" d="M40 0V72"/><g style="--c:var(--lane-1)"><circle class="cg-node" cx="40" cy="25" r="4.5"/></g></svg><span class="a-line1"><span class="a-sub">Log each retry with its event id</span><code class="a-sha">93ab5c1f7e</code></span><span class="a-line2"><span>alex &middot; 12-17 13:58 &middot; on retry-queue</span><span class="ag ag-codex">Codex</span></span></li>
+        <li class="a-row"><svg class="a-rail" width="62" height="72" viewBox="0 0 62 72" aria-hidden="true"><path class="cg-line" style="--c:var(--lane-main)" d="M20 0V72"/><path class="cg-line" style="--c:var(--lane-1)" d="M40 0C40 14 20 8 20 25"/><path class="cg-line" style="--c:var(--lane-2)" d="M40 72V46C40 34 20 40 20 25"/><g style="--c:var(--lane-main)"><circle class="cg-merge" cx="20" cy="25" r="5.5"/><circle class="cg-dot" cx="20" cy="25" r="2.5"/></g></svg><span class="a-line1"><span class="a-sub">Add a retry queue for failed deliveries (#40)</span><code class="a-sha">6f3a9c2e17</code></span><span class="a-line2"><span class="cg-rel">Squash-merged #40</span><span>priya &middot; 12-16 18:22</span></span></li>
+        <li class="a-row"><svg class="a-rail" width="62" height="72" viewBox="0 0 62 72" aria-hidden="true"><path class="cg-line" style="--c:var(--lane-main)" d="M20 0V72"/><path class="cg-line" style="--c:var(--lane-2)" d="M40 0V72"/><g style="--c:var(--lane-2)"><circle class="cg-node" cx="40" cy="25" r="4.5"/></g></svg><span class="a-line1"><span class="a-sub">Back off between retries</span><code class="a-sha">a8e57c03f1</code></span><span class="a-line2"><span>priya &middot; 12-16 16:50 &middot; on retry-backoff</span><span class="ag ag-codex">Codex</span></span></li>
+        <li class="a-row"><svg class="a-rail" width="62" height="72" viewBox="0 0 62 72" aria-hidden="true"><path class="cg-line" style="--c:var(--lane-main)" d="M20 0V72"/><path class="cg-line" style="--c:var(--lane-2)" d="M40 0V72"/><g style="--c:var(--lane-2)"><circle class="cg-node" cx="40" cy="25" r="4.5"/></g></svg><span class="a-line1"><span class="a-sub">Add the retry queue</span><code class="a-sha">51d0b9a7c4</code></span><span class="a-line2"><span>priya &middot; 12-16 15:07 &middot; on retry-backoff</span><span class="ag ag-codex">Codex</span></span></li>
+        <li class="a-row"><svg class="a-rail" width="62" height="72" viewBox="0 0 62 72" aria-hidden="true"><path class="cg-line" style="--c:var(--lane-main)" d="M20 0V72"/><path class="cg-line" style="--c:var(--lane-2)" d="M40 0C40 14 20 8 20 25"/><g style="--c:var(--lane-main)"><circle class="cg-node" cx="20" cy="25" r="4.5"/></g></svg><span class="a-line1"><span class="a-sub">Verify the webhook signature first</span><code class="a-sha">e03f6b28d9</code></span><span class="a-line2"><span>mina &middot; 12-15 11:32</span><span class="ag">Claude Code</span></span></li>
+        <li class="a-row"><svg class="a-rail" width="62" height="72" viewBox="0 0 62 72" aria-hidden="true"><path class="cg-line" style="--c:var(--lane-main)" d="M20 0V25"/><g style="--c:var(--lane-main)"><circle class="cg-node" cx="20" cy="25" r="4.5"/></g></svg><span class="a-line1"><span class="a-sub">Create the checkout service</span><code class="a-sha">0a4c7e91b2</code></span><span class="a-line2"><span>alex &middot; 12-14 09:05</span><span class="ag">Claude Code</span></span></li>
+        </ol></section>
+        <section class="a-read">
+          <h3>Skip duplicate events in the retry queue</h3>
+          <p class="a-meta"><code>b7d20f6e91</code><span>alex &middot; 2026-12-17 14:41</span><span class="cg-branch" style="--c:var(--lane-1)">retry-queue</span></p>
+          <p class="a-lab">Segment 2 of 3 &middot; Claude Code</p>
+          <p class="a-turn"><b>user</b>Some webhooks are charged twice. Find out why before you change anything.</p>
+          <p class="a-turn"><b class="ag">Claude</b>The queue keys each job by delivery id. The provider sends a new delivery id with every retry, so a retried event looks new and runs again. The event id stays the same.</p>
+          <p class="a-turn"><b>user</b>Key it by event id, then. How long do we keep handled events?</p>
+          <p class="a-turn"><b class="ag">Claude</b>Seven days. The provider stops retrying after three, so nothing can come back later than that. I added a test that sends the same event twice and expects one charge.</p>
+          <p class="a-cut"><code>retry_queue.py</code><span>+18 &minus;4</span><code>test_retry_queue.py</code><span>+31</span></p>
+        </section>
+      </div>
+    </div></div>
+    <i class="rim" id="rim"></i>
+  </div>
+  </div>
+  <p class="vh film">The full stop of the sentence jumps out of the line. It steps along the words and lands as the first commit on a line. The small dog that sat beside it bows, springs through the sentence, and runs after it along a commit graph. The dot comes nearer until it fills the page. Inside it is dark: the dot draws a white road ahead, the dog gallops along it, and the dot rises at its end like a moon. The dog leaps, and sits down in the middle of it: the CXTHub logo. The logo goes up to its corner, and the product opens from there: a list of commits, and the session behind the selected one.</p>
+</section>
+<main class="start" id="start" tabindex="-1">
+  <h2>Keep context from <span class="line">the first commit<i class="stop"></i><svg class="seat" viewBox="0 0 400 470" aria-hidden="true"><use href="#dog-logo" transform="translate(200 470) scale(.6993) translate(-543 -807)"/></svg></span></h2>
+  <div class="start-do">
+    <p>Start with one repository. From your next commit, each session is kept with the commits it made, and teammates read it once you push.</p>
+    <a class="go" href="../2026-12-juice/swiss/entry.html">Sign up &mdash; create a repository, free</a>
+    <h3>Install</h3>
+    <code class="cmd">curl -fsSL https://raw.githubusercontent.com/wnsdy95/cxthub/main/distrib/install | sh</code>
+  </div>
+</main>
+<script src="dog.js"></script>
+<script src="chase.js"></script>
+<script src="chase-drive.js"></script>
+<script>if (!document.getElementById('intro').classList.contains('is-drawn')) document.documentElement.classList.remove('is-live', 'is-film');      // a script did not come or did not work: the page without the film</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "css": "../../tokens/tokens.css",
+  "pairs": [
+    ["color-ink", "color-paper", "ui"],
+    ["color-on-slab", "color-slab", "ui"],
+    ["color-on-slab", "color-slab-rule", "ui"],
+    ["color-ink-muted", "color-paper", "ui"],
+    ["color-on-slab-soft", "color-slab", "text"],
+    ["color-on-ink-soft", "color-ink", "text"]
+  ]
+}

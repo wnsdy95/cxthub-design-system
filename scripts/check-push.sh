@@ -10,8 +10,8 @@ U='/Us''ers/[A-Za-z]'; H='/ho''me/[a-z]'; W='C:\\\\Us''ers\\\\'
 P='s+w''yg|ri''i+do|team-context-save-+f''ork|j''y+min'
 EMAIL='[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}'
 
-# One path per line; NUL-separated for xargs, because BSD xargs (macOS) has no -d.
-files=$(git ls-files -co --exclude-standard | grep -v '\.png$\|\.jpg$\|\.woff2\?$\|\.DS_Store$')
+# One path per line; NUL-separated for xargs, because BSD xargs (macOS) has no -d. Pictures, videos and fonts are not text.
+files=$(git ls-files -co --exclude-standard | grep -v '\.png$\|\.jpg$\|\.webm$\|\.mp4$\|\.mov$\|\.woff2\?$\|\.DS_Store$')
 each() { printf '%s\n' "$files" | tr '\n' '\0' | xargs -0 "$@"; }
 if [ "$(each cat -- | wc -c)" -eq 0 ]; then echo "FAIL the tree could not be read"; exit 2; fi
 
@@ -26,10 +26,11 @@ scan "blocked name" -i "$P"
 out=$( { git diff --cached -U0; each cat --; } | grep -oE "$EMAIL" | grep -v '^noreply@anthropic\.com$' | sort -u)
 if [ -n "$out" ]; then echo "FAIL email"; echo "$out"; fail=1; fi
 
-# Non-ASCII: allow only typographic punctuation and the copyright sign.
-out=$(each perl -CSD -ne '
+# Non-ASCII: allow only typographic punctuation and the copyright sign. A file that is not valid UTF-8 stops perl, and
+# the files after it would go unread, so a perl that fails is a failure of the check.
+if ! out=$(each perl -CSD -ne '
   my $l = $_; $l =~ s/[\x{2014}\x{2190}-\x{21FF}\x{00D7}\x{2212}\x{2019}\x{201C}\x{201D}\x{00A9}]//g;
-  print "$ARGV:$.: $_" if $l =~ /[^\x00-\x7F]/; close ARGV if eof;' --)
+  print "$ARGV:$.: $_" if $l =~ /[^\x00-\x7F]/; close ARGV if eof;' --); then echo "FAIL the non-ASCII check stopped before the last file"; fail=1; fi
 if [ -n "$out" ]; then echo "FAIL non-ASCII"; echo "$out" | head -20; fail=1; fi
 
 # tokens/tokens.json is generated from tokens/tokens.css (needs Node); the two must agree.
