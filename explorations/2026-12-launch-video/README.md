@@ -46,8 +46,7 @@ branches are merged, and mina's agent finds what alex said.
 | File | What it holds |
 |---|---|
 | `src/handoff-story.js` | the lines, and what stands in the two windows |
-| `src/handoff.js` | the scenes |
-| `src/kit.js` | what both demos draw with: computers, conversations, the commit graph, the end card |
+| `src/handoff.js` | the drawing |
 | `src/handoff-open.png`, `src/handoff-close.png` | CXTHub's own page of that commit, as mina saw it, whole and close |
 
 It shows what happened. On 2026-12-27 Claude Code sessions ran on a test repository, for two people with separate accounts
@@ -62,20 +61,22 @@ and a small program there stood in for the few GitHub reads it makes.
 
 ## The demo for researchers
 
-`--film research` makes a third film with the same commands, also 32 seconds. GitHub keeps the versions of a Lean proof, and
-CXTHub keeps how each one came about: a conjecture that was false, two failed builds, and who had which idea.
+`--film research` makes a third film with the same commands, also 32 seconds. It looks different from the other two on
+purpose: a dark ground, no windows and no computers. The proof is found in dots, and every step of the way leaves a mark on
+one line. The code on GitHub shows two of the marks, the commits; CXTHub keeps the steps that led to them.
 
 | File | What it holds |
 |---|---|
-| `src/research-story.js` | the lines, and what stands in the windows |
-| `src/research.js` | the scenes |
-| `src/research-open.png`, `src/research-close.png` | CXTHub's own page of the two commits, as a visitor who is not signed in saw it |
+| `src/research-story.js` | the lines, the quotes, the steps and the lines of the proof |
+| `src/research.js` | the drawing |
+| `src/research-page.png` | CXTHub's own page of the second commit, as a visitor who is not signed in saw it |
 
 It was made like the demo above, on 2026-12-27, with Lean 4.33.0 and a repository that was public on the CXTHub server. Lean
 accepts the proof, and `#print axioms` lists only `propext` and `Quot.sound`. The mathematics is an exercise, not a result.
 A first run was thrown away, because its script merged two seconds after the agent's commit and CXTHub then linked a part of
-the conversation to the merge. mina's question was asked four times in new sessions, and all four answers gave the same
-account of who had which idea; the film shows one of them. The record holds the prompts, the answers, the commands and what
+the conversation to the merge. The line shows ten steps chosen from the record, in
+their order. The film's short names for them are its own; the words in the typewriter face are quoted. In the proof, blue
+marks what came from alex and orange what the agent found first. The record holds the prompts, the answers, the commands and what
 they printed. It does not hold what a model worked out without writing it down, known secret formats are masked, and only
 what the author pushed is there: it shows the work of people who choose to show it, and it is not proof that nothing is
 missing.

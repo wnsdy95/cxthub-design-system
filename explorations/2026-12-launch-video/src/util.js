@@ -52,6 +52,7 @@ export function palette(theme) {
   const names = ['paper', 'ink', 'ink-soft', 'ink-muted', 'panel', 'hairline'];
   const p = Object.fromEntries(names.map((n) => [n.replace(/-(.)/g, (_, c) => c.toUpperCase()), read(`color-${n}`)]));
   p.okBg = read('status-ok-bg'); p.badBg = read('status-bad-bg');
+  p.ok = read('status-ok-text'); p.bad = read('status-bad-text');
   p.claude = read('agent-claude'); p.codex = read('agent-codex');
   p.heat = [0, 1, 2, 3, 4].map((n) => read(`heat-${n}`));
   p.lanes = ['main', 1, 2, 3, 4, 5, 6, 7].map((n) => read(`lane-${n}`));
