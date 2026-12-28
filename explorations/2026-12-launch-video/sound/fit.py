@@ -99,7 +99,7 @@ def same_tone(b, a):
 def fit(film, plan):
     a = load(OUT / 'sound' / plan['file']); beat, first, _, _ = pace(a)
     beat, first = 60 / plan['pace'] if 'pace' in plan else beat, plan.get('first', first)
-    out = np.zeros((2, int(plan['length'] * RATE))); lines = []
+    out = np.zeros((2, int(plan['length'] * RATE))); lines, grid = [], []
     for part in plan['parts']:
         usual = beat / part.get('speed', 1)
         score, path = beats_for(part['moments'], usual, part.get('bend', 0.035), part.get('upbeat', 0), plan.get('halves', True))
@@ -128,10 +128,13 @@ def fit(film, plan):
                     return first + (4 * bar + n) * beat
                 n -= beats
         lines += [(t, source_time(n)) for t, n in path if t < end - 0.05]
+        count = np.arange(0, int(np.ceil((end - path[0][0]) / usual)) + 1); known = [n for _, n in path]; times = np.interp(count, known, [t for t, _ in path]) + np.maximum(0, count - known[-1]) * usual
+        grid += [round(float(x), 4) for x in times if x < end - 0.05]
         missed = [m[0] for m in part['moments'] if m[0] not in [p for p, _ in path]]
         steps = [(q[0] - p[0]) / (q[1] - p[1]) for p, q in zip(path, path[1:])]
         print(f'{film}: {60 / beat:.1f} beats a minute become {60 / max(steps):.1f} to {60 / min(steps):.1f}; on a beat: {" ".join(f"{t:g}{STAR if (n - part.get('upbeat', 0)) % 4 == 0 else HALF if n % 1 else ''}" for t, n in path)}; between beats: {" ".join(map(str, missed)) or "none"}')
     sf.write(OUT / 'sound' / f'{film}-track.wav', out.T, RATE, subtype='FLOAT')
+    (OUT / 'sound' / f'{film}-beats.json').write_text(json.dumps(grid))  # the voice and the effects keep to these beats
     was, now, off = attacks(a), attacks(out), []
     for t, source in lines:  # measured in the result: how far the sound around this beat lies from the moment it is meant for
         i, j = round(source * RATE / HOP), round(t * RATE / HOP)

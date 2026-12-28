@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 import soundfile as sf
 from kokoro_onnx import Kokoro
-from scipy.signal import resample_poly
+from scipy.signal import butter, resample_poly, sosfilt
 
 HERE = Path(__file__).parent
 RATE = 48000
@@ -21,6 +21,19 @@ def trim(a, floor=0.004):
     a = a[max(0, on[0] - 240):on[-1] + 1200].copy()
     a[-600:] *= np.linspace(1, 0, 600)
     return a
+
+
+def beat(a):
+    """When the first syllable is heard, in seconds: the vowel, not the breath or the s before it."""
+    low = np.abs(sosfilt(butter(2, [150, 1500], 'bandpass', fs=RATE, output='sos'), a[:RATE // 2])); level = np.convolve(low, np.ones(480) / 480, 'same')
+    return np.argmax(level > 0.45 * level.max()) / RATE
+
+
+def on_beat(a, start, end, before, beats):
+    """The start of a line, so that its first syllable falls on a beat or halfway between two. The nearest one that fits is taken."""
+    half = np.interp(np.arange(0, len(beats) - 0.5, 0.5), np.arange(len(beats)), beats); lead, long = beat(a), len(a) / RATE
+    fits = [t - lead for t in half if before <= t - lead and t - lead + long <= end + 0.02 and abs(t - lead - start) < 0.36]
+    return min(fits, key=lambda t: abs(t - start)) if fits else max(start, before)
 
 
 def stamp(s):
@@ -35,7 +48,8 @@ def main(models, films):
     out.mkdir(parents=True, exist_ok=True)
     late = 0
     for film in films:
-        lines, track, captions = script[film], np.zeros(0), []
+        lines, track, captions, before, begins = script[film], np.zeros(0), [], 0, []
+        beats = json.loads((out / f'{film}-beats.json').read_text())
         for n, (start, end, words) in enumerate(lines):
             spoken = words
             for a, b in SAY.items():
@@ -49,14 +63,16 @@ def main(models, films):
                 speed = min(1.15, speed * len(a) / rate / (end - start) * 1.02)
             a = resample_poly(a, RATE, rate)
             a *= 0.1 / np.sqrt(np.mean(a[np.abs(a) > 0.01] ** 2))
-            at, length = round(start * RATE), len(a) / RATE
+            planned, start = start, on_beat(a, start, end, before, beats)
+            at, length = round(start * RATE), len(a) / RATE; before = start + length + 0.06; begins.append((start, length))
             if len(track) < at + len(a):
                 track = np.concatenate([track, np.zeros(at + len(a) - len(track))])
             track[at:at + len(a)] += a
-            captions.append(f'{n + 1}\n{stamp(start)} --> {stamp(min([start + length + 0.25] + [following[0] for following in lines[n + 1:n + 2]]))}\n{words}\n')
             over = start + length > end + 0.02
             late += over
-            print(f'{film:9}{start:6.2f} {length:5.2f} of {end - start:4.2f} s  x{speed:.2f}{"  TOO LONG" if over else ""}  {words}')
+            print(f'{film:9}{start:6.2f} ({start - planned:+.2f}) {length:5.2f} of {end - start:4.2f} s  x{speed:.2f}{"  TOO LONG" if over else ""}  {words}')
+        for n, (start, length) in enumerate(begins):
+            captions.append(f'{n + 1}\n{stamp(start)} --> {stamp(min([start + length + 0.25] + [s for s, _ in begins[n + 1:n + 2]]))}\n{lines[n][2]}\n')
         sf.write(out / f'{film}-voice.wav', track, RATE, subtype='FLOAT')
         (out.parent / f'cxthub-{film}-spoken.srt').write_text('\n'.join(captions))
     sys.exit(1 if late else 0)

@@ -1,6 +1,6 @@
 # Launch video (December 2026)
 
-A film of about a minute for CXTHub's launch: one agent window becomes hundreds, and then each part of them lands on
+A film of 74 seconds for CXTHub's launch: one agent window becomes hundreds, and then each part of them lands on
 the commit it made. The words are on the screen, so it works without sound. Two shorter demos follow below, and all three have
 music, sound effects and a voice (see "Sound").
 
@@ -34,8 +34,9 @@ static server and open `/explorations/2026-12-launch-video/index.html?play`.
 | `src/windows.js` | scenes 1 to 5: the windows, the copies, the camera |
 | `src/graph.js` | scene 6: the cuts, the flight, the graph, the open commit |
 | `src/calendar.js` | scene 7: the commits become days |
+| `src/pace.js` | scene 8: the same pace for more months and more people, and then the days go |
 | `src/activity.js` | the numbers of scene 7 |
-| `src/film.js` | the band with the lines, scenes 8 and 9, motion blur |
+| `src/film.js` | the band with the lines, scenes 9 and 10, motion blur |
 | `flicker.py` | checks that nothing flashes more than three times a second over a large area |
 
 ## The 30-second demo
@@ -96,19 +97,19 @@ missing.
 
 ```sh
 python3 -m pip install kokoro-onnx soundfile numpy scipy         # in a virtual environment; ffmpeg and rubberband as well
-python3 sound/voice.py <folder with the voice files> launch handoff research
 python3 sound/fit.py launch handoff research                     # needs the three pieces of music, see below
+python3 sound/voice.py <folder with the voice files> launch handoff research
 python3 sound/sound.py launch handoff research                   # out/cxthub-<film>-sound.mp4
 ```
 
 | File | What it holds |
 |---|---|
 | `sound/script.json` | what the voice says: when a line starts, when it has to be over, the words |
-| `sound/voice.py` | speaks the lines, checks that each fits, and writes captions of what is said |
+| `sound/voice.py` | speaks the lines, starts each on a beat or halfway between two, checks that each fits, and writes captions of what is said |
 | `sound/tracks.json` | the music of each film, which bars of it are played, and the moments its beats have to meet |
-| `sound/fit.py` | finds the pace of a piece and fits it to the film; `fit.py look <file>` shows its bars |
+| `sound/fit.py` | finds the pace of a piece, fits it to the film and writes down its beats; `fit.py look <file>` shows its bars |
 | `sound/cues.mjs` | when each effect sounds, taken from the files the pictures are drawn from |
-| `sound/sound.py` | places the typing, computes the other effects, makes room for the voice, sets the loudness |
+| `sound/sound.py` | softens the music, plays the effects on its beats and in its notes, puts everything into one room, sets the loudness |
 
 **Music.** Three pieces from Pixabay, under the Pixabay Content License: free for commercial use, no credit needed, not to be
 passed on by themselves. So the files are not in this repository. Download each one and put it in `out/sound/`:
@@ -119,15 +120,18 @@ passed on by themselves. So the files are not in this repository. Download each 
 | handoff | [Advertising Promo Upbeat - Version 6 (Oh No)](https://pixabay.com/music/future-bass-advertising-promo-upbeat-version-6-oh-no-642737/) by BombinSound | `handoff.mp3` |
 | research | [Fashion Promo](https://pixabay.com/music/corporate-fashion-promo-645585/) by The_Mountain | `research.mp3` |
 
-`fit.py` cuts a piece at its own bar lines and stretches it by a few percent, without a change of pitch, so that its beats fall
-on the moments when the picture changes. In the launch film the drums come in with the team, stop with the picture at 28.9
-seconds and return at 29.5. In the demo with two people they return when the branches merge, and in the demo for researchers
-they come in when Lean accepts the proof.
+`fit.py` cuts a piece at its own bar lines and stretches it by a few percent, without a change of pitch. The pace
+stays steady, and the beats meet the moments that carry the story. In the launch film the drums come in with the team, stop with the
+picture at 28.9 seconds and return at 29.5; each step of scene 8 is one bar, and the music stops when the days go. In the demo
+with two people the drums return when the branches merge, and in the demo for researchers they come in when Lean accepts the proof.
+
+The music keeps one level from start to end and is never turned down for the voice. It has room for the words because its
+tone is softened: it holds back between 1 and 4 kHz all the time, and its hard attacks are rounded.
 
 **Effects and voice.** Where words are written, someone is typing: a recording by Ben Burnes (pack "Keyboard Sounds", CC0). It is
 kept low, and the music leads. Its files are in the npm package `media-cut-workbench-sounds-sfx` 0.1.0; save
 `audio/057-typing.wav` and `audio/058-typing.wav` as `typing-1.wav` and `typing-2.wav` in `out/sound/`. The other effects are
-computed. The voice is synthetic: nobody was recorded for it. It is `af_heart` of
+computed. They are played in the notes of the piece and on its sixteenth notes, so the picture and an effect can be up to 0.08 seconds apart. The voice is synthetic: nobody was recorded for it. It is `af_heart` of
 Kokoro v1.0 (Apache-2.0), run by `kokoro-onnx` (MIT). Its two files are on that project's release page `model-files-v1.0`:
 
 ```
@@ -148,6 +152,10 @@ placeholder days, and `render.mjs` refuses to make a master.
 
 - 65,285,825 output tokens in the last year, 38 active days and a longest streak of 30 days, up to 2026-12-27, from a
   CXTHub profile page. They are output tokens only.
+- What scene 8 counts is not a record but a sum. 65,285,825 output tokens in 38 active days are about 50 million in 30 days. The film
+  multiplies 50 million by 2, 3 and 12 months and then by 5 and 10 people, up to 6 billion, and says so in small print.
+- "All of that context gets lost" stands next to an example: Claude Code deletes sessions after 30 days by default
+  (`cleanupPeriodDays`, code.claude.com/docs/en/settings-reference, read on 2026-12-28). It can be set to keep them longer.
 - 34.9% and 50.0% are medians from table 3 of Meta-Harness, arXiv 2603.28052. There an agent searches for a better
   harness for another model; the figures are the accuracy of what it found, on one text-classification task. The paper did not test CXTHub, and the small print says so.
 - The people, the code and the commits are invented. The conversation behind the opened commit is the example of

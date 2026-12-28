@@ -73,5 +73,7 @@ export function makeCalendar(size, palettes, graph) {
       g.globalAlpha = 1;
     });
   }
-  return { draw };
+  // Scene 8 goes on from here: the days from the first active one to the last, each with its level.
+  const n0 = cells.indexOf(active[0]), days = cells.slice(n0, cells.indexOf(active.at(-1)) + 1).map((c) => c.level);
+  return { draw, X, width, grid, left: X + axis, pitch, cell, k, weeks, days, firstWeek: Math.floor(n0 / 7), row0: n0 % 7 };
 }

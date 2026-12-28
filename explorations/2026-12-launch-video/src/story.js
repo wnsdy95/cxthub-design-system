@@ -121,12 +121,36 @@ export const LINES = [
   { from: 26.4, to: 28.6, text: 'Somewhere.', add: true },
   { from: 30.6, to: 35.6, text: 'CXTHub puts each session next to the commits it made.' },
   { from: 36.0, to: 41.0, text: 'Open a commit. Read the conversation behind it.' },
-  { from: 41.7, to: 46.4, text: '65.3 million output tokens. 38 active days. Kept in CXTHub.' },
-  { from: 47.1, to: 56.9, text: 'One 2026 paper let an agent improve another agent.', scene: 'why' },
-  { from: 48.9, to: 56.9, text: 'With scores and summaries: 34.9%.', scene: 'why' },
-  { from: 50.4, to: 56.9, text: 'With the raw record: 50.0%.', scene: 'why' },
-  { from: 53.5, to: 56.9, text: 'CXTHub keeps the raw record. In order.', scene: 'why' },
-  { from: 57.6, to: 61.6, text: 'CXTHub. Your coding-agent sessions, kept with their Git commits. cxthub.io', scene: 'end' },
+  { from: 41.7, to: 46.9, text: '1 person. 38 active days. 65.3 million output tokens.' },
+  { from: 47.1, to: 51.8, text: 'What about 2 months?' },
+  { from: 48.7, to: 51.8, text: '3 months?', add: true },
+  { from: 50.3, to: 51.8, text: 'A year?', add: true },
+  { from: 51.9, to: 55, text: '5 people?' },
+  { from: 53.5, to: 55, text: '10 people?', add: true },
+  { from: 55.2, to: 58.3, text: 'All of that context gets lost.' },
+  { from: 59, to: 68.9, text: 'One 2026 paper let an agent improve another agent.', scene: 'why' },
+  { from: 60.7, to: 68.9, text: 'With scores and summaries: 34.9%.', scene: 'why' },
+  { from: 62.3, to: 68.9, text: 'With the raw record: 50.0%.', scene: 'why' },
+  { from: 65.5, to: 68.9, text: 'CXTHub keeps the raw record. In order.', scene: 'why' },
+  { from: 69.5, to: 73.5, text: 'CXTHub. Your coding-agent sessions, kept with their Git commits. cxthub.io', scene: 'end' },
 ];
 export const SMALL_PRINT = 'Median accuracy, text classification. Meta-Harness, arXiv 2603.28052, Table 3. Not a test of CXTHub.';
-export const END = 61.6;
+export const END = 73.5;
+
+// Scene 8. The first number is one person's record. 65,285,825 output tokens in 38 active days are 51.5 million in 30 days;
+// the film counts with 50 million, and multiplies: 2, 3 and 12 times for the months, then 5 and 10 times for the people.
+const MONTH = 50e6;
+export const PACE = {
+  from: 46.65, lost: 55.1, to: 58.3, real: 65285825, label: '1 person, 38 active days', sum: 'a real record',
+  steps: [
+    { key: 'two', at: 47.1, label: '1 person, 2 months', sum: '50 million \u00d7 2', days: 60, tokens: 2 * MONTH },
+    { key: 'three', at: 48.7, label: '1 person, 3 months', sum: '50 million \u00d7 3', days: 90, tokens: 3 * MONTH },
+    { key: 'year', at: 50.3, label: '1 person, 1 year', sum: '50 million \u00d7 12', days: 360, tokens: 12 * MONTH },
+    { key: 'five', at: 51.9, label: '5 people, 1 year', sum: '600 million \u00d7 5', tokens: 5 * 12 * MONTH },
+    { key: 'ten', at: 53.5, label: '10 people, 1 year', sum: '600 million \u00d7 10', tokens: 10 * 12 * MONTH },
+  ],
+  notes: [
+    'Output tokens only. The 38 days are one person\u2019s record. The rest is that pace, about 50 million in 30 days, multiplied.',
+    'Claude Code, for example, deletes sessions after 30 days by default. Source: code.claude.com/docs, setting cleanupPeriodDays.',
+  ],
+};

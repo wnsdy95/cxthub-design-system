@@ -14,11 +14,17 @@
     [26.6, 28.7, "Somewhere."],
     [30.7, 35.6, "CXTHub puts each session next to the commits it made."],
     [36.1, 41.0, "Open a commit. Read the conversation behind it."],
-    [41.8, 46.6, "Sixty-five million output tokens. Thirty-eight active days."],
-    [47.1, 50.3, "In one paper, an agent improved another agent."],
-    [50.45, 53.5, "With the raw record, it did better than with summaries."],
-    [53.6, 57.0, "CXTHub keeps the raw record. In order."],
-    [57.9, 61.4, "Your coding-agent sessions, kept with their Git commits."]
+    [41.8, 46.9, "One person. Thirty-eight active days. Sixty-five million output tokens."],
+    [47.1, 48.65, "What about two months?"],
+    [48.7, 50.2, "Three months?"],
+    [50.3, 51.8, "A year?"],
+    [51.9, 53.4, "Five people?"],
+    [53.5, 55.0, "Ten people?"],
+    [55.5, 58.4, "All of that context gets lost."],
+    [59.0, 62.2, "In one paper, an agent improved another agent."],
+    [62.3, 65.4, "With the raw record, it did better than with summaries."],
+    [65.5, 69.0, "CXTHub keeps the raw record. In order."],
+    [69.7, 73.3, "Your coding-agent sessions, kept with their Git commits."]
   ],
   "handoff": [
     [0.4, 1.75, "Alex fixes a bug."],

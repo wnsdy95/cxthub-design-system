@@ -3,13 +3,13 @@
 
     python3 sound/sound.py launch handoff research
 
-Reads out/sound/<film>-voice.wav (from voice.py), out/sound/<film>-track.wav (from fit.py) and out/cxthub-<film>-master.mp4,
+Reads out/sound/<film>-voice.wav (from voice.py), out/sound/<film>-track.wav and -beats.json (from fit.py) and out/cxthub-<film>-master.mp4,
 writes out/cxthub-<film>-sound.mp4."""
 import json, subprocess, sys
 from pathlib import Path
 import numpy as np
 import soundfile as sf
-from scipy.signal import butter, fftconvolve, istft, sosfilt, sosfiltfilt, stft
+from scipy.signal import butter, fftconvolve, firwin2, istft, sosfilt, sosfiltfilt, stft
 
 HERE = Path(__file__).parent
 OUT, RATE = HERE.parent / 'out', 48000
@@ -30,38 +30,38 @@ def shaped(a, gain):
 
 
 # ---------------------------------------------------------------- the sound effects, all computed here
-def effect(kind, more, rng, key=0):
+def mallet(note, hard=1.0):
+    """A soft wooden bar with a felt mallet: the only tuned sound, so that it can pass for one more player of the music."""
+    f, t = 440 * 2 ** ((note - 69) / 12), clock(1.1)
+    a = np.sin(2 * np.pi * f * t) * np.exp(-t / 0.26) + 0.16 * hard * np.sin(2 * np.pi * 3.93 * f * t) * np.exp(-t / 0.045)
+    return 0.2 * a * np.minimum(1, t / 0.004) * np.minimum(1, (t[-1] - t) / 0.1)
+
+
+def effect(kind, more, rng, notes):
+    tune = lambda n: notes[int(n) % len(notes)] + 12 * (int(n) // len(notes))  # the notes are those of the music, see tracks.json
     if kind == 'keys':
         return typing(more, rng)
-    if kind == 'whoosh':  # air: a band of noise that goes up and comes down again
-        n = rng.normal(size=int(more * RATE)); w = shaped(n, lambda f, t: np.exp(-(np.log2(f / (260 + 1500 * np.sin(np.pi * t) ** 1.5)) / 0.8) ** 2))
+    if kind == 'whoosh':  # air: a soft band of noise that goes up and comes down again
+        n = rng.normal(size=int(more * RATE)); w = shaped(n, lambda f, t: np.exp(-(np.log2(f / (220 + 700 * np.sin(np.pi * t) ** 1.5)) / 0.8) ** 2))
         return 0.32 * w * np.sin(np.pi * np.linspace(0, 1, len(w))) ** 2
-    if kind == 'pop':
-        t = clock(0.16); f = 440 * 2 ** ((more - 69) / 12)
-        return 0.32 * np.sin(2 * np.pi * (f * t - f * 0.35 * 0.012 * np.exp(-t / 0.012))) * np.exp(-t / 0.035) * np.minimum(1, t / 0.002)
-    if kind == 'tick':
-        t = clock(0.06)
-        return 0.22 * (np.sin(2 * np.pi * 1850 * t) + 0.6 * np.sin(2 * np.pi * 2930 * t)) * np.exp(-t / 0.007) + 0.05 * rng.normal(size=len(t)) * np.exp(-t / 0.002)
+    if kind == 'note':
+        return mallet(tune(more))
+    if kind in ('pair', 'chime'):  # two notes at once, or one after the other
+        a, b = mallet(tune(more)), mallet(tune(more + 3)); gap = 0 if kind == 'pair' else int(0.14 * RATE); out = np.zeros(len(a) + gap)
+        out[:len(a)] += 0.75 * a; out[gap:] += 0.75 * b
+        return out
+    if kind == 'tick':  # a finger on wood
+        t = clock(0.09)
+        return 0.3 * np.sin(2 * np.pi * (620 * t - 1.5 * np.exp(-t / 0.006))) * np.exp(-t / 0.014)
     if kind == 'stamp':  # a commit: something is put down and stays
         t = clock(0.35)
-        return 0.6 * np.sin(2 * np.pi * (82 * t - 1.1 * np.exp(-t / 0.02))) * np.exp(-t / 0.07) + 0.3 * cut(rng.normal(size=len(t)), 700, 2600) * np.exp(-t / 0.006)
-    if kind == 'wrong':
-        t = clock(0.5); one = lambda f, at: np.where(t >= at, np.sin(2 * np.pi * f * (t - at)) + 0.35 * np.sin(4 * np.pi * f * (t - at)), 0) * np.exp(-np.maximum(0, t - at) / 0.075)
-        return 0.34 * (one(196, 0) + one(185, 0.11))
-    if kind in ('chime', 'bells', 'plink'):
-        scale = [64, 67, 69, 71, 74, 76, 79, 81, 83, 86, 88, 91, 93, 95]
-        if kind == 'bells':  # as many notes as the new square has dots along one side: 1, 3, 5, 7
-            notes = [(i * 0.07, 64 + n) for i, n in enumerate([0, 7, 10, 15, 19, 22, 27][:2 * int(more) + 1])]
-        else:
-            notes = [(0, 79), (0.09, 86)] if kind == 'chime' else [(0, scale[int(more) % len(scale)])]
-        t = clock(1.6 + notes[-1][0]); a = np.zeros(len(t))
-        for at, n in notes:
-            f, x = 440 * 2 ** ((n + key - 69) / 12), np.maximum(0, t - at)
-            a += (t >= at) * (np.sin(2 * np.pi * f * x) * np.exp(-x / 0.38) + 0.28 * np.sin(2 * np.pi * 2.76 * f * x) * np.exp(-x / 0.09) + 0.10 * np.sin(2 * np.pi * 5.4 * f * x) * np.exp(-x / 0.03)) * np.minimum(1, x / 0.001 + 0.02)
-        return 0.16 * a
+        return 0.6 * np.sin(2 * np.pi * (82 * t - 1.1 * np.exp(-t / 0.02))) * np.exp(-t / 0.07) + 0.16 * cut(rng.normal(size=len(t)), 500, 1500) * np.exp(-t / 0.008)
+    if kind == 'wrong':  # a step down, low and short
+        t = clock(0.5); one = lambda n, at: np.where(t >= at, np.sin(2 * np.pi * 440 * 2 ** ((n - 69) / 12) * (t - at)), 0) * np.exp(-np.maximum(0, t - at) / 0.09) * np.minimum(1, np.maximum(0, t - at) / 0.004)
+        return 0.34 * (one(notes[0] - 1, 0) + one(notes[0] - 5, 0.14))
     if kind == 'slice':
         t = clock(0.22)
-        return 0.45 * cut(rng.normal(size=len(t)), 2500, 9000) * np.exp(-t / 0.03)
+        return 0.4 * cut(rng.normal(size=len(t)), 900, 4000) * np.exp(-t / 0.03)
     if kind == 'boom':
         t = clock(2.2)
         return 0.8 * np.sin(2 * np.pi * (44 * t - 1.6 * np.exp(-t / 0.05))) * np.exp(-t / 0.55) * np.minimum(1, t / 0.004)
@@ -112,8 +112,31 @@ def follow(a, up, down):
     return np.interp(np.arange(len(a)), np.arange(len(e)) * step, out)
 
 
+def loud(a, name):
+    """Loudness in LUFS."""
+    raw = OUT / 'sound' / f'measure-{name}.wav'; sf.write(raw, a.T, RATE, subtype='FLOAT')
+    report = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', str(raw), '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr
+    raw.unlink(); return float(report.rsplit('I:', 1)[1].split('LUFS')[0])
+
+
+# How loud each octave of a piece should be, from 60 Hz up: a warm balance that falls away toward the top. A voice has most of
+# its words between 1 and 4 kHz, so the music holds back there all the time, not only while someone speaks.
+OCTAVES, WARM = [60, 120, 240, 480, 960, 1920, 3840, 7680, 15360], [0, -2.5, -5, -7.5, -12.5, -18, -22, -29]
+
+
+def warm(a, amount=0.85):
+    """Turns a bright, hard piece into a softer one: first its lasting balance, then each hard attack in the upper middle."""
+    f, _, z = stft(a.mean(0), RATE, nperseg=4096); power = (np.abs(z) ** 2).mean(1)
+    has = np.array([10 * np.log10(power[(f >= lo) & (f < hi)].sum() + 1e-15) for lo, hi in zip(OCTAVES, OCTAVES[1:])]); want = np.array(WARM, float)
+    change = want - has; change = np.clip(amount * (change - change[1:5].mean()), -11, 4); middle = np.sqrt(np.array(OCTAVES[:-1]) * np.array(OCTAVES[1:]))
+    curve = np.interp(np.log2(f + 1), np.log2(middle), change); kernel = firwin2(4097, f / f[-1], db(curve)); a = np.stack([fftconvolve(c, kernel, 'same') for c in a])
+    band = sosfiltfilt(butter(1, [2000, 7000], 'bandpass', fs=RATE, output='sos'), a); level = follow(np.abs(band).max(0), 0.001, 0.06)
+    calm = np.percentile(level[level > 1e-4], 50); return a + band * (np.minimum(1, (np.maximum(level, 1e-5) / calm) ** -0.6) - 1), change
+
+
 # How loud each kind is, in dB. The music leads: only a commit, a refusal and the cut in the launch film may stand out.
-LEVEL = {'keys': -9, 'office': -9, 'stamp': -5, 'wrong': -6, 'boom': -2, 'slice': -4, 'whoosh': -10, 'chime': -7}
+LEVEL = {'keys': -9, 'office': -9, 'stamp': -5, 'wrong': -6, 'boom': -2, 'slice': -5, 'whoosh': -10, 'chime': -6, 'pair': -6, 'note': -7, 'tick': -6}
+UNDER = 6.5  # the music lies this many LU below the voice, from the first second to the last
 
 
 def mix(film, plan):
@@ -121,45 +144,41 @@ def mix(film, plan):
     seconds = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(master)], capture_output=True, text=True, check=True).stdout)
     length = int(seconds * RATE)
     music, a = np.zeros((2, length)), sf.read(OUT / 'sound' / f'{film}-track.wav')[0].T[:, :length]
-    music[:, :a.shape[1]] = a * db(-20.5) / np.sqrt(np.mean(a[:, np.abs(a).max(0) > 0.01] ** 2))
-    effects, far = np.zeros((2, length)), np.zeros((2, length))
-    for kind, at, gain, where, more in json.loads(subprocess.run(['node', str(HERE / 'cues.mjs'), film], capture_output=True, text=True, check=True).stdout):
-        i = int(at * RATE); a = (office(at, more, rng)[:, i:] if kind == 'office' else pan(effect(kind, more, rng, plan['key']), where)) * db(gain + LEVEL.get(kind, -8)); a = a[:, :length - i]
-        effects[:, i:i + a.shape[1]] += a; far[:, i:i + a.shape[1]] += a * (0.1 if kind in ('office', 'keys', 'tick') else 0.35)
+    music[:, :a.shape[1]] = a; music, change = warm(music)
     voice = sf.read(OUT / 'sound' / f'{film}-voice.wav')[0]; voice = np.pad(voice, (0, max(0, length - len(voice))))[:length]
-    voice = cut(voice, 75); voice = voice + 0.2 * cut(voice, 2500, 5000)
+    voice = cut(voice, 75); voice = voice + 0.12 * cut(voice, 2500, 5000)
     hiss = sosfiltfilt(butter(2, 5000, 'highpass', fs=RATE, output='sos'), voice); voice = voice - hiss * (1 - np.minimum(1, (np.maximum(follow(hiss, 0.001, 0.02), 1e-4) / 0.02) ** -0.7))  # a sharp s is held back; the filter must not shift the phase
-    level = follow(voice, 0.004, 0.12); voice = voice * np.minimum(1, (np.maximum(level, 1e-4) / 0.16) ** -0.4)  # evens out the loud words
-    ir = room(1.7, rng)
-    echo = lambda a: np.stack([fftconvolve(a[c], ir[c])[:length] for c in range(2)])
-    effects = effects + 0.7 * echo(far)
+    level = follow(voice, 0.004, 0.12); voice = pan(voice * np.minimum(1, (np.maximum(level, 1e-4) / 0.16) ** -0.4), 0) / np.sqrt(2)  # evens out the loud words
+    voice *= db(-16 - loud(voice, film)); music *= db(-16 - UNDER - loud(music, film))
+    # The effects are played, not dropped in: each falls on a sixteenth note of the music, and a whoosh is loudest on an eighth.
+    beats = np.array(json.loads((OUT / 'sound' / f'{film}-beats.json').read_text())); beats = np.append(beats, beats[-1] + (beats[-1] - beats[-2]) * np.arange(1, 9)); shifts = []
+    def play(t, parts, late=0.0):
+        n = np.arange(0, len(beats) - 1, 1 / parts); grid = np.interp(n, np.arange(len(beats)), beats); return grid[np.argmin(np.abs(grid - t - late))]
+    effects = np.zeros((2, length))
+    for kind, at, gain, where, more in json.loads(subprocess.run(['node', str(HERE / 'cues.mjs'), film], capture_output=True, text=True, check=True).stdout):
+        if kind == 'whoosh':
+            at = max(0, play(at + more / 2, 2) - more / 2)
+        elif kind not in ('office', 'keys'):
+            now = play(at, 4, 0.01); shifts.append(now - at); at = now
+        i = int(at * RATE); a = (office(at, more, rng)[:, i:] if kind == 'office' else pan(effect(kind, more, rng, plan['notes']), where)) * db(gain + LEVEL[kind] - 4.5); a = a[:, :length - i]
+        effects[:, i:i + a.shape[1]] += a
+    effects = cut(effects, None, 6500)
+    # One room for all three. Without it the voice and the effects sit in front of the music like stickers.
+    ir = room(0.9, rng); echo = lambda a: np.stack([fftconvolve(a[c], ir[c])[:length] for c in range(2)])
+    late = np.zeros((2, length))
     for part in plan['parts']:  # where a part is cut off, its echo stays in the room for a moment
         if 'until' in part and 'fade' not in part:
-            i = int(part['until'] * RATE); cutoff = np.zeros((2, length)); cutoff[:, i - RATE // 3:i] = music[:, i - RATE // 3:i]; late = echo(cutoff); late[:, :i] = 0; music += 0.5 * late
-    # The music makes room before a word starts and comes back in every pause of a second. The notes a voice is understood by
-    # (1 to 4 kHz) step back further than the drums. A beat that carries a turn of the story keeps some of its force.
-    said = follow(voice, 0.004, 0.05)[::480] > 0.02; said = np.convolve(said, np.ones(61), 'same') > 0; soft = np.hanning(41)
-    talk = np.interp(np.arange(length), np.arange(len(said)) * 480, np.convolve(np.pad(said.astype(float), 20, 'edge'), soft / soft.sum(), 'valid'))
-    turns, t = np.zeros(length), np.arange(length) / RATE
-    for part in plan['parts']:
-        for m in part['moments']:
-            if len(m) > 2:
-                turns = np.maximum(turns, np.where(t >= m[0] - 0.01, np.exp(-np.maximum(0, t - m[0]) / 0.22), 0))
-    middle = sosfiltfilt(butter(1, [1000, 4000], 'bandpass', fs=RATE, output='sos'), music)
-    around = np.sqrt(np.maximum(0, fftconvolve((music ** 2).mean(0), np.hanning(RATE) / np.hanning(RATE).sum(), 'same')))
-    room_for = np.clip(20 * np.log10(around + 1e-6) + 32, 3, 13)  # a loud passage steps back further than a calm one
-    music = (music - 0.4 * talk * middle) * db(-room_for * talk * (1 - 0.6 * turns))
-    parts = {'music': music, 'effects': effects * db(-4 * talk), 'voice': pan(voice, 0) * db(4) / np.sqrt(2) + 0.05 * echo(pan(voice, 0) / np.sqrt(2))}
+            i = int(part['until'] * RATE); cutoff = np.zeros((2, length)); cutoff[:, i - RATE // 3:i] = music[:, i - RATE // 3:i]; tail = echo(cutoff); tail[:, :i] = 0; late += 0.4 * tail
+    parts = {'music': music + 0.10 * echo(music) + late, 'effects': effects + 0.30 * echo(effects), 'voice': voice + 0.075 * echo(voice)}
     ends = np.minimum(1, (length - np.arange(length)) / (0.6 * RATE)) * np.minimum(1, np.arange(length) / (0.02 * RATE))
     parts['music'] *= ends; parts['effects'] *= ends; total = sum(parts.values())
     raw = OUT / 'sound' / f'{film}-mix.wav'; sf.write(raw, total.T, RATE, subtype='FLOAT')
     for name, a in parts.items():
         sf.write(OUT / 'sound' / f'{film}-only-{name}.wav', a.T, RATE, subtype='FLOAT')
-    report = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', str(raw), '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr
-    gain = -15 - float(report.rsplit('I:', 1)[1].split('LUFS')[0])
+    gain = -15 - loud(total, film)
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', str(master), '-i', str(raw), '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', f'volume={gain:.2f}dB,alimiter=limit=0.76:attack=4:release=80:level=0,aresample=48000', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', str(OUT / f'cxthub-{film}-sound.mp4')], check=True)
-    on = talk > 0.6; rms = lambda a, w: 10 * np.log10(np.mean(a[:, w] ** 2) + 1e-12)
-    print(f'{film}: {seconds:.1f} s, gain {gain:+.1f} dB; under the voice: voice {rms(parts["voice"], on):.1f}, music {rms(parts["music"], on):.1f}, effects {rms(parts["effects"], on):.1f} dB; elsewhere: music {rms(parts["music"], ~on):.1f}, effects {rms(parts["effects"], ~on):.1f} dB')
+    said = follow(voice[0], 0.004, 0.3) > 0.01; inside = np.abs(music).max(0) > 1e-3; rms = lambda a, w: 10 * np.log10(np.mean(a[:, w] ** 2) + 1e-12)
+    print(f'{film}: {seconds:.1f} s, gain {gain:+.1f} dB; music, each octave from 60 Hz: {" ".join(f"{c:+.0f}" for c in change)} dB; music while someone speaks {rms(music, said & inside):.1f} dB, else {rms(music, ~said & inside):.1f} dB; effects moved by {1000 * min(shifts):+.0f} to {1000 * max(shifts):+.0f} ms')
 
 
 plans = json.loads((HERE / 'tracks.json').read_text())
