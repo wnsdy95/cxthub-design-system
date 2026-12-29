@@ -43,6 +43,12 @@ Pictures of 1270x760, the size for Product Hunt, are stills of 1920x1149 scaled 
 | `src/film.js` | the band with the lines, scenes 9 and 10, motion blur |
 | `flicker.py` | checks that nothing flashes more than three times a second over a large area |
 
+## A picture for X
+
+`experiment.html` shows the main result of the article "Raw Agent Context vs Summarized Memory: An Experiment"
+(cxthub.io/guide/raw-context-vs-summary) as one bar chart. `node picture.mjs` draws it to `out/x-experiment.png`, 2400x1350.
+The numbers are the "Right answers" of test 1 in that article. If the article changes, change them here too.
+
 ## The 30-second demo
 
 `--film handoff` makes a second, shorter film with the same commands, for example

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What a new session knew about a day of work</title>
+<link rel="stylesheet" href="/tokens/tokens.css">
+<style>
+  @font-face { font-family: Arimo; src: url(node_modules/@fontsource/arimo/files/arimo-latin-400-normal.woff2); font-weight: 400; }
+  @font-face { font-family: Arimo; src: url(node_modules/@fontsource/arimo/files/arimo-latin-700-normal.woff2); font-weight: 700; }
+  /* A picture of 16:9 for X: 800x450, drawn three times as large (picture.mjs). */
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); }
+  figure { display: flex; flex-direction: column; justify-content: space-between; min-height: 100vh; max-width: var(--layout-max-width); padding: var(--space-7) var(--space-8); }
+  h1 { font-size: var(--font-size-24); line-height: 1.25; }
+  .sub { margin-top: var(--space-1); font-size: var(--font-size-16); color: var(--color-ink-soft); }
+  .rows { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: var(--space-5); row-gap: var(--space-4); align-items: center; margin: var(--space-5) 0; padding: 0; list-style: none; }
+  .rows li { display: contents; }
+  .name { font-size: var(--font-size-18); }
+  .bar { display: flex; align-items: center; gap: var(--space-3); }
+  .track { flex: 1; }
+  .fill { display: flex; align-items: center; height: var(--space-6); width: calc(var(--share) * 1%); background: var(--color-ink); border-radius: 0 var(--space-1) var(--space-1) 0; }
+  .value { margin-left: calc(100% + var(--space-3)); font-size: var(--font-size-22); font-weight: var(--font-weight-bold); }
+  .track { margin-right: var(--space-10); border-left: var(--border-width-hairline) solid var(--color-ink); }
+  figcaption { font-size: var(--font-size-13); line-height: 1.45; color: var(--color-ink-soft); }
+  @media (max-width: 600px) {
+    figure { justify-content: flex-start; padding: var(--space-5); }
+    .rows { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-2); }
+    .bar { margin-bottom: var(--space-3); }
+  }
+</style>
+<figure>
+  <div>
+    <h1>A new Claude Code session takes over a day of work.<br>How much does it know?</h1>
+    <p class="sub">Right answers to 61 questions, by the notes it was given</p>
+  </div>
+  <ul class="rows">
+    <li><span class="name">Code only</span><span class="bar"><span class="track"><span class="fill" style="--share: 30"><span class="value">30%</span></span></span></span></li>
+    <li><span class="name">Short summary</span><span class="bar"><span class="track"><span class="fill" style="--share: 79"><span class="value">79%</span></span></span></span></li>
+    <li><span class="name">Long summary</span><span class="bar"><span class="track"><span class="fill" style="--share: 91"><span class="value">91%</span></span></span></span></li>
+    <li><span class="name">Whole conversation</span><span class="bar"><span class="track"><span class="fill" style="--share: 92"><span class="value">92%</span></span></span></span></li>
+    <li><span class="name">Short summary + full record</span><span class="bar"><span class="track"><span class="fill" style="--share: 95"><span class="value">95%</span></span></span></span></li>
+  </ul>
+  <figcaption>24 sessions for each kind of notes, in four invented projects. Claude models wrote the questions and graded the answers.<br>The last three are close together. A test by the maker of CXTHub: cxthub.io/guide/raw-context-vs-summary</figcaption>
+</figure>
+</html>
