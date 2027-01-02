@@ -94,8 +94,56 @@ details[open] > summary:not(.btn, .icon-btn, .user-pill, .bar-user)::before { ro
 [data-fade="right"], [data-fade="both"].is-pinned { mask-image: linear-gradient(to right, currentColor calc(100% - var(--space-6)), transparent); }
 [data-fade="left"]:not(.is-pinned) { mask-image: linear-gradient(to right, transparent, currentColor var(--space-6)); }
 [data-fade="both"]:not(.is-pinned) { mask-image: linear-gradient(to right, transparent, currentColor var(--space-6), currentColor calc(100% - var(--space-6)), transparent); }
+/* A list longer than its room fades the same way, a quarter turned. The line under it is .list-more. */
+[data-fade="bottom"] { mask-image: linear-gradient(to bottom, currentColor calc(100% - var(--space-7)), transparent); }
+[data-fade="top"] { mask-image: linear-gradient(to bottom, transparent, currentColor var(--space-7)); }
+[data-fade="ends"] { mask-image: linear-gradient(to bottom, transparent, currentColor var(--space-7), currentColor calc(100% - var(--space-7)), transparent); }
+.list-more { flex: none; align-self: flex-start; padding: var(--space-2) 0 var(--space-1); border: 0; background: none; font: inherit; font-size: var(--font-size-12); line-height: var(--line-height-12); color: var(--color-ink-soft); cursor: pointer; }
+:is(.btn, .list-more)[hidden] { display: none; }
+.list-more:hover { color: var(--color-ink); text-decoration: underline; text-underline-offset: var(--font-underline-offset); }
 /* The ring would fade with the edge. */
-[data-fade]:focus-visible { mask-image: none; }
+[data-fade]:is(:focus-visible, :has(:focus-visible)) { mask-image: none; }
+
+/* ---- Fields (SPEC sections 37 and 56) ---- */
+.field { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-1); width: 100%; max-width: var(--layout-width-4); }
+.field > label, .field > .lab { font-weight: var(--font-weight-bold); font-size: var(--font-size-13); line-height: var(--line-height-13); }
+.field .hint { font-size: var(--font-size-12); line-height: var(--line-height-12); color: var(--color-ink-soft); }
+.err { font-size: var(--font-size-13); line-height: var(--line-height-13); color: var(--status-bad-text); }
+.input { width: 100%; min-width: 0; min-height: var(--field-height); padding: var(--space-1) var(--field-padding-x); border: var(--border-width-hairline) solid var(--color-ink); border-radius: var(--radius-none); background: var(--color-paper); color: var(--color-ink); font-size: var(--font-size-14); line-height: var(--line-height-14); appearance: none; }
+.input::placeholder { color: var(--color-ink-muted); opacity: 1; }
+textarea.input { min-height: calc(var(--field-height) * 2); padding: var(--space-2) var(--field-padding-x); resize: vertical; }
+.input:read-only:not(select) { border-color: transparent; background: var(--color-panel); }
+.input:disabled { border-color: var(--color-ink-muted); color: var(--color-ink-muted); opacity: 1; cursor: not-allowed; }
+.input[aria-invalid="true"] { box-shadow: inset 0 calc(var(--border-width-strong) * -1) 0 var(--status-bad-edge); }
+.sel { position: relative; display: block; width: 100%; }
+.sel > select { padding-right: var(--space-7); cursor: pointer; }
+.sel > svg { position: absolute; right: var(--space-3); top: 50%; width: var(--size-icon-small); height: var(--size-icon-small); transform: translateY(-50%); fill: none; stroke: currentColor; stroke-width: var(--border-width-strong); pointer-events: none; }
+.sel:has(:disabled) { color: var(--color-ink-muted); }
+/* Checkbox and radio: native inputs drawn square and round, so keyboard and names stay the platform's. */
+.check { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 var(--space-3); align-items: start; min-height: var(--layout-target-min); cursor: pointer; }
+.check input { appearance: none; display: grid; place-content: center; width: var(--check-size); height: var(--check-size); margin-top: var(--space-half); border: var(--border-width-hairline) solid var(--color-ink); background: var(--color-paper); cursor: inherit; }
+.check input[type="radio"] { border-radius: var(--radius-round); }
+.check input:checked { background: var(--color-ink); }
+.check input[type="checkbox"]:checked::before { content: ""; width: var(--size-mark); height: var(--space-1); border: solid var(--color-paper); border-width: 0 0 var(--border-width-strong) var(--border-width-strong); transform: translateY(calc(var(--space-hair) * -1)) rotate(-45deg); }
+.check input[type="radio"]:checked { background: var(--color-paper); }
+.check input[type="radio"]:checked::before { content: ""; width: var(--size-mark); height: var(--size-mark); border-radius: var(--radius-round); background: var(--color-ink); }
+.check .hint { grid-column: 2; font-size: var(--font-size-12); line-height: var(--line-height-12); color: var(--color-ink-soft); }
+.check:has(:disabled) { color: var(--color-ink-muted); cursor: not-allowed; }
+.check:has(:disabled) input { border-color: var(--color-ink-muted); }
+.check:has(:disabled) input:checked { background: var(--color-ink-muted); }
+/* Checkboxes that are one question: a <fieldset> that looks like a field. */
+fieldset.field { min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+.field > legend { padding: 0; margin-bottom: var(--space-1); font-weight: var(--font-weight-bold); font-size: var(--font-size-13); line-height: var(--line-height-13); }
+.checks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-1) var(--space-4); margin-top: var(--space-1); }
+@media (max-width: 600px) { .checks { grid-template-columns: minmax(0, 1fr); } }
+
+/* An item of the side menu (SPEC section 4). The pages of a guide are listed with it too (section 53). The bar of the chosen one is
+   a border in ink: a shadow is not drawn in high contrast, and the color of the words is the color of the page in dark mode. */
+.side-list { list-style: none; }
+.side-item { display: flex; align-items: baseline; gap: var(--space-2); min-height: var(--size-control); margin: 0 calc(var(--space-2) * -1); padding: var(--space-1) var(--space-2); font-size: var(--font-size-13); line-height: var(--line-height-13); letter-spacing: var(--letter-spacing-ui); }
+a.side-item { color: inherit; text-decoration: none; }
+:is(a, label).side-item:hover { text-decoration: underline; text-underline-offset: var(--font-underline-offset); }
+.side-item:is([aria-current], :has(> input:checked)) { padding-left: calc(var(--space-2) - var(--border-width-edge)); border-left: var(--border-width-edge) solid var(--color-ink); background: var(--color-mark); color: var(--color-on-mark); font-weight: var(--font-weight-bold); }
 /* The list of pages of the account area: only where it stands beside the page. Below that the account menu leads to the same pages (SPEC section 48). */
 @media (max-width: 960px) { .nav-pages { display: none; } }
 .vh { position: absolute !important; width: var(--border-width-hairline); height: var(--border-width-hairline); overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -213,12 +261,22 @@ details[open] > summary:not(.btn, .icon-btn, .user-pill, .bar-user)::before { ro
 .cg-glyph-thin { stroke-width: var(--graph-old-line-width); stroke-dasharray: var(--graph-link-dasharray); }
 :is(.cg-sel, .cg-row:target) :is(.cg-branch, .cg-rel) { border-color: var(--color-paper); background: transparent; color: var(--color-paper); }
 
+/* ---- Tools used (SPEC section 19): one quiet line above the first message of a segment. Counting, or with nothing to say, the
+   line is empty and keeps its height, so the messages never move. ---- */
+.used { min-height: var(--layout-target-min); font-size: var(--font-size-12); line-height: var(--line-height-12); color: var(--color-ink-soft); }
+.used summary { width: max-content; max-width: 100%; min-height: var(--layout-target-min); padding: calc((var(--layout-target-min) - var(--line-height-12)) / 2) 0; font-weight: var(--font-weight-regular); }
+.used summary:hover { text-decoration: underline; text-underline-offset: var(--font-underline-offset); }
+.used dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--space-2) var(--space-4); padding: var(--space-1) 0 var(--space-2) var(--space-3); }
+.used dt { font-weight: var(--font-weight-bold); color: var(--color-ink); }
+.used ul { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); list-style: none; }
+.used code { font-family: var(--font-mono); font-size: inherit; color: var(--color-ink); overflow-wrap: anywhere; }
+
 /* ---- A fold: the commits of one branch before a rebase or a force-push, under the oldest commit of the new version. ---- */
 /* A row says how many lanes it draws, in its own style: --lanes. */
 .cg-fold { --lanes: 2; }
 .cg-fold > summary { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; min-height: var(--graph-fold-height); padding: var(--space-1) var(--space-5) var(--space-2) calc(var(--graph-lane-width) * (var(--lanes) + 1) + var(--space-3)); border-bottom: var(--border-width-hairline) solid var(--color-hairline); font-size: var(--font-size-12); line-height: var(--line-height-12); color: var(--color-ink); }
 .cg-fold > summary:not(.btn)::before { margin-top: calc((var(--line-height-12) - var(--size-mark)) / 2); }
-.cg-fold > summary:hover .cg-fold-says { text-decoration: underline; text-underline-offset: var(--font-underline-offset); }
+.cg-fold > summary:hover .cg-fold-says > span { text-decoration: underline; text-underline-offset: var(--font-underline-offset); }
 .cg-fold > summary:focus-visible { outline: var(--focus-width) solid var(--color-focus); outline-offset: var(--focus-offset-inset); }
 /* Each part of the line stays together, with the dot after it; the name of a branch may break. */
 .cg-fold-says > span { display: inline-block; max-width: 100%; }

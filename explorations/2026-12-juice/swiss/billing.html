@@ -193,6 +193,24 @@
     .paused p { max-width: var(--layout-measure); font-size: var(--font-size-13); line-height: var(--line-height-13); }
     .paused .quiet { justify-self: start; }
     .slip > .of { margin-bottom: var(--space-4); }
+    /* A form in a sheet can be longer than the window: the whole sheet scrolls, and its title has a way out (SPEC section 27). */
+    .slip-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-5); }
+    .slip-head h2 { margin-bottom: 0; }
+    .slip-head .btn-line { flex: none; }
+    .co h3 { font-size: var(--font-size-16); line-height: var(--line-height-16); }
+    .co ul { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-1); padding-left: var(--space-5); list-style: square; font-size: var(--font-size-14); line-height: var(--line-height-14); }
+    .co .check { font-size: var(--font-size-14); line-height: var(--line-height-14); }
+    .co .hint b { color: var(--color-ink); font-weight: var(--font-weight-bold); }
+    .co > .note { width: 100%; }
+    .co [hidden], #alex:not(.is-trying) .whentrying, #alex.is-trying .whenfree { display: none; }
+    .trialrow { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); }
+    .trialrow .btn { width: auto; }
+    .trialrow .btn-line { min-height: var(--button-height-large); font-size: var(--font-size-14); }
+    .small-soft { font-size: var(--font-size-12); line-height: var(--line-height-12); color: var(--color-ink-soft); }
+    .begin { list-style: none; border-top: var(--border-width-hairline) solid var(--color-ink); }
+    .begin li { padding: var(--space-2) 0; border-bottom: var(--border-width-hairline) solid var(--color-hairline); font-size: var(--font-size-13); line-height: var(--line-height-13); }
+    .begin a { font-weight: var(--font-weight-bold); text-decoration: underline; text-underline-offset: var(--font-underline-offset); }
+    .begin span { display: block; color: var(--color-ink-soft); }
     .slip::backdrop { background-color: var(--color-scrim); }
     .links a, .fine a { text-decoration: underline; text-underline-offset: var(--font-underline-offset); }
     .more { margin-top: var(--space-4); }
@@ -246,7 +264,7 @@
     details.compare li { border-right: none; border-bottom: var(--border-width-hairline) solid var(--color-ink); }
     details.compare li:last-child { border-bottom: none; }
     .slip { padding: var(--space-6) var(--space-4); }
-    .btn, .btns .btn-line { min-height: var(--button-height-touch); }
+    .btn, :is(.btns, .trialrow) .btn-line { min-height: var(--button-height-touch); }
     }
   </style>
   <link rel="stylesheet" href="swiss.css">
@@ -278,7 +296,7 @@
 
 <section class="space" aria-labelledby="sp1">
   <header><div><p class="hint">Organization &middot; <code>acme-labs</code></p><h2 class="section-heading" id="sp1">acme-labs: Pro</h2>
-    <p class="status"><span class="b b-ok">Active</span><span>Monthly</span><span>Launch offer</span></p></div></header>
+    <p class="status"><span class="b b-ok">Subscribed</span><span>Monthly</span><span>Launch offer</span></p></div></header>
   <p class="sumline"><b>Next payment January 14, 2027</b><span>6 seats × $8/mo = <b>$48/mo</b></span></p>
   <div class="note note-warn whenshort" role="status"><b>Seats</b><div><p>More people have write access than your seats cover. Approve 7 seats at PayPal before the next payment (January 14, 2027). Nothing is locked meanwhile; everyone keeps working as before.</p><p class="do2"><button class="btn btn-black" type="button">Approve 7 seats at PayPal</button></p></div></div>
   <div class="note note-bad whenfail" role="alert"><b>PayPal</b><div><p><b>PayPal did not approve the change to 7 seats.</b> The problem is at PayPal, not at CXTHub. acme-labs keeps its 6 seats, and nothing was charged.</p><p class="do2"><button class="btn-line" type="button">Try again</button><a class="quiet" href="#">Contact us</a></p></div></div>
@@ -301,13 +319,21 @@
   <div class="ends"><button class="quiet" type="button" popovertarget="cancel">Cancel subscription<span class="vh"> (acme-labs)</span></button></div>
 </section>
 
-<section class="space" aria-labelledby="sp2">
-  <header><div><p class="hint">Personal space &middot; <code>alex</code></p><h2 class="section-heading" id="sp2">alex: Free</h2></div></header>
+<section class="space" id="alex" aria-labelledby="sp2">
+  <header><div><p class="hint">Personal space &middot; <code>alex</code></p><h2 class="section-heading focus-quiet" id="sp2" tabindex="-1">alex: <span class="whenfree-t">Free</span></h2>
+    <p class="status whentrying"><span class="b b-info">Trial</span><span>14 days left</span></p></div></header>
+  <div class="note note-ok whentrying" role="status" id="trial-on"></div>
+  <p class="sumline whentrying">Ends by itself on January 21, 2027. Nothing is charged.</p>
   <div class="row"><h3>Repositories</h3><div><ul class="repo-list">
-    <li><code>alex/notes</code><span class="plan-name">Free</span><span class="hint">0.6 GiB / 1 GiB</span>
-      <span class="meter" role="meter" aria-label="Storage used by alex/notes" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0.6" aria-valuetext="0.6 GiB of 1 GiB"><i style="width:60%"></i></span></li>
+    <li><code>alex/notes</code><span class="plan-name whenfree">Free</span><span class="plan-name whentrying">Pro</span><span class="hint whenfree">0.6 GiB / 1 GiB</span><span class="hint whentrying">0.6 GiB / 10 GiB. On its space's Pro trial until January 21, 2027.</span>
+      <span class="meter whenfree" role="meter" aria-label="Storage used by alex/notes" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0.6" aria-valuetext="0.6 GiB of 1 GiB"><i style="width:60%"></i></span></li>
   </ul></div></div>
-  <p class="more"><button class="btn btn-black" style="width: auto" type="button" popovertarget="checkout">Subscribe to Pro</button></p>
+  <div class="row whentrying"><h3>Where to begin</h3><div><p class="hint">Pages of our guide that fit your answers.</p>
+<ul class="begin">
+<li><a href="guide.html">Set up</a><span>Connect a repository once, then run one command on each computer.</span></li>
+<li><a href="guide.html">A day in a team</a><span>One person works in Claude Code, another goes on from there in Codex.</span></li>
+<li><a href="guide.html">Hand over and review</a><span>Leave work so that somebody else can go on, and read the why in a review.</span></li></ul></div></div>
+  <div class="more trialrow"><button class="btn btn-black" type="button" popovertarget="checkout">Subscribe to Pro</button><button class="btn-line whenfree" type="button" popovertarget="trial">Try Pro free for 14 days</button><p class="small-soft whenfree">No card needed. Ends by itself.</p></div>
   <p class="more"><a href="pricing.html">See plans and prices</a></p>
 </section>
 <section class="space" aria-labelledby="ps-h">
@@ -335,12 +361,55 @@
 </div></section>
 <section class="space" aria-labelledby="kb-h"><header><div><h2 class="section-heading" id="kb-h">Subscription: other states</h2><p class="body-text">The badge says how the subscription stands; the note says what happened and what to do. Part of the mock-up, not of the page.</p></div></header>
 <div class="kinds">
-<div class="kind"><p class="cap2">Launch offer: plain words beside the badge</p><div><p class="hint">Personal space &middot; <code>alex</code></p><h3>alex: Pro</h3></div><p class="status"><span class="b b-ok">Active</span><span>Monthly</span><span>Launch offer</span></p><p class="sumline"><b>Next payment January 21, 2027</b><span>1 seat × $8/mo = <b>$8/mo</b></span></p></div>
+<div class="kind"><p class="cap2">Launch offer: plain words beside the badge</p><div><p class="hint">Personal space &middot; <code>alex</code></p><h3>alex: Pro</h3></div><p class="status"><span class="b b-ok">Subscribed</span><span>Monthly</span><span>Launch offer</span></p><p class="sumline"><b>Next payment January 21, 2027</b><span>1 seat × $8/mo = <b>$8/mo</b></span></p></div>
 <div class="kind"><p class="cap2">A payment failed: Free applies, and no next payment is shown</p><div><p class="hint">Organization &middot; <code>harbor-tools</code></p><h3>harbor-tools: Free</h3></div><p class="status"><span class="b b-bad">Suspended after a failed payment</span><span>Monthly</span></p><div class="note note-bad" role="alert"><b>PayPal</b><div><p>PayPal could not take the payment, so the plan is suspended and Free applies. The problem is at PayPal, not at CXTHub. Nothing stored is deleted. Check the payment method in your PayPal account, or cancel here and subscribe again.</p></div></div><button class="quiet" type="button">Cancel subscription</button></div>
-<div class="kind"><p class="cap2">The person who pays is no longer an owner</p><div><p class="hint">Organization &middot; <code>acme-labs</code></p><h3>acme-labs: Pro</h3></div><p class="status"><span class="b b-ok">Active</span><span>Monthly</span></p><p class="sumline"><b>Next payment January 14, 2027</b><span>6 seats × $8/mo = <b>$48/mo</b></span></p><div class="note note-warn" role="status"><b>Payment</b><div><p>The person who pays for this subscription is no longer an owner. The subscription stays, but another owner should take over the payment: subscribe again, then cancel the old subscription.</p></div></div></div>
+<div class="kind"><p class="cap2">Covered by the plan of the enterprise above: where it is changed, and nothing to press</p><div><p class="hint">Organization &middot; <code>northwind-web</code></p><h3>northwind-web: Enterprise</h3></div><p class="status"><span class="b b-ok">Subscribed</span></p><p>Included in its enterprise's Enterprise subscription. Change or cancel it on the enterprise's plan.</p></div>
+<div class="kind"><p class="cap2">The person who pays is no longer an owner</p><div><p class="hint">Organization &middot; <code>acme-labs</code></p><h3>acme-labs: Pro</h3></div><p class="status"><span class="b b-ok">Subscribed</span><span>Monthly</span></p><p class="sumline"><b>Next payment January 14, 2027</b><span>6 seats × $8/mo = <b>$48/mo</b></span></p><div class="note note-warn" role="status"><b>Payment</b><div><p>The person who pays for this subscription is no longer an owner. The subscription stays, but another owner should take over the payment: subscribe again, then cancel the old subscription.</p></div></div></div>
 <div class="kind"><p class="cap2">A refund: the enterprise&rsquo;s plan took over</p><div><p class="hint">Organization &middot; <code>acme-labs</code></p><h3>acme-labs: Enterprise</h3></div><p class="hint">Included in the enterprise's Enterprise; nothing to buy.</p><div class="note note-info" role="status"><b>Refund</b><div><p>The enterprise's Enterprise plan covers this organization since December 1, 2026, and its own plan ended. $19.20 for the rest of its period was refunded through PayPal.</p></div></div></div>
 <div class="kind"><p class="cap2">Several subscriptions: the first block shows the payment due first, never a sum</p><div class="total"><div><p class="label">Next payment</p><p class="due">$48</p><p class="v">January 14, 2027</p><p class="hint">1 more subscription is below, with its own date.</p></div><div><p class="label">For</p><p class="v">acme-labs: Pro</p><p class="hint">6 seats &middot; Monthly</p></div></div></div>
 <div class="kind"><p class="cap2">The server gives no amount: the date takes its place</p><div class="total"><div><p class="label">Next payment</p><p class="due is-date">January 14, 2027</p></div><div><p class="label">For</p><p class="v">acme-labs: Pro</p><p class="hint">6 seats &middot; Monthly</p></div></div><p class="sumline"><b>Next payment January 14, 2027</b><span>6 seats</span></p><p>The new count is charged from the next payment. PayPal shows the amount before you approve it. Nothing is charged today.</p></div>
+</div></section>
+<section class="space" aria-labelledby="kt-h"><header><div><h2 class="section-heading" id="kt-h">Free trial: other states</h2><p class="body-text">A trial is a state of a plan, not a subscription: no next payment, no seats, no cancel button. The form is under &ldquo;Try Pro free for 14 days&rdquo; above. Part of the mock-up, not of the page.</p></div></header>
+<div class="kinds">
+<div class="kind"><p class="cap2">Running</p><div><p class="hint">Organization &middot; <code>harbor-tools</code></p><h3>harbor-tools: Pro</h3></div><p class="status"><span class="b b-info">Trial</span><span>9 days left</span></p><p>Ends by itself on January 21, 2027. Nothing is charged.</p></div>
+<div class="kind"><p class="cap2">Its last three days: the badge warns, and a note says what comes after</p><div><p class="hint">Organization &middot; <code>harbor-tools</code></p><h3>harbor-tools: Pro</h3></div><p class="status"><span class="b b-warn">Trial</span><span>3 days left</span></p><div class="note note-warn" role="note"><b>Trial</b><div><p>The trial ends on January 21, 2027. After that harbor-tools is on Free: 1 GiB for each private repository. Nothing is deleted.</p><p>2 repositories hold more than that. They can take uploads for 7 more days.</p></div></div><p>Ends by itself on January 21, 2027. Nothing is charged.</p></div>
+<div class="kind"><p class="cap2">Ended: one line under the plan&rsquo;s name, for two weeks</p><div><p class="hint">Organization &middot; <code>harbor-tools</code></p><h3>harbor-tools: Free</h3></div><p class="small-soft">The trial of Pro ended on January 21, 2027. Nothing was charged, and nothing is deleted.</p></div>
+<div class="kind"><p class="cap2">Nothing left to try, for someone who came from the plan card</p><div class="note note-info" role="status"><b>Trial</b><div><p>You have already used your trial of Pro. Another owner can start one, or subscribe.</p></div></div></div>
+</div></section>
+<section class="space" aria-labelledby="kf-h"><header><div><h2 class="section-heading" id="kf-h">The form of a trial: other states</h2><p class="body-text">Part of the mock-up, not of the page.</p></div></header>
+<div class="kinds">
+<div class="kind co"><p class="cap2">Refused: one error for the group, and the focus goes to its first box</p><fieldset class="field" aria-describedby="kr-uh kr-ue"><legend>What will you use it for?</legend>
+<p class="hint" id="kr-uh">Choose all that apply.</p>
+<div class="checks">
+<label class="check"><input type="checkbox" name="kr-use" aria-invalid="true">Building software</label>
+<label class="check"><input type="checkbox" name="kr-use" aria-invalid="true">Design system</label>
+<label class="check"><input type="checkbox" name="kr-use" aria-invalid="true">Documents and specs</label>
+<label class="check"><input type="checkbox" name="kr-use" aria-invalid="true">Memory for agents and the team</label>
+<label class="check"><input type="checkbox" name="kr-use" aria-invalid="true">Code review and handover</label>
+<label class="check"><input type="checkbox" name="kr-use" aria-invalid="true">Onboarding teammates</label>
+<label class="check"><input type="checkbox" name="kr-use" aria-invalid="true">Audit or compliance</label>
+<label class="check"><input type="checkbox" name="kr-use" aria-invalid="true">Data analysis or research</label>
+<label class="check"><input type="checkbox" name="kr-use" aria-invalid="true">Just exploring</label>
+<label class="check"><input type="checkbox" name="kr-use" aria-invalid="true">Other</label></div>
+<p class="err" id="kr-ue">Choose at least one.</p></fieldset></div>
+<div class="kind co"><p class="cap2">&ldquo;Other&rdquo; shows a field under the group</p><fieldset class="field" aria-describedby="ko-uh"><legend>What will you use it for?</legend>
+<p class="hint" id="ko-uh">Choose all that apply.</p>
+<div class="checks">
+<label class="check"><input type="checkbox" name="ko-use">Building software</label>
+<label class="check"><input type="checkbox" name="ko-use" checked>Design system</label>
+<label class="check"><input type="checkbox" name="ko-use">Documents and specs</label>
+<label class="check"><input type="checkbox" name="ko-use">Memory for agents and the team</label>
+<label class="check"><input type="checkbox" name="ko-use">Code review and handover</label>
+<label class="check"><input type="checkbox" name="ko-use">Onboarding teammates</label>
+<label class="check"><input type="checkbox" name="ko-use">Audit or compliance</label>
+<label class="check"><input type="checkbox" name="ko-use">Data analysis or research</label>
+<label class="check"><input type="checkbox" name="ko-use">Just exploring</label>
+<label class="check"><input type="checkbox" name="ko-use" checked>Other</label></div>
+<p class="err" id="ko-ue" hidden>Choose at least one.</p></fieldset>
+<div class="field"><label for="ko-other">What for?</label><input class="input" id="ko-other" type="text" value="Course material"><p class="hint">Please leave out names of people and customers.</p></div></div>
+<div class="kind"><p class="cap2">It failed, and trying again can help</p><div class="note note-bad" role="alert"><b>Trial</b><div><p>CXTHub could not be reached. Check your connection and try again.</p><p>Your answers are still here.</p></div></div><p class="btns"><button class="btn btn-black" type="button">Start the trial</button><button class="btn-line" type="button">Cancel</button></p></div>
+<div class="kind"><p class="cap2">Refused, and trying again changes nothing: one button, in the note</p><div class="note note-bad" role="alert"><b>Trial</b><div><p>This trial has already been used.</p><p class="do2"><button class="btn-line" type="button">Close and read the plans again</button></p></div></div></div>
+<div class="kind"><p class="cap2">Closed while it is being sent: a sheet asks</p><div><h3>Close the form?</h3></div><p>It has been sent, so the trial may start all the same. Settings &gt; Billing then shows it.</p><p class="btns"><button class="btn-line" type="button">Close</button><button class="btn btn-black" type="button">Stay here</button></p></div>
 </div></section>
 </div>
 <div class="state state-loading"><p class="vh" role="status">Loading billing&#8230;</p>
@@ -354,7 +423,7 @@
 </section>
 <div class="space sk" aria-hidden="true">
   <header><div><p class="hint"><i class="sk-line">Organization acme-labs</i></p><p class="section-heading"><i class="sk-line">acme-labs: Pro</i></p>
-    <p class="status"><span class="b sk-box">Active</span><span><i class="sk-line">Monthly</i></span></p></div></header>
+    <p class="status"><span class="b sk-box">Subscribed</span><span><i class="sk-line">Monthly</i></span></p></div></header>
   <p class="sumline"><b><i class="sk-line">Next payment January 14, 2027</i></b><span><i class="sk-line">6 seats at $8/mo</i></span></p>
   <div class="row"><h3><i class="sk-line">Seats</i></h3><div><p class="body-text"><i class="sk-line" style="--w: 70%"></i></p></div></div>
   <div class="row"><h3><i class="sk-line">Storage</i></h3><div><p class="body-text"><i class="sk-line">21.4 GiB / 60 GiB</i></p><div class="meter sk-box"></div></div></div>
@@ -394,6 +463,38 @@
 <p class="fine">Going to PayPal means you accept the terms and the refund and automatic renewal policy below. The subscription renews automatically until cancelled.</p>
 <p class="fine"><a href="legal.html">Terms of service</a> &middot; <a href="legal.html#refund">Refund and automatic renewal policy</a></p>
 <p class="btns"><button class="btn btn-black" type="button">Pay with PayPal</button><button class="btn-line" type="button" popovertarget="checkout" popovertargetaction="hide">Cancel</button></p></div></dialog>
+<dialog popover class="slip" id="trial" aria-labelledby="trial-h"><div class="slip-head"><h2 id="trial-h">Try Pro free for 14 days</h2><button class="btn-line" type="button" popovertarget="trial" popovertargetaction="hide">Close</button></div>
+<form class="co" novalidate>
+<p>Personal space &middot; <code>alex</code></p>
+<ul>
+<li>No card needed, and nothing is charged.</li>
+<li>It ends by itself on January 21, 2027. Then alex is on Free.</li>
+<li>Nothing is deleted when it ends.</li>
+<li>Everyone with write access is included, with 10 GiB each.</li></ul>
+<p class="small-soft">To keep the plan later you pay through PayPal. PayPal accounts registered in South Korea cannot pay for now.</p>
+<h3>Five short questions</h3>
+<div class="field"><label for="tr-name">Your name</label><input class="input" id="tr-name" type="text" value="alex" maxlength="80" autocomplete="nickname" autofocus aria-describedby="tr-name-h tr-name-e"><p class="hint" id="tr-name-h">A nickname is fine. It does not change your profile.</p><p class="err" id="tr-name-e" hidden>Enter a name.</p></div>
+<div class="field"><label for="tr-job">Job level</label><span class="sel"><select class="input" id="tr-job" aria-describedby="tr-job-e"><option value="">Choose one</option><option>Team member</option><option>Senior, staff or principal</option><option>Team lead</option><option>Manager</option><option>Director or head of</option><option>VP or C-level</option><option>Founder or owner</option><option>Freelancer, student or other</option></select><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></span><p class="err" id="tr-job-e" hidden>Choose one.</p></div>
+<div class="field"><label for="tr-role">Role</label><span class="sel"><select class="input" id="tr-role" aria-describedby="tr-role-e"><option value="">Choose one</option><option>Software engineering</option><option>DevOps, platform or SRE</option><option>Data, ML or AI</option><option>Security</option><option>IT administration</option><option>Product management</option><option>Design</option><option>Business or operations</option><option>Study or teaching</option><option>Other</option></select><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></span><p class="err" id="tr-role-e" hidden>Choose one.</p></div>
+<div class="field"><label for="tr-size">Company size</label><span class="sel"><select class="input" id="tr-size" aria-describedby="tr-size-h tr-size-e"><option value="">Choose one</option><option>Just me</option><option>2-10</option><option>11-50</option><option>51-200</option><option>201-1,000</option><option>1,001 or more</option></select><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></span><p class="hint" id="tr-size-h">No company? Count your team.</p><p class="err" id="tr-size-e" hidden>Choose one.</p></div>
+<fieldset class="field" aria-describedby="tr-uh"><legend>What will you use it for?</legend>
+<p class="hint" id="tr-uh">Choose all that apply.</p>
+<div class="checks">
+<label class="check"><input type="checkbox" name="tr-use">Building software</label>
+<label class="check"><input type="checkbox" name="tr-use">Design system</label>
+<label class="check"><input type="checkbox" name="tr-use">Documents and specs</label>
+<label class="check"><input type="checkbox" name="tr-use">Memory for agents and the team</label>
+<label class="check"><input type="checkbox" name="tr-use">Code review and handover</label>
+<label class="check"><input type="checkbox" name="tr-use">Onboarding teammates</label>
+<label class="check"><input type="checkbox" name="tr-use">Audit or compliance</label>
+<label class="check"><input type="checkbox" name="tr-use">Data analysis or research</label>
+<label class="check"><input type="checkbox" name="tr-use">Just exploring</label>
+<label class="check"><input type="checkbox" name="tr-use">Other</label></div>
+<p class="err" id="tr-ue" hidden>Choose at least one.</p></fieldset>
+<div class="field" id="tr-what" hidden><label for="tr-other">What for?</label><input class="input" id="tr-other" type="text" maxlength="200" aria-describedby="tr-other-h tr-other-e"><p class="hint" id="tr-other-h">Please leave out names of people and customers.</p><p class="err" id="tr-other-e" hidden>Enter what it is for.</p></div>
+<p class="fine">We use your answers to choose guidance on using CXTHub for you, and to decide what to improve. The guidance is part of the trial, so it starts when every question is answered. We use your name to address you when you write to us. We keep them for 12 months, or until you ask us to delete them, and do not sell them or give them to other companies for advertising. <a href="legal.html">Privacy policy</a></p>
+<label class="check"><input type="checkbox" id="tr-ads" aria-describedby="tr-ads-h"><span>Send me advertising by e-mail (optional)</span><span class="hint" id="tr-ads-h">The operator, which runs CXTHub, <b>will e-mail you advertising about its plans, discounts and new features.</b> It uses your e-mail address, your name and the answers above <b>until you withdraw or your account is deleted</b>; the answers are erased after 12 months. The trial starts all the same without this. You can withdraw at any time in your account settings or from any of these e-mails.</span></label>
+<p class="btns"><button class="btn btn-black" type="submit">Start the trial</button><button class="btn-line" type="button" popovertarget="trial" popovertargetaction="hide">Cancel</button></p></form></dialog>
   <footer class="band-footer">
     <div><svg class="footer-mark logo-l" role="img" aria-label="CXTHub logo" viewBox="0 0 100 100"><use href="#cxt-logo-l" width="100" height="100"/></svg><svg class="footer-mark logo-d" role="img" aria-label="CXTHub logo" viewBox="0 0 100 100"><use href="#cxt-logo-d" width="100" height="100"/></svg></div>
     <div><p class="footer-copy-mono">CXTHub</p><p class="footer-rights">CXTHub &mdash; coding-agent sessions, kept with the commits they produced.</p>
@@ -421,6 +522,30 @@
       page.style.scrollbarGutter = event.newState === 'open' && window.innerWidth === page.clientWidth ? 'auto' : '';
     });
   });
+  // The form of a trial (SPEC sections 27 and 37).
+  var sheet = document.getElementById('trial'), form = sheet.querySelector('form'), uses = [].slice.call(form.elements['tr-use']), other = uses[uses.length - 1], what = document.getElementById('tr-what');
+  other.addEventListener('change', function () { what.hidden = !other.checked; if (!other.checked) what.querySelector('input').value = ''; });
+  function wrong(field, error, is) { [].concat(field).forEach(function (f) { if (is) f.setAttribute('aria-invalid', 'true'); else f.removeAttribute('aria-invalid'); }); document.getElementById(error).hidden = !is; }
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    var send = form.querySelector('[type="submit"]'), group = uses[0].closest('fieldset'), none = !uses.some(function (u) { return u.checked; });
+    if (send.getAttribute('aria-busy')) return;
+    ['tr-name', 'tr-job', 'tr-role', 'tr-size'].forEach(function (id) { var f = document.getElementById(id); wrong(f, id + '-e', !f.value.trim()); });
+    wrong(uses, 'tr-ue', none); group.setAttribute('aria-describedby', none ? 'tr-uh tr-ue' : 'tr-uh');
+    wrong(what.querySelector('input'), 'tr-other-e', other.checked && !what.querySelector('input').value.trim());
+    var first = form.querySelector('[aria-invalid="true"]');
+    if (first) { first.focus(); return; }
+    send.setAttribute('aria-busy', 'true'); send.textContent = 'Starting\u2026';
+    setTimeout(function () {
+      var card = document.getElementById('alex'), name = document.getElementById('sp2');
+      send.removeAttribute('aria-busy'); send.textContent = 'Start the trial';
+      card.classList.add('is-trying'); name.querySelector('.whenfree-t').textContent = 'Pro';
+      sheet.hidePopover(); name.focus();
+      document.getElementById('trial-on').innerHTML = '<b>Trial</b><div><p>Your trial of Pro has started. It runs until January 21, 2027, and nothing is charged.</p></div>';
+    }, 900);
+  });
+  // From the plan card the address leads straight to the form.
+  if (location.hash === '#try') sheet.showPopover();
 })();
 </script>
 </body>

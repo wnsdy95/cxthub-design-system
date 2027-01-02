@@ -153,6 +153,12 @@
     .plan-price { margin-top: var(--space-3); font-size: var(--font-size-14); line-height: var(--line-height-14-tight); letter-spacing: var(--letter-spacing-text); color: var(--color-ink); }
     .plan-list { margin-top: var(--space-3); }
    
+    /* ==================== GUIDES ==================== */
+    .band-guides { padding-top: var(--space-7); padding-bottom: var(--space-9); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+    .band-guides > div { padding-right: var(--space-7); }
+    .band-guides .body-text, .band-guides .spec-list { margin-top: var(--space-5); }
+    .band-guides a { text-decoration: underline; text-underline-offset: var(--font-underline-offset); }
+
     /* ==================== OPEN SOURCE & MODELS ==================== */
     .band-meta { min-height: calc(var(--space-11) * 3.5); padding-top: var(--space-7); padding-bottom: var(--space-9); }
     .meta-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); padding: var(--space-5) 0; border-bottom: var(--border-width-hairline) solid var(--color-ink); align-items: baseline; }
@@ -246,7 +252,7 @@
     .hero-statement { font-size: var(--font-size-43); line-height: var(--line-height-43); letter-spacing: var(--letter-spacing-display-small); transform: none; max-width: 100%; }
     .section-heading, .term-caption { font-size: var(--font-size-22); line-height: var(--line-height-22); }
     .body-text, .spec-list li, .sub-list li, .plan-price { font-size: var(--font-size-15); line-height: var(--line-height-15); }
-    .band-prop, .band-problem, .band-pricing, .band-footer { grid-template-columns: minmax(0, 1fr); min-height: auto; gap: var(--space-6); }
+    .band-prop, .band-problem, .band-pricing, .band-guides, .band-footer { grid-template-columns: minmax(0, 1fr); min-height: auto; gap: var(--space-6); }
     .prop-col, .problem-col, .pricing-left, .footer-col { padding-right: 0; }
     .graphic-box { max-width: var(--layout-width-2); }
     .btn { min-height: var(--button-height-touch); }
@@ -540,6 +546,14 @@
           <div class="plan-cell" style="--p-delay: calc(var(--duration-stagger) * 2);"><h3 class="section-heading">Pro</h3><p class="plan-price">For a personal space or an organization, priced per seat.</p><p class="plan-price"><b>$8/seat/mo</b></p><ul class="spec-list plan-list"><li>A personal space or an organization, 10 GiB per seat, shared by all its repositories</li></ul></div>
           <div class="plan-cell" style="--p-delay: calc(var(--duration-stagger) * 3);"><h3 class="section-heading">Enterprise</h3><p class="plan-price">For companies that manage access with SSO and domains.</p><p class="plan-price"><b>$190/10 people/mo</b></p><ul class="spec-list plan-list"><li>Several teams, no storage limit, $190/mo per 10 people</li></ul></div>
         </div>
+      </section>
+
+    <section class="band-guides" aria-label="Guides">
+        <div><h2 class="section-heading"><a href="guide.html">Guide for teams</a></h2>
+          <p class="body-text">How several people work with Claude Code and Codex in one repository: set up, a day in a team, and how work is handed over.</p></div>
+        <div><h2 class="section-heading">More guides</h2>
+          <p class="body-text">Each of these answers one question, with examples we ran ourselves.</p>
+          <ul class="spec-list"><li><a href="guide.html">Share Claude Code memory</a></li><li><a href="guide.html">Share Claude Code sessions</a></li><li><a href="guide.html">Entire CLI and CXTHub compared</a></li><li><a href="guide.html">Summary or original: a test</a></li></ul></div>
       </section>
 
     <section class="band-meta" aria-label="Source code and supported agents">

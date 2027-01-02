@@ -16,13 +16,13 @@ notices, page states) apply to every row and are not repeated.
 | Route kind | Screen | Reference page | SPEC sections | Same layout as |
 |---|---|---|---|---|
 | none (the address `/`) | Landing, signed in or not | [landing.html](../explorations/2026-12-juice/swiss/landing.html) | 2, 9, 10, 20, 22, 25, 29, 36, 50 | its own; signed in, only the header's actions differ |
-| `pricing` | Pricing | [pricing.html](../explorations/2026-12-juice/swiss/pricing.html) | 2, 12, 25, 36, 50 | its own |
+| `pricing` | Pricing | [pricing.html](../explorations/2026-12-juice/swiss/pricing.html) | 2, 9, 12, 20, 25, 36, 50 | its own |
 | `legal` | Terms of service; Refund and automatic renewal | [legal.html](../explorations/2026-12-juice/swiss/legal.html), [#refund](../explorations/2026-12-juice/swiss/legal.html#refund) | 2, 53 | its own; both documents share it |
-| `guide` | Guide for teams: how a team works with CXTHub, with pictures of the app | [guide.html](../explorations/2026-12-juice/swiss/guide.html) | 2, 22, 41, 53 | `legal`, with pictures and terminals |
+| `guide` | Guide for teams: the overview, a page for each part, and the articles, with the screens of the app drawn as text | [guide.html](../explorations/2026-12-juice/swiss/guide.html) | 2, 4, 22, 41, 53, 63 | its own; every page and article shares it |
 | `user`, a person | A profile: repositories, token activity; on your own, first the transfer requests and the invitation inbox | [profile.html](../explorations/2026-12-juice/swiss/profile.html) | 3, 30, 31, 48, 49, 52 | its own (the profile layout) |
 | `user`, an organization | Repositories, teams, people, policies, audit log, storage, settings | [organization.html](../explorations/2026-12-juice/swiss/organization.html) | 3, 11, 31, 40, 41, 48, 49, 52, 56 | the profile layout |
 | `account`, section `account` | Account settings | [account.html](../explorations/2026-12-juice/swiss/account.html) | 9, 31, 37, 38, 40, 45, 56 | its own (the account area) |
-| `account`, section `billing` | Billing | [billing.html](../explorations/2026-12-juice/swiss/billing.html) | 3, 12, 26, 27 | its own |
+| `account`, section `billing` | Billing | [billing.html](../explorations/2026-12-juice/swiss/billing.html) | 3, 12, 26, 27, 37, 56 | its own |
 | `account`, section `organizations` | Your organizations; create one | [organization.html#create](../explorations/2026-12-juice/swiss/organization.html#create) | 31, 48, 56 | the account area, with a list of spaces |
 | `account`, section `enterprises` | Your enterprises; create one | [organization.html#create](../explorations/2026-12-juice/swiss/organization.html#create) | 31, 48, 56 | `account`, section `organizations`, with other words |
 | `account`, section `deletions` | Deleted: what can still be restored, and until when | [deletions.html](../explorations/2026-12-juice/swiss/deletions.html) | 20, 27, 28, 37, 48 | the account area, with a list |

@@ -16,164 +16,214 @@
 <div class="bar-row"><a class="bar-logo" href="landing.html"><svg aria-hidden="true"><use href="#cxt-logo"/></svg><span>CXTHub</span></a>
 <nav aria-label="Breadcrumb">
 <ol class="crumb">
-<li><a href="guide.html">Working together with CXTHub</a></li></ol></nav><fieldset class="theme"><legend>Theme</legend><label title="Auto"><input type="radio" name="theme" id="t-auto" checked><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M8 2.5a5.5 5.5 0 0 1 0 11z" fill="currentColor"/></svg><span>Auto</span></label><label title="Light"><input type="radio" name="theme" id="t-light"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.5 1.5M11.5 11.5 13 13M13 3l-1.5 1.5M4.5 11.5 3 13"/></svg><span>Light</span></label><label title="Dark"><input type="radio" name="theme" id="t-dark"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1z"/></svg><span>Dark</span></label></fieldset><a class="bar-user" href="entry.html">Sign in</a></div></header>
-<div class="wrap cols">
-<nav aria-labelledby="toc-h" class="toc">
-<h2 id="toc-h">On this page</h2>
-<ol>
-<li><a href="#keeps">What CXTHub keeps, and what stays private</a></li>
-<li><a href="#setup">Set up</a></li>
-<li><a href="#week">Three people, one week</a></li>
-<li><a href="#agents">The AI as a member of the team</a></li></ol></nav>
-<main class="doc" id="guide">
+<li><a href="guide.html">Guide for teams</a></li></ol></nav><fieldset class="theme"><legend>Theme</legend><label title="Auto"><input type="radio" name="theme" id="t-auto" checked><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M8 2.5a5.5 5.5 0 0 1 0 11z" fill="currentColor"/></svg><span>Auto</span></label><label title="Light"><input type="radio" name="theme" id="t-light"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.5 1.5M11.5 11.5 13 13M13 3l-1.5 1.5M4.5 11.5 3 13"/></svg><span>Light</span></label><label title="Dark"><input type="radio" name="theme" id="t-dark"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1z"/></svg><span>Dark</span></label></fieldset><a class="bar-user" href="entry.html">Sign in</a></div></header>
+<div class="wrap guide">
 <header class="stack">
-<h1>Working together with CXTHub</h1>
-<p class="lede">For people who work with Claude Code or Codex: how a team shares the context of its sessions and goes on from each other’s work, with AI agents as members of the team. The names in the examples, such as alex and sam, are made up.</p>
-<div class="note" role="note"><b>Mock-up</b>
-<div>
-<p>The parts a guide is made of, with some of its texts as sample. In the app a framed screen is a picture that a script takes of the app itself; here it is drawn with the same parts.</p></div></div></header>
-<section id="keeps" aria-labelledby="keeps-h">
-<h2 id="keeps-h" class="h2">What CXTHub keeps, and what stays private</h2>
-<p>When you work with Claude Code or Codex, the reasons for a change are in the conversation, and the conversation stays on your computer. CXTHub keeps it with the Git commits it led to, so that your team can read it.</p>
-<p>The program on your computer is called cxt. At each commit it cuts the session: the part since the commit before is a <b>segment</b> and belongs to the new commit. Open a commit on CXTHub, and you read the conversation that made it.</p>
-<figure class="doc-shot">
-<div class="doc-pic" role="img" aria-label="A commit on CXTHub: its title, author and branch, the segment of the session that made it, the summary, and the conversation.">
-<div>
-<p class="row"><span class="h2">Limit sign-in attempts</span><b class="doc-point">1</b></p>
-<p class="row small soft"><code>3f2a9c1d41</code><span>alex &middot; 2027-03-04 10:21</span><span class="b mono">main</span></p>
-<p class="row"><span class="btn btn-s btn-1">Fork from this commit</span><span class="btn btn-s">Set as compare base</span></p></div>
-<div>
-<p class="row"><span class="mono small">Claude</span><span class="name">Limit sign-in attempts</span></p>
-<p class="meta">Segment 1 of 1 &middot; 5 commands &middot; 03-04 10:02 to 03-04 10:21</p></div>
-<div>
-<p class="row"><b class="small">Summary at this commit</b><b class="doc-point">2</b></p>
-<div class="md">
-<h4 class="lbl">Recent requests</h4>
-<ul>
-<li>Limit sign-in attempts: after 5 wrong passwords in 15 minutes, answer 429. Count by network address, not by account. Otherwise anybody can lock somebody else out.</li>
-<li>Commit this.</li></ul>
-<h4 class="lbl">Recent answers</h4>
-<ul>
-<li>I’ll count wrong passwords by network address, so that nobody can lock another person’s account.</li></ul></div></div>
-<div>
-<p class="row"><span class="who"><span class="who-user">user</span></span><b class="doc-point">3</b></p>
-<p>Limit sign-in attempts: after 5 wrong passwords in 15 minutes, answer 429. Count by network address, not by account. Otherwise anybody can lock somebody else out.</p></div></div>
-<figcaption><ol class="doc-points">
-<li><b class="doc-point">1</b><span>The commit, as it is in Git.</span></li>
-<li><b class="doc-point">2</b><span>The summary: what was asked and what the agent answered, in short.</span></li>
-<li><b class="doc-point">3</b><span>The conversation, from the first request to the commit.</span></li></ol></figcaption></figure>
-<h3>What is uploaded, and when others can read it</h3>
-<p>cxt uploads by itself while you work: when a turn of the conversation ends, and when you commit or push. Uploading does not show anything to others. A segment opens only when its commit is on GitHub.</p>
-<table class="tbl">
-<caption class="vh">Who can read your work, and when</caption><thead>
-<tr><th scope="col">Your work</th><th scope="col">Who reads it on CXTHub</th></tr></thead><tbody>
-<tr><th scope="row">Not committed yet</th><td>Only you</td></tr>
-<tr><th scope="row">Committed, not pushed</th><td>Only you</td></tr>
-<tr><th scope="row">Committed and pushed to GitHub</th><td>Everybody who may open the repository. If the repository is public, that is anybody.</td></tr></tbody></table>
-<h3>What others do not see</h3>
-<ul>
-<li>Work that led to no pushed commit. Pushing the branch alone does not open it.</li>
-<li>The names of your worktrees and of your computer. Others read “alex’s computer”.</li>
-<li>The email address in your commits.</li></ul>
-<div class="note note-info" role="note"><b>Private, but uploaded</b>
-<div>
-<p>Private here means that no other member can read it. Work that is not pushed is still stored on the server.</p></div></div></section>
-<section id="setup" aria-labelledby="setup-h">
-<h2 id="setup-h" class="h2">Set up</h2>
-<p>You need Git, a code repository on GitHub, and Claude Code or Codex. One person prepares the repository; then everybody sets up their own computer once.</p>
-<h3>Once for the repository</h3>
-<p>The commands, what they print and the pictures of the app are real. The people, the shop and what the agents say were made up for this guide.</p>
+<h1 id="day">A day in a team</h1>
+<p class="lede">alex and sam work on the same service. alex uses Claude Code, sam uses Codex. Follow one reason that alex gives once, and see how sam finds it and goes on from there.</p></header>
+<div class="doc-side">
+<div class="doc-pages">
+<nav class="doc-list" aria-label="Guide for teams">
+<p class="lbl">Guide for teams</p>
+<ul class="side-list">
+<li><a class="side-item" href="#">Overview</a></li>
+<li><a class="side-item" href="#">What is kept</a></li>
+<li><a class="side-item" href="#">Set up</a></li>
+<li><a class="side-item" href="#">Invite your team</a></li>
+<li><a class="side-item" href="guide.html" aria-current="page">A day in a team</a></li>
+<li><a class="side-item" href="#">Three people, one week</a></li>
+<li><a class="side-item" href="#">The AI in the team</a></li>
+<li><a class="side-item" href="#">Read the history</a></li>
+<li><a class="side-item" href="#">Hand over and review</a></li>
+<li><a class="side-item" href="#">Secrets</a></li>
+<li><a class="side-item" href="#">Habits</a></li></ul>
+<p class="lbl">More guides</p>
+<ul class="side-list" lang="en">
+<li><a class="side-item" href="#">Share Claude Code memory</a></li>
+<li><a class="side-item" href="#">Share Claude Code sessions</a></li>
+<li><a class="side-item" href="#">What Claude Code remembers</a></li>
+<li><a class="side-item" href="#">Why Claude Code forgets</a></li>
+<li><a class="side-item" href="#">CLAUDE.md, MEMORY.md, history</a></li>
+<li><a class="side-item" href="#">Where sessions are stored</a></li>
+<li><a class="side-item" href="#">Export a conversation</a></li>
+<li><a class="side-item" href="#">Search your team’s sessions</a></li>
+<li><a class="side-item" href="#">Attach sessions to commits</a></li>
+<li><a class="side-item" href="#">Claude Code and Codex together</a></li>
+<li><a class="side-item" href="#">Memory tools compared</a></li>
+<li><a class="side-item" href="#">claude-mem and CXTHub compared</a></li>
+<li><a class="side-item" href="#">Entire CLI and CXTHub compared</a></li>
+<li><a class="side-item" href="#">Host the memory yourself</a></li>
+<li><a class="side-item" href="#">Build shared memory</a></li>
+<li><a class="side-item" href="#">Review AI code with context</a></li>
+<li><a class="side-item" href="#">Keep context across sessions</a></li>
+<li><a class="side-item" href="#">Summary or original: a test</a></li>
+<li><a class="side-item" href="#">Hand off a coding task</a></li>
+<li><a class="side-item" href="#">Keep secrets out of memory</a></li></ul></nav>
+<button class="list-more" type="button" tabindex="-1" aria-hidden="true" hidden></button></div>
+<div class="doc-holds">
+<nav class="doc-outline" aria-labelledby="out-h">
+<p class="lbl" id="out-h">On this page</p>
+<ol>
+<li data-level="1"><a href="#day">A day in a team</a></li>
+<li data-level="2"><a href="#commit">alex gives a reason, and commits</a></li>
+<li data-level="2"><a href="#find">sam finds the reason</a></li>
+<li data-level="2"><a href="#go-on">sam goes on from alex’s commit</a></li>
+<li data-level="3"><a href="#branch-only">With a branch only</a></li>
+<li data-level="3"><a href="#with-conversation">With the conversation too</a></li></ol></nav>
+<button class="list-more" type="button" tabindex="-1" aria-hidden="true" hidden></button></div></div>
+<main class="doc" id="guide">
+<section aria-labelledby="commit">
+<h2 id="commit" class="h2">alex gives a reason, and commits</h2>
 <ol class="steps">
 <li>
-<p>Install cxt.</p>
-<div class="doc-command">
-<p>macOS and Linux:</p>
-<div class="cmd"><code>curl -fsSL https://raw.githubusercontent.com/wnsdy95/cxthub/main/distrib/install | sh</code><button type="button" class="btn btn-s">Copy<span class="vh"> the command for macOS and Linux</span></button></div></div>
-<div class="doc-command">
-<p>Windows, in PowerShell, not as administrator:</p>
-<div class="cmd"><code>irm https://raw.githubusercontent.com/wnsdy95/cxthub/main/distrib/install.ps1 | iex</code><button type="button" class="btn btn-s">Copy<span class="vh"> the command for Windows</span></button></div></div></li>
-<li>
-<p>In your clone of the code repository, run setup with the address from the page. Your browser opens so that you can sign in.</p>
-<div class="cmd"><code>cxt setup https://cxthub.io/&lt;owner&gt;/&lt;repository&gt;</code><button type="button" class="btn btn-s">Copy<span class="vh"> the setup command</span></button></div>
-<p class="soft"><b>You then see:</b> one line for each thing it set up. The first time, it ends by saying that the repository is not connected to GitHub yet, and names the page to open.</p>
-<figure class="doc-screen">
-<figcaption>Terminal</figcaption>
-<pre><span class="doc-line doc-typed">$ cxt setup https://cxthub.io/acme-labs/shop
-</span><span class="doc-line doc-in">&check; .cxt store (repo c0c5c705fd)
-</span><span class="doc-line doc-in">&check; Git remote origin (cxt reads from it what was pushed)
-</span><span class="doc-line">Check code in browser and approve: T2G-2HK
-</span><span class="doc-line doc-in">https://cxthub.io/login/device?code=T2G-2HK
-</span><span class="doc-line doc-cut">&ctdot; more lines: the login, the hooks, the CXTHub tools, automatic upload
-</span><span class="doc-line">cxt: not complete: this repository is not connected to GitHub — open https://cxthub.io/connect/github, pair the repository there, then run cxt setup again; everything on this computer is set up
-</span></pre></figure></li>
-<li>
-<p>Open that page, <b>GitHub connections</b>. Choose <b>Connect GitHub App</b> and pick the repositories the App may read; it never writes to them. Back on CXTHub, choose <b>Pair</b> beside your repository.</p>
-<p class="soft"><b>You then see:</b> the repository listed as paired. From now on the server knows which commits are pushed.</p>
-<figure class="doc-shot">
-<div class="doc-pic" role="img" aria-label="GitHub connections: under “Ready to pair”, the GitHub repository acme-labs/shop with the button Pair below it.">
-<div>
-<p class="name">Ready to pair</p>
-<p class="meta">These GitHub repositories have the same Git remote as one of your CXTHub repositories. Nothing is paired until you choose Pair.</p></div>
-<div>
-<p class="row"><span class="mono small">acme-labs/shop &rarr; shop</span><b class="doc-point">1</b></p>
-<p class="row"><span class="btn btn-s">Pair</span><b class="doc-point">2</b></p></div></div>
-<figcaption><ol class="doc-points">
-<li><b class="doc-point">1</b><span>The code repository on GitHub, and the CXTHub repository it belongs to.</span></li>
-<li><b class="doc-point">2</b><span>Press <b>Pair</b>.</span></li></ol></figcaption></figure></li></ol>
-<h3>If you use Codex</h3>
-<p>Setup adds hooks and the CXTHub tools to your own Codex settings. Start <code>codex</code>, type <code>/hooks</code> and approve the entries of cxt. Codex asks for this once.</p>
-<figure class="doc-screen">
-<figcaption>Codex</figcaption>
-<pre><span class="doc-line doc-in">Hooks need review
-</span><span class="doc-line doc-in">4 hooks are new or changed.
-</span><span class="doc-line doc-in">Hooks can run outside the sandbox after you trust them.
-</span><span class="doc-line">
-</span><span class="doc-line">&rsaquo; 1. Review hooks
-</span><span class="doc-line doc-in">2. Trust all and continue
-</span><span class="doc-line doc-in">3. Continue without trusting (hooks won't run)
-</span><span class="doc-line">
-</span><span class="doc-line doc-in">enter confirm &middot; esc skip
-</span></pre></figure></section>
-<section id="week" aria-labelledby="week-h">
-<h2 id="week-h" class="h2">Three people, one week</h2>
-<p>The work of alex and sam from the day before goes on. mina joins the team. Nobody holds a meeting for any of this.</p>
-<h3>Tuesday: two people change the same lines</h3>
-<ol class="steps">
-<li>
-<p>mina makes sign-in accept capital letters in the email address. sam’s message for people who are stopped is on main by now. mina gets main into the branch.</p>
-<p class="soft"><b>You then see:</b> a conflict: both changed the same lines of <code>src/signin.js</code>.</p>
-<figure class="doc-screen">
-<figcaption>Terminal</figcaption>
-<pre><span class="doc-line doc-typed">$ git pull origin main --no-rebase
-</span><span class="doc-line doc-cut">&ctdot; what Git fetched
-</span><span class="doc-line">Auto-merging src/signin.js
-</span><span class="doc-line">CONFLICT (content): Merge conflict in src/signin.js
-</span><span class="doc-line">Automatic merge failed; fix conflicts and then commit the result.
-</span></pre></figure></li>
-<li>
-<p>The code shows what sam wrote, not why. mina lets the agent look that up first.</p>
-<p class="soft"><b>You then see:</b> both changes in the code, and the reason for each in the conversation of the merge commit.</p>
+<p>alex asks Claude Code for a limit on sign-in attempts and gives the reason: “Count by network address, not by account. Otherwise anybody can lock somebody else out.” When it is done, alex lets the agent commit.</p>
+<p class="soft"><b>You then see:</b> the commit, made as always. On CXTHub it is in alex’s list <b>On Hold</b>, which only alex can see.</p>
 <figure class="doc-screen">
 <figcaption>Claude Code</figcaption>
-<pre><span class="doc-line doc-typed">&#10095; Both sides changed signIn. Look up in CXTHub what sam wanted there, then solve the conflict so that both hold.
+<pre><span class="doc-line doc-typed">&#10095; Limit sign-in attempts: after 5 wrong passwords in 15 minutes, answer 429. Count by network address, not by account. Otherwise anybody can lock somebody else out.
 </span><span class="doc-line">
-</span><span class="doc-line">&#9679; I’ll read the session behind sam’s commit first.
+</span><span class="doc-line">&#9679; I’ll count wrong passwords by network address, so that nobody can lock another person’s account.
 </span><span class="doc-line">
-</span><span class="doc-line doc-in">Called cxt 2 times
+</span><span class="doc-line doc-cut">&ctdot; the agent writes src/limit.js, src/signin.js and a test, and runs it
 </span><span class="doc-line">
-</span><span class="doc-line">&#9679; sam wanted the message to say how long to wait, because support gets asked. That does not touch your change: the address in lower case comes first, then sam’s message.
+</span><span class="doc-line">&#9679; Sign-in is limited now: after 5 wrong passwords in 15 minutes, an address gets 429. Attempts count by network address, not by account, so nobody can lock somebody else out.
 </span><span class="doc-line">
-</span><span class="doc-line doc-cut">&ctdot; the agent writes src/signin.js without the conflict marks, runs the tests and commits
+</span><span class="doc-line doc-in">Still to do: the message people see when they are stopped.
+</span></pre></figure>
+<figure class="doc-shot" aria-label="The list On Hold with one entry: the commit “Limit sign-in attempts” under “Committed, not pushed yet”.">
+<div class="doc-figure">
+<div>
+<p class="h1">On Hold</p>
+<p class="meta">Your work the team cannot read yet. Only you see this list. A commit opens once it is pushed.</p>
+<p class="h3">Committed, not pushed yet <span class="count">1</span> <b class="doc-point">1</b></p>
+<p class="row small"><span class="doc-link mono">3f2a9c1d41</span><span>Limit sign-in attempts</span><span class="b">Claude 4b1c7e02 &middot; Segment 1</span></p></div></div>
+<figcaption><ol class="doc-points">
+<li><b class="doc-point">1</b><span>Committed, but not on GitHub yet. Nobody but alex sees this.</span></li></ol></figcaption></figure></li>
+<li>
+<p>alex pushes.</p>
+<div class="cmd"><code>git push</code><button type="button" class="btn btn-s">Copy<span class="vh"> the command</span></button></div>
+<p class="soft"><b>You then see:</b> the commit in the <b>Sessions</b> tab, with the segment that made it, now for the whole team. If it is not there after two minutes, <code>cxt doctor</code> says why.</p></li></ol></section>
+<section aria-labelledby="find">
+<h2 id="find" class="h2">sam finds the reason</h2>
+<ol class="steps">
+<li>
+<p>sam wonders why the limit counts by address, and opens the commit in the Sessions tab.</p>
+<p class="soft"><b>You then see:</b> <b>Summary at this commit</b>, with what alex asked for and what the agent answered, in short, and below it the conversation. <b>Prompts only</b> shows just what alex asked for, which is often the quickest way to the reason.</p>
+<figure class="doc-shot" aria-label="The conversation of the commit with “Prompts only” chosen: only the two messages of alex are left.">
+<div class="doc-figure">
+<div>
+<p class="row row-end"><span class="lbl">Conversation</span><span class="row"><b class="doc-point">1</b><span class="doc-choice"><span>Conversation only</span><b>Prompts only</b><span>Everything</span></span></span></p></div>
+<div>
+<div class="turn"><p class="who"><span class="who-user">user</span></p><p class="text">Limit sign-in attempts: after 5 wrong passwords in 15 minutes, answer 429. Count by network address, not by account. Otherwise anybody can lock somebody else out. <b class="doc-point">2</b></p></div>
+<p class="small soft"><span aria-hidden="true">&#9656;</span> Show this turn (11 events)</p>
+<div class="turn"><p class="who"><span class="who-user">user</span></p><p class="text">Commit this.</p></div>
+<p class="small soft"><span aria-hidden="true">&#9656;</span> Show this turn (2 events)</p></div></div>
+<figcaption><ol class="doc-points">
+<li><b class="doc-point">1</b><span>Choose <b>Prompts only</b>.</span></li>
+<li><b class="doc-point">2</b><span>The request, with its reason.</span></li></ol></figcaption></figure></li>
+<li>
+<p>sam does not know which commit it was? Then sam types “lock” in the search at the top.</p>
+<p class="soft"><b>You then see:</b> pull requests, branches, commits, conversations and notes with that word. A hit in a conversation opens at that place.</p>
+<figure class="doc-shot" aria-label="Search results for “lock”: three places in the session of “Limit sign-in attempts”, with the word marked.">
+<div class="doc-figure">
+<div>
+<p class="h1">Found for “lock”</p></div>
+<div>
+<p class="small"><span class="b">Segment</span> <span class="doc-link"><b>Limit sign-in attempts &middot; Segment 1</b> user</span><span class="soft"> &middot; 03-04 10:21</span> <b class="doc-point">1</b></p>
+<p class="meta">Limit sign-in attempts: after 5 wrong passwords in 15 minutes, answer 429. Count by network address, not by account. Otherwise anybody can <mark>lock</mark> somebody else out.</p></div>
+<div>
+<p class="small"><span class="b">Segment</span> <span class="doc-link"><b>Limit sign-in attempts &middot; Segment 1</b> Claude</span><span class="soft"> &middot; 03-04 10:21</span></p>
+<p class="meta">I’ll count wrong passwords by network address, so that nobody can <mark>lock</mark> another person’s account.</p></div>
+<div>
+<p class="small"><span class="b">Segment</span> <span class="doc-link"><b>Limit sign-in attempts &middot; Segment 1</b> Claude</span><span class="soft"> &middot; 03-04 10:21</span></p>
+<p class="meta">Sign-in is limited now: after 5 wrong passwords in 15 minutes, an address gets 429. Attempts count by network address, not by account, so nobody can <mark>lock</mark> somebody else out.</p></div></div>
+<figcaption><ol class="doc-points">
+<li><b class="doc-point">1</b><span>Where it was found: the segment, who said it, and when. Press it to read on from there.</span></li></ol></figcaption></figure></li></ol></section>
+<section aria-labelledby="go-on">
+<h2 id="go-on" class="h2">sam goes on from alex’s commit</h2>
+<ol class="steps">
+<li>
+<p>sam takes over the next part and starts from alex’s commit: <b>Fork from this commit</b>.</p>
+<p class="soft"><b>You then see:</b> two commands, filled in for this commit. Run one of them in your clone; nothing changes on the server.</p>
+<figure class="doc-shot" aria-label="The commit with “Fork from this commit” open, and in it the two commands.">
+<div class="doc-figure">
+<div>
+<p class="h2">Limit sign-in attempts</p>
+<p class="row small soft"><code>3f2a9c1d41</code><span>alex &middot; 2027-03-04 10:21</span><span class="tag">main</span></p>
+<p class="row"><span class="btn btn-1">&#x2442; Fork from this commit</span><b class="doc-point">1</b><span class="btn">&#x21c6; Set as compare base</span></p></div>
+<div>
+<p class="small">Run one of these in your clone of the repository. Nothing is changed on the server.</p>
+<p class="small">A Git branch at this commit. A session started on it is given the summaries along the branch:</p>
+<div class="doc-pair"><b class="doc-point">2</b><div class="cmd"><code>cxt fork --at 3f2a9c1d41 --branch &lt;name&gt;</code></div></div>
+<p class="small">A new session that continues the conversation up to this commit, as far as you may read it:</p>
+<div class="doc-pair"><b class="doc-point">3</b><div class="cmd"><code>cxt fork claude 4b1c7e02 --at 3f2a9c1d41</code></div></div></div></div>
+<figcaption><ol class="doc-points">
+<li><b class="doc-point">1</b><span>Press it, and the two commands appear.</span></li>
+<li><b class="doc-point">2</b><span>A branch only.</span></li>
+<li><b class="doc-point">3</b><span>The conversation too.</span></li></ol></figcaption></figure></li></ol>
+<h3 id="branch-only">With a branch only</h3>
+<div class="doc-command"><div class="cmd"><code>git fetch
+cxt fork --at 3f2a9c1 --branch sign-in-messages</code><button type="button" class="btn btn-s">Copy<span class="vh"> both commands</span></button></div></div>
+<p>This makes a Git branch at the commit. A session you start on it is told the newest summaries along the branch, up to three, but not the conversations. Take this for a new task that builds on the work: the agent starts with a clear head and knows what was done.</p>
+<h3 id="with-conversation">With the conversation too</h3>
+<div class="doc-command"><div class="cmd"><code>cxt fork claude &lt;session id&gt; --at 3f2a9c1 --to codex</code><button type="button" class="btn btn-s">Copy<span class="vh"> the command</span></button></div></div>
+<p>This writes a new session on your computer that holds the conversation up to the commit, as far as you may read it, and prints the command that starts it. Take this when the work is half done and the details of the discussion matter. With <code>--to</code>, a Claude Code session goes on in Codex, or the other way round; with <code>--branch &lt;name&gt;</code>, the branch is made as well.</p>
+<figure class="doc-screen">
+<figcaption>Codex</figcaption>
+<pre><span class="doc-line">&rsaquo; Limit sign-in attempts: after 5 wrong passwords in 15 minutes, answer 429. Count by network address, not by account. Otherwise anybody can lock somebody else out.
 </span><span class="doc-line">
-</span><span class="doc-line">&#9679; Both hold now, and the tests pass: capital letters do not matter, and people who are stopped read how long to wait.
-</span></pre></figure></li></ol></section>
-<section id="agents" aria-labelledby="agents-h">
-<h2 id="agents-h" class="h2">The AI as a member of the team</h2>
-<h3>Prompts that work well</h3>
-<div class="doc-command"><div class="cmd"><code>Before you change the sign-in limit, look up in CXTHub why it was built this way, and tell me what we decided.</code><button type="button" class="btn btn-s">Copy<span class="vh"> the prompt</span></button></div>
-<p class="soft">The agent finds the commit that last changed those lines, reads the segment behind it, and answers with the reason before it touches the code.</p></div>
-<div class="doc-command"><div class="cmd"><code>Read the CXTHub summaries along this branch and bring me up to date in five sentences.</code><button type="button" class="btn btn-s">Copy<span class="vh"> the prompt</span></button></div>
-<p class="soft">Good in the morning, after a holiday, or on a branch somebody else began.</p></div></section></main></div>
+</span><span class="doc-line doc-cut">&ctdot; the work in between is folded
+</span><span class="doc-line">
+</span><span class="doc-line">&bull; Sign-in is limited now: after 5 wrong passwords in 15 minutes, an address gets 429. Attempts count by network address, not by account, so nobody can lock somebody else out.
+</span><span class="doc-line">
+</span><span class="doc-line doc-cut">&ctdot; from here on it is sam who asks
+</span><span class="doc-line">
+</span><span class="doc-line doc-typed">&rsaquo; Write the message people see when they are stopped. Say how long they have to wait, because support gets asked.
+</span><span class="doc-line">
+</span><span class="doc-line">&bull; People who are stopped now read: “Too many attempts. Try again in 15 minutes.”
+</span></pre></figure>
+<div class="note note-info" role="note"><b>Without any command</b>
+<div>
+<p>After <code>git switch</code> to a teammate’s branch, a new session is told the newest summaries along it as well. For that the work has to be pushed, and pulled into your clone.</p></div></div></section>
+<p class="soft">The commands and what they print are real. The screens of the app are drawn here as text, in the words the app uses. The people, the shop and what the agents say were made up for this guide.</p>
+<nav class="doc-turn" aria-label="Previous, Next"><a href="#" rel="prev"><span class="meta">Previous</span><b>Invite your team</b></a><a href="#" rel="next"><span class="meta">Next</span><b>Three people, one week</b></a></nav></main>
+<div class="doc-pages is-after">
+<nav class="doc-list" aria-label="Guide for teams">
+<p class="lbl">Guide for teams</p>
+<ul class="side-list">
+<li><a class="side-item" href="#">Overview</a></li>
+<li><a class="side-item" href="#">What is kept</a></li>
+<li><a class="side-item" href="#">Set up</a></li>
+<li><a class="side-item" href="#">Invite your team</a></li>
+<li><a class="side-item" href="guide.html" aria-current="page">A day in a team</a></li>
+<li><a class="side-item" href="#">Three people, one week</a></li>
+<li><a class="side-item" href="#">The AI in the team</a></li>
+<li><a class="side-item" href="#">Read the history</a></li>
+<li><a class="side-item" href="#">Hand over and review</a></li>
+<li><a class="side-item" href="#">Secrets</a></li>
+<li><a class="side-item" href="#">Habits</a></li></ul>
+<p class="lbl">More guides</p>
+<ul class="side-list" lang="en">
+<li><a class="side-item" href="#">Share Claude Code memory</a></li>
+<li><a class="side-item" href="#">Share Claude Code sessions</a></li>
+<li><a class="side-item" href="#">What Claude Code remembers</a></li>
+<li><a class="side-item" href="#">Why Claude Code forgets</a></li>
+<li><a class="side-item" href="#">CLAUDE.md, MEMORY.md, history</a></li>
+<li><a class="side-item" href="#">Where sessions are stored</a></li>
+<li><a class="side-item" href="#">Export a conversation</a></li>
+<li><a class="side-item" href="#">Search your team’s sessions</a></li>
+<li><a class="side-item" href="#">Attach sessions to commits</a></li>
+<li><a class="side-item" href="#">Claude Code and Codex together</a></li>
+<li><a class="side-item" href="#">Memory tools compared</a></li>
+<li><a class="side-item" href="#">claude-mem and CXTHub compared</a></li>
+<li><a class="side-item" href="#">Entire CLI and CXTHub compared</a></li>
+<li><a class="side-item" href="#">Host the memory yourself</a></li>
+<li><a class="side-item" href="#">Build shared memory</a></li>
+<li><a class="side-item" href="#">Review AI code with context</a></li>
+<li><a class="side-item" href="#">Keep context across sessions</a></li>
+<li><a class="side-item" href="#">Summary or original: a test</a></li>
+<li><a class="side-item" href="#">Hand off a coding task</a></li>
+<li><a class="side-item" href="#">Keep secrets out of memory</a></li></ul></nav></div></div>
 <footer class="foot">
 <div class="foot-in">
 <p class="soft">CXTHub design system, Swiss. A mock-up: the names and data are invented.</p>
@@ -199,5 +249,53 @@
 <li><a href="scrolling.html">Scrollbar and divider</a></li>
 <li><a href="dropdown.html">Drop-down</a></li>
 <li><a href="loading.html">Loading</a></li></ul></nav></div></footer>
+<script>
+(function () {
+  var side = document.querySelector('.doc-side'), calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var links = [].slice.call(document.querySelectorAll('.doc-outline a')), heads = links.map(function (a) { return document.getElementById(a.hash.slice(1)); });
+  // A token as a number of px.
+  function token(name) { return parseFloat(getComputedStyle(document.documentElement).getPropertyValue(name)) || 0; }
+
+  // A list that is longer than its room (SPEC section 41): which edges fade, and how many items are further on.
+  function further(box) {
+    var line = box.nextElementSibling, room = box.getBoundingClientRect(), up = box.scrollTop > 1, down = box.scrollTop + box.clientHeight < box.scrollHeight - 1;
+    var more = [].filter.call(box.querySelectorAll('li'), function (li) { var r = li.getBoundingClientRect(), middle = (r.top + r.bottom) / 2; return down ? middle > room.bottom : middle < room.top; }).length;
+    if (up || down) box.dataset.fade = up && down ? 'ends' : up ? 'top' : 'bottom'; else delete box.dataset.fade;
+    line.hidden = !(up || down);
+    line.textContent = Math.max(1, more) + (down ? ' more below \u2193' : ' more above \u2191');
+  }
+  // The current item of a list in its middle, where it would be hidden or faded.
+  function show(box) {
+    var item = box.querySelector('[aria-current]'), edge = token('--space-7');
+    if (!item) return;
+    var r = item.getBoundingClientRect(), room = box.getBoundingClientRect();
+    if (r.top < room.top + edge || r.bottom > room.bottom - edge) box.scrollTop += (r.top + r.bottom - room.top - room.bottom) / 2;
+  }
+  // The heading that is being read (SPEC section 63).
+  function read() {
+    var edge = token('--space-9'), now = heads[0], last = null, asked = null;
+    heads.forEach(function (h) { var top = h.getBoundingClientRect().top; if (top <= edge) now = h; else if (top < innerHeight) { last = h; if ('#' + h.id === location.hash) asked = h; } });
+    if (scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 1) now = asked || last || now;
+    links.forEach(function (a, i) { if (heads[i] === now) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
+    show(document.querySelector('.doc-outline'));
+  }
+  side.querySelectorAll('.doc-list, .doc-outline').forEach(function (box) {
+    var line = box.nextElementSibling, look = function () { further(box); };
+    box.addEventListener('scroll', look, { passive: true });
+    new ResizeObserver(look).observe(box);
+    // The keys that scroll stay with the page: the line takes no focus.
+    line.addEventListener('mousedown', function (e) { e.preventDefault(); });
+    line.addEventListener('click', function () {
+      var by = box.clientHeight - 2 * token('--space-7');
+      box.scrollBy({ top: box.dataset.fade === 'top' ? -by : by, behavior: calm.matches ? 'auto' : 'smooth' });
+    });
+    show(box); look();
+  });
+  var waits = 0;
+  function soon() { waits = waits || requestAnimationFrame(function () { waits = 0; read(); }); }
+  ['scroll', 'resize', 'hashchange'].forEach(function (kind) { addEventListener(kind, soon, { passive: true }); });
+  read();
+})();
+</script>
 </body>
 </html>

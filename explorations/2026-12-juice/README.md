@@ -191,9 +191,12 @@ Everything below that is not in the product is marked **proposal**.
 - **Repository, session and views**: the search field is in the bar on every tab. `views.html` had
   it in the side list, where the app has none. `swiss/repository.html` draws the bar of a phone on
   Sessions and on the other tabs.
-- **Guide**, `swiss/guide.html`: a new page in the layout of the legal pages, with a picture of the
-  app and its numbers, a terminal, steps with commands, and prompts for an agent. The menu of Codex
-  shows a chosen line that nobody typed.
+- **Guide**, `swiss/guide.html`: one page of a guide of many pages. At the left stand the list of all pages
+  and the outline of the open one, each with the sign for a list that is longer than its room. The
+  screens of the app are drawn as text, with numbers in the line. It also has two terminals and a
+  command of two lines with one Copy button.
+- **Pricing and billing**, `swiss/pricing.html` and `swiss/billing.html`: the menu of places under a
+  plan's button, the prices of a year, and the free trial: its form in a sheet and its states.
 - **Billing**, `swiss/billing.html`: the list of plans that a deletion stopped, in its three states,
   with the two sheets it opens. Every sheet that cancels a subscription has the address under its
   title. A button with the focus has the ring and is no longer turned over; so on the landing and

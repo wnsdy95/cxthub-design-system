@@ -121,21 +121,7 @@ h3, .h3 { font-size: var(--font-size-14); line-height: var(--line-height-14); fo
 .quiet { padding: 0; border: 0; background: none; text-decoration: underline; text-underline-offset: var(--font-underline-offset); font-size: var(--font-size-13); line-height: var(--layout-target-min); cursor: pointer; }
 .quiet:hover { text-decoration-thickness: var(--border-width-strong); }
 
-/* ---- Fields ---- */
-.field { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-1); width: 100%; max-width: var(--layout-width-4); }
-.field > label, .field > .lab { font-weight: var(--font-weight-bold); font-size: var(--font-size-13); line-height: var(--line-height-13); }
-.field .hint { font-size: var(--font-size-12); line-height: var(--line-height-12); color: var(--color-ink-soft); }
-.err { font-size: var(--font-size-13); line-height: var(--line-height-13); color: var(--status-bad-text); }
-.input { width: 100%; min-width: 0; min-height: var(--field-height); padding: var(--space-1) var(--field-padding-x); border: var(--border-width-hairline) solid var(--color-ink); border-radius: var(--radius-none); background: var(--color-paper); color: var(--color-ink); font-size: var(--font-size-14); line-height: var(--line-height-14); appearance: none; }
-.input::placeholder { color: var(--color-ink-muted); opacity: 1; }
-textarea.input { min-height: calc(var(--field-height) * 2); padding: var(--space-2) var(--field-padding-x); resize: vertical; }
-.input:read-only:not(select) { border-color: transparent; background: var(--color-panel); }
-.input:disabled { border-color: var(--color-ink-muted); color: var(--color-ink-muted); opacity: 1; cursor: not-allowed; }
-.input[aria-invalid="true"] { box-shadow: inset 0 calc(var(--border-width-strong) * -1) 0 var(--status-bad-edge); }
-.sel { position: relative; display: block; width: 100%; }
-.sel > select { padding-right: var(--space-7); cursor: pointer; }
-.sel > svg { position: absolute; right: var(--space-3); top: 50%; width: var(--size-icon-small); height: var(--size-icon-small); transform: translateY(-50%); fill: none; stroke: currentColor; stroke-width: var(--border-width-strong); pointer-events: none; }
-.sel:has(:disabled) { color: var(--color-ink-muted); }
+/* ---- Fields: the parts every page shares are in swiss.css ---- */
 .sel-s { width: auto; }
 .sel-s > select { width: auto; min-height: var(--button-height); font-size: var(--font-size-13); line-height: var(--line-height-13); }
 /* The drop-down on the slab, in the menu button's look (SPEC section 50). No page has one now; dropdown.html shows it. */
@@ -152,18 +138,6 @@ textarea.input { min-height: calc(var(--field-height) * 2); padding: var(--space
 .with-btn .btn { min-height: var(--field-height); flex: none; }
 .form { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); justify-items: start; }
 
-/* Checkbox and radio: native inputs drawn square and round, so keyboard and names stay the platform's. */
-.check { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 var(--space-3); align-items: start; min-height: var(--layout-target-min); cursor: pointer; }
-.check input { appearance: none; display: grid; place-content: center; width: var(--check-size); height: var(--check-size); margin-top: var(--space-half); border: var(--border-width-hairline) solid var(--color-ink); background: var(--color-paper); cursor: inherit; }
-.check input[type="radio"] { border-radius: var(--radius-round); }
-.check input:checked { background: var(--color-ink); }
-.check input[type="checkbox"]:checked::before { content: ""; width: var(--size-mark); height: var(--space-1); border: solid var(--color-paper); border-width: 0 0 var(--border-width-strong) var(--border-width-strong); transform: translateY(calc(var(--space-hair) * -1)) rotate(-45deg); }
-.check input[type="radio"]:checked { background: var(--color-paper); }
-.check input[type="radio"]:checked::before { content: ""; width: var(--size-mark); height: var(--size-mark); border-radius: var(--radius-round); background: var(--color-ink); }
-.check .hint { grid-column: 2; font-size: var(--font-size-12); line-height: var(--line-height-12); color: var(--color-ink-soft); }
-.check:has(:disabled) { color: var(--color-ink-muted); cursor: not-allowed; }
-.check:has(:disabled) input { border-color: var(--color-ink-muted); }
-.check:has(:disabled) input:checked { background: var(--color-ink-muted); }
 .choices { width: 100%; max-width: var(--layout-width-4); border: var(--border-width-hairline) solid var(--color-ink); min-inline-size: 0; }
 .choices .check { min-height: var(--layout-row-min-height); padding: var(--space-3) var(--card-padding); }
 .choices .check + .check { border-top: var(--border-width-hairline) solid var(--color-ink); }
@@ -436,22 +410,30 @@ mark { background: var(--color-mark); color: var(--color-on-mark); }
 
 /* ---- Long documents ---- */
 .doc { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-7); max-width: var(--layout-measure); }
-.doc h1 { font-weight: var(--font-weight-regular); font-size: var(--font-size-43); line-height: var(--line-height-43); letter-spacing: var(--letter-spacing-display-small); }
+:is(.doc, .guide) h1 { font-weight: var(--font-weight-regular); font-size: var(--font-size-43); line-height: var(--line-height-43); letter-spacing: var(--letter-spacing-display-small); }
 .doc section { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); scroll-margin-top: var(--space-6); }
-.doc p, .doc li { font-size: var(--font-size-14); line-height: var(--line-height-14-read); }
-.doc .lede { font-size: var(--font-size-16); line-height: var(--line-height-16); }
+.doc :is(p, li):not(.doc-figure *, .lede) { font-size: var(--font-size-14); line-height: var(--line-height-14-read); }
+:is(.doc, .guide) .lede { font-size: var(--font-size-16); line-height: var(--line-height-16); }
 .doc ul { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); padding-left: var(--space-5); list-style: square; }
-/* A guide: pictures of the app with numbers, and what a terminal shows (SPEC section 53). */
-.doc section > h3:not(:first-child) { margin-top: var(--space-4); }
+/* A guide (SPEC section 53): drawings of the app with numbers, and what a terminal shows. */
 .doc-command { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
 .doc-shot, .doc-screen { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); margin: var(--space-2) 0; }
-.doc-pic { border: var(--border-width-hairline) solid var(--color-ink); pointer-events: none; }
-.doc-pic > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); padding: var(--space-4) var(--space-5); }
-.doc-pic > div + div { border-top: var(--border-width-hairline) solid var(--color-ink); }
+/* A screen of the app, drawn with the app's own parts. Nothing in it can be pressed; its text can be selected. */
+.doc-figure { min-width: 0; border: var(--border-width-hairline) solid var(--color-ink); overflow-wrap: anywhere; }
+.doc-figure > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); padding: var(--space-5) var(--space-6); }
+.doc-figure > div + div { border-top: var(--border-width-hairline) solid var(--color-ink); }
+.doc-figure .btn { pointer-events: none; }
+.doc-link { text-decoration: underline; text-underline-offset: var(--font-underline-offset); }
+.doc-pair { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--space-2); }
+.doc-choice { display: inline-flex; flex-wrap: wrap; border: var(--border-width-hairline) solid var(--color-ink); font-size: var(--font-size-12); line-height: var(--line-height-12); }
+.doc-choice > * { padding: var(--space-1) var(--space-3); }
+.doc-choice > * + * { border-left: var(--border-width-hairline) solid var(--color-ink); }
+.doc-choice > b { background: var(--color-ink); color: var(--color-paper); }
 .doc-points { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
 .doc-points li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-3); }
-.doc-point { align-self: start; min-width: var(--space-5); text-align: center; color: var(--color-on-mark); background: var(--color-mark); }
-.doc-pic .doc-point { align-self: center; min-width: var(--space-4); font-size: var(--font-size-12); line-height: var(--line-height-12); outline: var(--border-width-hairline) solid var(--color-on-mark); }
+/* A number stands in the line, before or after the words it belongs to, so it covers nothing. */
+.doc-point { display: inline-block; align-self: start; min-width: var(--space-5); font-family: var(--font-sans); font-size: var(--font-size-14); line-height: var(--line-height-14); font-weight: var(--font-weight-bold); letter-spacing: 0; text-align: center; color: var(--color-on-mark); background: var(--color-mark); }
+.doc-figure :is(.row, .doc-pair) > .doc-point { align-self: center; }
 .doc-screen { gap: 0; border: var(--border-width-hairline) solid var(--color-ink); }
 .doc-screen figcaption { padding: var(--space-2) var(--space-3); border-bottom: var(--border-width-hairline) solid var(--color-ink); font-size: var(--font-size-13); line-height: var(--line-height-13); font-weight: var(--font-weight-bold); }
 .doc-screen pre { padding: var(--space-3); font-family: var(--font-mono); font-size: var(--font-size-12); line-height: var(--line-height-12-read); white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -460,6 +442,35 @@ mark { background: var(--color-mark); color: var(--color-on-mark); }
 .doc-in { padding-left: calc(var(--in) * 2); }
 .doc-typed { font-weight: var(--font-weight-bold); }
 .doc-cut { color: var(--color-ink-soft); }
+/* A page of a guide: the text stands in the middle of the window, two lists at its left stay in sight (SPEC sections 53 and 63). */
+.guide { display: grid; grid-template-areas: "side head ." "side text ."; grid-template-rows: auto minmax(0, 1fr); grid-template-columns: minmax(var(--layout-menu-width), 1fr) minmax(0, var(--layout-measure)) minmax(0, 1fr); gap: var(--space-7); max-width: var(--layout-max-width-public); padding: var(--space-7) var(--space-7) var(--space-9); }
+.guide > header { grid-area: head; }
+.guide > .doc { grid-area: text; }
+.doc-side { --side-room: calc(100dvh - var(--space-6) * 2); grid-area: side; position: sticky; top: var(--space-6); display: flex; flex-direction: column; gap: var(--space-6); align-self: start; min-width: 0; max-width: var(--layout-menu-width); max-height: calc(var(--side-room) - var(--layout-top-bar-height)); }
+.doc-pages { display: flex; flex-direction: column; flex: 0 1 auto; min-width: 0; min-height: 0; }
+.doc-holds { display: flex; flex-direction: column; flex: none; min-width: 0; max-height: calc((var(--side-room) - var(--layout-top-bar-height)) / 2); border-top: var(--border-width-hairline) solid var(--color-ink); }
+.doc-list, .doc-outline { flex: 0 1 auto; min-height: 0; overflow-y: auto; scroll-padding-block: var(--space-7); }
+.doc-list { padding: 0 var(--space-2); }
+.doc-pages > .list-more { margin-left: var(--space-2); }
+.doc-list > .lbl { padding: var(--space-1) 0; }
+.doc-list > ul + .lbl { margin-top: var(--space-4); }
+.doc-pages.is-after { display: none; }
+.doc-outline { padding-top: var(--space-4); font-size: var(--font-size-13); line-height: var(--line-height-13); }
+.doc-outline ol { margin-top: var(--space-2); }
+.doc-outline a { position: relative; display: block; padding: var(--space-1) 0 var(--space-1) var(--space-7); color: var(--color-ink-soft); text-decoration: none; }
+.doc-outline a:hover { color: var(--color-ink); text-decoration: underline; text-underline-offset: var(--font-underline-offset); }
+.doc-outline a:focus-visible { outline-offset: var(--focus-offset-inset); }
+.doc-outline a::before { content: ""; position: absolute; top: calc(var(--space-1) + var(--line-height-13) / 2); left: 0; width: var(--space-5); border-top: var(--border-width-hairline) solid var(--color-ink-muted); }
+.doc-outline [data-level="2"] > a::before { width: var(--space-4); }
+.doc-outline [data-level="3"] > a { padding-left: var(--space-8); }
+.doc-outline [data-level="3"] > a::before { width: var(--space-2); }
+.doc-outline a[aria-current] { color: var(--color-ink); }
+.doc-outline a[aria-current]::before { width: var(--space-6); border-top: var(--border-width-edge) solid var(--color-ink); transform: translateY(-50%); }
+.doc-turn { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-4) var(--space-6); padding-top: var(--space-5); border-top: var(--border-width-hairline) solid var(--color-ink); }
+.doc-turn a { display: grid; grid-template-columns: minmax(0, 1fr); text-decoration: none; }
+.doc-turn a:hover b { text-decoration: underline; text-underline-offset: var(--font-underline-offset); }
+.doc-turn b { font-size: var(--font-size-14); line-height: var(--line-height-14); }
+.doc-turn [rel="next"] { margin-left: auto; text-align: right; }
 .doc .tbl { min-width: 0; }
 
 .rule-top { padding-top: var(--space-5); border-top: var(--border-width-strong) solid var(--color-ink); scroll-margin-top: var(--space-6); }
@@ -482,6 +493,16 @@ mark { background: var(--color-mark); color: var(--color-on-mark); }
 @media (max-width: 960px) {
   .cols, .sec-2, .panes { grid-template-columns: minmax(0, 1fr); }
   .cols > nav, .cols > aside { padding: var(--space-6) 0 0; border-right: 0; }
+  /* Title and first paragraph, On this page, the text, then the list of all pages. The list is in the page twice, and one of the
+     two is not there, so that Tab goes the way the eye goes. */
+  .guide { grid-template-areas: none; grid-template-rows: none; grid-template-columns: minmax(0, var(--layout-measure)); justify-content: center; }
+  .guide > :is(header, .doc-side, .doc) { grid-area: auto; }
+  .doc-side { position: static; max-width: none; max-height: none; }
+  .doc-side > .doc-pages { display: none; }
+  .doc-pages.is-after { display: block; padding-top: var(--space-5); border-top: var(--border-width-hairline) solid var(--color-ink); }
+  .doc-holds { max-height: none; border-top: 0; }
+  .doc-outline { padding-top: 0; }
+  .doc-list, .doc-outline { overflow: visible; }
   .cols > main, .cols > div { padding-left: 0; }
   .cols > .nav-pages + main { padding-top: var(--space-4); }
   /* The head on every tab but the first: one line (SPEC section 48). */
@@ -527,6 +548,8 @@ mark { background: var(--color-mark); color: var(--color-on-mark); }
 @media (max-width: 600px) {
   .wrap, .bar-row, .tabs { padding-left: var(--space-4); padding-right: var(--space-4); }
   .foot-in { padding: var(--space-5) var(--space-4); }
+  .guide { padding-inline: var(--space-4); }
+  .doc-figure > div { padding: var(--space-4); }
   .top .bar-row { padding-inline: var(--space-4); }
   /* With a name in the bar the theme stands alone at the end of the second row; without one it stays in the first.
      Where the account menu is drawn, the theme is its last row instead (app, billing, account, deletions). */
@@ -545,4 +568,8 @@ mark { background: var(--color-mark); color: var(--color-on-mark); }
   .code { font-size: var(--font-size-24); line-height: var(--line-height-24); }
   .dl { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .dl dd { margin-bottom: var(--space-2); }
+}
+@media print {
+  .bar:has(+ .guide), .doc-side, .doc-pages.is-after, .doc-turn, .guide .cmd .btn, .guide + .foot { display: none; }
+  .guide { display: block; }
 }

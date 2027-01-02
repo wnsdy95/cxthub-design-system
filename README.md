@@ -14,6 +14,28 @@ This repository decides how that product looks and feels.
 [`components/COVERAGE.md`](components/COVERAGE.md) maps every cxthub screen to the
 page that shows it.
 
+**v2.23** writes down what the app decided since v2.22: the guide, the plan cards, the side menu, an open
+commit, and the free trial.
+
+- **Guide** (sections 1, 41, 53 and the new section 63). It has many pages, with the list of all
+  pages and the outline of the open one at the left. The screens of the app are drawn as text in HTML, so the
+  rules about pictures, their script and `alt` are gone. The outline is a component of its own. A
+  list that is longer than its room fades at its edge and says how many items are out of sight.
+- **Plan cards** (sections 9 and 25). The button opens a menu of the places to buy the plan for, and
+  says which of them have it. The annual price is what a month costs, beside the monthly plan's price.
+- **Billing** (section 26). The badge of a paid plan says "Subscribed", a plan from the enterprise above
+  says where it is changed, and the settings have a section Plan that leads to Billing.
+- **Side menu** (section 4). Its four groups fold. The bar of the chosen item is now an edge in
+  `--color-ink`, so it can be seen in dark mode and in high contrast.
+- **An open commit** (sections 17, 18, 19 and 55). The session's name where the author would only be a
+  tool, one line for the tools used, notes between the head and the first segment, and a fold for
+  many computers.
+- **Free trial** (sections 25, 26, 27, 37 and 56). Its button on the plan card, its states on Billing, its
+  form in a sheet, checkboxes as one question, and the consent to advertising.
+- **Small** (sections 2 and 29). "More guides" on the landing page; the hover and the high contrast of
+  a fold in the graph. The e-mail `deletion-final` has the server's sentence about backups.
+- **Tokens.** None is new, changed or removed.
+
 **v2.22** draws a squash and a rebase in the commit graph so that the whole branch shows. The three
 options are in [`explorations/2026-12-graph/index.html`](explorations/2026-12-graph/index.html);
 option A was chosen, with one fold for each branch.

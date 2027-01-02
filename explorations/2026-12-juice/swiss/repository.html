@@ -150,6 +150,21 @@
 <p class="cap">Checkbox: off, on, unavailable</p>
 <div class="stack stack-s"><label class="check"><input type="checkbox"><span>Allow public repositories</span></label><label class="check"><input type="checkbox" checked><span>Allow organization emergency access</span><span class="hint">Read-only, time-limited, and audited.</span></label><label class="check"><input type="checkbox" disabled><span>Allow public repositories</span><span class="hint">GitHub sync is on — manual setting is locked</span></label></div></div>
 <div class="spec">
+<p class="cap">Checkboxes that are one question, refused: one error for the group</p>
+<fieldset class="field" aria-describedby="use-h use-e"><legend>What will you use it for?</legend>
+<p class="hint" id="use-h">Choose all that apply.</p>
+<div class="checks">
+<label class="check"><input type="checkbox" name="use" aria-invalid="true">Building software</label>
+<label class="check"><input type="checkbox" name="use" aria-invalid="true">Design system</label>
+<label class="check"><input type="checkbox" name="use" aria-invalid="true">Documents and specs</label>
+<label class="check"><input type="checkbox" name="use" aria-invalid="true">Code review and handover</label>
+<label class="check"><input type="checkbox" name="use" aria-invalid="true">Just exploring</label>
+<label class="check"><input type="checkbox" name="use" aria-invalid="true">Other</label></div>
+<p class="err" id="use-e">Choose at least one.</p></fieldset></div>
+<div class="spec">
+<p class="cap">Consent to advertising: a box of its own, never ticked at first</p>
+<label class="check"><input type="checkbox" aria-describedby="ads-h"><span>Send me advertising by e-mail (optional)</span><span class="hint" id="ads-h">What is sent, what is used for it and until when stands here. It works all the same without this.</span></label></div>
+<div class="spec">
 <p class="cap">Radio cards locked by GitHub sync</p><fieldset class="choices"><legend class="vh">Visibility</legend><label class="check"><input type="radio" name="vis2" disabled><b>Private</b><span class="hint">Only members can open it.</span></label><label class="check"><input type="radio" name="vis2" checked disabled><b>Public</b><span class="hint">Anyone, signed in or not, can read the pushed parts of its sessions on the web. Free, with unlimited storage (fair use).</span></label></fieldset>
 <p class="meta">GitHub sync sets the visibility, so the choice above is locked. last sync 12-18 10:20</p></div>
 <div class="spec">
@@ -234,7 +249,7 @@
 <div>
 <p class="name">Anyone with the link</p>
 <p class="meta">viewer</p></div>
-<div class="acts"><span class="b">expired</span></div></li></ul>
+<div class="acts"><span class="b">expired</span><button type="button" class="btn btn-s">Revoke</button></div></li></ul>
 <p class="meta">Links are reusable until revoked (joining is idempotent). Set an email to restrict acceptance to that account.</p></div></div>
 <div class="spec">
 <p class="cap">No invites</p>
